@@ -2,14 +2,21 @@
 
 namespace App\Models;
 
+use App\Contracts\Actor;
+use App\Enums\WorkspaceRole;
+use Carbon\CarbonImmutable;
 use Database\Factories\UserFactory;
+use Filament\Models\Contracts\FilamentUser;
+use Filament\Panel;
 use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Hidden;
+use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
-use Illuminate\Support\Carbon;
 use Laravel\Fortify\Contracts\PasskeyUser;
 use Laravel\Fortify\PasskeyAuthenticatable;
 use Laravel\Fortify\TwoFactorAuthenticatable;
@@ -18,18 +25,25 @@ use Laravel\Fortify\TwoFactorAuthenticatable;
  * @property int $id
  * @property string $name
  * @property string $email
- * @property Carbon|null $email_verified_at
+ * @property string|null $organisation_id
+ * @property bool $is_super_admin
+ * @property CarbonImmutable|null $deactivated_at
+ * @property string|null $current_workspace_id
+ * @property CarbonImmutable|null $email_verified_at
  * @property string $password
  * @property string|null $two_factor_secret
  * @property string|null $two_factor_recovery_codes
- * @property Carbon|null $two_factor_confirmed_at
+ * @property CarbonImmutable|null $two_factor_confirmed_at
  * @property string|null $remember_token
- * @property Carbon|null $created_at
- * @property Carbon|null $updated_at
+ * @property CarbonImmutable|null $created_at
+ * @property CarbonImmutable|null $updated_at
+ * @property-read Organisation|null $organisation
+ * @property-read Collection<int, Workspace> $workspaces
+ * @property-read WorkspaceMembership $membership
  */
-#[Fillable(['name', 'email', 'password'])]
-#[Hidden(['password', 'two_factor_secret', 'two_factor_recovery_codes', 'remember_token'])]
-class User extends Authenticatable implements MustVerifyEmail, PasskeyUser
+#[Fillable(['name', 'email', 'password', 'organisation_id'])]
+#[Hidden(['password', 'two_factor_secret', 'two_factor_recovery_codes', 'remember_token', 'current_workspace_id'])]
+class User extends Authenticatable implements Actor, FilamentUser, MustVerifyEmail, PasskeyUser
 {
     /** @use HasFactory<UserFactory> */
     use HasFactory, Notifiable, PasskeyAuthenticatable, TwoFactorAuthenticatable;
@@ -45,6 +59,82 @@ class User extends Authenticatable implements MustVerifyEmail, PasskeyUser
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
             'two_factor_confirmed_at' => 'datetime',
+            'is_super_admin' => 'boolean',
+            'deactivated_at' => 'datetime',
         ];
+    }
+
+    /**
+     * @return BelongsTo<Organisation, $this>
+     */
+    public function organisation(): BelongsTo
+    {
+        return $this->belongsTo(Organisation::class);
+    }
+
+    /**
+     * @return BelongsToMany<Workspace, $this, WorkspaceMembership, 'membership'>
+     */
+    public function workspaces(): BelongsToMany
+    {
+        return $this->belongsToMany(Workspace::class, 'workspace_user')
+            ->using(WorkspaceMembership::class)
+            ->as('membership')
+            ->withPivot(['id', 'role', 'joined_at']);
+    }
+
+    public function roleIn(Workspace $workspace): ?WorkspaceRole
+    {
+        $role = $this->workspaces()->whereKey($workspace->getKey())->value('role');
+
+        return $role === null ? null : WorkspaceRole::from($role);
+    }
+
+    public function isMemberOf(Workspace $workspace): bool
+    {
+        return $this->roleIn($workspace) !== null;
+    }
+
+    public function ownsAnyWorkspace(): bool
+    {
+        return $this->workspaces()->wherePivot('role', WorkspaceRole::Owner->value)->exists();
+    }
+
+    public function isDeactivated(): bool
+    {
+        return $this->deactivated_at !== null;
+    }
+
+    public function hasConfirmedTwoFactor(): bool
+    {
+        return $this->two_factor_secret !== null && $this->two_factor_confirmed_at !== null;
+    }
+
+    /**
+     * Owners and super admins must use 2FA (PLAN.md §8).
+     */
+    public function requiresTwoFactor(): bool
+    {
+        return $this->is_super_admin || $this->ownsAnyWorkspace();
+    }
+
+    public function canAccessPanel(Panel $panel): bool
+    {
+        return $this->is_super_admin && ! $this->isDeactivated();
+    }
+
+    public function actorType(): string
+    {
+        return 'user';
+    }
+
+    public function actorKey(): string
+    {
+        return (string) $this->getKey();
+    }
+
+    public function actorName(): string
+    {
+        return $this->name;
     }
 }

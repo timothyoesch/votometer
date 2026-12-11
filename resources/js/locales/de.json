@@ -35,7 +35,15 @@
         "newPassword": "Neues Passwort"
     },
     "nav": {
-        "dashboard": "Übersicht"
+        "dashboard": "Übersicht",
+        "workspace": "Arbeitsbereich",
+        "members": "Mitglieder",
+        "workspaceSettings": "Einstellungen",
+        "workspaces": "Arbeitsbereiche",
+        "allWorkspaces": "Alle Arbeitsbereiche",
+        "switchWorkspace": "Arbeitsbereich wechseln",
+        "noWorkspace": "Kein Arbeitsbereich",
+        "admin": "Administration"
     },
     "welcome": {
         "pageTitle": "Willkommen",
@@ -49,15 +57,7 @@
             "forgotPassword": "Passwort vergessen?",
             "remember": "Angemeldet bleiben",
             "submit": "Anmelden",
-            "noAccount": "Noch kein Konto?",
-            "register": "Registrieren"
-        },
-        "register": {
-            "pageTitle": "Registrieren",
-            "title": "Konto erstellen",
-            "description": "Geben Sie Ihre Angaben ein, um ein Konto zu erstellen.",
-            "submit": "Konto erstellen",
-            "haveAccount": "Sie haben bereits ein Konto?"
+            "inviteOnly": "Konten werden nur auf Einladung erstellt."
         },
         "forgotPassword": {
             "pageTitle": "Passwort vergessen",
@@ -193,5 +193,87 @@
         "registering": "Wird registriert …",
         "register": "Passkey registrieren",
         "defaultNameJoiner": " auf "
+    },
+    "workspaces": {
+        "index": {
+            "pageTitle": "Arbeitsbereiche",
+            "heading": "Ihre Arbeitsbereiche",
+            "description": "In einem Arbeitsbereich arbeiten Sie mit Ihrer Koalition zusammen. Inhalte sind nur für dessen Mitglieder sichtbar.",
+            "empty": "Sie sind noch in keinem Arbeitsbereich. Erstellen Sie einen oder lassen Sie sich von einer*m Inhaber*in oder Bearbeiter*in einladen.",
+            "membersCount": "{count} Mitglied | {count} Mitglieder",
+            "yourRole": "Ihre Rolle: {role}",
+            "open": "Öffnen"
+        },
+        "create": {
+            "heading": "Neuer Arbeitsbereich",
+            "description": "Sie werden Inhaber*in und können danach weitere Personen einladen.",
+            "placeholder": "z. B. Allianz Klimaschutz",
+            "submit": "Arbeitsbereich erstellen"
+        },
+        "show": {
+            "yourRole": "Ihre Rolle: {role}",
+            "membersCount": "{count} Mitglied | {count} Mitglieder",
+            "placeholderTitle": "Hier entstehen Ihre Geschäfte und Abstimmungen",
+            "placeholderText": "Geschäfte, Abstimmungen und Einschätzungen folgen in den nächsten Ausbauschritten. Sie können bereits Mitglieder einladen.",
+            "manageMembers": "Mitglieder ansehen"
+        },
+        "settings": {
+            "pageTitle": "Einstellungen des Arbeitsbereichs",
+            "heading": "Allgemein",
+            "description": "Name des Arbeitsbereichs. Die Adresse bleibt beim Umbenennen gleich, damit bestehende Links gültig bleiben.",
+            "address": "Adresse"
+        },
+        "members": {
+            "pageTitle": "Mitglieder",
+            "heading": "Mitglieder",
+            "description": "Alle Personen mit Zugriff auf diesen Arbeitsbereich.",
+            "you": "Sie",
+            "joinedAt": "Beigetreten am {date}",
+            "role": "Rolle",
+            "changeRole": "Rolle von {name} ändern",
+            "remove": "Entfernen",
+            "removeTitle": "{name} entfernen?",
+            "removeDescription": "Die Person verliert sofort den Zugriff auf diesen Arbeitsbereich. Ihre bisherigen Einträge bleiben erhalten.",
+            "leave": "Arbeitsbereich verlassen",
+            "leaveTitle": "Arbeitsbereich verlassen?",
+            "leaveDescription": "Sie verlieren den Zugriff auf diesen Arbeitsbereich. Um zurückzukehren, brauchen Sie eine neue Einladung."
+        },
+        "invite": {
+            "heading": "Person einladen",
+            "description": "Die Person erhält eine E-Mail mit einem Link. Die Einladung ist 7 Tage gültig.",
+            "submit": "Einladung senden"
+        },
+        "pending": {
+            "heading": "Offene Einladungen",
+            "empty": "Keine offenen Einladungen.",
+            "expiresAt": "Gültig bis {date}",
+            "invitedBy": "Eingeladen von {name}",
+            "revoke": "Zurückziehen"
+        }
+    },
+    "invitations": {
+        "pageTitle": "Einladung",
+        "title": "Einladung zu Votometer",
+        "intro": "{inviter} lädt Sie in den Arbeitsbereich «{workspace}» ein.",
+        "introAnonymous": "Sie wurden in den Arbeitsbereich «{workspace}» eingeladen.",
+        "role": "Ihre Rolle: {role}",
+        "invalid": {
+            "title": "Einladung nicht gültig",
+            "description": "Diese Einladung ist abgelaufen, wurde zurückgezogen oder bereits verwendet. Bitten Sie die einladende Person um eine neue Einladung."
+        },
+        "accept": {
+            "submit": "Einladung annehmen"
+        },
+        "wrongAccount": {
+            "description": "Sie sind mit einem anderen Konto angemeldet. Die Einladung gilt für {email}. Melden Sie sich ab und mit dieser Adresse wieder an.",
+            "logout": "Abmelden"
+        },
+        "login": {
+            "description": "Für {email} besteht bereits ein Konto. Melden Sie sich an, um die Einladung anzunehmen."
+        },
+        "register": {
+            "description": "Erstellen Sie Ihr Konto für {email}, um die Einladung anzunehmen.",
+            "submit": "Konto erstellen und beitreten"
+        }
     }
 }

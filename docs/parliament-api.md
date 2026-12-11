@@ -27,12 +27,12 @@ OpenParlData licence: CC BY 4.0, attribution «Quelle: OpenParlData.ch».
 
 `MemberCouncil.Council`:
 
-| Code | Abbreviation | Meaning                                        | Use        |
-| ---- | ------------ | ---------------------------------------------- | ---------- |
-| 1    | `NR`         | Nationalrat                                    | yes        |
-| 2    | `SR`         | Ständerat                                      | yes        |
-| 99   | `BR`         | Bundesrat (7 entries)                          | **ignore** |
-| 98   | `''`         | Bundeskanzler/in (1 entry, empty abbreviation) | **ignore** |
+| Code | Abbreviation | Meaning                                         | Use        |
+| ---- | ------------ | ----------------------------------------------- | ---------- |
+| 1    | `NR`         | Nationalrat                                     | yes        |
+| 2    | `SR`         | Ständerat                                       | yes        |
+| 99   | `BR`         | Bundesrat (7 entries)                           | **ignore** |
+| 98   | `''`         | Bundeskanzler\*in (1 entry, empty abbreviation) | **ignore** |
 
 Filter on `Council eq 1 or Council eq 2`. `Active eq true` alone returns 253 rows, not 246.
 

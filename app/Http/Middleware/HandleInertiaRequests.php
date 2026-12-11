@@ -2,6 +2,10 @@
 
 namespace App\Http\Middleware;
 
+use App\Enums\WorkspaceRole;
+use App\Models\User;
+use App\Models\Workspace;
+use App\Support\CurrentWorkspace;
 use Illuminate\Http\Request;
 use Inertia\Middleware;
 
@@ -41,7 +45,61 @@ class HandleInertiaRequests extends Middleware
             'auth' => [
                 'user' => $request->user(),
             ],
+            // Lazy: evaluated when the page renders, i.e. after ResolveWorkspace ran.
+            'workspaces' => fn () => $this->workspaces($request),
+            'currentWorkspace' => fn () => $this->currentWorkspace($request),
             'sidebarOpen' => ! $request->hasCookie('sidebar_state') || $request->cookie('sidebar_state') === 'true',
+        ];
+    }
+
+    /**
+     * Workspaces for the switcher.
+     *
+     * @return array<int, array{id: string, name: string, slug: string, role: string}>
+     */
+    private function workspaces(Request $request): array
+    {
+        $user = $request->user();
+
+        if (! $user instanceof User) {
+            return [];
+        }
+
+        return $user->workspaces()
+            ->orderBy('name')
+            ->get(['workspaces.id', 'workspaces.name', 'workspaces.slug'])
+            ->map(fn (Workspace $workspace) => [
+                'id' => $workspace->id,
+                'name' => $workspace->name,
+                'slug' => $workspace->slug,
+                'role' => $workspace->membership->role->value,
+            ])
+            ->values()
+            ->all();
+    }
+
+    /**
+     * @return array{id: string, name: string, slug: string, role: string, can: array<string, bool>}|null
+     */
+    private function currentWorkspace(Request $request): ?array
+    {
+        $workspace = app(CurrentWorkspace::class)->get();
+        $user = $request->user();
+
+        if ($workspace === null || ! $user instanceof User) {
+            return null;
+        }
+
+        return [
+            'id' => $workspace->id,
+            'name' => $workspace->name,
+            'slug' => $workspace->slug,
+            'role' => ($user->roleIn($workspace) ?? WorkspaceRole::Viewer)->value,
+            'can' => [
+                'update' => $user->can('update', $workspace),
+                'inviteMembers' => $user->can('inviteMembers', $workspace),
+                'manageMembers' => $user->can('manageMembers', $workspace),
+            ],
         ];
     }
 }

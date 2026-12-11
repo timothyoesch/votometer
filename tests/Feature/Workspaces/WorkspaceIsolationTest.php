@@ -1,0 +1,165 @@
+<?php
+
+use App\Enums\WorkspaceRole;
+use App\Models\User;
+use App\Models\Workspace;
+use App\Models\WorkspaceInvitation;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Routing\Route;
+use Illuminate\Support\Facades\Route as RouteFacade;
+use Illuminate\Support\Str;
+use Illuminate\Testing\TestResponse;
+
+uses(RefreshDatabase::class);
+
+/**
+ * Every route inside a workspace (middleware "workspace"). New routes are
+ * picked up automatically, so they can't skip the isolation check.
+ *
+ * @return list<Route>
+ */
+function workspaceRoutes(): array
+{
+    return collect(RouteFacade::getRoutes()->getRoutes())
+        ->filter(fn (Route $route) => in_array('workspace', $route->gatherMiddleware(), true))
+        ->values()
+        ->all();
+}
+
+/**
+ * Fills the route parameters. Child parameters come from $children, so a test
+ * can point them at another workspace.
+ *
+ * @param  array<string, mixed>  $children
+ */
+function workspaceUrl(Route $route, Workspace $workspace, array $children): string
+{
+    $parameters = ['workspace' => $workspace->slug];
+
+    foreach ($route->parameterNames() as $name) {
+        if ($name === 'workspace') {
+            continue;
+        }
+
+        if (! array_key_exists($name, $children)) {
+            throw new LogicException("Isolation test: add a child model for parameter {{$name}} of route {$route->getName()}.");
+        }
+
+        $parameters[$name] = $children[$name];
+    }
+
+    return route($route->getName(), $parameters);
+}
+
+function callRoute(Route $route, string $url): TestResponse
+{
+    $method = strtolower(collect($route->methods())->reject(fn ($m) => $m === 'HEAD')->first());
+
+    return test()->{$method}($url, []);
+}
+
+/*
+ * Every route inside a workspace. Datasets are built before the app boots, so
+ * the list is explicit; the first test fails when a route is missing here.
+ */
+const WORKSPACE_ROUTES = [
+    'workspaces.show',
+    'workspaces.edit',
+    'workspaces.update',
+    'workspaces.members.index',
+    'workspaces.members.update',
+    'workspaces.members.destroy',
+    'workspaces.invitations.store',
+    'workspaces.invitations.destroy',
+];
+
+dataset('workspace routes', WORKSPACE_ROUTES);
+
+/**
+ * @return array<string, mixed>
+ */
+function childModelsOf(Workspace $workspace): array
+{
+    $member = memberOf($workspace, WorkspaceRole::Viewer);
+    $invitation = WorkspaceInvitation::factory()->for($workspace)->create();
+
+    return ['member' => $member->id, 'invitation' => $invitation->id];
+}
+
+it('covers every workspace route', function () {
+    $names = collect(workspaceRoutes())->map(fn (Route $route) => $route->getName())->sort()->values()->all();
+
+    expect($names)->toEqualCanonicalizing(WORKSPACE_ROUTES);
+});
+
+it('reaches the route in the user\'s own workspace (control)', function (string $name) {
+    $route = RouteFacade::getRoutes()->getByName($name);
+    $mine = Workspace::factory()->create();
+    $user = memberOf($mine, WorkspaceRole::Owner);
+
+    $this->actingAs($user);
+    $status = callRoute($route, workspaceUrl($route, $mine, childModelsOf($mine)))->status();
+
+    expect($status)->not->toBe(404)->and($status)->toBeLessThan(500);
+})->with('workspace routes');
+
+it('returns 404 for a workspace the user is not a member of', function (string $name) {
+    $route = RouteFacade::getRoutes()->getByName($name);
+    $mine = Workspace::factory()->create();
+    $user = memberOf($mine, WorkspaceRole::Owner);
+    $foreign = Workspace::factory()->create();
+
+    $this->actingAs($user);
+    callRoute($route, workspaceUrl($route, $foreign, childModelsOf($foreign)))->assertNotFound();
+})->with('workspace routes');
+
+it('returns 404 for child models from another workspace', function (string $name) {
+    $route = RouteFacade::getRoutes()->getByName($name);
+
+    if ($route->parameterNames() === ['workspace']) {
+        expect(true)->toBeTrue();
+
+        return;
+    }
+
+    $mine = Workspace::factory()->create();
+    $user = memberOf($mine, WorkspaceRole::Owner);
+    $foreign = Workspace::factory()->create();
+
+    $this->actingAs($user);
+    callRoute($route, workspaceUrl($route, $mine, childModelsOf($foreign)))->assertNotFound();
+})->with('workspace routes');
+
+it('returns 404 for an unknown workspace', function () {
+    $user = User::factory()->create();
+
+    $this->actingAs($user)->get('/w/'.Str::random(12))->assertNotFound();
+});
+
+it('does not let super admins into workspaces they are not a member of', function () {
+    $admin = User::factory()->superAdmin()->withTwoFactor()->create();
+    $workspace = Workspace::factory()->create();
+
+    $this->actingAs($admin)->get(route('workspaces.show', $workspace))->assertNotFound();
+});
+
+it('lets a deactivated member into no workspace', function () {
+    $workspace = Workspace::factory()->create();
+    $user = memberOf($workspace, WorkspaceRole::Editor, ['deactivated_at' => now()]);
+
+    $this->actingAs($user)->get(route('workspaces.show', $workspace))->assertRedirect(route('login'));
+    $this->assertGuest();
+});
+
+it('shares only the user\'s own workspaces with the page', function () {
+    $mine = Workspace::factory()->create(['name' => 'Meiner']);
+    $user = memberOf($mine);
+    Workspace::factory()->create(['name' => 'Fremder']);
+
+    $this->actingAs($user)
+        ->get(route('workspaces.show', $mine))
+        ->assertInertia(fn ($page) => $page
+            ->has('workspaces', 1)
+            ->where('workspaces.0.name', 'Meiner')
+            ->where('currentWorkspace.slug', $mine->slug));
+});

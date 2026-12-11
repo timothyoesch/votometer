@@ -2,7 +2,17 @@
 
 namespace App\Providers;
 
+use App\Models\Organisation;
+use App\Models\User;
+use App\Models\Workspace;
+use App\Models\WorkspaceInvitation;
+use App\Support\CurrentActor;
+use App\Support\CurrentWorkspace;
+use App\Support\Translation\SwissOrthographyLoader;
 use Carbon\CarbonImmutable;
+use Illuminate\Contracts\Translation\Loader;
+use Illuminate\Database\Eloquent\Relations\Relation;
+use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\ServiceProvider;
@@ -15,7 +25,11 @@ class AppServiceProvider extends ServiceProvider
      */
     public function register(): void
     {
-        //
+        $this->app->scoped(CurrentWorkspace::class);
+        $this->app->scoped(CurrentActor::class);
+
+        // «ss» instead of «ß» in all German translations, including vendor packages.
+        $this->app->extend('translation.loader', fn (Loader $loader) => new SwissOrthographyLoader($loader));
     }
 
     /**
@@ -24,6 +38,41 @@ class AppServiceProvider extends ServiceProvider
     public function boot(): void
     {
         $this->configureDefaults();
+        $this->configureMorphMap();
+        $this->configureBlueprintMacros();
+    }
+
+    /**
+     * Short, stable type names in polymorphic columns (audit log, actor columns).
+     */
+    protected function configureMorphMap(): void
+    {
+        Relation::enforceMorphMap([
+            'user' => User::class,
+            'organisation' => Organisation::class,
+            'workspace' => Workspace::class,
+            'workspace_invitation' => WorkspaceInvitation::class,
+        ]);
+    }
+
+    protected function configureBlueprintMacros(): void
+    {
+        /*
+         * Actor columns `{name}_type` / `{name}_id`. String IDs, because users
+         * have integer keys and guests (Phase 5) have UUIDs.
+         */
+        Blueprint::macro('actor', function (string $name, bool $nullable = true) {
+            /** @var Blueprint $this */
+            $type = $this->string("{$name}_type");
+            $id = $this->string("{$name}_id");
+
+            if ($nullable) {
+                $type->nullable();
+                $id->nullable();
+            }
+
+            $this->index(["{$name}_type", "{$name}_id"]);
+        });
     }
 
     /**

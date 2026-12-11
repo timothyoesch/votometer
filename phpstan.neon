@@ -11,3 +11,11 @@ parameters:
         - routes/
 
     level: 7
+
+    ignoreErrors:
+        # Used by workspace models from Phase 3 on; covered by tests until then.
+        -
+            identifier: trait.unused
+            paths:
+                - app/Models/Concerns/BelongsToWorkspace.php
+                - app/Models/Concerns/HasActors.php

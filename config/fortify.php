@@ -161,7 +161,8 @@ return [
     */
 
     'features' => [
-        Features::registration(),
+        // No public registration (docs/decisions.md D-023): accounts come from
+        // invitations, the admin panel or `php artisan votometer:user:create`.
         Features::resetPasswords(),
         Features::emailVerification(),
         Features::twoFactorAuthentication([

@@ -9,7 +9,6 @@ import { Checkbox } from '@/components/ui/checkbox';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Spinner } from '@/components/ui/spinner';
-import { register } from '@/routes';
 import { store } from '@/routes/login';
 import { request } from '@/routes/password';
 import PasskeyVerify from '@/components/PasskeyVerify.vue';
@@ -104,10 +103,7 @@ defineProps<{
         </div>
 
         <div class="text-center text-sm text-muted-foreground">
-            {{ $t('auth.login.noAccount') }}
-            <TextLink :href="register()" :tabindex="5">{{
-                $t('auth.login.register')
-            }}</TextLink>
+            {{ $t('auth.login.inviteOnly') }}
         </div>
     </Form>
 </template>

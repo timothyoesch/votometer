@@ -1,5 +1,8 @@
 <?php
 
+use App\Enums\WorkspaceRole;
+use App\Models\User;
+use App\Models\Workspace;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
@@ -44,7 +47,20 @@ expect()->extend('toBeOne', function () {
 |
 */
 
-function something()
+/**
+ * A user with the given role in the workspace. Owners get confirmed 2FA,
+ * because the app requires it for them.
+ */
+function memberOf(Workspace $workspace, WorkspaceRole $role = WorkspaceRole::Editor, array $attributes = []): User
 {
-    // ..
+    $factory = User::factory();
+
+    if ($role === WorkspaceRole::Owner) {
+        $factory = $factory->withTwoFactor();
+    }
+
+    $user = $factory->create($attributes);
+    $workspace->addMember($user, $role);
+
+    return $user;
 }
