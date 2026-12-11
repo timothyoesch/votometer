@@ -1,0 +1,286 @@
+{
+ "d": {
+  "results": [
+   {
+    "__metadata": {
+     "id": "https://ws.parlament.ch/OData.svc/Tags(ID=4,Language='FR')",
+     "uri": "https://ws.parlament.ch/OData.svc/Tags(ID=4,Language='FR')",
+     "type": "itsystems.Pd.DataServices.DataModel.Tags"
+    },
+    "ID": 4,
+    "Language": "FR",
+    "TagName": "Politique d'Etat"
+   },
+   {
+    "__metadata": {
+     "id": "https://ws.parlament.ch/OData.svc/Tags(ID=8,Language='FR')",
+     "uri": "https://ws.parlament.ch/OData.svc/Tags(ID=8,Language='FR')",
+     "type": "itsystems.Pd.DataServices.DataModel.Tags"
+    },
+    "ID": 8,
+    "Language": "FR",
+    "TagName": "Politique internationale"
+   },
+   {
+    "__metadata": {
+     "id": "https://ws.parlament.ch/OData.svc/Tags(ID=9,Language='FR')",
+     "uri": "https://ws.parlament.ch/OData.svc/Tags(ID=9,Language='FR')",
+     "type": "itsystems.Pd.DataServices.DataModel.Tags"
+    },
+    "ID": 9,
+    "Language": "FR",
+    "TagName": "Politique de sécurité"
+   },
+   {
+    "__metadata": {
+     "id": "https://ws.parlament.ch/OData.svc/Tags(ID=10,Language='FR')",
+     "uri": "https://ws.parlament.ch/OData.svc/Tags(ID=10,Language='FR')",
+     "type": "itsystems.Pd.DataServices.DataModel.Tags"
+    },
+    "ID": 10,
+    "Language": "FR",
+    "TagName": "Politique européenne"
+   },
+   {
+    "__metadata": {
+     "id": "https://ws.parlament.ch/OData.svc/Tags(ID=12,Language='FR')",
+     "uri": "https://ws.parlament.ch/OData.svc/Tags(ID=12,Language='FR')",
+     "type": "itsystems.Pd.DataServices.DataModel.Tags"
+    },
+    "ID": 12,
+    "Language": "FR",
+    "TagName": "Droit"
+   },
+   {
+    "__metadata": {
+     "id": "https://ws.parlament.ch/OData.svc/Tags(ID=15,Language='FR')",
+     "uri": "https://ws.parlament.ch/OData.svc/Tags(ID=15,Language='FR')",
+     "type": "itsystems.Pd.DataServices.DataModel.Tags"
+    },
+    "ID": 15,
+    "Language": "FR",
+    "TagName": "Économie"
+   },
+   {
+    "__metadata": {
+     "id": "https://ws.parlament.ch/OData.svc/Tags(ID=24,Language='FR')",
+     "uri": "https://ws.parlament.ch/OData.svc/Tags(ID=24,Language='FR')",
+     "type": "itsystems.Pd.DataServices.DataModel.Tags"
+    },
+    "ID": 24,
+    "Language": "FR",
+    "TagName": "Finances"
+   },
+   {
+    "__metadata": {
+     "id": "https://ws.parlament.ch/OData.svc/Tags(ID=28,Language='FR')",
+     "uri": "https://ws.parlament.ch/OData.svc/Tags(ID=28,Language='FR')",
+     "type": "itsystems.Pd.DataServices.DataModel.Tags"
+    },
+    "ID": 28,
+    "Language": "FR",
+    "TagName": "Questions sociales"
+   },
+   {
+    "__metadata": {
+     "id": "https://ws.parlament.ch/OData.svc/Tags(ID=32,Language='FR')",
+     "uri": "https://ws.parlament.ch/OData.svc/Tags(ID=32,Language='FR')",
+     "type": "itsystems.Pd.DataServices.DataModel.Tags"
+    },
+    "ID": 32,
+    "Language": "FR",
+    "TagName": "Éducation"
+   },
+   {
+    "__metadata": {
+     "id": "https://ws.parlament.ch/OData.svc/Tags(ID=34,Language='FR')",
+     "uri": "https://ws.parlament.ch/OData.svc/Tags(ID=34,Language='FR')",
+     "type": "itsystems.Pd.DataServices.DataModel.Tags"
+    },
+    "ID": 34,
+    "Language": "FR",
+    "TagName": "Médias et communication"
+   },
+   {
+    "__metadata": {
+     "id": "https://ws.parlament.ch/OData.svc/Tags(ID=36,Language='FR')",
+     "uri": "https://ws.parlament.ch/OData.svc/Tags(ID=36,Language='FR')",
+     "type": "itsystems.Pd.DataServices.DataModel.Tags"
+    },
+    "ID": 36,
+    "Language": "FR",
+    "TagName": "Science et recherche"
+   },
+   {
+    "__metadata": {
+     "id": "https://ws.parlament.ch/OData.svc/Tags(ID=44,Language='FR')",
+     "uri": "https://ws.parlament.ch/OData.svc/Tags(ID=44,Language='FR')",
+     "type": "itsystems.Pd.DataServices.DataModel.Tags"
+    },
+    "ID": 44,
+    "Language": "FR",
+    "TagName": "Emploi et travail"
+   },
+   {
+    "__metadata": {
+     "id": "https://ws.parlament.ch/OData.svc/Tags(ID=48,Language='FR')",
+     "uri": "https://ws.parlament.ch/OData.svc/Tags(ID=48,Language='FR')",
+     "type": "itsystems.Pd.DataServices.DataModel.Tags"
+    },
+    "ID": 48,
+    "Language": "FR",
+    "TagName": "Transports"
+   },
+   {
+    "__metadata": {
+     "id": "https://ws.parlament.ch/OData.svc/Tags(ID=52,Language='FR')",
+     "uri": "https://ws.parlament.ch/OData.svc/Tags(ID=52,Language='FR')",
+     "type": "itsystems.Pd.DataServices.DataModel.Tags"
+    },
+    "ID": 52,
+    "Language": "FR",
+    "TagName": "Environnement"
+   },
+   {
+    "__metadata": {
+     "id": "https://ws.parlament.ch/OData.svc/Tags(ID=55,Language='FR')",
+     "uri": "https://ws.parlament.ch/OData.svc/Tags(ID=55,Language='FR')",
+     "type": "itsystems.Pd.DataServices.DataModel.Tags"
+    },
+    "ID": 55,
+    "Language": "FR",
+    "TagName": "Agriculture"
+   },
+   {
+    "__metadata": {
+     "id": "https://ws.parlament.ch/OData.svc/Tags(ID=66,Language='FR')",
+     "uri": "https://ws.parlament.ch/OData.svc/Tags(ID=66,Language='FR')",
+     "type": "itsystems.Pd.DataServices.DataModel.Tags"
+    },
+    "ID": 66,
+    "Language": "FR",
+    "TagName": "Énergie"
+   },
+   {
+    "__metadata": {
+     "id": "https://ws.parlament.ch/OData.svc/Tags(ID=421,Language='FR')",
+     "uri": "https://ws.parlament.ch/OData.svc/Tags(ID=421,Language='FR')",
+     "type": "itsystems.Pd.DataServices.DataModel.Tags"
+    },
+    "ID": 421,
+    "Language": "FR",
+    "TagName": "Parlement"
+   },
+   {
+    "__metadata": {
+     "id": "https://ws.parlament.ch/OData.svc/Tags(ID=1211,Language='FR')",
+     "uri": "https://ws.parlament.ch/OData.svc/Tags(ID=1211,Language='FR')",
+     "type": "itsystems.Pd.DataServices.DataModel.Tags"
+    },
+    "ID": 1211,
+    "Language": "FR",
+    "TagName": "Droit civil"
+   },
+   {
+    "__metadata": {
+     "id": "https://ws.parlament.ch/OData.svc/Tags(ID=1216,Language='FR')",
+     "uri": "https://ws.parlament.ch/OData.svc/Tags(ID=1216,Language='FR')",
+     "type": "itsystems.Pd.DataServices.DataModel.Tags"
+    },
+    "ID": 1216,
+    "Language": "FR",
+    "TagName": "Droit pénal"
+   },
+   {
+    "__metadata": {
+     "id": "https://ws.parlament.ch/OData.svc/Tags(ID=1221,Language='FR')",
+     "uri": "https://ws.parlament.ch/OData.svc/Tags(ID=1221,Language='FR')",
+     "type": "itsystems.Pd.DataServices.DataModel.Tags"
+    },
+    "ID": 1221,
+    "Language": "FR",
+    "TagName": "Justice"
+   },
+   {
+    "__metadata": {
+     "id": "https://ws.parlament.ch/OData.svc/Tags(ID=1231,Language='FR')",
+     "uri": "https://ws.parlament.ch/OData.svc/Tags(ID=1231,Language='FR')",
+     "type": "itsystems.Pd.DataServices.DataModel.Tags"
+    },
+    "ID": 1231,
+    "Language": "FR",
+    "TagName": "Droit international"
+   },
+   {
+    "__metadata": {
+     "id": "https://ws.parlament.ch/OData.svc/Tags(ID=1236,Language='FR')",
+     "uri": "https://ws.parlament.ch/OData.svc/Tags(ID=1236,Language='FR')",
+     "type": "itsystems.Pd.DataServices.DataModel.Tags"
+    },
+    "ID": 1236,
+    "Language": "FR",
+    "TagName": "Droits de l'homme"
+   },
+   {
+    "__metadata": {
+     "id": "https://ws.parlament.ch/OData.svc/Tags(ID=2446,Language='FR')",
+     "uri": "https://ws.parlament.ch/OData.svc/Tags(ID=2446,Language='FR')",
+     "type": "itsystems.Pd.DataServices.DataModel.Tags"
+    },
+    "ID": 2446,
+    "Language": "FR",
+    "TagName": "Fiscalité"
+   },
+   {
+    "__metadata": {
+     "id": "https://ws.parlament.ch/OData.svc/Tags(ID=2811,Language='FR')",
+     "uri": "https://ws.parlament.ch/OData.svc/Tags(ID=2811,Language='FR')",
+     "type": "itsystems.Pd.DataServices.DataModel.Tags"
+    },
+    "ID": 2811,
+    "Language": "FR",
+    "TagName": "Politique migratoire"
+   },
+   {
+    "__metadata": {
+     "id": "https://ws.parlament.ch/OData.svc/Tags(ID=2831,Language='FR')",
+     "uri": "https://ws.parlament.ch/OData.svc/Tags(ID=2831,Language='FR')",
+     "type": "itsystems.Pd.DataServices.DataModel.Tags"
+    },
+    "ID": 2831,
+    "Language": "FR",
+    "TagName": "Culture"
+   },
+   {
+    "__metadata": {
+     "id": "https://ws.parlament.ch/OData.svc/Tags(ID=2836,Language='FR')",
+     "uri": "https://ws.parlament.ch/OData.svc/Tags(ID=2836,Language='FR')",
+     "type": "itsystems.Pd.DataServices.DataModel.Tags"
+    },
+    "ID": 2836,
+    "Language": "FR",
+    "TagName": "Protection sociale"
+   },
+   {
+    "__metadata": {
+     "id": "https://ws.parlament.ch/OData.svc/Tags(ID=2841,Language='FR')",
+     "uri": "https://ws.parlament.ch/OData.svc/Tags(ID=2841,Language='FR')",
+     "type": "itsystems.Pd.DataServices.DataModel.Tags"
+    },
+    "ID": 2841,
+    "Language": "FR",
+    "TagName": "Santé"
+   },
+   {
+    "__metadata": {
+     "id": "https://ws.parlament.ch/OData.svc/Tags(ID=2846,Language='FR')",
+     "uri": "https://ws.parlament.ch/OData.svc/Tags(ID=2846,Language='FR')",
+     "type": "itsystems.Pd.DataServices.DataModel.Tags"
+    },
+    "ID": 2846,
+    "Language": "FR",
+    "TagName": "Aménagement du territoire et logement"
+   }
+  ]
+ }
+}

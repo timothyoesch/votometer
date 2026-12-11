@@ -1,0 +1,30 @@
+{
+ "d": {
+  "results": [
+   {
+    "__metadata": {
+     "id": "https://ws.parlament.ch/OData.svc/Vote(ID=33896,Language='DE')",
+     "uri": "https://ws.parlament.ch/OData.svc/Vote(ID=33896,Language='DE')",
+     "type": "itsystems.Pd.DataServices.DataModel.Vote"
+    },
+    "ID": 33896,
+    "Language": "DE",
+    "RegistrationNumber": 30156,
+    "BusinessNumber": 20210426,
+    "BusinessShortNumber": "21.426",
+    "BusinessTitle": "Mehr Ressourcen und Anreize für die 3R-Forschung, um Alternativen zu den Tierversuchen rascher voranzutreiben ",
+    "BusinessAuthor": "Christ",
+    "BillNumber": null,
+    "BillTitle": null,
+    "IdLegislativePeriod": 52,
+    "IdSession": 5206,
+    "SessionName": "Wintersession 2024",
+    "Subject": null,
+    "MeaningYes": "Antrag der Kommission (Fristverlängerung)",
+    "MeaningNo": "Antrag Rüegsegger (Ablehnung der Frist vberlängerung)",
+    "VoteEnd": "/Date(1734681934159)/",
+    "VoteEndWithTimezone": "/Date(1734681934160+0060)/"
+   }
+  ]
+ }
+}

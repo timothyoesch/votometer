@@ -1,0 +1,125 @@
+{
+ "d": {
+  "results": [
+   {
+    "__metadata": {
+     "id": "https://ws.parlament.ch/OData.svc/ParlGroup(ID=1,Language='FR')",
+     "uri": "https://ws.parlament.ch/OData.svc/ParlGroup(ID=1,Language='FR')",
+     "type": "itsystems.Pd.DataServices.DataModel.ParlGroup"
+    },
+    "ID": 1,
+    "Language": "FR",
+    "ParlGroupNumber": 1,
+    "IsActive": true,
+    "ParlGroupCode": "RL",
+    "ParlGroupName": "Groupe libéral-radical",
+    "ParlGroupAbbreviation": "RL",
+    "NameUsedSince": "/Date(1227312000000)/",
+    "Modified": "/Date(1763065673447)/",
+    "ParlGroupColour": "0x0094EB"
+   },
+   {
+    "__metadata": {
+     "id": "https://ws.parlament.ch/OData.svc/ParlGroup(ID=2,Language='FR')",
+     "uri": "https://ws.parlament.ch/OData.svc/ParlGroup(ID=2,Language='FR')",
+     "type": "itsystems.Pd.DataServices.DataModel.ParlGroup"
+    },
+    "ID": 2,
+    "Language": "FR",
+    "ParlGroupNumber": 2,
+    "IsActive": true,
+    "ParlGroupCode": "S",
+    "ParlGroupName": "Groupe socialiste",
+    "ParlGroupAbbreviation": "S",
+    "NameUsedSince": "/Date(-1801180800000)/",
+    "Modified": "/Date(1763067474410)/",
+    "ParlGroupColour": "0xD0274E"
+   },
+   {
+    "__metadata": {
+     "id": "https://ws.parlament.ch/OData.svc/ParlGroup(ID=3,Language='FR')",
+     "uri": "https://ws.parlament.ch/OData.svc/ParlGroup(ID=3,Language='FR')",
+     "type": "itsystems.Pd.DataServices.DataModel.ParlGroup"
+    },
+    "ID": 3,
+    "Language": "FR",
+    "ParlGroupNumber": 3,
+    "IsActive": true,
+    "ParlGroupCode": "M-E",
+    "ParlGroupName": "Le Groupe du Centre. Le Centre. PEV.",
+    "ParlGroupAbbreviation": "M-E",
+    "NameUsedSince": "/Date(1620000000000)/",
+    "Modified": "/Date(1795001645130)/",
+    "ParlGroupColour": "0xEA7815"
+   },
+   {
+    "__metadata": {
+     "id": "https://ws.parlament.ch/OData.svc/ParlGroup(ID=4,Language='FR')",
+     "uri": "https://ws.parlament.ch/OData.svc/ParlGroup(ID=4,Language='FR')",
+     "type": "itsystems.Pd.DataServices.DataModel.ParlGroup"
+    },
+    "ID": 4,
+    "Language": "FR",
+    "ParlGroupNumber": 4,
+    "IsActive": true,
+    "ParlGroupCode": "V",
+    "ParlGroupName": "Groupe de l'Union démocratique du Centre",
+    "ParlGroupAbbreviation": "V",
+    "NameUsedSince": "/Date(63072000000)/",
+    "Modified": "/Date(1763067940530)/",
+    "ParlGroupColour": "0x005E29"
+   },
+   {
+    "__metadata": {
+     "id": "https://ws.parlament.ch/OData.svc/ParlGroup(ID=6,Language='FR')",
+     "uri": "https://ws.parlament.ch/OData.svc/ParlGroup(ID=6,Language='FR')",
+     "type": "itsystems.Pd.DataServices.DataModel.ParlGroup"
+    },
+    "ID": 6,
+    "Language": "FR",
+    "ParlGroupNumber": 6,
+    "IsActive": true,
+    "ParlGroupCode": "G",
+    "ParlGroupName": "Groupe des VERT-E-S",
+    "ParlGroupAbbreviation": "G",
+    "NameUsedSince": "/Date(1070236800000)/",
+    "Modified": "/Date(1763079070020)/",
+    "ParlGroupColour": "0x89BA2C"
+   },
+   {
+    "__metadata": {
+     "id": "https://ws.parlament.ch/OData.svc/ParlGroup(ID=99,Language='FR')",
+     "uri": "https://ws.parlament.ch/OData.svc/ParlGroup(ID=99,Language='FR')",
+     "type": "itsystems.Pd.DataServices.DataModel.ParlGroup"
+    },
+    "ID": 99,
+    "Language": "FR",
+    "ParlGroupNumber": 99,
+    "IsActive": true,
+    "ParlGroupCode": "FRAKTIONSLOS",
+    "ParlGroupName": "Non inscrit",
+    "ParlGroupAbbreviation": "FRAKTIONSLOS",
+    "NameUsedSince": "/Date(-3676233600000)/",
+    "Modified": "/Date(1780926205683)/",
+    "ParlGroupColour": "0xd2d22d"
+   },
+   {
+    "__metadata": {
+     "id": "https://ws.parlament.ch/OData.svc/ParlGroup(ID=137,Language='FR')",
+     "uri": "https://ws.parlament.ch/OData.svc/ParlGroup(ID=137,Language='FR')",
+     "type": "itsystems.Pd.DataServices.DataModel.ParlGroup"
+    },
+    "ID": 137,
+    "Language": "FR",
+    "ParlGroupNumber": 137,
+    "IsActive": true,
+    "ParlGroupCode": "GL",
+    "ParlGroupName": "Groupe vert'libéral",
+    "ParlGroupAbbreviation": "GL",
+    "NameUsedSince": "/Date(1323043200000)/",
+    "Modified": "/Date(1763077987357)/",
+    "ParlGroupColour": null
+   }
+  ]
+ }
+}

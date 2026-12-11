@@ -1,0 +1,66 @@
+{
+ "d": {
+  "results": [
+   {
+    "__metadata": {
+     "id": "https://ws.parlament.ch/OData.svc/MemberPartyHistory(ID=guid'e695469d-e899-4727-975f-542573c663c4',Language='DE')",
+     "uri": "https://ws.parlament.ch/OData.svc/MemberPartyHistory(ID=guid'e695469d-e899-4727-975f-542573c663c4',Language='DE')",
+     "type": "itsystems.Pd.DataServices.DataModel.MemberPartyHistory"
+    },
+    "ID": "e695469d-e899-4727-975f-542573c663c4",
+    "PersonNumber": 4172,
+    "PersonIdCode": 3092,
+    "PartyNumber": 13,
+    "FirstName": "Werner",
+    "LastName": "Salzmann",
+    "Party": 13,
+    "PartyName": "Schweizerische Volkspartei",
+    "PartyAbbreviation": "SVP",
+    "DateJoining": "/Date(1701648000000)/",
+    "DateLeaving": null,
+    "Language": "DE",
+    "Modified": "/Date(1796816934087)/"
+   },
+   {
+    "__metadata": {
+     "id": "https://ws.parlament.ch/OData.svc/MemberPartyHistory(ID=guid'5ac64d7b-73df-489c-9b05-a536010a359b',Language='DE')",
+     "uri": "https://ws.parlament.ch/OData.svc/MemberPartyHistory(ID=guid'5ac64d7b-73df-489c-9b05-a536010a359b',Language='DE')",
+     "type": "itsystems.Pd.DataServices.DataModel.MemberPartyHistory"
+    },
+    "ID": "5ac64d7b-73df-489c-9b05-a536010a359b",
+    "PersonNumber": 4172,
+    "PersonIdCode": 3092,
+    "PartyNumber": 13,
+    "FirstName": "Werner",
+    "LastName": "Salzmann",
+    "Party": 13,
+    "PartyName": "Schweizerische Volkspartei",
+    "PartyAbbreviation": "SVP",
+    "DateJoining": "/Date(1448841600000)/",
+    "DateLeaving": "/Date(1575158400000)/",
+    "Language": "DE",
+    "Modified": "/Date(1796816934087)/"
+   },
+   {
+    "__metadata": {
+     "id": "https://ws.parlament.ch/OData.svc/MemberPartyHistory(ID=guid'd1ccf1e7-3d69-4d04-86f6-aaee00fef244',Language='DE')",
+     "uri": "https://ws.parlament.ch/OData.svc/MemberPartyHistory(ID=guid'd1ccf1e7-3d69-4d04-86f6-aaee00fef244',Language='DE')",
+     "type": "itsystems.Pd.DataServices.DataModel.MemberPartyHistory"
+    },
+    "ID": "d1ccf1e7-3d69-4d04-86f6-aaee00fef244",
+    "PersonNumber": 4172,
+    "PersonIdCode": 3092,
+    "PartyNumber": 13,
+    "FirstName": "Werner",
+    "LastName": "Salzmann",
+    "Party": 13,
+    "PartyName": "Schweizerische Volkspartei",
+    "PartyAbbreviation": "SVP",
+    "DateJoining": "/Date(1575244800000)/",
+    "DateLeaving": "/Date(1701561600000)/",
+    "Language": "DE",
+    "Modified": "/Date(1796816934087)/"
+   }
+  ]
+ }
+}

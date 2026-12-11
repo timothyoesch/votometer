@@ -1,0 +1,1251 @@
+{
+ "d": {
+  "results": [
+   {
+    "__metadata": {
+     "id": "https://ws.parlament.ch/OData.svc/Party(ID=12,Language='DE')",
+     "uri": "https://ws.parlament.ch/OData.svc/Party(ID=12,Language='DE')",
+     "type": "itsystems.Pd.DataServices.DataModel.Party"
+    },
+    "ID": 12,
+    "Language": "DE",
+    "PartyNumber": 12,
+    "PartyName": "Sozialdemokratische Partei der Schweiz",
+    "StartDate": "/Date(-2587680000000)/",
+    "EndDate": null,
+    "Modified": "/Date(1763070991710)/",
+    "PartyAbbreviation": "SP"
+   },
+   {
+    "__metadata": {
+     "id": "https://ws.parlament.ch/OData.svc/Party(ID=13,Language='DE')",
+     "uri": "https://ws.parlament.ch/OData.svc/Party(ID=13,Language='DE')",
+     "type": "itsystems.Pd.DataServices.DataModel.Party"
+    },
+    "ID": 13,
+    "Language": "DE",
+    "PartyNumber": 13,
+    "PartyName": "Schweizerische Volkspartei",
+    "StartDate": "/Date(-3849984000000)/",
+    "EndDate": null,
+    "Modified": "/Date(1763080578983)/",
+    "PartyAbbreviation": "SVP"
+   },
+   {
+    "__metadata": {
+     "id": "https://ws.parlament.ch/OData.svc/Party(ID=14,Language='DE')",
+     "uri": "https://ws.parlament.ch/OData.svc/Party(ID=14,Language='DE')",
+     "type": "itsystems.Pd.DataServices.DataModel.Party"
+    },
+    "ID": 14,
+    "Language": "DE",
+    "PartyNumber": 14,
+    "PartyName": "Christlichdemokratische Volkspartei der Schweiz",
+    "StartDate": "/Date(-3849984000000)/",
+    "EndDate": null,
+    "Modified": "/Date(1763071102353)/",
+    "PartyAbbreviation": "CVP"
+   },
+   {
+    "__metadata": {
+     "id": "https://ws.parlament.ch/OData.svc/Party(ID=15,Language='DE')",
+     "uri": "https://ws.parlament.ch/OData.svc/Party(ID=15,Language='DE')",
+     "type": "itsystems.Pd.DataServices.DataModel.Party"
+    },
+    "ID": 15,
+    "Language": "DE",
+    "PartyNumber": 15,
+    "PartyName": "FDP.Die Liberalen",
+    "StartDate": "/Date(-3849984000000)/",
+    "EndDate": null,
+    "Modified": "/Date(1763066033227)/",
+    "PartyAbbreviation": "FDP-Liberale"
+   },
+   {
+    "__metadata": {
+     "id": "https://ws.parlament.ch/OData.svc/Party(ID=16,Language='DE')",
+     "uri": "https://ws.parlament.ch/OData.svc/Party(ID=16,Language='DE')",
+     "type": "itsystems.Pd.DataServices.DataModel.Party"
+    },
+    "ID": 16,
+    "Language": "DE",
+    "PartyNumber": 16,
+    "PartyName": "Liberal-Demokratische Partei",
+    "StartDate": "/Date(-3849984000000)/",
+    "EndDate": null,
+    "Modified": "/Date(1763071744010)/",
+    "PartyAbbreviation": "LDP"
+   },
+   {
+    "__metadata": {
+     "id": "https://ws.parlament.ch/OData.svc/Party(ID=17,Language='DE')",
+     "uri": "https://ws.parlament.ch/OData.svc/Party(ID=17,Language='DE')",
+     "type": "itsystems.Pd.DataServices.DataModel.Party"
+    },
+    "ID": 17,
+    "Language": "DE",
+    "PartyNumber": 17,
+    "PartyName": "Landesring der Unabhängigen",
+    "StartDate": "/Date(-2208988800000)/",
+    "EndDate": null,
+    "Modified": "/Date(1763070191180)/",
+    "PartyAbbreviation": "LdU"
+   },
+   {
+    "__metadata": {
+     "id": "https://ws.parlament.ch/OData.svc/Party(ID=18,Language='DE')",
+     "uri": "https://ws.parlament.ch/OData.svc/Party(ID=18,Language='DE')",
+     "type": "itsystems.Pd.DataServices.DataModel.Party"
+    },
+    "ID": 18,
+    "Language": "DE",
+    "PartyNumber": 18,
+    "PartyName": "Evangelische Volkspartei der Schweiz",
+    "StartDate": "/Date(-3849984000000)/",
+    "EndDate": null,
+    "Modified": "/Date(1763079659750)/",
+    "PartyAbbreviation": "EVP"
+   },
+   {
+    "__metadata": {
+     "id": "https://ws.parlament.ch/OData.svc/Party(ID=19,Language='DE')",
+     "uri": "https://ws.parlament.ch/OData.svc/Party(ID=19,Language='DE')",
+     "type": "itsystems.Pd.DataServices.DataModel.Party"
+    },
+    "ID": 19,
+    "Language": "DE",
+    "PartyNumber": 19,
+    "PartyName": "Schweizer Demokraten",
+    "StartDate": "/Date(-94694400000)/",
+    "EndDate": null,
+    "Modified": "/Date(1763065307187)/",
+    "PartyAbbreviation": "SD"
+   },
+   {
+    "__metadata": {
+     "id": "https://ws.parlament.ch/OData.svc/Party(ID=20,Language='DE')",
+     "uri": "https://ws.parlament.ch/OData.svc/Party(ID=20,Language='DE')",
+     "type": "itsystems.Pd.DataServices.DataModel.Party"
+    },
+    "ID": 20,
+    "Language": "DE",
+    "PartyNumber": 20,
+    "PartyName": "GRÜNE Schweiz",
+    "StartDate": "/Date(283996800000)/",
+    "EndDate": null,
+    "Modified": "/Date(1763075748520)/",
+    "PartyAbbreviation": "GRÜNE"
+   },
+   {
+    "__metadata": {
+     "id": "https://ws.parlament.ch/OData.svc/Party(ID=21,Language='DE')",
+     "uri": "https://ws.parlament.ch/OData.svc/Party(ID=21,Language='DE')",
+     "type": "itsystems.Pd.DataServices.DataModel.Party"
+    },
+    "ID": 21,
+    "Language": "DE",
+    "PartyNumber": 21,
+    "PartyName": "Freiheits-Partei der Schweiz",
+    "StartDate": "/Date(915148800000)/",
+    "EndDate": null,
+    "Modified": "/Date(1763075190513)/",
+    "PartyAbbreviation": "FPS"
+   },
+   {
+    "__metadata": {
+     "id": "https://ws.parlament.ch/OData.svc/Party(ID=22,Language='DE')",
+     "uri": "https://ws.parlament.ch/OData.svc/Party(ID=22,Language='DE')",
+     "type": "itsystems.Pd.DataServices.DataModel.Party"
+    },
+    "ID": 22,
+    "Language": "DE",
+    "PartyNumber": 22,
+    "PartyName": "Partei der Arbeit der Schweiz",
+    "StartDate": "/Date(-3849984000000)/",
+    "EndDate": null,
+    "Modified": "/Date(1763077388877)/",
+    "PartyAbbreviation": "PdA"
+   },
+   {
+    "__metadata": {
+     "id": "https://ws.parlament.ch/OData.svc/Party(ID=23,Language='DE')",
+     "uri": "https://ws.parlament.ch/OData.svc/Party(ID=23,Language='DE')",
+     "type": "itsystems.Pd.DataServices.DataModel.Party"
+    },
+    "ID": 23,
+    "Language": "DE",
+    "PartyNumber": 23,
+    "PartyName": "Lega dei Ticinesi",
+    "StartDate": "/Date(662688000000)/",
+    "EndDate": null,
+    "Modified": "/Date(1763078477483)/",
+    "PartyAbbreviation": "Lega"
+   },
+   {
+    "__metadata": {
+     "id": "https://ws.parlament.ch/OData.svc/Party(ID=24,Language='DE')",
+     "uri": "https://ws.parlament.ch/OData.svc/Party(ID=24,Language='DE')",
+     "type": "itsystems.Pd.DataServices.DataModel.Party"
+    },
+    "ID": 24,
+    "Language": "DE",
+    "PartyNumber": 24,
+    "PartyName": "Eidgenössisch-Demokratische Union",
+    "StartDate": "/Date(915148800000)/",
+    "EndDate": null,
+    "Modified": "/Date(1763068498700)/",
+    "PartyAbbreviation": "EDU"
+   },
+   {
+    "__metadata": {
+     "id": "https://ws.parlament.ch/OData.svc/Party(ID=25,Language='DE')",
+     "uri": "https://ws.parlament.ch/OData.svc/Party(ID=25,Language='DE')",
+     "type": "itsystems.Pd.DataServices.DataModel.Party"
+    },
+    "ID": 25,
+    "Language": "DE",
+    "PartyNumber": 25,
+    "PartyName": "Grünes Bündnis",
+    "StartDate": "/Date(-631152000000)/",
+    "EndDate": null,
+    "Modified": "/Date(1763080002837)/",
+    "PartyAbbreviation": "GB"
+   },
+   {
+    "__metadata": {
+     "id": "https://ws.parlament.ch/OData.svc/Party(ID=26,Language='DE')",
+     "uri": "https://ws.parlament.ch/OData.svc/Party(ID=26,Language='DE')",
+     "type": "itsystems.Pd.DataServices.DataModel.Party"
+    },
+    "ID": 26,
+    "Language": "DE",
+    "PartyNumber": 26,
+    "PartyName": "parteilos",
+    "StartDate": "/Date(-3849984000000)/",
+    "EndDate": null,
+    "Modified": "/Date(1763077986160)/",
+    "PartyAbbreviation": "-"
+   },
+   {
+    "__metadata": {
+     "id": "https://ws.parlament.ch/OData.svc/Party(ID=27,Language='DE')",
+     "uri": "https://ws.parlament.ch/OData.svc/Party(ID=27,Language='DE')",
+     "type": "itsystems.Pd.DataServices.DataModel.Party"
+    },
+    "ID": 27,
+    "Language": "DE",
+    "PartyNumber": 27,
+    "PartyName": "Christlich-soziale Partei",
+    "StartDate": "/Date(631152000000)/",
+    "EndDate": null,
+    "Modified": "/Date(1763065710580)/",
+    "PartyAbbreviation": "CSP"
+   },
+   {
+    "__metadata": {
+     "id": "https://ws.parlament.ch/OData.svc/Party(ID=28,Language='DE')",
+     "uri": "https://ws.parlament.ch/OData.svc/Party(ID=28,Language='DE')",
+     "type": "itsystems.Pd.DataServices.DataModel.Party"
+    },
+    "ID": 28,
+    "Language": "DE",
+    "PartyNumber": 28,
+    "PartyName": "Alliance de Gauche",
+    "StartDate": "/Date(818035200000)/",
+    "EndDate": null,
+    "Modified": "/Date(1763069619413)/",
+    "PartyAbbreviation": "AdG"
+   },
+   {
+    "__metadata": {
+     "id": "https://ws.parlament.ch/OData.svc/Party(ID=1336,Language='DE')",
+     "uri": "https://ws.parlament.ch/OData.svc/Party(ID=1336,Language='DE')",
+     "type": "itsystems.Pd.DataServices.DataModel.Party"
+    },
+    "ID": 1336,
+    "Language": "DE",
+    "PartyNumber": 1336,
+    "PartyName": "Grünliberale Partei",
+    "StartDate": "/Date(1092873600000)/",
+    "EndDate": null,
+    "Modified": "/Date(1763079546657)/",
+    "PartyAbbreviation": "glp"
+   },
+   {
+    "__metadata": {
+     "id": "https://ws.parlament.ch/OData.svc/Party(ID=1375,Language='DE')",
+     "uri": "https://ws.parlament.ch/OData.svc/Party(ID=1375,Language='DE')",
+     "type": "itsystems.Pd.DataServices.DataModel.Party"
+    },
+    "ID": 1375,
+    "Language": "DE",
+    "PartyNumber": 1375,
+    "PartyName": "Alternative Kanton Zug",
+    "StartDate": "/Date(1070236800000)/",
+    "EndDate": "/Date(1512172800000)/",
+    "Modified": "/Date(1763066031910)/",
+    "PartyAbbreviation": "Al"
+   },
+   {
+    "__metadata": {
+     "id": "https://ws.parlament.ch/OData.svc/Party(ID=1393,Language='DE')",
+     "uri": "https://ws.parlament.ch/OData.svc/Party(ID=1393,Language='DE')",
+     "type": "itsystems.Pd.DataServices.DataModel.Party"
+    },
+    "ID": 1393,
+    "Language": "DE",
+    "PartyNumber": 1393,
+    "PartyName": "Allgemeine Volksliste (SG)",
+    "StartDate": "/Date(-3849984000000)/",
+    "EndDate": "/Date(1172534400000)/",
+    "Modified": "/Date(1763080115757)/",
+    "PartyAbbreviation": "AVL (SG)"
+   },
+   {
+    "__metadata": {
+     "id": "https://ws.parlament.ch/OData.svc/Party(ID=1395,Language='DE')",
+     "uri": "https://ws.parlament.ch/OData.svc/Party(ID=1395,Language='DE')",
+     "type": "itsystems.Pd.DataServices.DataModel.Party"
+    },
+    "ID": 1395,
+    "Language": "DE",
+    "PartyNumber": 1395,
+    "PartyName": "Alliance jurassienne (BE)",
+    "StartDate": "/Date(-3849984000000)/",
+    "EndDate": "/Date(802656000000)/",
+    "Modified": "/Date(1763069618030)/",
+    "PartyAbbreviation": "AJU (BE)*"
+   },
+   {
+    "__metadata": {
+     "id": "https://ws.parlament.ch/OData.svc/Party(ID=1396,Language='DE')",
+     "uri": "https://ws.parlament.ch/OData.svc/Party(ID=1396,Language='DE')",
+     "type": "itsystems.Pd.DataServices.DataModel.Party"
+    },
+    "ID": 1396,
+    "Language": "DE",
+    "PartyNumber": 1396,
+    "PartyName": "Bauern- und Arbeiterbund",
+    "StartDate": "/Date(-3849984000000)/",
+    "EndDate": "/Date(1172534400000)/",
+    "Modified": "/Date(1763065346800)/",
+    "PartyAbbreviation": "BAB*"
+   },
+   {
+    "__metadata": {
+     "id": "https://ws.parlament.ch/OData.svc/Party(ID=1398,Language='DE')",
+     "uri": "https://ws.parlament.ch/OData.svc/Party(ID=1398,Language='DE')",
+     "type": "itsystems.Pd.DataServices.DataModel.Party"
+    },
+    "ID": 1398,
+    "Language": "DE",
+    "PartyNumber": 1398,
+    "PartyName": "Bauernpartei (nicht BGB)",
+    "StartDate": "/Date(-3849984000000)/",
+    "EndDate": "/Date(1172534400000)/",
+    "Modified": "/Date(1763065670757)/",
+    "PartyAbbreviation": "BP*"
+   },
+   {
+    "__metadata": {
+     "id": "https://ws.parlament.ch/OData.svc/Party(ID=1399,Language='DE')",
+     "uri": "https://ws.parlament.ch/OData.svc/Party(ID=1399,Language='DE')",
+     "type": "itsystems.Pd.DataServices.DataModel.Party"
+    },
+    "ID": 1399,
+    "Language": "DE",
+    "PartyNumber": 1399,
+    "PartyName": "Bauernvereinigung (SZ)",
+    "StartDate": "/Date(-3849984000000)/",
+    "EndDate": "/Date(1172534400000)/",
+    "Modified": "/Date(1763080001577)/",
+    "PartyAbbreviation": "BV (SZ)*"
+   },
+   {
+    "__metadata": {
+     "id": "https://ws.parlament.ch/OData.svc/Party(ID=1400,Language='DE')",
+     "uri": "https://ws.parlament.ch/OData.svc/Party(ID=1400,Language='DE')",
+     "type": "itsystems.Pd.DataServices.DataModel.Party"
+    },
+    "ID": 1400,
+    "Language": "DE",
+    "PartyNumber": 1400,
+    "PartyName": "Berner Volkspartei",
+    "StartDate": "/Date(-3849984000000)/",
+    "EndDate": "/Date(1172534400000)/",
+    "Modified": "/Date(1763072496167)/",
+    "PartyAbbreviation": "BeVP*"
+   },
+   {
+    "__metadata": {
+     "id": "https://ws.parlament.ch/OData.svc/Party(ID=1401,Language='DE')",
+     "uri": "https://ws.parlament.ch/OData.svc/Party(ID=1401,Language='DE')",
+     "type": "itsystems.Pd.DataServices.DataModel.Party"
+    },
+    "ID": 1401,
+    "Language": "DE",
+    "PartyNumber": 1401,
+    "PartyName": "Chrétien-social indépendent (JU)",
+    "StartDate": "/Date(-3849984000000)/",
+    "EndDate": "/Date(1172534400000)/",
+    "Modified": "/Date(1763073635567)/",
+    "PartyAbbreviation": "CSI"
+   },
+   {
+    "__metadata": {
+     "id": "https://ws.parlament.ch/OData.svc/Party(ID=1404,Language='DE')",
+     "uri": "https://ws.parlament.ch/OData.svc/Party(ID=1404,Language='DE')",
+     "type": "itsystems.Pd.DataServices.DataModel.Party"
+    },
+    "ID": 1404,
+    "Language": "DE",
+    "PartyNumber": 1404,
+    "PartyName": "Demokraten",
+    "StartDate": "/Date(-3849984000000)/",
+    "EndDate": "/Date(1172534400000)/",
+    "Modified": "/Date(1763064746847)/",
+    "PartyAbbreviation": "Dem*"
+   },
+   {
+    "__metadata": {
+     "id": "https://ws.parlament.ch/OData.svc/Party(ID=1405,Language='DE')",
+     "uri": "https://ws.parlament.ch/OData.svc/Party(ID=1405,Language='DE')",
+     "type": "itsystems.Pd.DataServices.DataModel.Party"
+    },
+    "ID": 1405,
+    "Language": "DE",
+    "PartyNumber": 1405,
+    "PartyName": "Demokraten dann Freisinnige",
+    "StartDate": "/Date(-3849984000000)/",
+    "EndDate": "/Date(1172534400000)/",
+    "Modified": "/Date(1763076791690)/",
+    "PartyAbbreviation": "Dem->Freis"
+   },
+   {
+    "__metadata": {
+     "id": "https://ws.parlament.ch/OData.svc/Party(ID=1406,Language='DE')",
+     "uri": "https://ws.parlament.ch/OData.svc/Party(ID=1406,Language='DE')",
+     "type": "itsystems.Pd.DataServices.DataModel.Party"
+    },
+    "ID": 1406,
+    "Language": "DE",
+    "PartyNumber": 1406,
+    "PartyName": "Demokraten und Arbeiterpartei",
+    "StartDate": "/Date(-3849984000000)/",
+    "EndDate": "/Date(1172534400000)/",
+    "Modified": "/Date(1763076908040)/",
+    "PartyAbbreviation": "DAP*"
+   },
+   {
+    "__metadata": {
+     "id": "https://ws.parlament.ch/OData.svc/Party(ID=1407,Language='DE')",
+     "uri": "https://ws.parlament.ch/OData.svc/Party(ID=1407,Language='DE')",
+     "type": "itsystems.Pd.DataServices.DataModel.Party"
+    },
+    "ID": 1407,
+    "Language": "DE",
+    "PartyNumber": 1407,
+    "PartyName": "Demokratisch-konservative",
+    "StartDate": "/Date(-3849984000000)/",
+    "EndDate": "/Date(1172534400000)/",
+    "Modified": "/Date(1763071742493)/",
+    "PartyAbbreviation": "DemKons*"
+   },
+   {
+    "__metadata": {
+     "id": "https://ws.parlament.ch/OData.svc/Party(ID=1410,Language='DE')",
+     "uri": "https://ws.parlament.ch/OData.svc/Party(ID=1410,Language='DE')",
+     "type": "itsystems.Pd.DataServices.DataModel.Party"
+    },
+    "ID": 1410,
+    "Language": "DE",
+    "PartyNumber": 1410,
+    "PartyName": "Fédération socialiste suisse (VD-GE)",
+    "StartDate": "/Date(-3849984000000)/",
+    "EndDate": "/Date(1172534400000)/",
+    "Modified": "/Date(1763077871530)/",
+    "PartyAbbreviation": "FSS"
+   },
+   {
+    "__metadata": {
+     "id": "https://ws.parlament.ch/OData.svc/Party(ID=1411,Language='DE')",
+     "uri": "https://ws.parlament.ch/OData.svc/Party(ID=1411,Language='DE')",
+     "type": "itsystems.Pd.DataServices.DataModel.Party"
+    },
+    "ID": 1411,
+    "Language": "DE",
+    "PartyNumber": 1411,
+    "PartyName": "Föderaldemokratische Partei (GR)",
+    "StartDate": "/Date(-3849984000000)/",
+    "EndDate": "/Date(1172534400000)/",
+    "Modified": "/Date(1763078476217)/",
+    "PartyAbbreviation": "FödP*"
+   },
+   {
+    "__metadata": {
+     "id": "https://ws.parlament.ch/OData.svc/Party(ID=1412,Language='DE')",
+     "uri": "https://ws.parlament.ch/OData.svc/Party(ID=1412,Language='DE')",
+     "type": "itsystems.Pd.DataServices.DataModel.Party"
+    },
+    "ID": 1412,
+    "Language": "DE",
+    "PartyNumber": 1412,
+    "PartyName": "Fortschrittspartei",
+    "StartDate": "/Date(-3849984000000)/",
+    "EndDate": "/Date(1172534400000)/",
+    "Modified": "/Date(1763078473577)/",
+    "PartyAbbreviation": "FP*"
+   },
+   {
+    "__metadata": {
+     "id": "https://ws.parlament.ch/OData.svc/Party(ID=1414,Language='DE')",
+     "uri": "https://ws.parlament.ch/OData.svc/Party(ID=1414,Language='DE')",
+     "type": "itsystems.Pd.DataServices.DataModel.Party"
+    },
+    "ID": 1414,
+    "Language": "DE",
+    "PartyNumber": 1414,
+    "PartyName": "Freie Liste (BE)",
+    "StartDate": "/Date(-3849984000000)/",
+    "EndDate": "/Date(1172534400000)/",
+    "Modified": "/Date(1763070080147)/",
+    "PartyAbbreviation": "FL"
+   },
+   {
+    "__metadata": {
+     "id": "https://ws.parlament.ch/OData.svc/Party(ID=1417,Language='DE')",
+     "uri": "https://ws.parlament.ch/OData.svc/Party(ID=1417,Language='DE')",
+     "type": "itsystems.Pd.DataServices.DataModel.Party"
+    },
+    "ID": 1417,
+    "Language": "DE",
+    "PartyNumber": 1417,
+    "PartyName": "Freisinn nahe",
+    "StartDate": "/Date(-3849984000000)/",
+    "EndDate": "/Date(1172534400000)/",
+    "Modified": "/Date(1763079427160)/",
+    "PartyAbbreviation": "Freisnahe*"
+   },
+   {
+    "__metadata": {
+     "id": "https://ws.parlament.ch/OData.svc/Party(ID=1419,Language='DE')",
+     "uri": "https://ws.parlament.ch/OData.svc/Party(ID=1419,Language='DE')",
+     "type": "itsystems.Pd.DataServices.DataModel.Party"
+    },
+    "ID": 1419,
+    "Language": "DE",
+    "PartyNumber": 1419,
+    "PartyName": "Fusionisti (TI)",
+    "StartDate": "/Date(-3849984000000)/",
+    "EndDate": "/Date(1172534400000)/",
+    "Modified": "/Date(1763064581523)/",
+    "PartyAbbreviation": "Fusio(TI)*"
+   },
+   {
+    "__metadata": {
+     "id": "https://ws.parlament.ch/OData.svc/Party(ID=1420,Language='DE')",
+     "uri": "https://ws.parlament.ch/OData.svc/Party(ID=1420,Language='DE')",
+     "type": "itsystems.Pd.DataServices.DataModel.Party"
+    },
+    "ID": 1420,
+    "Language": "DE",
+    "PartyNumber": 1420,
+    "PartyName": "Gemässigte Konservative",
+    "StartDate": "/Date(-3849984000000)/",
+    "EndDate": "/Date(1172534400000)/",
+    "Modified": "/Date(1763073764850)/",
+    "PartyAbbreviation": "GKons*"
+   },
+   {
+    "__metadata": {
+     "id": "https://ws.parlament.ch/OData.svc/Party(ID=1424,Language='DE')",
+     "uri": "https://ws.parlament.ch/OData.svc/Party(ID=1424,Language='DE')",
+     "type": "itsystems.Pd.DataServices.DataModel.Party"
+    },
+    "ID": 1424,
+    "Language": "DE",
+    "PartyNumber": 1424,
+    "PartyName": "Grütlianer",
+    "StartDate": "/Date(-3849984000000)/",
+    "EndDate": "/Date(1172534400000)/",
+    "Modified": "/Date(1763067368890)/",
+    "PartyAbbreviation": "Grüt*"
+   },
+   {
+    "__metadata": {
+     "id": "https://ws.parlament.ch/OData.svc/Party(ID=1425,Language='DE')",
+     "uri": "https://ws.parlament.ch/OData.svc/Party(ID=1425,Language='DE')",
+     "type": "itsystems.Pd.DataServices.DataModel.Party"
+    },
+    "ID": 1425,
+    "Language": "DE",
+    "PartyNumber": 1425,
+    "PartyName": "Grütlianer nahe",
+    "StartDate": "/Date(-3849984000000)/",
+    "EndDate": "/Date(1172534400000)/",
+    "Modified": "/Date(1763073130157)/",
+    "PartyAbbreviation": "Grütnahe*"
+   },
+   {
+    "__metadata": {
+     "id": "https://ws.parlament.ch/OData.svc/Party(ID=1426,Language='DE')",
+     "uri": "https://ws.parlament.ch/OData.svc/Party(ID=1426,Language='DE')",
+     "type": "itsystems.Pd.DataServices.DataModel.Party"
+    },
+    "ID": 1426,
+    "Language": "DE",
+    "PartyNumber": 1426,
+    "PartyName": "Grütlianer und Demokraten",
+    "StartDate": "/Date(-3849984000000)/",
+    "EndDate": "/Date(1172534400000)/",
+    "Modified": "/Date(1763070994413)/",
+    "PartyAbbreviation": "Grut&Dem*"
+   },
+   {
+    "__metadata": {
+     "id": "https://ws.parlament.ch/OData.svc/Party(ID=1427,Language='DE')",
+     "uri": "https://ws.parlament.ch/OData.svc/Party(ID=1427,Language='DE')",
+     "type": "itsystems.Pd.DataServices.DataModel.Party"
+    },
+    "ID": 1427,
+    "Language": "DE",
+    "PartyNumber": 1427,
+    "PartyName": "Grütlianer und Sozialdemokraten",
+    "StartDate": "/Date(-3849984000000)/",
+    "EndDate": "/Date(1172534400000)/",
+    "Modified": "/Date(1763077385163)/",
+    "PartyAbbreviation": "Grut&SP*"
+   },
+   {
+    "__metadata": {
+     "id": "https://ws.parlament.ch/OData.svc/Party(ID=1428,Language='DE')",
+     "uri": "https://ws.parlament.ch/OData.svc/Party(ID=1428,Language='DE')",
+     "type": "itsystems.Pd.DataServices.DataModel.Party"
+    },
+    "ID": 1428,
+    "Language": "DE",
+    "PartyNumber": 1428,
+    "PartyName": "Indépendant (rad.diss.) (GE)",
+    "StartDate": "/Date(-3849984000000)/",
+    "EndDate": "/Date(1172534400000)/",
+    "Modified": "/Date(1763076794670)/",
+    "PartyAbbreviation": "Ind (GE)*"
+   },
+   {
+    "__metadata": {
+     "id": "https://ws.parlament.ch/OData.svc/Party(ID=1430,Language='DE')",
+     "uri": "https://ws.parlament.ch/OData.svc/Party(ID=1430,Language='DE')",
+     "type": "itsystems.Pd.DataServices.DataModel.Party"
+    },
+    "ID": 1430,
+    "Language": "DE",
+    "PartyNumber": 1430,
+    "PartyName": "Jungbauern",
+    "StartDate": "/Date(-3849984000000)/",
+    "EndDate": "/Date(1172534400000)/",
+    "Modified": "/Date(1763080113153)/",
+    "PartyAbbreviation": "JB"
+   },
+   {
+    "__metadata": {
+     "id": "https://ws.parlament.ch/OData.svc/Party(ID=1431,Language='DE')",
+     "uri": "https://ws.parlament.ch/OData.svc/Party(ID=1431,Language='DE')",
+     "type": "itsystems.Pd.DataServices.DataModel.Party"
+    },
+    "ID": 1431,
+    "Language": "DE",
+    "PartyNumber": 1431,
+    "PartyName": "Juste milieu/Zentrum (BS)",
+    "StartDate": "/Date(-3849984000000)/",
+    "EndDate": "/Date(1172534400000)/",
+    "Modified": "/Date(1763066697843)/",
+    "PartyAbbreviation": "Zent (BS)*"
+   },
+   {
+    "__metadata": {
+     "id": "https://ws.parlament.ch/OData.svc/Party(ID=1432,Language='DE')",
+     "uri": "https://ws.parlament.ch/OData.svc/Party(ID=1432,Language='DE')",
+     "type": "itsystems.Pd.DataServices.DataModel.Party"
+    },
+    "ID": 1432,
+    "Language": "DE",
+    "PartyNumber": 1432,
+    "PartyName": "Kommunistische Partei",
+    "StartDate": "/Date(-3849984000000)/",
+    "EndDate": "/Date(1172534400000)/",
+    "Modified": "/Date(1763065145693)/",
+    "PartyAbbreviation": "KP"
+   },
+   {
+    "__metadata": {
+     "id": "https://ws.parlament.ch/OData.svc/Party(ID=1433,Language='DE')",
+     "uri": "https://ws.parlament.ch/OData.svc/Party(ID=1433,Language='DE')",
+     "type": "itsystems.Pd.DataServices.DataModel.Party"
+    },
+    "ID": 1433,
+    "Language": "DE",
+    "PartyNumber": 1433,
+    "PartyName": "Kommunistische Partei - Opposition",
+    "StartDate": "/Date(-3849984000000)/",
+    "EndDate": "/Date(1172534400000)/",
+    "Modified": "/Date(1763080580510)/",
+    "PartyAbbreviation": "KPO*"
+   },
+   {
+    "__metadata": {
+     "id": "https://ws.parlament.ch/OData.svc/Party(ID=1434,Language='DE')",
+     "uri": "https://ws.parlament.ch/OData.svc/Party(ID=1434,Language='DE')",
+     "type": "itsystems.Pd.DataServices.DataModel.Party"
+    },
+    "ID": 1434,
+    "Language": "DE",
+    "PartyNumber": 1434,
+    "PartyName": "Konservativ nahe",
+    "StartDate": "/Date(-3849984000000)/",
+    "EndDate": "/Date(1172534400000)/",
+    "Modified": "/Date(1763064948300)/",
+    "PartyAbbreviation": "Konsnahe*"
+   },
+   {
+    "__metadata": {
+     "id": "https://ws.parlament.ch/OData.svc/Party(ID=1437,Language='DE')",
+     "uri": "https://ws.parlament.ch/OData.svc/Party(ID=1437,Language='DE')",
+     "type": "itsystems.Pd.DataServices.DataModel.Party"
+    },
+    "ID": 1437,
+    "Language": "DE",
+    "PartyNumber": 1437,
+    "PartyName": "Konservative dann Liberale",
+    "StartDate": "/Date(-3849984000000)/",
+    "EndDate": "/Date(1172534400000)/",
+    "Modified": "/Date(1763078958060)/",
+    "PartyAbbreviation": "Kons->Lib"
+   },
+   {
+    "__metadata": {
+     "id": "https://ws.parlament.ch/OData.svc/Party(ID=1440,Language='DE')",
+     "uri": "https://ws.parlament.ch/OData.svc/Party(ID=1440,Language='DE')",
+     "type": "itsystems.Pd.DataServices.DataModel.Party"
+    },
+    "ID": 1440,
+    "Language": "DE",
+    "PartyNumber": 1440,
+    "PartyName": "Liberale",
+    "StartDate": "/Date(-3849984000000)/",
+    "EndDate": "/Date(1172534400000)/",
+    "Modified": "/Date(1763079072557)/",
+    "PartyAbbreviation": "Lib*"
+   },
+   {
+    "__metadata": {
+     "id": "https://ws.parlament.ch/OData.svc/Party(ID=1442,Language='DE')",
+     "uri": "https://ws.parlament.ch/OData.svc/Party(ID=1442,Language='DE')",
+     "type": "itsystems.Pd.DataServices.DataModel.Party"
+    },
+    "ID": 1442,
+    "Language": "DE",
+    "PartyNumber": 1442,
+    "PartyName": "Liberal-konservative",
+    "StartDate": "/Date(-3849984000000)/",
+    "EndDate": "/Date(1172534400000)/",
+    "Modified": "/Date(1763064748143)/",
+    "PartyAbbreviation": "LibKons*"
+   },
+   {
+    "__metadata": {
+     "id": "https://ws.parlament.ch/OData.svc/Party(ID=1443,Language='DE')",
+     "uri": "https://ws.parlament.ch/OData.svc/Party(ID=1443,Language='DE')",
+     "type": "itsystems.Pd.DataServices.DataModel.Party"
+    },
+    "ID": 1443,
+    "Language": "DE",
+    "PartyNumber": 1443,
+    "PartyName": "Liberal-Konservative. dann Katholisch-Konservative",
+    "StartDate": "/Date(-3849984000000)/",
+    "EndDate": "/Date(1172534400000)/",
+    "Modified": "/Date(1763069509763)/",
+    "PartyAbbreviation": "LiKo->Kons"
+   },
+   {
+    "__metadata": {
+     "id": "https://ws.parlament.ch/OData.svc/Party(ID=1444,Language='DE')",
+     "uri": "https://ws.parlament.ch/OData.svc/Party(ID=1444,Language='DE')",
+     "type": "itsystems.Pd.DataServices.DataModel.Party"
+    },
+    "ID": 1444,
+    "Language": "DE",
+    "PartyNumber": 1444,
+    "PartyName": "Mitte links",
+    "StartDate": "/Date(-3849984000000)/",
+    "EndDate": "/Date(1172534400000)/",
+    "Modified": "/Date(1763067937853)/",
+    "PartyAbbreviation": "MitteL*"
+   },
+   {
+    "__metadata": {
+     "id": "https://ws.parlament.ch/OData.svc/Party(ID=1445,Language='DE')",
+     "uri": "https://ws.parlament.ch/OData.svc/Party(ID=1445,Language='DE')",
+     "type": "itsystems.Pd.DataServices.DataModel.Party"
+    },
+    "ID": 1445,
+    "Language": "DE",
+    "PartyNumber": 1445,
+    "PartyName": "Mitte rechts",
+    "StartDate": "/Date(-3849984000000)/",
+    "EndDate": "/Date(1172534400000)/",
+    "Modified": "/Date(1763068949677)/",
+    "PartyAbbreviation": "MitteR*"
+   },
+   {
+    "__metadata": {
+     "id": "https://ws.parlament.ch/OData.svc/Party(ID=1447,Language='DE')",
+     "uri": "https://ws.parlament.ch/OData.svc/Party(ID=1447,Language='DE')",
+     "type": "itsystems.Pd.DataServices.DataModel.Party"
+    },
+    "ID": 1447,
+    "Language": "DE",
+    "PartyNumber": 1447,
+    "PartyName": "Nationale Front",
+    "StartDate": "/Date(-3849984000000)/",
+    "EndDate": "/Date(1172534400000)/",
+    "Modified": "/Date(1763075189253)/",
+    "PartyAbbreviation": "NF"
+   },
+   {
+    "__metadata": {
+     "id": "https://ws.parlament.ch/OData.svc/Party(ID=1450,Language='DE')",
+     "uri": "https://ws.parlament.ch/OData.svc/Party(ID=1450,Language='DE')",
+     "type": "itsystems.Pd.DataServices.DataModel.Party"
+    },
+    "ID": 1450,
+    "Language": "DE",
+    "PartyNumber": 1450,
+    "PartyName": "Parti progressiste national (NE)",
+    "StartDate": "/Date(-3849984000000)/",
+    "EndDate": "/Date(1172534400000)/",
+    "Modified": "/Date(1763079547977)/",
+    "PartyAbbreviation": "PPN"
+   },
+   {
+    "__metadata": {
+     "id": "https://ws.parlament.ch/OData.svc/Party(ID=1451,Language='DE')",
+     "uri": "https://ws.parlament.ch/OData.svc/Party(ID=1451,Language='DE')",
+     "type": "itsystems.Pd.DataServices.DataModel.Party"
+    },
+    "ID": 1451,
+    "Language": "DE",
+    "PartyNumber": 1451,
+    "PartyName": "Partito dei Popolini ( TI)",
+    "StartDate": "/Date(-3849984000000)/",
+    "EndDate": "/Date(1172534400000)/",
+    "Modified": "/Date(1763064909570)/",
+    "PartyAbbreviation": "PdP (TI)*"
+   },
+   {
+    "__metadata": {
+     "id": "https://ws.parlament.ch/OData.svc/Party(ID=1452,Language='DE')",
+     "uri": "https://ws.parlament.ch/OData.svc/Party(ID=1452,Language='DE')",
+     "type": "itsystems.Pd.DataServices.DataModel.Party"
+    },
+    "ID": 1452,
+    "Language": "DE",
+    "PartyNumber": 1452,
+    "PartyName": "Partito dei Popolini poi Fusionisti (TI)",
+    "StartDate": "/Date(-3849984000000)/",
+    "EndDate": "/Date(1172534400000)/",
+    "Modified": "/Date(1763077872720)/",
+    "PartyAbbreviation": "PdP->Fusio"
+   },
+   {
+    "__metadata": {
+     "id": "https://ws.parlament.ch/OData.svc/Party(ID=1454,Language='DE')",
+     "uri": "https://ws.parlament.ch/OData.svc/Party(ID=1454,Language='DE')",
+     "type": "itsystems.Pd.DataServices.DataModel.Party"
+    },
+    "ID": 1454,
+    "Language": "DE",
+    "PartyNumber": 1454,
+    "PartyName": "Progressiste (GE)",
+    "StartDate": "/Date(-3849984000000)/",
+    "EndDate": "/Date(1172534400000)/",
+    "Modified": "/Date(1763076437270)/",
+    "PartyAbbreviation": "Prog (GE)*"
+   },
+   {
+    "__metadata": {
+     "id": "https://ws.parlament.ch/OData.svc/Party(ID=1456,Language='DE')",
+     "uri": "https://ws.parlament.ch/OData.svc/Party(ID=1456,Language='DE')",
+     "type": "itsystems.Pd.DataServices.DataModel.Party"
+    },
+    "ID": 1456,
+    "Language": "DE",
+    "PartyNumber": 1456,
+    "PartyName": "Reformiert Konservative",
+    "StartDate": "/Date(-3849984000000)/",
+    "EndDate": "/Date(1172534400000)/",
+    "Modified": "/Date(1763070192537)/",
+    "PartyAbbreviation": "RKons*"
+   },
+   {
+    "__metadata": {
+     "id": "https://ws.parlament.ch/OData.svc/Party(ID=1461,Language='DE')",
+     "uri": "https://ws.parlament.ch/OData.svc/Party(ID=1461,Language='DE')",
+     "type": "itsystems.Pd.DataServices.DataModel.Party"
+    },
+    "ID": 1461,
+    "Language": "DE",
+    "PartyNumber": 1461,
+    "PartyName": "Seele der Bewegung (AR)",
+    "StartDate": "/Date(-3849984000000)/",
+    "EndDate": "/Date(1172534400000)/",
+    "Modified": "/Date(1763064578970)/",
+    "PartyAbbreviation": "SdB (AR)*"
+   },
+   {
+    "__metadata": {
+     "id": "https://ws.parlament.ch/OData.svc/Party(ID=1462,Language='DE')",
+     "uri": "https://ws.parlament.ch/OData.svc/Party(ID=1462,Language='DE')",
+     "type": "itsystems.Pd.DataServices.DataModel.Party"
+    },
+    "ID": 1462,
+    "Language": "DE",
+    "PartyNumber": 1462,
+    "PartyName": "Sozialdemokratie nahe",
+    "StartDate": "/Date(-3849984000000)/",
+    "EndDate": "/Date(1172534400000)/",
+    "Modified": "/Date(1763077387617)/",
+    "PartyAbbreviation": "Soznahe*"
+   },
+   {
+    "__metadata": {
+     "id": "https://ws.parlament.ch/OData.svc/Party(ID=1464,Language='DE')",
+     "uri": "https://ws.parlament.ch/OData.svc/Party(ID=1464,Language='DE')",
+     "type": "itsystems.Pd.DataServices.DataModel.Party"
+    },
+    "ID": 1464,
+    "Language": "DE",
+    "PartyNumber": 1464,
+    "PartyName": "Sozialist rechter Flügel (BS)",
+    "StartDate": "/Date(-3849984000000)/",
+    "EndDate": "/Date(1172534400000)/",
+    "Modified": "/Date(1763075637023)/",
+    "PartyAbbreviation": "SRF (BS)*"
+   },
+   {
+    "__metadata": {
+     "id": "https://ws.parlament.ch/OData.svc/Party(ID=1466,Language='DE')",
+     "uri": "https://ws.parlament.ch/OData.svc/Party(ID=1466,Language='DE')",
+     "type": "itsystems.Pd.DataServices.DataModel.Party"
+    },
+    "ID": 1466,
+    "Language": "DE",
+    "PartyNumber": 1466,
+    "PartyName": "Travailliste (NE)",
+    "StartDate": "/Date(-3849984000000)/",
+    "EndDate": "/Date(1172534400000)/",
+    "Modified": "/Date(1763076435897)/",
+    "PartyAbbreviation": "Trav(NE)*"
+   },
+   {
+    "__metadata": {
+     "id": "https://ws.parlament.ch/OData.svc/Party(ID=1467,Language='DE')",
+     "uri": "https://ws.parlament.ch/OData.svc/Party(ID=1467,Language='DE')",
+     "type": "itsystems.Pd.DataServices.DataModel.Party"
+    },
+    "ID": 1467,
+    "Language": "DE",
+    "PartyNumber": 1467,
+    "PartyName": "Unabhängig",
+    "StartDate": "/Date(-3849984000000)/",
+    "EndDate": "/Date(1172534400000)/",
+    "Modified": "/Date(1763073133213)/",
+    "PartyAbbreviation": "Unab*"
+   },
+   {
+    "__metadata": {
+     "id": "https://ws.parlament.ch/OData.svc/Party(ID=1468,Language='DE')",
+     "uri": "https://ws.parlament.ch/OData.svc/Party(ID=1468,Language='DE')",
+     "type": "itsystems.Pd.DataServices.DataModel.Party"
+    },
+    "ID": 1468,
+    "Language": "DE",
+    "PartyNumber": 1468,
+    "PartyName": "Undefinierbar",
+    "StartDate": "/Date(-3849984000000)/",
+    "EndDate": "/Date(1172534400000)/",
+    "Modified": "/Date(1763078956813)/",
+    "PartyAbbreviation": "?"
+   },
+   {
+    "__metadata": {
+     "id": "https://ws.parlament.ch/OData.svc/Party(ID=1469,Language='DE')",
+     "uri": "https://ws.parlament.ch/OData.svc/Party(ID=1469,Language='DE')",
+     "type": "itsystems.Pd.DataServices.DataModel.Party"
+    },
+    "ID": 1469,
+    "Language": "DE",
+    "PartyNumber": 1469,
+    "PartyName": "Union de défense économique (GE)",
+    "StartDate": "/Date(-3849984000000)/",
+    "EndDate": "/Date(1172534400000)/",
+    "Modified": "/Date(1763080712417)/",
+    "PartyAbbreviation": "UDE"
+   },
+   {
+    "__metadata": {
+     "id": "https://ws.parlament.ch/OData.svc/Party(ID=1470,Language='DE')",
+     "uri": "https://ws.parlament.ch/OData.svc/Party(ID=1470,Language='DE')",
+     "type": "itsystems.Pd.DataServices.DataModel.Party"
+    },
+    "ID": 1470,
+    "Language": "DE",
+    "PartyNumber": 1470,
+    "PartyName": "Vereinigte Konservative (BE)",
+    "StartDate": "/Date(-3849984000000)/",
+    "EndDate": "/Date(1172534400000)/",
+    "Modified": "/Date(1763072368720)/",
+    "PartyAbbreviation": "VKons(BE)*"
+   },
+   {
+    "__metadata": {
+     "id": "https://ws.parlament.ch/OData.svc/Party(ID=1471,Language='DE')",
+     "uri": "https://ws.parlament.ch/OData.svc/Party(ID=1471,Language='DE')",
+     "type": "itsystems.Pd.DataServices.DataModel.Party"
+    },
+    "ID": 1471,
+    "Language": "DE",
+    "PartyNumber": 1471,
+    "PartyName": "Vigilants (GE)",
+    "StartDate": "/Date(-3849984000000)/",
+    "EndDate": "/Date(1172534400000)/",
+    "Modified": "/Date(1763065507950)/",
+    "PartyAbbreviation": "Vig./GE"
+   },
+   {
+    "__metadata": {
+     "id": "https://ws.parlament.ch/OData.svc/Party(ID=1472,Language='DE')",
+     "uri": "https://ws.parlament.ch/OData.svc/Party(ID=1472,Language='DE')",
+     "type": "itsystems.Pd.DataServices.DataModel.Party"
+    },
+    "ID": 1472,
+    "Language": "DE",
+    "PartyNumber": 1472,
+    "PartyName": "Volkspartei (BE)",
+    "StartDate": "/Date(-3849984000000)/",
+    "EndDate": "/Date(1172534400000)/",
+    "Modified": "/Date(1763065510273)/",
+    "PartyAbbreviation": "VP (BE)*"
+   },
+   {
+    "__metadata": {
+     "id": "https://ws.parlament.ch/OData.svc/Party(ID=1551,Language='DE')",
+     "uri": "https://ws.parlament.ch/OData.svc/Party(ID=1551,Language='DE')",
+     "type": "itsystems.Pd.DataServices.DataModel.Party"
+    },
+    "ID": 1551,
+    "Language": "DE",
+    "PartyNumber": 1551,
+    "PartyName": "Bürgerlich-Demokratische Partei Schweiz",
+    "StartDate": "/Date(1225497600000)/",
+    "EndDate": "/Date(1612137600000)/",
+    "Modified": "/Date(1763065181663)/",
+    "PartyAbbreviation": "BDP"
+   },
+   {
+    "__metadata": {
+     "id": "https://ws.parlament.ch/OData.svc/Party(ID=1571,Language='DE')",
+     "uri": "https://ws.parlament.ch/OData.svc/Party(ID=1571,Language='DE')",
+     "type": "itsystems.Pd.DataServices.DataModel.Party"
+    },
+    "ID": 1571,
+    "Language": "DE",
+    "PartyNumber": 1571,
+    "PartyName": "Alternative Linke",
+    "StartDate": "/Date(1258761600000)/",
+    "EndDate": "/Date(1322956800000)/",
+    "Modified": "/Date(1763080464197)/",
+    "PartyAbbreviation": "AL"
+   },
+   {
+    "__metadata": {
+     "id": "https://ws.parlament.ch/OData.svc/Party(ID=1573,Language='DE')",
+     "uri": "https://ws.parlament.ch/OData.svc/Party(ID=1573,Language='DE')",
+     "type": "itsystems.Pd.DataServices.DataModel.Party"
+    },
+    "ID": 1573,
+    "Language": "DE",
+    "PartyNumber": 1573,
+    "PartyName": "Christlichsoziale Volkspartei Oberwallis",
+    "StartDate": "/Date(1196640000000)/",
+    "EndDate": null,
+    "Modified": "/Date(1763071610457)/",
+    "PartyAbbreviation": "CSPO"
+   },
+   {
+    "__metadata": {
+     "id": "https://ws.parlament.ch/OData.svc/Party(ID=1574,Language='DE')",
+     "uri": "https://ws.parlament.ch/OData.svc/Party(ID=1574,Language='DE')",
+     "type": "itsystems.Pd.DataServices.DataModel.Party"
+    },
+    "ID": 1574,
+    "Language": "DE",
+    "PartyNumber": 1574,
+    "PartyName": "Sozial-liberale Bewegung",
+    "StartDate": "/Date(1309305600000)/",
+    "EndDate": null,
+    "Modified": "/Date(1763072497577)/",
+    "PartyAbbreviation": "SLB"
+   },
+   {
+    "__metadata": {
+     "id": "https://ws.parlament.ch/OData.svc/Party(ID=1575,Language='DE')",
+     "uri": "https://ws.parlament.ch/OData.svc/Party(ID=1575,Language='DE')",
+     "type": "itsystems.Pd.DataServices.DataModel.Party"
+    },
+    "ID": 1575,
+    "Language": "DE",
+    "PartyNumber": 1575,
+    "PartyName": "Frauen macht Politik!",
+    "StartDate": "/Date(691027200000)/",
+    "EndDate": null,
+    "Modified": "/Date(1763073008713)/",
+    "PartyAbbreviation": "FraP!"
+   },
+   {
+    "__metadata": {
+     "id": "https://ws.parlament.ch/OData.svc/Party(ID=1576,Language='DE')",
+     "uri": "https://ws.parlament.ch/OData.svc/Party(ID=1576,Language='DE')",
+     "type": "itsystems.Pd.DataServices.DataModel.Party"
+    },
+    "ID": 1576,
+    "Language": "DE",
+    "PartyNumber": 1576,
+    "PartyName": "Mouvement Citoyens Genevois",
+    "StartDate": "/Date(1254355200000)/",
+    "EndDate": null,
+    "Modified": "/Date(1763073767777)/",
+    "PartyAbbreviation": "MCG"
+   },
+   {
+    "__metadata": {
+     "id": "https://ws.parlament.ch/OData.svc/Party(ID=1577,Language='DE')",
+     "uri": "https://ws.parlament.ch/OData.svc/Party(ID=1577,Language='DE')",
+     "type": "itsystems.Pd.DataServices.DataModel.Party"
+    },
+    "ID": 1577,
+    "Language": "DE",
+    "PartyNumber": 1577,
+    "PartyName": "Christlich-soziale Partei Obwalden",
+    "StartDate": "/Date(1319328000000)/",
+    "EndDate": null,
+    "Modified": "/Date(1763075074713)/",
+    "PartyAbbreviation": "csp-ow"
+   },
+   {
+    "__metadata": {
+     "id": "https://ws.parlament.ch/OData.svc/Party(ID=1579,Language='DE')",
+     "uri": "https://ws.parlament.ch/OData.svc/Party(ID=1579,Language='DE')",
+     "type": "itsystems.Pd.DataServices.DataModel.Party"
+    },
+    "ID": 1579,
+    "Language": "DE",
+    "PartyNumber": 1579,
+    "PartyName": "Progressive Organisationen der Schweiz",
+    "StartDate": "/Date(31536000000)/",
+    "EndDate": "/Date(725846400000)/",
+    "Modified": "/Date(1763075751010)/",
+    "PartyAbbreviation": "POCH"
+   },
+   {
+    "__metadata": {
+     "id": "https://ws.parlament.ch/OData.svc/Party(ID=1580,Language='DE')",
+     "uri": "https://ws.parlament.ch/OData.svc/Party(ID=1580,Language='DE')",
+     "type": "itsystems.Pd.DataServices.DataModel.Party"
+    },
+    "ID": 1580,
+    "Language": "DE",
+    "PartyNumber": 1580,
+    "PartyName": "Nationale Aktion",
+    "StartDate": "/Date(-283996800000)/",
+    "EndDate": "/Date(644544000000)/",
+    "Modified": "/Date(1763076324617)/",
+    "PartyAbbreviation": "NA"
+   },
+   {
+    "__metadata": {
+     "id": "https://ws.parlament.ch/OData.svc/Party(ID=1582,Language='DE')",
+     "uri": "https://ws.parlament.ch/OData.svc/Party(ID=1582,Language='DE')",
+     "type": "itsystems.Pd.DataServices.DataModel.Party"
+    },
+    "ID": 1582,
+    "Language": "DE",
+    "PartyNumber": 1582,
+    "PartyName": "Grüne (Basels starke Alternative)",
+    "StartDate": "/Date(788918400000)/",
+    "EndDate": null,
+    "Modified": "/Date(1763066808260)/",
+    "PartyAbbreviation": "BastA"
+   },
+   {
+    "__metadata": {
+     "id": "https://ws.parlament.ch/OData.svc/Party(ID=1583,Language='DE')",
+     "uri": "https://ws.parlament.ch/OData.svc/Party(ID=1583,Language='DE')",
+     "type": "itsystems.Pd.DataServices.DataModel.Party"
+    },
+    "ID": 1583,
+    "Language": "DE",
+    "PartyNumber": 1583,
+    "PartyName": "Christlichdemokratische Volkspartei Oberwallis",
+    "StartDate": "/Date(1551657600000)/",
+    "EndDate": null,
+    "Modified": "/Date(1763067366170)/",
+    "PartyAbbreviation": "CVPO"
+   },
+   {
+    "__metadata": {
+     "id": "https://ws.parlament.ch/OData.svc/Party(ID=1584,Language='DE')",
+     "uri": "https://ws.parlament.ch/OData.svc/Party(ID=1584,Language='DE')",
+     "type": "itsystems.Pd.DataServices.DataModel.Party"
+    },
+    "ID": 1584,
+    "Language": "DE",
+    "PartyNumber": 1584,
+    "PartyName": "Alternative-die Grünen Kanton Zug",
+    "StartDate": "/Date(1573171200000)/",
+    "EndDate": null,
+    "Modified": "/Date(1763067941900)/",
+    "PartyAbbreviation": "Al"
+   },
+   {
+    "__metadata": {
+     "id": "https://ws.parlament.ch/OData.svc/Party(ID=1585,Language='DE')",
+     "uri": "https://ws.parlament.ch/OData.svc/Party(ID=1585,Language='DE')",
+     "type": "itsystems.Pd.DataServices.DataModel.Party"
+    },
+    "ID": 1585,
+    "Language": "DE",
+    "PartyNumber": 1585,
+    "PartyName": "Ensemble à Gauche",
+    "StartDate": "/Date(1573171200000)/",
+    "EndDate": null,
+    "Modified": "/Date(1763068497333)/",
+    "PartyAbbreviation": "EàG"
+   },
+   {
+    "__metadata": {
+     "id": "https://ws.parlament.ch/OData.svc/Party(ID=1586,Language='DE')",
+     "uri": "https://ws.parlament.ch/OData.svc/Party(ID=1586,Language='DE')",
+     "type": "itsystems.Pd.DataServices.DataModel.Party"
+    },
+    "ID": 1586,
+    "Language": "DE",
+    "PartyNumber": 1586,
+    "PartyName": "Die Mitte",
+    "StartDate": "/Date(1612224000000)/",
+    "EndDate": null,
+    "Modified": "/Date(1763069062657)/",
+    "PartyAbbreviation": "M-E"
+   }
+  ]
+ }
+}

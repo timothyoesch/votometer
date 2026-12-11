@@ -1,0 +1,54 @@
+{
+ "id": 119690,
+ "url_api": "https://api.openparldata.ch/v1/votings/119690",
+ "body_key": "CHE",
+ "external_id": "Council_2_8755",
+ "external_alternative_id": "8755",
+ "title": {
+  "de": "Gesamtabstimmung",
+  "fr": "Gesamtabstimmung",
+  "it": "Gesamtabstimmung"
+ },
+ "date": "2026-12-08T12:56:09.557000",
+ "affair_id": 280490,
+ "affair_title": {
+  "de": "Voranschlag 2026. Nachtrag II",
+  "fr": "Budget 2026. Supplément II",
+  "it": "Preventivo 2026. Aggiunta II"
+ },
+ "results_yes": 41,
+ "results_no": 0,
+ "results_abstention": 1,
+ "results_absent": 4,
+ "results_string": null,
+ "decision": "ja",
+ "updated_at": "2026-12-09T03:25:25",
+ "updated_external_at": "2026-12-08T12:56:10",
+ "created_at": "2026-12-09T02:59:28",
+ "url_external": {
+  "de": "https://www.parlament.ch/centers/documents/de/Abstimmungen_SR_2026WS_DE.xlsx",
+  "fr": "https://www.parlament.ch/centers/documents/fr/Abstimmungen_SR_2026WS_FR.xlsx",
+  "it": "https://www.parlament.ch/centers/documents/it/Abstimmungen_SR_2026WS_IT.xlsx"
+ },
+ "type": {},
+ "meaning_of_yes": {
+  "de": "Annahme des Bundesbeschlusses",
+  "fr": "Annahme des Bundesbeschlusses",
+  "it": "Annahme des Bundesbeschlusses"
+ },
+ "meaning_of_no": {
+  "de": "Ablehnung",
+  "fr": "Ablehnung",
+  "it": "Ablehnung"
+ },
+ "body_id": 42,
+ "meeting_id": 34065,
+ "group_id": 1664,
+ "group_external_id": "Council_2",
+ "links": {
+  "votes": "https://api.openparldata.ch/v1/votings/119690/votes",
+  "affairs": "https://api.openparldata.ch/v1/votings/119690/affairs",
+  "meeting": "https://api.openparldata.ch/v1/votings/119690/meeting",
+  "bodies": "https://api.openparldata.ch/v1/votings/119690/bodies"
+ }
+}

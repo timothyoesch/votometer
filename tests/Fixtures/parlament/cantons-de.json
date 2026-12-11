@@ -1,0 +1,316 @@
+{
+ "d": [
+  {
+   "__metadata": {
+    "id": "https://ws.parlament.ch/OData.svc/Canton(ID=2,Language='DE')",
+    "uri": "https://ws.parlament.ch/OData.svc/Canton(ID=2,Language='DE')",
+    "type": "itsystems.Pd.DataServices.DataModel.Canton"
+   },
+   "ID": 2,
+   "Language": "DE",
+   "CantonNumber": 2,
+   "CantonName": "Bern",
+   "CantonAbbreviation": "BE"
+  },
+  {
+   "__metadata": {
+    "id": "https://ws.parlament.ch/OData.svc/Canton(ID=24,Language='DE')",
+    "uri": "https://ws.parlament.ch/OData.svc/Canton(ID=24,Language='DE')",
+    "type": "itsystems.Pd.DataServices.DataModel.Canton"
+   },
+   "ID": 24,
+   "Language": "DE",
+   "CantonNumber": 24,
+   "CantonName": "Neuenburg",
+   "CantonAbbreviation": "NE"
+  },
+  {
+   "__metadata": {
+    "id": "https://ws.parlament.ch/OData.svc/Canton(ID=25,Language='DE')",
+    "uri": "https://ws.parlament.ch/OData.svc/Canton(ID=25,Language='DE')",
+    "type": "itsystems.Pd.DataServices.DataModel.Canton"
+   },
+   "ID": 25,
+   "Language": "DE",
+   "CantonNumber": 25,
+   "CantonName": "Genf",
+   "CantonAbbreviation": "GE"
+  },
+  {
+   "__metadata": {
+    "id": "https://ws.parlament.ch/OData.svc/Canton(ID=23,Language='DE')",
+    "uri": "https://ws.parlament.ch/OData.svc/Canton(ID=23,Language='DE')",
+    "type": "itsystems.Pd.DataServices.DataModel.Canton"
+   },
+   "ID": 23,
+   "Language": "DE",
+   "CantonNumber": 23,
+   "CantonName": "Wallis",
+   "CantonAbbreviation": "VS"
+  },
+  {
+   "__metadata": {
+    "id": "https://ws.parlament.ch/OData.svc/Canton(ID=4,Language='DE')",
+    "uri": "https://ws.parlament.ch/OData.svc/Canton(ID=4,Language='DE')",
+    "type": "itsystems.Pd.DataServices.DataModel.Canton"
+   },
+   "ID": 4,
+   "Language": "DE",
+   "CantonNumber": 4,
+   "CantonName": "Uri",
+   "CantonAbbreviation": "UR"
+  },
+  {
+   "__metadata": {
+    "id": "https://ws.parlament.ch/OData.svc/Canton(ID=14,Language='DE')",
+    "uri": "https://ws.parlament.ch/OData.svc/Canton(ID=14,Language='DE')",
+    "type": "itsystems.Pd.DataServices.DataModel.Canton"
+   },
+   "ID": 14,
+   "Language": "DE",
+   "CantonNumber": 14,
+   "CantonName": "Schaffhausen",
+   "CantonAbbreviation": "SH"
+  },
+  {
+   "__metadata": {
+    "id": "https://ws.parlament.ch/OData.svc/Canton(ID=26,Language='DE')",
+    "uri": "https://ws.parlament.ch/OData.svc/Canton(ID=26,Language='DE')",
+    "type": "itsystems.Pd.DataServices.DataModel.Canton"
+   },
+   "ID": 26,
+   "Language": "DE",
+   "CantonNumber": 26,
+   "CantonName": "Jura",
+   "CantonAbbreviation": "JU"
+  },
+  {
+   "__metadata": {
+    "id": "https://ws.parlament.ch/OData.svc/Canton(ID=12,Language='DE')",
+    "uri": "https://ws.parlament.ch/OData.svc/Canton(ID=12,Language='DE')",
+    "type": "itsystems.Pd.DataServices.DataModel.Canton"
+   },
+   "ID": 12,
+   "Language": "DE",
+   "CantonNumber": 12,
+   "CantonName": "Basel-Stadt",
+   "CantonAbbreviation": "BS"
+  },
+  {
+   "__metadata": {
+    "id": "https://ws.parlament.ch/OData.svc/Canton(ID=17,Language='DE')",
+    "uri": "https://ws.parlament.ch/OData.svc/Canton(ID=17,Language='DE')",
+    "type": "itsystems.Pd.DataServices.DataModel.Canton"
+   },
+   "ID": 17,
+   "Language": "DE",
+   "CantonNumber": 17,
+   "CantonName": "St. Gallen",
+   "CantonAbbreviation": "SG"
+  },
+  {
+   "__metadata": {
+    "id": "https://ws.parlament.ch/OData.svc/Canton(ID=6,Language='DE')",
+    "uri": "https://ws.parlament.ch/OData.svc/Canton(ID=6,Language='DE')",
+    "type": "itsystems.Pd.DataServices.DataModel.Canton"
+   },
+   "ID": 6,
+   "Language": "DE",
+   "CantonNumber": 6,
+   "CantonName": "Obwalden",
+   "CantonAbbreviation": "OW"
+  },
+  {
+   "__metadata": {
+    "id": "https://ws.parlament.ch/OData.svc/Canton(ID=15,Language='DE')",
+    "uri": "https://ws.parlament.ch/OData.svc/Canton(ID=15,Language='DE')",
+    "type": "itsystems.Pd.DataServices.DataModel.Canton"
+   },
+   "ID": 15,
+   "Language": "DE",
+   "CantonNumber": 15,
+   "CantonName": "Appenzell A.-Rh.",
+   "CantonAbbreviation": "AR"
+  },
+  {
+   "__metadata": {
+    "id": "https://ws.parlament.ch/OData.svc/Canton(ID=11,Language='DE')",
+    "uri": "https://ws.parlament.ch/OData.svc/Canton(ID=11,Language='DE')",
+    "type": "itsystems.Pd.DataServices.DataModel.Canton"
+   },
+   "ID": 11,
+   "Language": "DE",
+   "CantonNumber": 11,
+   "CantonName": "Solothurn",
+   "CantonAbbreviation": "SO"
+  },
+  {
+   "__metadata": {
+    "id": "https://ws.parlament.ch/OData.svc/Canton(ID=22,Language='DE')",
+    "uri": "https://ws.parlament.ch/OData.svc/Canton(ID=22,Language='DE')",
+    "type": "itsystems.Pd.DataServices.DataModel.Canton"
+   },
+   "ID": 22,
+   "Language": "DE",
+   "CantonNumber": 22,
+   "CantonName": "Waadt",
+   "CantonAbbreviation": "VD"
+  },
+  {
+   "__metadata": {
+    "id": "https://ws.parlament.ch/OData.svc/Canton(ID=9,Language='DE')",
+    "uri": "https://ws.parlament.ch/OData.svc/Canton(ID=9,Language='DE')",
+    "type": "itsystems.Pd.DataServices.DataModel.Canton"
+   },
+   "ID": 9,
+   "Language": "DE",
+   "CantonNumber": 9,
+   "CantonName": "Zug",
+   "CantonAbbreviation": "ZG"
+  },
+  {
+   "__metadata": {
+    "id": "https://ws.parlament.ch/OData.svc/Canton(ID=19,Language='DE')",
+    "uri": "https://ws.parlament.ch/OData.svc/Canton(ID=19,Language='DE')",
+    "type": "itsystems.Pd.DataServices.DataModel.Canton"
+   },
+   "ID": 19,
+   "Language": "DE",
+   "CantonNumber": 19,
+   "CantonName": "Aargau",
+   "CantonAbbreviation": "AG"
+  },
+  {
+   "__metadata": {
+    "id": "https://ws.parlament.ch/OData.svc/Canton(ID=13,Language='DE')",
+    "uri": "https://ws.parlament.ch/OData.svc/Canton(ID=13,Language='DE')",
+    "type": "itsystems.Pd.DataServices.DataModel.Canton"
+   },
+   "ID": 13,
+   "Language": "DE",
+   "CantonNumber": 13,
+   "CantonName": "Basel-Landschaft",
+   "CantonAbbreviation": "BL"
+  },
+  {
+   "__metadata": {
+    "id": "https://ws.parlament.ch/OData.svc/Canton(ID=3,Language='DE')",
+    "uri": "https://ws.parlament.ch/OData.svc/Canton(ID=3,Language='DE')",
+    "type": "itsystems.Pd.DataServices.DataModel.Canton"
+   },
+   "ID": 3,
+   "Language": "DE",
+   "CantonNumber": 3,
+   "CantonName": "Luzern",
+   "CantonAbbreviation": "LU"
+  },
+  {
+   "__metadata": {
+    "id": "https://ws.parlament.ch/OData.svc/Canton(ID=20,Language='DE')",
+    "uri": "https://ws.parlament.ch/OData.svc/Canton(ID=20,Language='DE')",
+    "type": "itsystems.Pd.DataServices.DataModel.Canton"
+   },
+   "ID": 20,
+   "Language": "DE",
+   "CantonNumber": 20,
+   "CantonName": "Thurgau",
+   "CantonAbbreviation": "TG"
+  },
+  {
+   "__metadata": {
+    "id": "https://ws.parlament.ch/OData.svc/Canton(ID=10,Language='DE')",
+    "uri": "https://ws.parlament.ch/OData.svc/Canton(ID=10,Language='DE')",
+    "type": "itsystems.Pd.DataServices.DataModel.Canton"
+   },
+   "ID": 10,
+   "Language": "DE",
+   "CantonNumber": 10,
+   "CantonName": "Freiburg",
+   "CantonAbbreviation": "FR"
+  },
+  {
+   "__metadata": {
+    "id": "https://ws.parlament.ch/OData.svc/Canton(ID=16,Language='DE')",
+    "uri": "https://ws.parlament.ch/OData.svc/Canton(ID=16,Language='DE')",
+    "type": "itsystems.Pd.DataServices.DataModel.Canton"
+   },
+   "ID": 16,
+   "Language": "DE",
+   "CantonNumber": 16,
+   "CantonName": "Appenzell I.-Rh.",
+   "CantonAbbreviation": "AI"
+  },
+  {
+   "__metadata": {
+    "id": "https://ws.parlament.ch/OData.svc/Canton(ID=5,Language='DE')",
+    "uri": "https://ws.parlament.ch/OData.svc/Canton(ID=5,Language='DE')",
+    "type": "itsystems.Pd.DataServices.DataModel.Canton"
+   },
+   "ID": 5,
+   "Language": "DE",
+   "CantonNumber": 5,
+   "CantonName": "Schwyz",
+   "CantonAbbreviation": "SZ"
+  },
+  {
+   "__metadata": {
+    "id": "https://ws.parlament.ch/OData.svc/Canton(ID=18,Language='DE')",
+    "uri": "https://ws.parlament.ch/OData.svc/Canton(ID=18,Language='DE')",
+    "type": "itsystems.Pd.DataServices.DataModel.Canton"
+   },
+   "ID": 18,
+   "Language": "DE",
+   "CantonNumber": 18,
+   "CantonName": "Graubünden",
+   "CantonAbbreviation": "GR"
+  },
+  {
+   "__metadata": {
+    "id": "https://ws.parlament.ch/OData.svc/Canton(ID=8,Language='DE')",
+    "uri": "https://ws.parlament.ch/OData.svc/Canton(ID=8,Language='DE')",
+    "type": "itsystems.Pd.DataServices.DataModel.Canton"
+   },
+   "ID": 8,
+   "Language": "DE",
+   "CantonNumber": 8,
+   "CantonName": "Glarus",
+   "CantonAbbreviation": "GL"
+  },
+  {
+   "__metadata": {
+    "id": "https://ws.parlament.ch/OData.svc/Canton(ID=27,Language='DE')",
+    "uri": "https://ws.parlament.ch/OData.svc/Canton(ID=27,Language='DE')",
+    "type": "itsystems.Pd.DataServices.DataModel.Canton"
+   },
+   "ID": 27,
+   "Language": "DE",
+   "CantonNumber": 27,
+   "CantonName": "Tessin",
+   "CantonAbbreviation": "TI"
+  },
+  {
+   "__metadata": {
+    "id": "https://ws.parlament.ch/OData.svc/Canton(ID=1,Language='DE')",
+    "uri": "https://ws.parlament.ch/OData.svc/Canton(ID=1,Language='DE')",
+    "type": "itsystems.Pd.DataServices.DataModel.Canton"
+   },
+   "ID": 1,
+   "Language": "DE",
+   "CantonNumber": 1,
+   "CantonName": "Zürich",
+   "CantonAbbreviation": "ZH"
+  },
+  {
+   "__metadata": {
+    "id": "https://ws.parlament.ch/OData.svc/Canton(ID=7,Language='DE')",
+    "uri": "https://ws.parlament.ch/OData.svc/Canton(ID=7,Language='DE')",
+    "type": "itsystems.Pd.DataServices.DataModel.Canton"
+   },
+   "ID": 7,
+   "Language": "DE",
+   "CantonNumber": 7,
+   "CantonName": "Nidwalden",
+   "CantonAbbreviation": "NW"
+  }
+ ]
+}

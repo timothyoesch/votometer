@@ -1,0 +1,66 @@
+{
+ "d": {
+  "results": [
+   {
+    "__metadata": {
+     "id": "https://ws.parlament.ch/OData.svc/RelatedBusiness(ID=guid'e0535ebc-d73a-4d7d-9956-11bde8a1cb9f',Language='DE')",
+     "uri": "https://ws.parlament.ch/OData.svc/RelatedBusiness(ID=guid'e0535ebc-d73a-4d7d-9956-11bde8a1cb9f',Language='DE')",
+     "type": "itsystems.Pd.DataServices.DataModel.RelatedBusiness"
+    },
+    "ID": "e0535ebc-d73a-4d7d-9956-11bde8a1cb9f",
+    "Language": "DE",
+    "BusinessNumber": 20210426,
+    "BusinessTitle": "Mehr Ressourcen und Anreize für die 3R-Forschung, um Alternativen zu den Tierversuchen rascher voranzutreiben ",
+    "BusinessShortNumber": "21.426",
+    "RelatedBusinessNumber": 20212004,
+    "RelatedBusinessShortNumber": "21.2004",
+    "RelatedBusinessTitle": "Jetzt umsteigen! Bessere Forschung ohne Tierversuche fördern ",
+    "PriorityCode": "S",
+    "Modified": "/Date(1745537393157)/",
+    "RelatedBusinessType": 10,
+    "RelatedBusinessTypeName": "Petition",
+    "RelatedBusinessTypeAbbreviation": "Pet."
+   },
+   {
+    "__metadata": {
+     "id": "https://ws.parlament.ch/OData.svc/RelatedBusiness(ID=guid'8fa377a1-9f7f-4aff-b232-52b77b9993b4',Language='DE')",
+     "uri": "https://ws.parlament.ch/OData.svc/RelatedBusiness(ID=guid'8fa377a1-9f7f-4aff-b232-52b77b9993b4',Language='DE')",
+     "type": "itsystems.Pd.DataServices.DataModel.RelatedBusiness"
+    },
+    "ID": "8fa377a1-9f7f-4aff-b232-52b77b9993b4",
+    "Language": "DE",
+    "BusinessNumber": 20210426,
+    "BusinessTitle": "Mehr Ressourcen und Anreize für die 3R-Forschung, um Alternativen zu den Tierversuchen rascher voranzutreiben ",
+    "BusinessShortNumber": "21.426",
+    "RelatedBusinessNumber": 20212004,
+    "RelatedBusinessShortNumber": "21.2004",
+    "RelatedBusinessTitle": "Jetzt umsteigen! Bessere Forschung ohne Tierversuche fördern ",
+    "PriorityCode": "S",
+    "Modified": "/Date(1636410669637)/",
+    "RelatedBusinessType": 10,
+    "RelatedBusinessTypeName": "Petition",
+    "RelatedBusinessTypeAbbreviation": "Pet."
+   },
+   {
+    "__metadata": {
+     "id": "https://ws.parlament.ch/OData.svc/RelatedBusiness(ID=guid'8ea84cab-24d5-4fc7-ac8d-fe2491f051f8',Language='DE')",
+     "uri": "https://ws.parlament.ch/OData.svc/RelatedBusiness(ID=guid'8ea84cab-24d5-4fc7-ac8d-fe2491f051f8',Language='DE')",
+     "type": "itsystems.Pd.DataServices.DataModel.RelatedBusiness"
+    },
+    "ID": "8ea84cab-24d5-4fc7-ac8d-fe2491f051f8",
+    "Language": "DE",
+    "BusinessNumber": 20210426,
+    "BusinessTitle": "Mehr Ressourcen und Anreize für die 3R-Forschung, um Alternativen zu den Tierversuchen rascher voranzutreiben ",
+    "BusinessShortNumber": "21.426",
+    "RelatedBusinessNumber": 20242014,
+    "RelatedBusinessShortNumber": "24.2014",
+    "RelatedBusinessTitle": "Forschungsplatz Schweiz sichern",
+    "PriorityCode": null,
+    "Modified": "/Date(1795092605353)/",
+    "RelatedBusinessType": 10,
+    "RelatedBusinessTypeName": "Petition",
+    "RelatedBusinessTypeAbbreviation": "Pet."
+   }
+  ]
+ }
+}

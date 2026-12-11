@@ -1,0 +1,69 @@
+{
+ "d": {
+  "results": [
+   {
+    "__metadata": {
+     "id": "https://ws.parlament.ch/OData.svc/MemberParlGroupHistory(ID=guid'a1599d3d-1385-4f56-8b1b-591126a0d85f',Language='DE')",
+     "uri": "https://ws.parlament.ch/OData.svc/MemberParlGroupHistory(ID=guid'a1599d3d-1385-4f56-8b1b-591126a0d85f',Language='DE')",
+     "type": "itsystems.Pd.DataServices.DataModel.MemberParlGroupHistory"
+    },
+    "ID": "a1599d3d-1385-4f56-8b1b-591126a0d85f",
+    "PersonNumber": 4172,
+    "PersonIdCode": 3092,
+    "FirstName": "Werner",
+    "LastName": "Salzmann",
+    "ParlGroupNumber": 4,
+    "ParlGroupName": "Fraktion der Schweizerischen Volkspartei",
+    "ParlGroupAbbreviation": "V",
+    "ParlGroupFunction": 1,
+    "ParlGroupFunctionName": "Mitglied",
+    "DateJoining": "/Date(1701648000000)/",
+    "DateLeaving": null,
+    "Language": "DE",
+    "Modified": "/Date(1796816934067)/"
+   },
+   {
+    "__metadata": {
+     "id": "https://ws.parlament.ch/OData.svc/MemberParlGroupHistory(ID=guid'0f8f8c94-0add-4513-9507-a55a00fad800',Language='DE')",
+     "uri": "https://ws.parlament.ch/OData.svc/MemberParlGroupHistory(ID=guid'0f8f8c94-0add-4513-9507-a55a00fad800',Language='DE')",
+     "type": "itsystems.Pd.DataServices.DataModel.MemberParlGroupHistory"
+    },
+    "ID": "0f8f8c94-0add-4513-9507-a55a00fad800",
+    "PersonNumber": 4172,
+    "PersonIdCode": 3092,
+    "FirstName": "Werner",
+    "LastName": "Salzmann",
+    "ParlGroupNumber": 4,
+    "ParlGroupName": "Fraktion der Schweizerischen Volkspartei",
+    "ParlGroupAbbreviation": "V",
+    "ParlGroupFunction": 1,
+    "ParlGroupFunctionName": "Mitglied",
+    "DateJoining": "/Date(1448841600000)/",
+    "DateLeaving": "/Date(1575158400000)/",
+    "Language": "DE",
+    "Modified": "/Date(1796816934063)/"
+   },
+   {
+    "__metadata": {
+     "id": "https://ws.parlament.ch/OData.svc/MemberParlGroupHistory(ID=guid'474ad7a8-ea53-4e8a-af7b-ab06010f3e85',Language='DE')",
+     "uri": "https://ws.parlament.ch/OData.svc/MemberParlGroupHistory(ID=guid'474ad7a8-ea53-4e8a-af7b-ab06010f3e85',Language='DE')",
+     "type": "itsystems.Pd.DataServices.DataModel.MemberParlGroupHistory"
+    },
+    "ID": "474ad7a8-ea53-4e8a-af7b-ab06010f3e85",
+    "PersonNumber": 4172,
+    "PersonIdCode": 3092,
+    "FirstName": "Werner",
+    "LastName": "Salzmann",
+    "ParlGroupNumber": 4,
+    "ParlGroupName": "Fraktion der Schweizerischen Volkspartei",
+    "ParlGroupAbbreviation": "V",
+    "ParlGroupFunction": 1,
+    "ParlGroupFunctionName": "Mitglied",
+    "DateJoining": "/Date(1575244800000)/",
+    "DateLeaving": "/Date(1701561600000)/",
+    "Language": "DE",
+    "Modified": "/Date(1796816934067)/"
+   }
+  ]
+ }
+}

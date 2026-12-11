@@ -1,0 +1,60 @@
+{
+ "d": {
+  "results": [
+   {
+    "__metadata": {
+     "id": "https://ws.parlament.ch/OData.svc/Rapporteur(ID=guid'5ad217ce-2f69-4496-a800-2bf824c0b0f7',Language='DE')",
+     "uri": "https://ws.parlament.ch/OData.svc/Rapporteur(ID=guid'5ad217ce-2f69-4496-a800-2bf824c0b0f7',Language='DE')",
+     "type": "itsystems.Pd.DataServices.DataModel.Rapporteur"
+    },
+    "ID": "5ad217ce-2f69-4496-a800-2bf824c0b0f7",
+    "BusinessNumber": 20210426,
+    "BusinessShortNumber": "21.426",
+    "BusinessTitle": "Mehr Ressourcen und Anreize für die 3R-Forschung, um Alternativen zu den Tierversuchen rascher voranzutreiben ",
+    "IdBill": "df3237ae-6775-4cf2-8221-af3400921d38",
+    "CommitteeNumber": null,
+    "MemberCouncilNumber": 4252,
+    "LastName": "Christ",
+    "FirstName": "Katja",
+    "Language": "DE",
+    "Modified": "/Date(1789375160830)/"
+   },
+   {
+    "__metadata": {
+     "id": "https://ws.parlament.ch/OData.svc/Rapporteur(ID=guid'a37aa7da-3f3a-4c94-9bd5-7681c4bec02c',Language='DE')",
+     "uri": "https://ws.parlament.ch/OData.svc/Rapporteur(ID=guid'a37aa7da-3f3a-4c94-9bd5-7681c4bec02c',Language='DE')",
+     "type": "itsystems.Pd.DataServices.DataModel.Rapporteur"
+    },
+    "ID": "a37aa7da-3f3a-4c94-9bd5-7681c4bec02c",
+    "BusinessNumber": 20210426,
+    "BusinessShortNumber": "21.426",
+    "BusinessTitle": "Mehr Ressourcen und Anreize für die 3R-Forschung, um Alternativen zu den Tierversuchen rascher voranzutreiben ",
+    "IdBill": "df3237ae-6775-4cf2-8221-af3400921d38",
+    "CommitteeNumber": null,
+    "MemberCouncilNumber": 4333,
+    "LastName": "Meier",
+    "FirstName": "Andreas",
+    "Language": "DE",
+    "Modified": "/Date(1789375208540)/"
+   },
+   {
+    "__metadata": {
+     "id": "https://ws.parlament.ch/OData.svc/Rapporteur(ID=guid'4a82185e-74a2-4198-9307-a463aaeefe4f',Language='DE')",
+     "uri": "https://ws.parlament.ch/OData.svc/Rapporteur(ID=guid'4a82185e-74a2-4198-9307-a463aaeefe4f',Language='DE')",
+     "type": "itsystems.Pd.DataServices.DataModel.Rapporteur"
+    },
+    "ID": "4a82185e-74a2-4198-9307-a463aaeefe4f",
+    "BusinessNumber": 20210426,
+    "BusinessShortNumber": "21.426",
+    "BusinessTitle": "Mehr Ressourcen und Anreize für die 3R-Forschung, um Alternativen zu den Tierversuchen rascher voranzutreiben ",
+    "IdBill": "df3237ae-6775-4cf2-8221-af3400921d38",
+    "CommitteeNumber": null,
+    "MemberCouncilNumber": 4256,
+    "LastName": "de Montmollin",
+    "FirstName": "Simone",
+    "Language": "DE",
+    "Modified": "/Date(1789375209653)/"
+   }
+  ]
+ }
+}

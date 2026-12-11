@@ -1,0 +1,54 @@
+{
+ "d": {
+  "results": [
+   {
+    "__metadata": {
+     "id": "https://ws.parlament.ch/OData.svc/Bill(ID=guid'c8db7206-2caf-48e6-ae72-acef010795a6',Language='DE')",
+     "uri": "https://ws.parlament.ch/OData.svc/Bill(ID=guid'c8db7206-2caf-48e6-ae72-acef010795a6',Language='DE')",
+     "type": "itsystems.Pd.DataServices.DataModel.Bill"
+    },
+    "ID": "c8db7206-2caf-48e6-ae72-acef010795a6",
+    "Language": "DE",
+    "IdBusiness": "dad44300-74f1-461e-9ba9-acef010795a5",
+    "BusinessNumber": 20210426,
+    "BusinessShortNumber": "21.426",
+    "BusinessType": 4,
+    "BusinessTypeName": "Parlamentarische Initiative",
+    "BusinessTypeAbbreviation": "Pa. Iv.",
+    "Title": "Mehr Ressourcen und Anreize für die 3R-Forschung, um Alternativen zu den Tierversuchen rascher voranzutreiben ",
+    "BillNumber": 0,
+    "BillType": null,
+    "BillTypeName": null,
+    "BusinessStatus": 231,
+    "BusinessStatusText": "Beratung in Kommission des Nationalrates abgeschlossen",
+    "BusinessStatusDate": "/Date(1788424832000)/",
+    "Modified": "/Date(1796398934157)/",
+    "SubmissionDate": "/Date(1616025600000)/"
+   },
+   {
+    "__metadata": {
+     "id": "https://ws.parlament.ch/OData.svc/Bill(ID=guid'df3237ae-6775-4cf2-8221-af3400921d38',Language='DE')",
+     "uri": "https://ws.parlament.ch/OData.svc/Bill(ID=guid'df3237ae-6775-4cf2-8221-af3400921d38',Language='DE')",
+     "type": "itsystems.Pd.DataServices.DataModel.Bill"
+    },
+    "ID": "df3237ae-6775-4cf2-8221-af3400921d38",
+    "Language": "DE",
+    "IdBusiness": "dad44300-74f1-461e-9ba9-acef010795a5",
+    "BusinessNumber": 20210426,
+    "BusinessShortNumber": "21.426",
+    "BusinessType": 4,
+    "BusinessTypeName": "Parlamentarische Initiative",
+    "BusinessTypeAbbreviation": "Pa. Iv.",
+    "Title": "Mehr Ressourcen und Anreize für die 3R-Forschung, um Alternativen zu den Tierversuchen rascher voranzutreiben ",
+    "BillNumber": 1,
+    "BillType": 6,
+    "BillTypeName": "Bundesgesetz",
+    "BusinessStatus": 205,
+    "BusinessStatusText": "In Nationalrat geplant",
+    "BusinessStatusDate": "/Date(1795192754753)/",
+    "Modified": "/Date(1796398934170)/",
+    "SubmissionDate": "/Date(1616025600000)/"
+   }
+  ]
+ }
+}

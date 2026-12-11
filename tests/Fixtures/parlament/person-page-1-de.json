@@ -1,0 +1,41 @@
+{
+ "d": {
+  "results": [
+   {
+    "__metadata": {
+     "id": "https://ws.parlament.ch/OData.svc/Person(ID=1,Language='DE')",
+     "uri": "https://ws.parlament.ch/OData.svc/Person(ID=1,Language='DE')",
+     "type": "itsystems.Pd.DataServices.DataModel.Person"
+    },
+    "ID": 1,
+    "PersonNumber": 1,
+    "PersonIdCode": 2200,
+    "LastName": "Aguet"
+   },
+   {
+    "__metadata": {
+     "id": "https://ws.parlament.ch/OData.svc/Person(ID=2,Language='DE')",
+     "uri": "https://ws.parlament.ch/OData.svc/Person(ID=2,Language='DE')",
+     "type": "itsystems.Pd.DataServices.DataModel.Person"
+    },
+    "ID": 2,
+    "PersonNumber": 2,
+    "PersonIdCode": 2002,
+    "LastName": "Allenspach"
+   },
+   {
+    "__metadata": {
+     "id": "https://ws.parlament.ch/OData.svc/Person(ID=6,Language='DE')",
+     "uri": "https://ws.parlament.ch/OData.svc/Person(ID=6,Language='DE')",
+     "type": "itsystems.Pd.DataServices.DataModel.Person"
+    },
+    "ID": 6,
+    "PersonNumber": 6,
+    "PersonIdCode": 2004,
+    "LastName": "Aregger"
+   }
+  ],
+  "__count": "3724",
+  "__next": "https://ws.parlament.ch/odata.svc/Person?$filter=Language%20eq%20'DE'&$inlinecount=allpages&$select=ID,PersonNumber,PersonIdCode,LastName&$skiptoken=1453,'DE'"
+ }
+}
