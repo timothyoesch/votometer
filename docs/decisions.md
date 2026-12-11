@@ -84,11 +84,16 @@ In both chambers the president normally does not vote (NR decision code 7; SR `a
 - `majority_rule = simple`: shows the president separately, outside the yes/no count. On a tie the president's assessment decides; if it is unknown, the result is shown as «Stichentscheid offen».
 - `majority_rule = absolute_members` (spending brake, Art. 159 Abs. 3 BV): the president **votes like every other member** and is counted normally. Legal basis, Art. 80 ParlG: «Ist die Zustimmung der Mehrheit der Mitglieder jedes Rates erforderlich, so stimmt die Ratspräsidentin oder der Ratspräsident mit.» The threshold stays at the majority of all members (NR 101, SR 24), vacancies included.
 
-### D-017 Seating chart from the official seating plans (Accepted)
+### D-017 Seating chart: static skeleton filled with live data (Accepted)
 
-Seat numbers don't encode a position in the room, but the Parlamentsdienste publish seating plans as PDF with seat numbers: [NR](https://www.parlament.ch/centers/documents/de/NRSaal_P_09_12_2026.pdf), [SR](https://www.parlament.ch/centers/documents/de/SRSaal_P_09_12_2026.pdf) (as of 09.12.2026). A quick probe showed both are **vector PDFs**: every seat is a placed portrait image, names are positioned text, and the NR plan prints «seat number + canton» as text (e.g. «20 AG»). The SR plan has only a few seat numbers as text, so SR seats are matched via the member names and `SeatOrganisationSr`.
+The Parlamentsdienste publish seating plans as PDF: [NR](https://www.parlament.ch/centers/documents/de/NRSaal_P_09_12_2026.pdf), [SR](https://www.parlament.ch/centers/documents/de/SRSaal_P_09_12_2026.pdf) (as of 09.12.2026). Both print every seat's number with the canton (e.g. «20 AG», «35 ZG»). The seat numbers are static and are the same numbers as `SeatNumber` in `SeatOrganisationNr` / `SeatOrganisationSr`. Checked on 11.12.2026: 181 of 183 automatically read NR seats and 42 of 43 SR seats have the same canton as in the API. The one SR difference is seat 14 (TI), vacant since Marco Chiesa's election to the Bundesrat; the two NR differences (105/127) are checked in Phase 4.
 
-Phase 4 therefore starts with a one-off extraction step that turns the PDFs into seat maps (`seat number → x, y, rotation`) stored as JSON in the repo; the hemicycle view draws from them. The generated layout by parl group stays as a fallback for seats missing from a map. Details: `IMPLEMENTATION_PLAN.md`, Phase 4. The PDFs themselves are not committed; the script downloads them.
+Approach:
+
+- **Skeleton:** a one-off extraction turns each PDF into a seat map keyed by seat number (`seat → x, y, rotation`, plus the fixed room elements). It is committed as JSON and only changes when the room layout changes.
+- **Filling:** the hemicycle view draws the skeleton as SVG and fills each seat from the current data: `SeatOrganisation*` (synced nightly) says who sits on seat N; the scenario says their stance. A seat without a member is drawn as vacant.
+- JSON rendered by a Vue SVG component rather than a hand-edited SVG file: Vue can bind stance, selection, lasso and zoom per seat directly; ~250 SVG elements are fast enough without canvas, and SVG keeps click and keyboard access.
+- The generated layout by parl group stays as a fallback for seats missing from a map.
 
 ### D-018 Roster checks without fixed counts (Accepted)
 
@@ -140,3 +145,43 @@ So that installation and deployment work without putting credentials into `.env`
 - `php artisan votometer:user:super-admin {email} [--revoke]` – grant or revoke super-admin rights.
 - In production: `docker compose run --rm app php artisan votometer:user:create --super-admin` (documented in `docs/deploy.md`, Phase 9).
 - Both commands write to the audit log and have feature tests.
+
+---
+
+## Phase 1 – users, workspaces, admin
+
+### D-025 Who may create workspaces (Accepted)
+
+PLAN doesn't say. Every signed-in user may create a workspace and becomes its owner; super admins can also create one in Filament and choose the first owner. Restricting this later is one policy method (`WorkspacePolicy::create`).
+
+### D-026 2FA for owners and super admins (Accepted)
+
+PLAN requires 2FA for owners. Super admins hold more power than owners, so they need it too. Users without confirmed 2FA are sent to «Sicherheit» (JSON requests get 403) until they set it up; editors and viewers are not forced. `VOTOMETER_REQUIRE_2FA=false` turns this off for local development only.
+
+### D-027 Super admins don't see workspace content (Accepted)
+
+Super admins manage users, organisations, workspaces and memberships in `/admin`, but they are not members of a workspace by being admins: in the app they get the same 404 as anyone else. To help inside a workspace, an owner has to invite them. This keeps coalition data private from whoever runs the server's admin account.
+
+### D-028 Filament uses the app's login (Accepted)
+
+The Filament panel has no login page of its own, so 2FA, passkeys, deactivation and rate limiting apply in one place. Guests are sent to `/login`; non-admins get 403. Deactivated users are logged out before any access check (`EnsureUserIsActive` is in the middleware priority list ahead of `Authenticate`, because the panel doesn't run the `web` group).
+
+### D-029 Audit log (Accepted)
+
+`spatie/laravel-activitylog`, log name `audit`, event names like `workspace.member_removed`, `properties.via` = `web` | `admin` | `cli`. The `subject`/`causer` columns are strings (not bigint), so UUID models, users and later guests fit in the same table. Super admins can read it in Filament; nobody can edit or delete entries there. Workspace activity (assessments, comments) stays in its own tables (PLAN §4.2); this log covers accounts, access and memberships.
+
+### D-030 Invitations (Accepted)
+
+- Token: 48 random characters, stored only as SHA-256; valid 7 days; one use; inviting the same address again revokes the older invitation.
+- The e-mail names the inviting person but not the workspace (PLAN: no sensitive details in e-mails); the workspace name is shown after opening the link.
+- The link works for signed-in users (accept), existing users (log in, then back to the link), and new people (create an account on the spot, e-mail pre-verified because the link proved it). A signed-in user with another address can't accept.
+- Owners may invite with any role; editors invite editors and viewers. Viewers can't invite.
+- An account can't be deleted while it is the last owner of a workspace; the last owner can't leave or step down either.
+
+### D-031 Swiss orthography for package translations (Accepted)
+
+Filament's German strings use «ß». A decorator around Laravel's translation loader replaces «ß» with «ss» for German locales, so package strings follow the same rule as ours without copying their language files. Tested.
+
+### D-032 Gender asterisk in German texts (Accepted)
+
+All German UI texts, e-mails, CLI output and the Handbuch use the gender asterisk («Inhaber\*in», «Benutzer\*innen»), not slash, colon or paired forms. Escape it in Markdown. Data from the parliament API is shown unchanged. Guideline in the README («Language and wording»).
