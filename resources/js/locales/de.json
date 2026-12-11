@@ -1,0 +1,197 @@
+{
+    "app": {
+        "tagline": "Gemeinsame Stimmenzählung für die Bundesversammlung"
+    },
+    "common": {
+        "save": "Speichern",
+        "cancel": "Abbrechen",
+        "continue": "Weiter",
+        "back": "Zurück",
+        "confirm": "Bestätigen",
+        "close": "Schliessen",
+        "remove": "Entfernen",
+        "more": "Mehr",
+        "or": "oder",
+        "warning": "Achtung",
+        "logIn": "Anmelden",
+        "logOut": "Abmelden",
+        "settings": "Einstellungen",
+        "navigation": "Navigation",
+        "navigationMenu": "Navigationsmenü",
+        "toggleSidebar": "Seitenleiste ein- oder ausblenden",
+        "showPassword": "Passwort anzeigen",
+        "hidePassword": "Passwort verbergen",
+        "sidebar": "Seitenleiste",
+        "sidebarDescription": "Zeigt die Seitenleiste auf Mobilgeräten an."
+    },
+    "fields": {
+        "name": "Name",
+        "fullName": "Vor- und Nachname",
+        "email": "E-Mail-Adresse",
+        "emailPlaceholder": "name{'@'}beispiel.ch",
+        "password": "Passwort",
+        "confirmPassword": "Passwort bestätigen",
+        "currentPassword": "Aktuelles Passwort",
+        "newPassword": "Neues Passwort"
+    },
+    "nav": {
+        "dashboard": "Übersicht"
+    },
+    "welcome": {
+        "pageTitle": "Willkommen",
+        "toDashboard": "Zur Übersicht"
+    },
+    "auth": {
+        "login": {
+            "pageTitle": "Anmelden",
+            "title": "Bei Ihrem Konto anmelden",
+            "description": "Geben Sie Ihre E-Mail-Adresse und Ihr Passwort ein.",
+            "forgotPassword": "Passwort vergessen?",
+            "remember": "Angemeldet bleiben",
+            "submit": "Anmelden",
+            "noAccount": "Noch kein Konto?",
+            "register": "Registrieren"
+        },
+        "register": {
+            "pageTitle": "Registrieren",
+            "title": "Konto erstellen",
+            "description": "Geben Sie Ihre Angaben ein, um ein Konto zu erstellen.",
+            "submit": "Konto erstellen",
+            "haveAccount": "Sie haben bereits ein Konto?"
+        },
+        "forgotPassword": {
+            "pageTitle": "Passwort vergessen",
+            "title": "Passwort vergessen",
+            "description": "Geben Sie Ihre E-Mail-Adresse ein. Wir senden Ihnen einen Link zum Zurücksetzen des Passworts.",
+            "submit": "Link zum Zurücksetzen senden",
+            "returnTo": "Oder zurück zur",
+            "loginLink": "Anmeldung"
+        },
+        "resetPassword": {
+            "pageTitle": "Passwort zurücksetzen",
+            "title": "Passwort zurücksetzen",
+            "description": "Bitte geben Sie Ihr neues Passwort ein.",
+            "submit": "Passwort zurücksetzen"
+        },
+        "confirmPassword": {
+            "pageTitle": "Passwort bestätigen",
+            "title": "Passwort bestätigen",
+            "description": "Dies ist ein geschützter Bereich. Bitte bestätigen Sie Ihr Passwort, bevor Sie fortfahren.",
+            "submit": "Passwort bestätigen",
+            "withPasskey": "Mit Passkey bestätigen",
+            "withPasskeyLoading": "Wird bestätigt …",
+            "orWithPassword": "Oder mit Passwort bestätigen"
+        },
+        "verifyEmail": {
+            "pageTitle": "E-Mail-Bestätigung",
+            "title": "E-Mail-Adresse bestätigen",
+            "description": "Bitte bestätigen Sie Ihre E-Mail-Adresse über den Link, den wir Ihnen soeben gesendet haben.",
+            "linkSent": "Ein neuer Bestätigungslink wurde an die E-Mail-Adresse gesendet, die Sie bei der Registrierung angegeben haben.",
+            "resend": "Bestätigungs-E-Mail erneut senden"
+        },
+        "twoFactorChallenge": {
+            "pageTitle": "Zwei-Faktor-Authentifizierung",
+            "codeTitle": "Authentifizierungscode",
+            "codeDescription": "Geben Sie den Code aus Ihrer Authenticator-App ein.",
+            "recoveryTitle": "Wiederherstellungscode",
+            "recoveryDescription": "Bestätigen Sie den Zugriff auf Ihr Konto mit einem Ihrer Wiederherstellungscodes.",
+            "recoveryPlaceholder": "Wiederherstellungscode eingeben",
+            "orYouCan": "oder Sie können",
+            "useRecoveryCode": "sich mit einem Wiederherstellungscode anmelden",
+            "useAuthCode": "sich mit einem Authentifizierungscode anmelden"
+        },
+        "passkey": {
+            "signIn": "Mit Passkey anmelden",
+            "signingIn": "Wird angemeldet …",
+            "orEmail": "Oder mit E-Mail-Adresse fortfahren"
+        }
+    },
+    "settings": {
+        "title": "Einstellungen",
+        "description": "Verwalten Sie Ihr Profil und Ihre Kontoeinstellungen.",
+        "nav": {
+            "profile": "Profil",
+            "security": "Sicherheit",
+            "appearance": "Darstellung"
+        },
+        "profile": {
+            "pageTitle": "Profileinstellungen",
+            "heading": "Profil",
+            "description": "Ändern Sie Ihren Namen und Ihre E-Mail-Adresse.",
+            "unverified": "Ihre E-Mail-Adresse ist noch nicht bestätigt.",
+            "resendVerification": "Klicken Sie hier, um die Bestätigungs-E-Mail erneut zu senden.",
+            "verificationSent": "Ein neuer Bestätigungslink wurde an Ihre E-Mail-Adresse gesendet."
+        },
+        "security": {
+            "pageTitle": "Sicherheitseinstellungen",
+            "passwordHeading": "Passwort ändern",
+            "passwordDescription": "Verwenden Sie ein langes, zufälliges Passwort, damit Ihr Konto sicher bleibt."
+        },
+        "appearance": {
+            "pageTitle": "Darstellung",
+            "description": "Passen Sie die Darstellung für Ihr Konto an.",
+            "light": "Hell",
+            "dark": "Dunkel",
+            "system": "System"
+        },
+        "deleteAccount": {
+            "heading": "Konto löschen",
+            "description": "Löschen Sie Ihr Konto und alle zugehörigen Daten.",
+            "warning": "Bitte gehen Sie vorsichtig vor. Dies kann nicht rückgängig gemacht werden.",
+            "button": "Konto löschen",
+            "confirmTitle": "Möchten Sie Ihr Konto wirklich löschen?",
+            "confirmDescription": "Wenn Ihr Konto gelöscht wird, werden auch alle zugehörigen Daten endgültig gelöscht. Bitte geben Sie Ihr Passwort ein, um zu bestätigen, dass Sie Ihr Konto endgültig löschen möchten."
+        }
+    },
+    "twoFactor": {
+        "heading": "Zwei-Faktor-Authentifizierung",
+        "description": "Verwalten Sie Ihre Einstellungen für die Zwei-Faktor-Authentifizierung.",
+        "disabledText": "Wenn Sie die Zwei-Faktor-Authentifizierung aktivieren, werden Sie bei der Anmeldung nach einem Code gefragt. Diesen Code erhalten Sie von einer TOTP-fähigen App auf Ihrem Telefon.",
+        "enabledText": "Bei der Anmeldung werden Sie nach einem zufälligen Code gefragt, den Sie in der TOTP-fähigen App auf Ihrem Telefon finden.",
+        "continueSetup": "Einrichtung fortsetzen",
+        "enable": "2FA aktivieren",
+        "disable": "2FA deaktivieren",
+        "setup": {
+            "enabledTitle": "Zwei-Faktor-Authentifizierung aktiviert",
+            "enabledDescription": "Die Zwei-Faktor-Authentifizierung ist jetzt aktiviert. Scannen Sie den QR-Code oder geben Sie den Schlüssel in Ihrer Authenticator-App ein.",
+            "verifyTitle": "Authentifizierungscode prüfen",
+            "verifyDescription": "Geben Sie den 6-stelligen Code aus Ihrer Authenticator-App ein.",
+            "enableTitle": "Zwei-Faktor-Authentifizierung aktivieren",
+            "enableDescription": "Scannen Sie den QR-Code oder geben Sie den Schlüssel in Ihrer Authenticator-App ein, um die Einrichtung abzuschliessen.",
+            "manualEntry": "oder geben Sie den Code manuell ein"
+        },
+        "recovery": {
+            "title": "2FA-Wiederherstellungscodes",
+            "description": "Mit Wiederherstellungscodes erhalten Sie wieder Zugriff, wenn Sie Ihr 2FA-Gerät verlieren. Bewahren Sie sie in einem sicheren Passwortmanager auf.",
+            "show": "Wiederherstellungscodes anzeigen",
+            "hide": "Wiederherstellungscodes verbergen",
+            "regenerate": "Codes neu erzeugen",
+            "hint": "Jeder Wiederherstellungscode kann einmal verwendet werden und wird danach entfernt. Wenn Sie weitere benötigen, klicken Sie oben auf «Codes neu erzeugen»."
+        },
+        "errors": {
+            "qrCode": "Der QR-Code konnte nicht geladen werden.",
+            "setupKey": "Der Schlüssel konnte nicht geladen werden.",
+            "recoveryCodes": "Die Wiederherstellungscodes konnten nicht geladen werden."
+        }
+    },
+    "passkeys": {
+        "heading": "Passkeys",
+        "description": "Verwalten Sie Ihre Passkeys für die Anmeldung ohne Passwort.",
+        "empty": "Noch keine Passkeys",
+        "emptyHint": "Fügen Sie einen Passkey hinzu, um sich ohne Passwort anzumelden.",
+        "added": "Hinzugefügt {when}",
+        "lastUsed": "Zuletzt verwendet {when}",
+        "removeTitle": "Passkey entfernen",
+        "removeDescription": "Möchten Sie den Passkey «{name}» wirklich entfernen? Sie können sich danach nicht mehr damit anmelden.",
+        "removing": "Wird entfernt …",
+        "remove": "Passkey entfernen",
+        "notSupported": "Dieser Browser unterstützt keine Passkeys.",
+        "add": "Passkey hinzufügen",
+        "name": "Name des Passkeys",
+        "namePlaceholder": "z. B. MacBook Pro, iPhone",
+        "nameHint": "Ein Name hilft Ihnen, diesen Passkey später zu erkennen.",
+        "registering": "Wird registriert …",
+        "register": "Passkey registrieren",
+        "defaultNameJoiner": " auf "
+    }
+}
