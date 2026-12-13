@@ -73,6 +73,17 @@ return [
             'after_commit' => false,
         ],
 
+        // Long-running parliament sync jobs (Horizon supervisor "supervisor-sync").
+        // retry_after must exceed the job timeout, or a running job is started twice.
+        'redis-long' => [
+            'driver' => 'redis',
+            'connection' => env('REDIS_QUEUE_CONNECTION', 'default'),
+            'queue' => 'sync',
+            'retry_after' => 2000,
+            'block_for' => null,
+            'after_commit' => false,
+        ],
+
         'deferred' => [
             'driver' => 'deferred',
         ],

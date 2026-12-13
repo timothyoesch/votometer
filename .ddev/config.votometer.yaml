@@ -3,3 +3,9 @@ hooks:
     post-start:
         - exec: "psql -U db -d db -tAc \"SELECT 1 FROM pg_database WHERE datname = 'testing'\" | grep -q 1 || createdb -U db testing"
           service: db
+
+# Queue worker for the parliament sync jobs (Phase 2). Dashboard: /horizon (super admins).
+web_extra_daemons:
+    - name: horizon
+      command: php artisan horizon
+      directory: /var/www/html
