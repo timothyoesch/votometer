@@ -1,0 +1,692 @@
+<script setup lang="ts">
+import { Head, Link, setLayoutProps, usePage } from '@inertiajs/vue3';
+import { Pencil, Undo2, Users } from '@lucide/vue';
+import { computed, reactive, ref, watch } from 'vue';
+import NativeSelect from '@/components/NativeSelect.vue';
+import GroupedView from '@/components/tally/GroupedView.vue';
+import type { Group } from '@/components/tally/GroupedView.vue';
+import HemicycleView from '@/components/tally/HemicycleView.vue';
+import ListView from '@/components/tally/ListView.vue';
+import MemberDialog from '@/components/tally/MemberDialog.vue';
+import TallyHeadline from '@/components/tally/TallyHeadline.vue';
+import { Badge } from '@/components/ui/badge';
+import { Button } from '@/components/ui/button';
+import {
+    Dialog,
+    DialogContent,
+    DialogFooter,
+    DialogHeader,
+    DialogTitle,
+} from '@/components/ui/dialog';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
+import { formatDate } from '@/composables/useFormat';
+import { useMemberFilter } from '@/composables/useMemberFilter';
+import { useScenario } from '@/composables/useScenario';
+import { STANCE_KEYS, nextStance } from '@/composables/useStanceStyle';
+import { t } from '@/i18n';
+import type { Stance, Tally } from '@/lib/tally';
+import {
+    index as affairsIndex,
+    show as showAffair,
+} from '@/routes/workspaces/affairs';
+import {
+    edit as editVote,
+    show as showVote,
+} from '@/routes/workspaces/affairs/votes';
+import {
+    undo as undoRoute,
+    update as updateRoute,
+} from '@/routes/workspaces/affairs/votes/assessments';
+import type {
+    AssessmentPatch,
+    AssessmentState,
+    Member,
+    SeatMap,
+    TallyOptions,
+    VoteItem,
+} from '@/types';
+
+const props = defineProps<{
+    affair: { id: string; title: string; shortNumber: string | null };
+    vote: VoteItem;
+    scenario: { id: string; name: string; locked: boolean };
+    members: Member[];
+    assessments: AssessmentState[];
+    tally: Tally;
+    seatMap: SeatMap | null;
+    committees: { id: number; name: string; title: string }[];
+    options: TallyOptions;
+    can: { assess: boolean };
+}>();
+
+const page = usePage();
+const slug = computed(() => page.props.currentWorkspace?.slug ?? '');
+const params = computed(() => ({
+    workspace: slug.value,
+    affair: props.affair.id,
+    vote: props.vote.id,
+}));
+
+setLayoutProps({
+    breadcrumbs: [
+        { title: t('nav.affairs'), href: affairsIndex(slug.value) },
+        {
+            title: props.affair.shortNumber ?? props.affair.title,
+            href: showAffair({
+                workspace: slug.value,
+                affair: props.affair.id,
+            }),
+        },
+        {
+            title: `${props.vote.council} – ${props.vote.title}`,
+            href: showVote(params.value),
+        },
+    ],
+});
+
+const scenario = useScenario({
+    scenarioId: props.scenario.id,
+    members: props.members,
+    assessments: props.assessments,
+    size: props.tally.size,
+    rule: props.vote.majorityRule,
+    ourPosition: props.vote.ourPosition,
+    updateUrl: updateRoute(params.value).url,
+    undoUrl: undoRoute(params.value).url,
+});
+const assessmentOf = (id: number) => scenario.assessments.get(id);
+const canAssess = computed(() => props.can.assess && !props.scenario.locked);
+
+// --- Views (remembered per browser) ---------------------------------------
+type View = 'list' | 'groups' | 'stance' | 'cantons' | 'hemicycle';
+const VIEWS: View[] = ['list', 'groups', 'stance', 'cantons', 'hemicycle'];
+const storedView = (() => {
+    try {
+        return localStorage.getItem('votometer.tallyView') as View | null;
+    } catch {
+        return null;
+    }
+})();
+const view = ref<View>(
+    storedView && VIEWS.includes(storedView) ? storedView : 'list',
+);
+watch(view, (v) => {
+    try {
+        localStorage.setItem('votometer.tallyView', v);
+    } catch {
+        // Private mode: not remembered.
+    }
+});
+
+// --- Filters and selection -------------------------------------------------
+const {
+    filter,
+    filtered,
+    active: filterActive,
+    reset: resetFilter,
+} = useMemberFilter(() => props.members, scenario.stanceOf);
+const visible = computed(() => new Set(filtered.value.map((m) => m.id)));
+const selected = reactive(new Set<number>());
+const toggle = (id: number) =>
+    selected.has(id) ? selected.delete(id) : selected.add(id);
+const select = (ids: number[]) => ids.forEach((id) => selected.add(id));
+const clearSelection = () => selected.clear();
+
+const uniq = <T>(values: (T | null)[]) => [
+    ...new Set(values.filter((v): v is T => v !== null)),
+];
+const filterOptions = computed(() => ({
+    parlGroups: Object.fromEntries(
+        uniq(props.members.map((m) => m.parlGroup)).map((g) => [
+            String(g.id),
+            g.abbreviation,
+        ]),
+    ),
+    parties: Object.fromEntries(
+        uniq(props.members.map((m) => m.party))
+            .sort()
+            .map((p) => [p, p]),
+    ),
+    cantons: Object.fromEntries(
+        uniq(props.members.map((m) => m.canton))
+            .sort()
+            .map((c) => [c, c]),
+    ),
+    committees: Object.fromEntries(
+        props.committees.map((c) => [String(c.id), c.name]),
+    ),
+    languages: {
+        ...props.options.languages,
+        '-': t('tally.filters.languageUnknown'),
+    },
+    genders: { f: t('tally.filters.female'), m: t('tally.filters.male') },
+    stances: props.options.stances,
+}));
+const all = (options: Record<string, string>) => ({
+    '': t('common.all'),
+    ...options,
+});
+
+// --- Changes -----------------------------------------------------------------
+const cycle = (id: number) =>
+    canAssess.value &&
+    scenario.apply([
+        { person_id: id, stance: nextStance(scenario.stanceOf(id)) },
+    ]);
+const setStance = (ids: number[], stance: Stance, label?: string) =>
+    canAssess.value &&
+    scenario.apply(
+        ids.map((id) => ({ person_id: id, stance })),
+        label,
+    );
+const setSelection = async (stance: Stance) => {
+    if (
+        await setStance(
+            [...selected],
+            stance,
+            t('tally.selection.applied', {
+                count: selected.size,
+                stance: props.options.stances[stance],
+            }),
+        )
+    ) {
+        clearSelection();
+    }
+};
+
+// --- Fraktion line ---------------------------------------------------------
+const lineOpen = ref(false);
+const line = reactive({
+    parlGroup: '',
+    stance: 'yes' as Stance,
+    onlyUnknown: true,
+});
+const applyLine = async () => {
+    const ids = props.members
+        .filter(
+            (m) =>
+                String(m.parlGroup?.id) === line.parlGroup &&
+                (!line.onlyUnknown || scenario.stanceOf(m.id) === 'unknown'),
+        )
+        .map((m) => m.id);
+    const group = filterOptions.value.parlGroups[line.parlGroup];
+    if (
+        await scenario.apply(
+            ids.map((id) => ({
+                person_id: id,
+                stance: line.stance,
+                source: 'fraktion',
+            })),
+            t('tally.line.applied', { count: ids.length, group }),
+        )
+    ) {
+        lineOpen.value = false;
+    }
+};
+
+// --- Member dialog -----------------------------------------------------------
+const openId = ref<number | null>(null);
+const openMember = computed(
+    () => props.members.find((m) => m.id === openId.value) ?? null,
+);
+const saveMember = async (patch: AssessmentPatch) => {
+    if (await scenario.apply([patch])) openId.value = null;
+};
+
+// --- Grouped views -----------------------------------------------------------
+const byKey = (
+    key: (m: Member) => string,
+    title: (k: string, ms: Member[]) => Partial<Group>,
+) => {
+    const map = new Map<string, Member[]>();
+    for (const m of filtered.value)
+        map.set(key(m), [...(map.get(key(m)) ?? []), m]);
+    return [...map.entries()].map(([k, ms]) => ({
+        key: k,
+        title: k,
+        members: ms.sort((a, b) =>
+            a.lastName.localeCompare(b.lastName, 'de-CH'),
+        ),
+        ...title(k, ms),
+    }));
+};
+const groupColumns = computed<Group[]>(() =>
+    byKey(
+        (m) => m.parlGroup?.abbreviation ?? '–',
+        (_, ms) => ({
+            title: ms[0].parlGroup?.abbreviation ?? '–',
+            subtitle: ms[0].parlGroup?.name,
+            color: ms[0].parlGroup?.color,
+        }),
+    ).sort((a, b) => b.members.length - a.members.length),
+);
+const stanceColumns = computed<Group[]>(() =>
+    STANCE_KEYS.map((stance) => ({
+        key: stance,
+        title: props.options.stances[stance],
+        dropStance: stance,
+        members: filtered.value
+            .filter((m) => scenario.stanceOf(m.id) === stance)
+            .sort((a, b) => a.lastName.localeCompare(b.lastName, 'de-CH')),
+    })),
+);
+const cantonColumns = computed<Group[]>(() =>
+    byKey(
+        (m) => m.canton ?? '–',
+        () => ({}),
+    ).sort((a, b) => a.key.localeCompare(b.key)),
+);
+</script>
+
+<template>
+    <Head :title="`${vote.council}: ${vote.title}`" />
+
+    <div class="mx-auto flex w-full max-w-7xl flex-col gap-4 p-4 md:p-6">
+        <!-- Header -->
+        <header class="flex flex-wrap items-start justify-between gap-3">
+            <div class="min-w-0 space-y-1">
+                <p class="text-sm text-muted-foreground">
+                    <Link
+                        :href="
+                            showAffair({ workspace: slug, affair: affair.id })
+                        "
+                        class="hover:underline"
+                    >
+                        <span v-if="affair.shortNumber" class="font-mono">{{
+                            affair.shortNumber
+                        }}</span>
+                        {{ affair.title }}
+                    </Link>
+                </p>
+                <h1
+                    class="flex flex-wrap items-center gap-2 text-xl font-semibold tracking-tight"
+                >
+                    <Badge>{{ vote.council }}</Badge> {{ vote.title }}
+                </h1>
+                <p class="text-sm text-muted-foreground">
+                    {{
+                        $t('tally.header.position', {
+                            position: $t(`tally.stances.${vote.ourPosition}`),
+                        })
+                    }}
+                    · {{ vote.majorityRuleLabel }} ·
+                    <template v-if="vote.plannedDate"
+                        >{{ formatDate(vote.plannedDate) }} ·
+                    </template>
+                    {{
+                        $t('tally.header.roster', {
+                            date: formatDate(vote.rosterDate),
+                        })
+                    }}
+                </p>
+            </div>
+            <div class="flex items-center gap-2">
+                <span
+                    v-if="scenario.viewers.value.length > 1"
+                    class="flex items-center gap-1 text-xs text-muted-foreground"
+                    :title="
+                        scenario.viewers.value.map((v) => v.name).join(', ')
+                    "
+                    data-test="viewers"
+                >
+                    <Users class="size-4" />
+                    {{
+                        $t(
+                            'tally.viewers',
+                            { count: scenario.viewers.value.length - 1 },
+                            scenario.viewers.value.length - 1,
+                        )
+                    }}
+                </span>
+                <Button
+                    v-if="canAssess && scenario.history.value.length"
+                    variant="outline"
+                    size="sm"
+                    data-test="undo"
+                    @click="scenario.undo()"
+                >
+                    <Undo2 class="size-4" />{{ $t('tally.undo') }}
+                </Button>
+                <Button variant="ghost" size="sm" as-child>
+                    <Link :href="editVote(params)"
+                        ><Pencil class="size-4" />{{ $t('common.edit') }}</Link
+                    >
+                </Button>
+            </div>
+        </header>
+
+        <p
+            v-if="scenario.lastRemoteChange.value"
+            class="sr-only"
+            aria-live="polite"
+        >
+            {{
+                $t('tally.remoteChange', {
+                    name: scenario.lastRemoteChange.value.by ?? '?',
+                    count: scenario.lastRemoteChange.value.count,
+                })
+            }}
+        </p>
+
+        <TallyHeadline :tally="scenario.tally.value" />
+
+        <!-- View switcher -->
+        <nav
+            class="flex flex-wrap gap-1 rounded-lg bg-muted p-1"
+            :aria-label="$t('tally.views.label')"
+        >
+            <button
+                v-for="v in VIEWS"
+                :key="v"
+                type="button"
+                class="rounded-md px-3 py-1.5 text-sm"
+                :class="
+                    view === v
+                        ? 'bg-background shadow-xs'
+                        : 'text-muted-foreground hover:text-foreground'
+                "
+                :aria-pressed="view === v"
+                :data-test="`view-${v}`"
+                @click="view = v"
+            >
+                {{ $t(`tally.views.${v}`) }}
+            </button>
+        </nav>
+
+        <!-- Filters -->
+        <details class="rounded-lg border p-3" :open="filterActive">
+            <summary class="cursor-pointer text-sm font-medium">
+                {{ $t('tally.filters.heading') }}
+                <span
+                    v-if="filterActive"
+                    class="ml-2 text-xs font-normal text-muted-foreground"
+                >
+                    {{
+                        $t('tally.filters.matching', {
+                            count: filtered.length,
+                            total: members.length,
+                        })
+                    }}
+                </span>
+            </summary>
+            <div class="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+                <div class="grid gap-1 lg:col-span-2">
+                    <Label for="f-q">{{ $t('common.search') }}</Label>
+                    <Input
+                        id="f-q"
+                        v-model="filter.q"
+                        type="search"
+                        :placeholder="$t('tally.filters.searchPlaceholder')"
+                    />
+                </div>
+                <div class="grid gap-1">
+                    <Label for="f-group">{{
+                        $t('tally.filters.parlGroup')
+                    }}</Label
+                    ><NativeSelect
+                        id="f-group"
+                        v-model="filter.parlGroup"
+                        :options="all(filterOptions.parlGroups)"
+                    />
+                </div>
+                <div class="grid gap-1">
+                    <Label for="f-party">{{ $t('tally.filters.party') }}</Label
+                    ><NativeSelect
+                        id="f-party"
+                        v-model="filter.party"
+                        :options="all(filterOptions.parties)"
+                    />
+                </div>
+                <div class="grid gap-1">
+                    <Label for="f-canton">{{
+                        $t('tally.filters.canton')
+                    }}</Label
+                    ><NativeSelect
+                        id="f-canton"
+                        v-model="filter.canton"
+                        :options="all(filterOptions.cantons)"
+                    />
+                </div>
+                <div class="grid gap-1">
+                    <Label for="f-committee">{{
+                        $t('tally.filters.committee')
+                    }}</Label
+                    ><NativeSelect
+                        id="f-committee"
+                        v-model="filter.committee"
+                        :options="all(filterOptions.committees)"
+                    />
+                </div>
+                <div class="grid gap-1">
+                    <Label for="f-language">{{
+                        $t('tally.filters.language')
+                    }}</Label
+                    ><NativeSelect
+                        id="f-language"
+                        v-model="filter.language"
+                        :options="all(filterOptions.languages)"
+                    />
+                </div>
+                <div class="grid gap-1">
+                    <Label for="f-gender">{{
+                        $t('tally.filters.gender')
+                    }}</Label
+                    ><NativeSelect
+                        id="f-gender"
+                        v-model="filter.gender"
+                        :options="all(filterOptions.genders)"
+                    />
+                </div>
+                <div class="grid gap-1">
+                    <Label for="f-stance">{{
+                        $t('tally.filters.stance')
+                    }}</Label
+                    ><NativeSelect
+                        id="f-stance"
+                        v-model="filter.stance"
+                        :options="all(filterOptions.stances)"
+                    />
+                </div>
+            </div>
+            <div class="mt-3 flex flex-wrap gap-2">
+                <Button
+                    v-if="canAssess"
+                    size="sm"
+                    variant="outline"
+                    :disabled="filtered.length === 0"
+                    data-test="select-filtered"
+                    @click="select(filtered.map((m) => m.id))"
+                >
+                    {{
+                        $t('tally.filters.selectAll', {
+                            count: filtered.length,
+                        })
+                    }}
+                </Button>
+                <Button
+                    v-if="canAssess"
+                    size="sm"
+                    variant="outline"
+                    @click="lineOpen = true"
+                    >{{ $t('tally.line.open') }}</Button
+                >
+                <Button
+                    v-if="filterActive"
+                    size="sm"
+                    variant="ghost"
+                    @click="resetFilter"
+                    >{{ $t('common.reset') }}</Button
+                >
+            </div>
+        </details>
+
+        <!-- Selection bar -->
+        <div
+            v-if="selected.size > 0"
+            class="sticky top-2 z-10 flex flex-wrap items-center gap-2 rounded-lg border bg-background p-2 shadow-md"
+            data-test="selection-bar"
+        >
+            <span class="text-sm font-medium">{{
+                $t(
+                    'tally.selection.count',
+                    { count: selected.size },
+                    selected.size,
+                )
+            }}</span>
+            <template v-if="canAssess">
+                <Button
+                    v-for="stance in STANCE_KEYS"
+                    :key="stance"
+                    size="sm"
+                    variant="outline"
+                    :data-test="`set-${stance}`"
+                    @click="setSelection(stance)"
+                >
+                    {{ options.stances[stance] }}
+                </Button>
+            </template>
+            <Button size="sm" variant="ghost" @click="clearSelection">{{
+                $t('tally.selection.clear')
+            }}</Button>
+        </div>
+
+        <!-- Views -->
+        <ListView
+            v-if="view === 'list'"
+            :members="filtered"
+            :stance-of="scenario.stanceOf"
+            :assessment-of="assessmentOf"
+            :selected="selected"
+            :our-position="vote.ourPosition"
+            :options="options"
+            :can-assess="canAssess"
+            @cycle="cycle"
+            @set="setStance"
+            @toggle="toggle"
+            @open="(id) => (openId = id)"
+        />
+        <GroupedView
+            v-else-if="view === 'groups'"
+            :groups="groupColumns"
+            :stance-of="scenario.stanceOf"
+            :assessment-of="assessmentOf"
+            :selected="selected"
+            :our-position="vote.ourPosition"
+            :can-assess="canAssess"
+            @cycle="cycle"
+            @set="setStance"
+            @toggle="toggle"
+            @open="(id) => (openId = id)"
+            @select="select"
+        />
+        <GroupedView
+            v-else-if="view === 'stance'"
+            :groups="stanceColumns"
+            :stance-of="scenario.stanceOf"
+            :assessment-of="assessmentOf"
+            :selected="selected"
+            :our-position="vote.ourPosition"
+            :can-assess="canAssess"
+            droppable
+            columns="sm:grid-cols-2 lg:grid-cols-4 xl:grid-cols-7"
+            @cycle="cycle"
+            @set="setStance"
+            @toggle="toggle"
+            @open="(id) => (openId = id)"
+            @select="select"
+        />
+        <GroupedView
+            v-else-if="view === 'cantons'"
+            :groups="cantonColumns"
+            :stance-of="scenario.stanceOf"
+            :assessment-of="assessmentOf"
+            :selected="selected"
+            :our-position="vote.ourPosition"
+            :can-assess="canAssess"
+            columns="grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 xl:grid-cols-6"
+            @cycle="cycle"
+            @set="setStance"
+            @toggle="toggle"
+            @open="(id) => (openId = id)"
+            @select="select"
+        />
+        <HemicycleView
+            v-else
+            :seat-map="seatMap"
+            :members="members"
+            :visible="visible"
+            :stance-of="scenario.stanceOf"
+            :assessment-of="assessmentOf"
+            :selected="selected"
+            :our-position="vote.ourPosition"
+            :can-assess="canAssess"
+            @cycle="cycle"
+            @set="setStance"
+            @toggle="toggle"
+            @open="(id) => (openId = id)"
+            @select="select"
+        />
+
+        <p class="text-xs text-muted-foreground">{{ $t('tally.help') }}</p>
+    </div>
+
+    <MemberDialog
+        :member="openMember"
+        :assessment="openId !== null ? (assessmentOf(openId) ?? null) : null"
+        :options="options"
+        :our-position="vote.ourPosition"
+        :can-assess="canAssess"
+        @save="saveMember"
+        @close="openId = null"
+    />
+
+    <Dialog v-model:open="lineOpen">
+        <DialogContent>
+            <DialogHeader
+                ><DialogTitle>{{
+                    $t('tally.line.title')
+                }}</DialogTitle></DialogHeader
+            >
+            <form class="space-y-4" @submit.prevent="applyLine">
+                <div class="grid gap-1">
+                    <Label for="l-group">{{
+                        $t('tally.filters.parlGroup')
+                    }}</Label
+                    ><NativeSelect
+                        id="l-group"
+                        v-model="line.parlGroup"
+                        :options="{ '': '–', ...filterOptions.parlGroups }"
+                        required
+                    />
+                </div>
+                <div class="grid gap-1">
+                    <Label for="l-stance">{{
+                        $t('tally.filters.stance')
+                    }}</Label
+                    ><NativeSelect
+                        id="l-stance"
+                        v-model="line.stance"
+                        :options="options.stances"
+                    />
+                </div>
+                <label class="flex items-center gap-2 text-sm"
+                    ><input
+                        v-model="line.onlyUnknown"
+                        type="checkbox"
+                        class="size-4"
+                    />
+                    {{ $t('tally.line.onlyUnknown') }}</label
+                >
+                <DialogFooter
+                    ><Button
+                        type="submit"
+                        :disabled="!line.parlGroup"
+                        data-test="apply-line"
+                        >{{ $t('tally.line.apply') }}</Button
+                    ></DialogFooter
+                >
+            </form>
+        </DialogContent>
+    </Dialog>
+</template>

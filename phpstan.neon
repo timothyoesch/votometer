@@ -11,10 +11,3 @@ parameters:
         - routes/
 
     level: 7
-
-    ignoreErrors:
-        # Used from Phase 4 on (assessments); covered by tests until then.
-        -
-            identifier: trait.unused
-            paths:
-                - app/Models/Concerns/HasActors.php

@@ -7,6 +7,8 @@ use App\Http\Controllers\Affairs\VoteController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\InvitationController;
 use App\Http\Controllers\PortraitController;
+use App\Http\Controllers\Tally\AssessmentController;
+use App\Http\Controllers\Tally\VoteTallyController;
 use App\Http\Controllers\Workspaces\WorkspaceController;
 use App\Http\Controllers\Workspaces\WorkspaceInvitationController;
 use App\Http\Controllers\Workspaces\WorkspaceMemberController;
@@ -62,6 +64,11 @@ Route::middleware(['auth', 'verified'])->group(function () {
                 Route::post('affairs/{affair}/resync', [AffairController::class, 'resync'])->middleware('throttle:10,1')->name('affairs.resync');
 
                 Route::get('affairs/{affair}/votes/create', [VoteController::class, 'create'])->name('affairs.votes.create');
+                Route::get('affairs/{affair}/votes/{vote}', [VoteTallyController::class, 'show'])->name('affairs.votes.show');
+                Route::post('affairs/{affair}/votes/{vote}/assessments', [AssessmentController::class, 'update'])
+                    ->middleware('throttle:assessments')->name('affairs.votes.assessments.update');
+                Route::post('affairs/{affair}/votes/{vote}/assessments/undo', [AssessmentController::class, 'undo'])
+                    ->middleware('throttle:assessments')->name('affairs.votes.assessments.undo');
                 Route::post('affairs/{affair}/votes', [VoteController::class, 'store'])->name('affairs.votes.store');
                 Route::get('affairs/{affair}/votes/{vote}/edit', [VoteController::class, 'edit'])->name('affairs.votes.edit');
                 Route::patch('affairs/{affair}/votes/{vote}', [VoteController::class, 'update'])->name('affairs.votes.update');

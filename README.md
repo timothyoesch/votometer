@@ -4,7 +4,7 @@ Votometer gives a coalition of lobbyists, NGOs and members of parliament a share
 
 The product plan is in [PLAN.md](PLAN.md); the build order is in [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md).
 
-> Status: Phase 3 (affairs and votes). The vote count (tally) comes next.
+> Status: Phase 4 (vote count). Guests and invite links come next.
 
 ## Stack
 
@@ -66,6 +66,17 @@ ddev artisan votometer:parliament:sync --queue    # hand it to the queue instead
 - **Documents**: PDF upload (private, served only to members) or link.
 - **Votes** per affair and council, with our position (Ja/Nein), the majority rule (simple or spending brake) and the roster day. The count itself comes in Phase 4.
 
+## Vote count
+
+Open a vote from its affair. One main scenario per vote holds the expected stance of every member on the roster day; the count follows the rules in [docs/tally.md](docs/tally.md).
+
+- Views: list (default, keyboard: j/k, 1–7), parl groups, stance (drag & drop), cantons, seat plan.
+- Several people can work on the same vote: changes appear for the others within about a second (Reverb), and the page shows who else is looking.
+- Mass changes (selection, filter, «Fraktionslinie anwenden») can be undone.
+- Reverb runs as a DDEV daemon (`wss://votometer.ddev.site:8080`). Keys: `ddev artisan reverb:install` writes them into `.env`; see `.env.example`.
+- Seat maps: `resources/seat-maps/{nr,sr}.json`, generated from the official seating plans with `node scripts/seat-maps/extract.mjs` (D-017, D-049).
+- `ddev npm run test` runs Vitest (the same count vectors as Pest).
+
 ## Workspaces and roles
 
 All coalition data lives in a workspace (URL `/w/{slug}`). Non-members get 404, also super admins.
@@ -88,6 +99,7 @@ For workspace models in later phases: use the `BelongsToWorkspace` trait, bind c
 | `ddev npm run check`       | Lint (oxlint) and formatting (oxfmt) via Vite+            |
 | `ddev npm run types:check` | `vue-tsc`                                                 |
 | `ddev npm run build`       | Production build (also generates Wayfinder route helpers) |
+| `ddev npm run test`        | Vitest (count rules, shared vectors with Pest)            |
 
 CI ([.github/workflows/ci.yml](.github/workflows/ci.yml)) runs all of these on every push to `main` and on every pull request.
 

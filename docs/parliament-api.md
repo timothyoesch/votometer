@@ -1,6 +1,6 @@
 # Parliament API – findings from the Phase-0 spike
 
-Spike date: **11.12.2026**. Everything below was checked against the live services on that day. Sample payloads are saved as test fixtures (see [Fixtures](#9-fixtures)); tests never call the live APIs.
+Spike date: **11.12.2026**. Everything below was checked against the live services on that day. Sample payloads are saved as test fixtures (see [Fixtures](#10-fixtures)); tests never call the live APIs.
 
 ## 1. Sources
 
@@ -164,7 +164,12 @@ No rows with code 9 or higher. PLAN §4.1 lists only `yes|no|abstain|absent|excu
 - `RelatedBusiness` carries title and type of the related affair, so they can be shown before it is imported.
 - Live check: importing 21.426 gives type «Parlamentarische Initiative», status «Beratung in Kommission des Nationalrates abgeschlossen», topics Finanzwesen, Wissenschaft und Forschung, Umwelt, bill 21.426-1, related 21.2004 and 24.2014 (petitions), rapporteurs Christ, Meier, de Montmollin.
 
-## 9. Fixtures
+## 9. Findings from Phase 4 (13.12.2026)
+
+- **OpenParlData languages:** `GET /v1/persons/?body_key=CHE&active=true` (1’789 active people of all bodies; federal members have a numeric `external_id` = `PersonNumber`). `language` is set for 127 of 245 current members (values `de`, `d`, `fr`, `it`), almost none in the SR. See D-048.
+- **Seating plans** (`NRSaal_P_09_12_2026.pdf`, `SRSaal_P_09_12_2026.pdf`): one page each, text rotated with the seat, labels split into glyphs («3» «4 N» «E»). Seat labels are found in drawing order (digits, then a canton code). See D-049.
+
+## 10. Fixtures
 
 Recorded with `node scripts/fixtures/record-parliament.mjs` (calls the live API; tests never do). The Phase-2 files form a consistent "roster universe" of **12.12.2026**: everyone in the NR or SR on that day plus everyone who left in the 13 months before (incl. Marco Chiesa) with all their mandates. Long free-text fields (`Mandates`, `AdditionalActivity`, `AdditionalMandate`) and `__deferred` links are removed; everything else is unchanged.
 
@@ -176,4 +181,4 @@ Recorded with `node scripts/fixtures/record-parliament.mjs` (calls the live API;
 - Affairs (`affairs` section, 13.12.2026): `business-21.426-{de,fr}.json`, `bills-21.426-{de,fr}.json`, `rapporteurs-21.426-de.json`, `related-business-21.426-de.json`, `business-unknown-de.json` (empty result)
 - From the Phase-0 spike (recorded by hand, 11.12.2026): `votes-21.426-de.json`, `votings-vote-33896-de.json`, `member-council-active-de.json` (253 rows incl. BR and Bundeskanzler), `parl-groups-active-{de,fr}.json`, `member-council-history-4172-de.json`, `member-parl-group-history-4172-de.json`, `member-party-history-4172-de.json`, `person-page-1-de.json` (3 rows of a 1’000-row page, with `__count` and `__next`).
 
-`tests/Fixtures/openparldata/`: `voting-119690.json`, `votes-of-voting-119690.json` (SR Gesamtabstimmung, 46 rows).
+`tests/Fixtures/openparldata/`: `voting-119690.json`, `votes-of-voting-119690.json` (SR Gesamtabstimmung, 46 rows), `persons-active-che.json` (active federal members, trimmed to the fields we use; recorder section `openparldata`).

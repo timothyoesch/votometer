@@ -15,6 +15,8 @@ use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
 /**
@@ -84,6 +86,22 @@ class Vote extends Model
     public function officialBill(): BelongsTo
     {
         return $this->belongsTo(OfficialBill::class);
+    }
+
+    /**
+     * @return HasMany<Scenario, $this>
+     */
+    public function scenarios(): HasMany
+    {
+        return $this->hasMany(Scenario::class);
+    }
+
+    /**
+     * @return HasOne<Scenario, $this>
+     */
+    public function mainScenario(): HasOne
+    {
+        return $this->hasOne(Scenario::class)->where('is_main', true);
     }
 
     /**

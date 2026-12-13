@@ -367,7 +367,8 @@
             "planned": "Geplant am {date}",
             "unplanned": "Datum offen",
             "deleteTitle": "Abstimmung löschen?",
-            "deleteDescription": "Die Abstimmung wird gelöscht."
+            "deleteDescription": "Die Abstimmung wird gelöscht.",
+            "open": "Auszählung öffnen"
         },
         "documents": {
             "heading": "Dokumente",
@@ -417,5 +418,117 @@
         "affairsCount": "{count} Geschäft | {count} Geschäfte",
         "deleteTitle": "Label «{name}» löschen?",
         "deleteDescription": "Das Label wird von allen Geschäften entfernt."
+    },
+    "tally": {
+        "stances": {
+            "yes": "Ja",
+            "lean_yes": "eher Ja",
+            "abstain": "Enthaltung",
+            "lean_no": "eher Nein",
+            "no": "Nein",
+            "absent": "Abwesend",
+            "unknown": "Offen"
+        },
+        "results": {
+            "accepted": "angenommen",
+            "narrow_accepted": "knapp angenommen",
+            "rejected": "abgelehnt",
+            "narrow_rejected": "knapp abgelehnt",
+            "tie": "Gleichstand – Stichentscheid offen"
+        },
+        "headline": {
+            "expected": "Erwartet (inkl. Tendenzen)",
+            "rest": "{abstain} Enthaltungen, {open} offen, {absent} abwesend",
+            "byPresident": " (durch Stichentscheid)",
+            "lead": "Vorsprung {count} Stimme | Vorsprung {count} Stimmen",
+            "missing": "es fehlt {count} Stimme | es fehlen {count} Stimmen",
+            "firm": "Nur feste Stimmen",
+            "best": "Bester Fall",
+            "worst": "Schlechtester Fall",
+            "threshold": "Nötig (Mehrheit aller Mitglieder)",
+            "president": "Präsidium",
+            "vacant": "Vakante Sitze"
+        },
+        "header": {
+            "position": "Unsere Position: {position}",
+            "roster": "Ratszusammensetzung vom {date}"
+        },
+        "views": {
+            "label": "Ansicht",
+            "list": "Liste",
+            "groups": "Fraktionen",
+            "stance": "Haltung",
+            "cantons": "Kantone",
+            "hemicycle": "Sitzplan"
+        },
+        "filters": {
+            "heading": "Filter und Auswahl",
+            "matching": "{count} von {total}",
+            "searchPlaceholder": "Name oder Kanton (z. B. ZH)",
+            "parlGroup": "Fraktion",
+            "party": "Partei",
+            "canton": "Kanton",
+            "committee": "Kommission",
+            "language": "Sprache",
+            "gender": "Geschlecht",
+            "stance": "Haltung",
+            "languageUnknown": "Unbekannt",
+            "female": "Frauen",
+            "male": "Männer",
+            "selectAll": "Alle {count} auswählen"
+        },
+        "selection": {
+            "count": "{count} ausgewählt | {count} ausgewählt",
+            "clear": "Auswahl aufheben",
+            "applied": "{count} Ratsmitglieder auf «{stance}» gesetzt."
+        },
+        "line": {
+            "open": "Fraktionslinie anwenden",
+            "title": "Fraktionslinie anwenden",
+            "onlyUnknown": "Nur Ratsmitglieder, die noch offen sind",
+            "apply": "Anwenden",
+            "applied": "Fraktionslinie für {count} Ratsmitglieder ({group}) übernommen."
+        },
+        "list": {
+            "select": "Auswählen",
+            "cycle": "Haltung von {name} ändern",
+            "keyboardHelp": "Tastatur: j/k oder Pfeiltasten zum Wechseln der Zeile, 1–7 setzt die Haltung (1 Ja … 7 Offen), Leertaste wählt aus, Enter öffnet die Details.",
+            "columns": {
+                "name": "Name",
+                "parlGroup": "Fraktion",
+                "canton": "Kanton",
+                "stance": "Haltung",
+                "confidence": "Sicherheit · Quelle",
+                "note": "Notiz"
+            }
+        },
+        "hemicycle": {
+            "label": "Sitzplan",
+            "zoomIn": "Vergrössern",
+            "zoomOut": "Verkleinern",
+            "help": "Klick ändert die Haltung, Rahmen ziehen wählt mehrere aus. Ab starker Vergrösserung werden Porträts angezeigt.",
+            "noMap": "Für diesen Rat ist kein Sitzplan hinterlegt.",
+            "vacant": "Sitz {seat} ({canton}): vakant",
+            "withoutSeat": "Ohne Sitz im Plan"
+        },
+        "dialog": {
+            "stance": "Haltung",
+            "confidence": "Sicherheit",
+            "source": "Quelle",
+            "note": "Notiz",
+            "updatedAt": "Zuletzt geändert: {date}"
+        },
+        "forUs": "{count} dafür",
+        "againstUs": "{count} dagegen",
+        "other": "{count} übrige",
+        "selectGroup": "Alle in dieser Gruppe auswählen",
+        "president": "Präsidium (stimmt nur bei Stichentscheid oder Ausgabenbremse)",
+        "portraitCredit": "Porträts: © ParlCH",
+        "undo": "Rückgängig",
+        "changed": "{count} Einschätzung geändert | {count} Einschätzungen geändert",
+        "saveFailed": "Die Änderung konnte nicht gespeichert werden.",
+        "viewers": "{count} weitere Person schaut zu | {count} weitere Personen schauen zu",
+        "remoteChange": "{name} hat {count} Einschätzungen geändert.",
+        "help": "Klick auf ein Ratsmitglied ändert die Haltung der Reihe nach (Offen → Ja → eher Ja → Enthaltung → eher Nein → Nein → Abwesend). Ctrl/⌘- oder Shift-Klick wählt aus, Rechtsklick oder langes Drücken öffnet die Details."
     }
 }

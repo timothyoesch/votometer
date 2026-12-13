@@ -232,29 +232,57 @@ All PLAN §4.1 tables exist from Phase 2. Affairs are imported in Phase 3, votes
 
 ## Phase 3 – affairs and votes
 
-### D-042 Imported affairs: official fields stay official (Proposed)
+### D-042 Imported affairs: official fields stay official (Accepted)
 
 A workspace affair copies title, type, status, dates and topics from the official affair. For imported affairs these fields are read-only in the app and are refreshed by the re-sync button and every night (`SyncAffairsJob`, 03:15) for **all** workspaces tracking the affair. Summary, labels, documents and votes belong to the workspace and are never touched by a sync. Affairs entered by hand have all fields editable, including the official topics (PLAN §7.1). An official affair can be tracked once per workspace (partial unique index); several workspaces share the global official data.
 
-### D-043 Import runs in the request (Proposed)
+### D-043 Import runs in the request (Accepted)
 
 «Geschäft importieren: 21.426» runs synchronously (4–6 requests, usually under a second), so the user lands directly on the affair or sees the error («nicht gefunden», «Parlamentsdaten nicht erreichbar») at the input. The nightly refresh uses the queue. Rate limit: 20 imports per minute and user.
 
-### D-044 Documents in the media library, on the private disk (Proposed)
+### D-044 Documents in the media library, on the private disk (Accepted)
 
 `spatie/laravel-medialibrary` with the default disk switched to `local` (private) and string morph columns (affairs use UUIDs). PDFs only (MIME type checked on the content), at most 20 MB. Files are served only through `/w/{workspace}/affairs/{affair}/documents/{document}` after a policy check, with `Cache-Control: private, no-store` and `nosniff`. Link documents (http/https only) redirect from the same URL.
 
-### D-045 Votes (Proposed)
+### D-045 Votes (Accepted)
 
 - URL nested under the affair (`/w/{ws}/affairs/{affair}/votes/{vote}`); the vote page with the tally comes in Phase 4.
 - `roster_date` is stored: the given date, else the planned date, else today (PLAN §3.2). It does not follow later changes of the planned date automatically; the form shows both.
 - `official_bill_id` only accepts bills of the affair's official affair.
 - Order within an affair: `position`, changed with up/down buttons.
 
-### D-046 Deleting (Proposed)
+### D-046 Deleting (Accepted)
 
 Affairs and votes are soft-deleted (PLAN §4: soft deletes on workspace content) and logged. Documents (with their file) and labels are deleted for good, also logged. There is no restore UI yet; restoring is possible in the database.
 
-### D-047 Policies check the record's workspace (Proposed)
+### D-047 Policies check the record's workspace (Accepted)
 
 Besides the global workspace scope, every content policy checks the role of the user in the workspace **of the record** (not of the URL). A record that slipped through a missing scope would still be refused. Owners and editors change content, viewers read.
+
+---
+
+## Phase 4 – tally core
+
+### D-048 Members' language: several sources (Proposed)
+
+D-041 chose OpenParlData. Measured on 13.12.2026, it has a language for only 127 of 245 current members (NR 113/200, SR 14/45). Order now: OData `NativeLanguage` (issue #2) → OpenParlData → the canton's language for the 22 monolingual cantons → none. About 35 members in BE, FR, VS and GR stay without a language; admins set it in Filament («Sprache festlegen»), and a manual value is never overwritten. If OpenParlData is down, the languages from the last successful sync are kept.
+
+### D-049 Seat maps from the printed labels (Proposed)
+
+Step 4.0 (D-017): the portrait images in the PDFs are clipped and larger than what is visible, so their centres are unreliable. `scripts/seat-maps/extract.mjs` reads the printed seat labels («35 ZG», often split into single glyphs) and places each seat 14 pt above its label. Result: NR seats 1–200, SR 46 seats (incl. 14 TI, vacant). The cantons printed in the plan match the API except NR seats 105/127 (Gaillard and Molina swapped seats after the plan was printed) – expected, because the skeleton only stores positions. Room decoration (rostrum, press) is not extracted; members without a seat on the map are listed below the plan.
+
+### D-050 Counting details (Proposed)
+
+The rules in `docs/tally.md`, in particular: margin and «knapp» (NR 5, SR 2 votes), leaning presidents decide only the expected outcome, and the best/worst case moves leaning and open members (and an undecided president) entirely to one side.
+
+### D-051 Writing and live updates (Proposed)
+
+- Clicks are JSON requests (`…/votes/{vote}/assessments`), not page visits; the page updates optimistically and rolls back on errors. Rate limit 180 per minute and user.
+- One request is one batch; the last own batches can be undone (members changed by others since are skipped).
+- Other viewers get changes via Reverb (`private-scenario.{id}`, about 100 ms measured end to end in DDEV), and see who else is looking (`presence-scenario-presence.{id}`).
+- Reverb accepts messages up to 10 KB: large batches are split into several messages. A failed broadcast is logged and never fails the save (viewers catch up on reload).
+- The main scenario is created on first use (vote page or first change), with one «Offen» row per roster member; changing the roster day adds new members and flags leavers as off roster (kept, not counted).
+
+### D-052 Interaction on the vote page (Proposed)
+
+Click cycles the stance (Offen → Ja → eher Ja → Enthaltung → eher Nein → Nein → Abwesend); Ctrl/⌘ or Shift click selects; right click or a long press opens the details (stance, confidence, source, note). List view: j/k or arrows, 1–7, space, enter. Mass assignment: select by filter (parl group, party, canton, committee, language, gender, stance), by group header, by lasso on the seat plan, or «Fraktionslinie anwenden» (optionally only members still open; source «Fraktionslinie»). Colours are relative to our position (green for us, red against, light = leaning); the raw Ja/Nein is always shown as text. The chosen view is remembered per browser.

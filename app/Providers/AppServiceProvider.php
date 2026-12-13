@@ -4,10 +4,12 @@ namespace App\Providers;
 
 use App\Models\Affair;
 use App\Models\AffairDocument;
+use App\Models\Assessment;
 use App\Models\Label;
 use App\Models\Organisation;
 use App\Models\Parliament\ParlGroup;
 use App\Models\Parliament\Person;
+use App\Models\Scenario;
 use App\Models\SyncRun;
 use App\Models\User;
 use App\Models\Vote;
@@ -17,11 +19,14 @@ use App\Support\CurrentActor;
 use App\Support\CurrentWorkspace;
 use App\Support\Translation\SwissOrthographyLoader;
 use Carbon\CarbonImmutable;
+use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Contracts\Translation\Loader;
 use Illuminate\Database\Eloquent\Relations\Relation;
 use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Validation\Rules\Password;
 
@@ -47,6 +52,15 @@ class AppServiceProvider extends ServiceProvider
         $this->configureDefaults();
         $this->configureMorphMap();
         $this->configureBlueprintMacros();
+        $this->configureRateLimiting();
+    }
+
+    /**
+     * Assessment clicks: fast keyboard work is fine, scripts are not.
+     */
+    protected function configureRateLimiting(): void
+    {
+        RateLimiter::for('assessments', fn (Request $request) => Limit::perMinute(180)->by((string) ($request->user()?->getAuthIdentifier() ?? $request->ip())));
     }
 
     /**
@@ -66,6 +80,8 @@ class AppServiceProvider extends ServiceProvider
             'affair_document' => AffairDocument::class,
             'label' => Label::class,
             'vote' => Vote::class,
+            'scenario' => Scenario::class,
+            'assessment' => Assessment::class,
         ]);
     }
 

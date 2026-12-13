@@ -1,0 +1,71 @@
+<?php
+
+namespace App\Models;
+
+use App\Models\Concerns\BelongsToWorkspace;
+use App\Models\Concerns\HasActors;
+use Carbon\CarbonImmutable;
+use Illuminate\Database\Eloquent\Concerns\HasUuids;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\SoftDeletes;
+
+/**
+ * One full set of assessments for a vote (PLAN.md §3.3). Every vote has one
+ * main scenario; branching, comparing and locking come in Phase 7.
+ *
+ * @property string $id
+ * @property string $workspace_id
+ * @property string $vote_id
+ * @property string|null $parent_scenario_id
+ * @property string $name
+ * @property bool $is_main
+ * @property int|null $created_by
+ * @property string|null $locked_by_type
+ * @property string|null $locked_by_id
+ * @property CarbonImmutable|null $locked_at
+ * @property CarbonImmutable|null $created_at
+ * @property CarbonImmutable|null $updated_at
+ * @property-read Vote $vote
+ */
+class Scenario extends Model
+{
+    use BelongsToWorkspace, HasActors, HasUuids, SoftDeletes;
+
+    protected $fillable = ['name', 'is_main'];
+
+    protected function casts(): array
+    {
+        return ['is_main' => 'boolean', 'locked_at' => 'immutable_datetime'];
+    }
+
+    public function isLocked(): bool
+    {
+        return $this->locked_at !== null;
+    }
+
+    /**
+     * @return BelongsTo<Vote, $this>
+     */
+    public function vote(): BelongsTo
+    {
+        return $this->belongsTo(Vote::class);
+    }
+
+    /**
+     * @return HasMany<Assessment, $this>
+     */
+    public function assessments(): HasMany
+    {
+        return $this->hasMany(Assessment::class);
+    }
+
+    /**
+     * @return HasMany<AssessmentEvent, $this>
+     */
+    public function events(): HasMany
+    {
+        return $this->hasMany(AssessmentEvent::class);
+    }
+}

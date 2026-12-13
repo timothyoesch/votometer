@@ -338,7 +338,7 @@ Expected stances of MPs and notes on private conversations are **politically sen
 - Models/migrations §4.1 incl. `topics`, `business_types`, relations, rapporteurs, seat numbers; sync jobs, schedule, Filament sync buttons & `sync_runs`.
 - ✅ Fixture-based tests; running the sync against the live API locally produces 200 NR + 46 SR active members with correct parl group, party, canton and seat number, and the ~28 topics in DE and FR.
 
-### Phase 3 – Affairs & votes
+### Phase 3 – Affairs & votes ✔
 - Affair CRUD + import by number; bills; documents; official topics + workspace labels; votes per affair with `our_position`, `majority_rule`, `roster_date`.
 - ✅ Importing `21.426` creates an affair with its bills and the topics «Finanzwesen», «Wissenschaft und Forschung», «Umwelt»; affairs list filters by topic and label; votes can be created for NR and SR.
 

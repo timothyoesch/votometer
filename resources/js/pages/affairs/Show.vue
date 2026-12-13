@@ -48,6 +48,7 @@ import {
     destroy as destroyVote,
     edit as editVote,
     move as moveVote,
+    show as showVote,
 } from '@/routes/workspaces/affairs/votes';
 import type { AffairDetail, DocumentItem, VoteItem } from '@/types';
 
@@ -360,7 +361,12 @@ const councilName = (code: string | null) =>
                     <div class="min-w-0 flex-1 space-y-1">
                         <p class="flex flex-wrap items-center gap-2">
                             <Badge>{{ vote.council }}</Badge>
-                            <span class="font-medium">{{ vote.title }}</span>
+                            <Link
+                                :href="showVote({ ...params, vote: vote.id })"
+                                class="font-medium hover:underline"
+                                data-test="open-vote"
+                                >{{ vote.title }}</Link
+                            >
                             <span class="text-xs text-muted-foreground">{{
                                 vote.kindLabel
                             }}</span>

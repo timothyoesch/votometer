@@ -3,3 +3,4 @@ export * from './navigation';
 export * from './ui';
 export * from './workspace';
 export * from './affair';
+export * from './tally';

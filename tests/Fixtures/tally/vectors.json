@@ -1,0 +1,121 @@
+[
+    {
+        "name": "Klar angenommen (NR, einfaches Mehr)",
+        "input": { "counts": { "yes": 120, "no": 70, "abstain": 5, "absent": 4 }, "president": "unknown", "size": 200, "rule": "simple", "our_position": "yes" },
+        "expect": {
+            "members": 200, "vacant": 0, "threshold": null, "president": { "stance": "unknown" },
+            "headline": { "yes": 120, "no": 70, "abstain": 5, "open": 0, "absent": 4 },
+            "expected": { "result": "accepted", "for_us": true, "margin": 50, "narrow": false, "by_president": false }
+        }
+    },
+    {
+        "name": "Knapp verworfen, Tendenzen und Offene entscheiden",
+        "input": { "counts": { "yes": 90, "lean_yes": 5, "no": 92, "lean_no": 5, "unknown": 4, "absent": 3 }, "president": null, "size": 200, "rule": "simple", "our_position": "yes" },
+        "expect": {
+            "members": 199, "vacant": 1,
+            "headline": { "yes": 95, "no": 97, "abstain": 0, "open": 4, "absent": 3 },
+            "expected": { "yes": 95, "no": 97, "result": "rejected", "for_us": false, "margin": -3, "narrow": true },
+            "firm": { "yes": 90, "no": 92, "result": "rejected", "margin": -3 },
+            "best": { "yes": 104, "no": 92, "result": "accepted", "margin": 12 },
+            "worst": { "yes": 90, "no": 106, "result": "rejected", "margin": -17 }
+        }
+    },
+    {
+        "name": "Gleichstand, Präsidentin entscheidet mit Ja",
+        "input": { "counts": { "yes": 99, "no": 99, "absent": 1 }, "president": "yes", "size": 200, "rule": "simple", "our_position": "yes" },
+        "expect": {
+            "members": 200,
+            "expected": { "result": "accepted", "by_president": true, "for_us": true, "margin": -1, "narrow": true },
+            "firm": { "result": "accepted", "by_president": true }
+        }
+    },
+    {
+        "name": "Gleichstand, Stichentscheid offen",
+        "input": { "counts": { "yes": 99, "no": 99, "absent": 1 }, "president": "unknown", "size": 200, "rule": "simple", "our_position": "yes" },
+        "expect": {
+            "expected": { "result": "tie", "by_president": false, "for_us": null },
+            "best": { "result": "accepted", "by_president": true, "for_us": true },
+            "worst": { "result": "rejected", "by_president": true, "for_us": false }
+        }
+    },
+    {
+        "name": "Gleichstand, Präsident tendiert zu Nein",
+        "input": { "counts": { "yes": 99, "no": 99, "absent": 1 }, "president": "lean_no", "size": 200, "rule": "simple", "our_position": "yes" },
+        "expect": {
+            "expected": { "result": "rejected", "by_president": true, "for_us": false },
+            "firm": { "result": "tie", "by_president": false, "for_us": null }
+        }
+    },
+    {
+        "name": "Ausgabenbremse erreicht (101 Ja), Präsident stimmt mit",
+        "input": { "counts": { "yes": 101, "no": 60, "abstain": 20, "absent": 19 }, "president": null, "size": 200, "rule": "absolute_members", "our_position": "yes" },
+        "expect": {
+            "members": 200, "threshold": 101, "president": null,
+            "expected": { "result": "accepted", "for_us": true, "margin": 1, "narrow": true }
+        }
+    },
+    {
+        "name": "Ausgabenbremse verfehlt trotz Mehrheit der Stimmenden",
+        "input": { "counts": { "yes": 100, "no": 50, "abstain": 30, "absent": 20 }, "president": null, "size": 200, "rule": "absolute_members", "our_position": "yes" },
+        "expect": {
+            "threshold": 101,
+            "expected": { "result": "rejected", "for_us": false, "margin": -1, "narrow": true }
+        }
+    },
+    {
+        "name": "Ausgabenbremse im Ständerat mit zwei Vakanzen",
+        "input": { "counts": { "yes": 23, "no": 10, "abstain": 5, "absent": 6 }, "president": null, "size": 46, "rule": "absolute_members", "our_position": "yes" },
+        "expect": {
+            "members": 44, "vacant": 2, "threshold": 24,
+            "expected": { "result": "rejected", "margin": -1, "narrow": true }
+        }
+    },
+    {
+        "name": "Unsere Position Nein (Minderheitsantrag abgelehnt)",
+        "input": { "counts": { "yes": 80, "no": 110, "absent": 9 }, "president": "unknown", "size": 200, "rule": "simple", "our_position": "no" },
+        "expect": {
+            "expected": { "result": "rejected", "for_us": true, "margin": 30, "narrow": false }
+        }
+    },
+    {
+        "name": "Ausgabenbremse, unsere Position Nein",
+        "input": { "counts": { "yes": 95, "no": 80, "absent": 25 }, "president": null, "size": 200, "rule": "absolute_members", "our_position": "no" },
+        "expect": {
+            "expected": { "result": "rejected", "for_us": true, "margin": 6, "narrow": false },
+            "worst": { "yes": 95, "result": "rejected" }
+        }
+    },
+    {
+        "name": "Alles offen",
+        "input": { "counts": { "unknown": 199 }, "president": "unknown", "size": 200, "rule": "simple", "our_position": "yes" },
+        "expect": {
+            "headline": { "yes": 0, "no": 0, "abstain": 0, "open": 199, "absent": 0 },
+            "expected": { "result": "tie", "for_us": null, "margin": -1 },
+            "best": { "yes": 199, "no": 0, "result": "accepted" },
+            "worst": { "yes": 0, "no": 199, "result": "rejected" }
+        }
+    },
+    {
+        "name": "Ständerat knapp (Grenze «knapp»: 2 Stimmen)",
+        "input": { "counts": { "yes": 23, "no": 21, "absent": 1 }, "president": "unknown", "size": 46, "rule": "simple", "our_position": "yes" },
+        "expect": {
+            "members": 46,
+            "expected": { "result": "accepted", "margin": 2, "narrow": true }
+        }
+    },
+    {
+        "name": "Enthaltungen zählen beim einfachen Mehr nicht",
+        "input": { "counts": { "yes": 60, "no": 59, "abstain": 80 }, "president": "unknown", "size": 200, "rule": "simple", "our_position": "yes" },
+        "expect": {
+            "expected": { "result": "accepted", "margin": 1, "narrow": true }
+        }
+    },
+    {
+        "name": "Leerer Rat",
+        "input": { "counts": {}, "president": null, "size": 200, "rule": "simple", "our_position": "yes" },
+        "expect": {
+            "members": 0, "vacant": 200, "president": null,
+            "expected": { "result": "tie", "for_us": null }
+        }
+    }
+]
