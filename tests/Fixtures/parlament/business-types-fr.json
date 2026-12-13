@@ -1,0 +1,109 @@
+{
+  "d": [
+    {
+      "ID": 5,
+      "BusinessTypeName": "Motion",
+      "BusinessTypeAbbreviation": "Mo.",
+      "Language": "FR",
+      "Modified": "/Date(1293370308703)/"
+    },
+    {
+      "ID": 7,
+      "BusinessTypeName": "Recommandation",
+      "BusinessTypeAbbreviation": "Rec.",
+      "Language": "FR",
+      "Modified": "/Date(1293370308703)/"
+    },
+    {
+      "ID": 6,
+      "BusinessTypeName": "Postulat",
+      "BusinessTypeAbbreviation": "Po.",
+      "Language": "FR",
+      "Modified": "/Date(1293370308703)/"
+    },
+    {
+      "ID": 2,
+      "BusinessTypeName": "Objet du Parlement",
+      "BusinessTypeAbbreviation": "OP",
+      "Language": "FR",
+      "Modified": "/Date(1293370308703)/"
+    },
+    {
+      "ID": 14,
+      "BusinessTypeName": "Heure des questions. Question",
+      "BusinessTypeAbbreviation": "Qst.",
+      "Language": "FR",
+      "Modified": "/Date(1293370308703)/"
+    },
+    {
+      "ID": 9,
+      "BusinessTypeName": "Interpellation urgente",
+      "BusinessTypeAbbreviation": "Ip.u.",
+      "Language": "FR",
+      "Modified": "/Date(1293370308703)/"
+    },
+    {
+      "ID": 10,
+      "BusinessTypeName": "Pétition",
+      "BusinessTypeAbbreviation": "Pét.",
+      "Language": "FR",
+      "Modified": "/Date(1293370308703)/"
+    },
+    {
+      "ID": 19,
+      "BusinessTypeName": "Question urgente",
+      "BusinessTypeAbbreviation": "QU",
+      "Language": "FR",
+      "Modified": "/Date(1293370308703)/"
+    },
+    {
+      "ID": 18,
+      "BusinessTypeName": "Question",
+      "BusinessTypeAbbreviation": "Q",
+      "Language": "FR",
+      "Modified": "/Date(1293370308703)/"
+    },
+    {
+      "ID": 13,
+      "BusinessTypeName": "Question ordinaire urgente",
+      "BusinessTypeAbbreviation": "QO.U",
+      "Language": "FR",
+      "Modified": "/Date(1293370308703)/"
+    },
+    {
+      "ID": 4,
+      "BusinessTypeName": "Initiative parlementaire",
+      "BusinessTypeAbbreviation": "Iv. pa.",
+      "Language": "FR",
+      "Modified": "/Date(1293370308703)/"
+    },
+    {
+      "ID": 1,
+      "BusinessTypeName": "Objet du Conseil fédéral",
+      "BusinessTypeAbbreviation": "OCF",
+      "Language": "FR",
+      "Modified": "/Date(1293370308703)/"
+    },
+    {
+      "ID": 12,
+      "BusinessTypeName": "Question ordinaire",
+      "BusinessTypeAbbreviation": "QO",
+      "Language": "FR",
+      "Modified": "/Date(1293370308703)/"
+    },
+    {
+      "ID": 3,
+      "BusinessTypeName": "Initiative déposée par un canton",
+      "BusinessTypeAbbreviation": "Iv. ct.",
+      "Language": "FR",
+      "Modified": "/Date(1588280649243)/"
+    },
+    {
+      "ID": 8,
+      "BusinessTypeName": "Interpellation",
+      "BusinessTypeAbbreviation": "Ip.",
+      "Language": "FR",
+      "Modified": "/Date(1293370308703)/"
+    }
+  ]
+}

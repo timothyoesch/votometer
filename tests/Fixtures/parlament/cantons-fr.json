@@ -1,0 +1,186 @@
+{
+  "d": [
+    {
+      "ID": 2,
+      "Language": "FR",
+      "CantonNumber": 2,
+      "CantonName": "Berne",
+      "CantonAbbreviation": "BE"
+    },
+    {
+      "ID": 24,
+      "Language": "FR",
+      "CantonNumber": 24,
+      "CantonName": "Neuchâtel",
+      "CantonAbbreviation": "NE"
+    },
+    {
+      "ID": 25,
+      "Language": "FR",
+      "CantonNumber": 25,
+      "CantonName": "Genève",
+      "CantonAbbreviation": "GE"
+    },
+    {
+      "ID": 23,
+      "Language": "FR",
+      "CantonNumber": 23,
+      "CantonName": "Valais",
+      "CantonAbbreviation": "VS"
+    },
+    {
+      "ID": 4,
+      "Language": "FR",
+      "CantonNumber": 4,
+      "CantonName": "Uri",
+      "CantonAbbreviation": "UR"
+    },
+    {
+      "ID": 14,
+      "Language": "FR",
+      "CantonNumber": 14,
+      "CantonName": "Schaffhouse",
+      "CantonAbbreviation": "SH"
+    },
+    {
+      "ID": 26,
+      "Language": "FR",
+      "CantonNumber": 26,
+      "CantonName": "Jura",
+      "CantonAbbreviation": "JU"
+    },
+    {
+      "ID": 12,
+      "Language": "FR",
+      "CantonNumber": 12,
+      "CantonName": "Bâle-Ville",
+      "CantonAbbreviation": "BS"
+    },
+    {
+      "ID": 17,
+      "Language": "FR",
+      "CantonNumber": 17,
+      "CantonName": "St-Gall",
+      "CantonAbbreviation": "SG"
+    },
+    {
+      "ID": 6,
+      "Language": "FR",
+      "CantonNumber": 6,
+      "CantonName": "Obwald",
+      "CantonAbbreviation": "OW"
+    },
+    {
+      "ID": 15,
+      "Language": "FR",
+      "CantonNumber": 15,
+      "CantonName": "Appenzell Rh.-Ext.",
+      "CantonAbbreviation": "AR"
+    },
+    {
+      "ID": 11,
+      "Language": "FR",
+      "CantonNumber": 11,
+      "CantonName": "Soleure",
+      "CantonAbbreviation": "SO"
+    },
+    {
+      "ID": 22,
+      "Language": "FR",
+      "CantonNumber": 22,
+      "CantonName": "Vaud",
+      "CantonAbbreviation": "VD"
+    },
+    {
+      "ID": 9,
+      "Language": "FR",
+      "CantonNumber": 9,
+      "CantonName": "Zoug",
+      "CantonAbbreviation": "ZG"
+    },
+    {
+      "ID": 19,
+      "Language": "FR",
+      "CantonNumber": 19,
+      "CantonName": "Argovie",
+      "CantonAbbreviation": "AG"
+    },
+    {
+      "ID": 13,
+      "Language": "FR",
+      "CantonNumber": 13,
+      "CantonName": "Bâle-Campagne",
+      "CantonAbbreviation": "BL"
+    },
+    {
+      "ID": 3,
+      "Language": "FR",
+      "CantonNumber": 3,
+      "CantonName": "Lucerne",
+      "CantonAbbreviation": "LU"
+    },
+    {
+      "ID": 20,
+      "Language": "FR",
+      "CantonNumber": 20,
+      "CantonName": "Thurgovie",
+      "CantonAbbreviation": "TG"
+    },
+    {
+      "ID": 10,
+      "Language": "FR",
+      "CantonNumber": 10,
+      "CantonName": "Fribourg",
+      "CantonAbbreviation": "FR"
+    },
+    {
+      "ID": 16,
+      "Language": "FR",
+      "CantonNumber": 16,
+      "CantonName": "Appenzell Rh.-Int.",
+      "CantonAbbreviation": "AI"
+    },
+    {
+      "ID": 5,
+      "Language": "FR",
+      "CantonNumber": 5,
+      "CantonName": "Schwyz",
+      "CantonAbbreviation": "SZ"
+    },
+    {
+      "ID": 18,
+      "Language": "FR",
+      "CantonNumber": 18,
+      "CantonName": "Grisons",
+      "CantonAbbreviation": "GR"
+    },
+    {
+      "ID": 8,
+      "Language": "FR",
+      "CantonNumber": 8,
+      "CantonName": "Glaris",
+      "CantonAbbreviation": "GL"
+    },
+    {
+      "ID": 27,
+      "Language": "FR",
+      "CantonNumber": 27,
+      "CantonName": "Tessin",
+      "CantonAbbreviation": "TI"
+    },
+    {
+      "ID": 1,
+      "Language": "FR",
+      "CantonNumber": 1,
+      "CantonName": "Zurich",
+      "CantonAbbreviation": "ZH"
+    },
+    {
+      "ID": 7,
+      "Language": "FR",
+      "CantonNumber": 7,
+      "CantonName": "Nidwald",
+      "CantonAbbreviation": "NW"
+    }
+  ]
+}
