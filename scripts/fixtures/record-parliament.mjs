@@ -2,7 +2,9 @@
 // Records the OData fixtures used by the Phase-2 sync tests.
 //
 // Calls the LIVE parliament API (only this script does; tests never do).
-// Run from the repo root:  node scripts/fixtures/record-parliament.mjs
+// Run from the repo root:  node scripts/fixtures/record-parliament.mjs [roster] [affairs]
+// (no argument records both). Recording "roster" moves the fixture day: the
+// tests in tests/Feature/Parliament then need FakeParliament::FIXTURE_DAY updated.
 //
 // The fixtures form a small, consistent "roster universe": every person who is
 // a member of the NR or SR today, plus everyone who left either council during
@@ -80,71 +82,128 @@ mkdirSync(OUT, { recursive: true });
 const de = "Language eq 'DE'";
 const fr = "Language eq 'FR'";
 
-// Reference data (complete).
-for (const [entity, name] of [
-    ['Canton', 'cantons'],
-    ['Party', 'parties'],
-    ['ParlGroup', 'parl-groups'],
-    ['Committee', 'committees'],
-    ['Tags', 'tags'],
-    ['BusinessType', 'business-types'],
-]) {
-    save(`${name}-de.json`, await fetchAll(entity, de));
-    save(`${name}-fr.json`, await fetchAll(entity, fr));
+const sections = new Set(process.argv.slice(2));
+const record = (name) => sections.size === 0 || sections.has(name);
+
+if (record('roster')) {
+    // Reference data (complete).
+    for (const [entity, name] of [
+        ['Canton', 'cantons'],
+        ['Party', 'parties'],
+        ['ParlGroup', 'parl-groups'],
+        ['Committee', 'committees'],
+        ['Tags', 'tags'],
+        ['BusinessType', 'business-types'],
+    ]) {
+        save(`${name}-de.json`, await fetchAll(entity, de));
+        save(`${name}-fr.json`, await fetchAll(entity, fr));
+    }
+
+    // Council memberships of the roster universe.
+    const history = await fetchAll(
+        'MemberCouncilHistory',
+        `${de} and (Council eq 1 or Council eq 2)`,
+    );
+    const recent = history.filter(
+        (row) => row.DateLeaving === null || ms(row.DateLeaving) >= SINCE,
+    );
+    const people = new Set(recent.map((row) => row.PersonNumber));
+    // Keep all mandates of these people (e.g. NR → SR moves).
+    save(
+        'roster-member-council-history-de.json',
+        keep(history, (row) => people.has(row.PersonNumber)),
+    );
+
+    const persons = await fetchAll('Person', de);
+    save(
+        'roster-persons-de.json',
+        keep(persons, (row) => people.has(row.PersonNumber)),
+    );
+
+    const parlGroups = await fetchAll('MemberParlGroupHistory', de);
+    save(
+        'roster-member-parl-group-history-de.json',
+        keep(parlGroups, (row) => people.has(row.PersonNumber)),
+    );
+
+    const parties = await fetchAll('MemberPartyHistory', de);
+    save(
+        'roster-member-party-history-de.json',
+        keep(parties, (row) => people.has(row.PersonNumber)),
+    );
+
+    const committees = await fetchAll('MemberCommitteeHistory', de);
+    save(
+        'roster-member-committee-history-de.json',
+        keep(
+            committees,
+            (row) =>
+                people.has(row.PersonNumber) &&
+                (row.DateLeaving === null || ms(row.DateLeaving) >= SINCE),
+        ),
+    );
+
+    save(
+        'seat-organisation-nr-de.json',
+        await fetchAll('SeatOrganisationNr', de),
+    );
+    save(
+        'seat-organisation-sr-de.json',
+        await fetchAll('SeatOrganisationSr', de),
+    );
+
+    // Colour fallback for parl groups without ParlGroupColour (D-020): latest Voting row.
+    const colour = await fetch(
+        `${BASE}/Voting?$filter=${encodeURIComponent("Language eq 'DE' and ParlGroupCode eq 'GL'")}&$orderby=IdVote%20desc&$top=1&$select=IdVote,ParlGroupCode,ParlGroupColour&$format=json`,
+        { headers: { 'User-Agent': USER_AGENT } },
+    ).then((response) => response.json());
+    const colourRows = colour.d.map(clean);
+    colourRows.shape = 'list';
+    save('voting-colour-gl-de.json', colourRows);
 }
 
-// Council memberships of the roster universe.
-const history = await fetchAll(
-    'MemberCouncilHistory',
-    `${de} and (Council eq 1 or Council eq 2)`,
-);
-const recent = history.filter(
-    (row) => row.DateLeaving === null || ms(row.DateLeaving) >= SINCE,
-);
-const people = new Set(recent.map((row) => row.PersonNumber));
-// Keep all mandates of these people (e.g. NR → SR moves).
-save(
-    'roster-member-council-history-de.json',
-    keep(history, (row) => people.has(row.PersonNumber)),
-);
+// Affairs for the Phase-3 import tests: business, bills, relations, rapporteurs.
+const AFFAIRS = ['21.426'];
 
-const persons = await fetchAll('Person', de);
-save(
-    'roster-persons-de.json',
-    keep(persons, (row) => people.has(row.PersonNumber)),
-);
+if (record('affairs')) {
+    for (const shortNumber of AFFAIRS) {
+        for (const [language, filter] of [
+            ['de', de],
+            ['fr', fr],
+        ]) {
+            const business = await fetchAll(
+                'Business',
+                `${filter} and BusinessShortNumber eq '${shortNumber}'`,
+            );
+            save(`business-${shortNumber}-${language}.json`, business);
+            const id = business[0].ID;
+            save(
+                `bills-${shortNumber}-${language}.json`,
+                await fetchAll('Bill', `${filter} and BusinessNumber eq ${id}`),
+            );
 
-const parlGroups = await fetchAll('MemberParlGroupHistory', de);
-save(
-    'roster-member-parl-group-history-de.json',
-    keep(parlGroups, (row) => people.has(row.PersonNumber)),
-);
+            if (language === 'de') {
+                save(
+                    `related-business-${shortNumber}-de.json`,
+                    await fetchAll(
+                        'RelatedBusiness',
+                        `${filter} and BusinessNumber eq ${id}`,
+                    ),
+                );
+                save(
+                    `rapporteurs-${shortNumber}-de.json`,
+                    await fetchAll(
+                        'Rapporteur',
+                        `${filter} and BusinessNumber eq ${id}`,
+                    ),
+                );
+            }
+        }
+    }
 
-const parties = await fetchAll('MemberPartyHistory', de);
-save(
-    'roster-member-party-history-de.json',
-    keep(parties, (row) => people.has(row.PersonNumber)),
-);
-
-const committees = await fetchAll('MemberCommitteeHistory', de);
-save(
-    'roster-member-committee-history-de.json',
-    keep(
-        committees,
-        (row) =>
-            people.has(row.PersonNumber) &&
-            (row.DateLeaving === null || ms(row.DateLeaving) >= SINCE),
-    ),
-);
-
-save('seat-organisation-nr-de.json', await fetchAll('SeatOrganisationNr', de));
-save('seat-organisation-sr-de.json', await fetchAll('SeatOrganisationSr', de));
-
-// Colour fallback for parl groups without ParlGroupColour (D-020): latest Voting row.
-const colour = await fetch(
-    `${BASE}/Voting?$filter=${encodeURIComponent("Language eq 'DE' and ParlGroupCode eq 'GL'")}&$orderby=IdVote%20desc&$top=1&$select=IdVote,ParlGroupCode,ParlGroupColour&$format=json`,
-    { headers: { 'User-Agent': USER_AGENT } },
-).then((response) => response.json());
-const colourRows = colour.d.map(clean);
-colourRows.shape = 'list';
-save('voting-colour-gl-de.json', colourRows);
+    // An unknown number: the service answers with an empty result.
+    save(
+        'business-unknown-de.json',
+        await fetchAll('Business', `${de} and BusinessShortNumber eq '99.999'`),
+    );
+}

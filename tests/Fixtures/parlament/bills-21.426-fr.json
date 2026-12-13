@@ -1,0 +1,44 @@
+{
+  "d": {
+    "results": [
+      {
+        "ID": "c8db7206-2caf-48e6-ae72-acef010795a6",
+        "Language": "FR",
+        "IdBusiness": "dad44300-74f1-461e-9ba9-acef010795a5",
+        "BusinessNumber": 20210426,
+        "BusinessShortNumber": "21.426",
+        "BusinessType": 4,
+        "BusinessTypeName": "Initiative parlementaire",
+        "BusinessTypeAbbreviation": "Iv. pa.",
+        "Title": "Méthodes de substitution à l'expérimentation animale. Davantage de ressources et d'incitations pour la recherche 3R",
+        "BillNumber": 0,
+        "BillType": null,
+        "BillTypeName": null,
+        "BusinessStatus": 231,
+        "BusinessStatusText": "Fin des discussions en commission du Conseil national",
+        "BusinessStatusDate": "/Date(1788424832000)/",
+        "Modified": "/Date(1796398934157)/",
+        "SubmissionDate": "/Date(1616025600000)/"
+      },
+      {
+        "ID": "df3237ae-6775-4cf2-8221-af3400921d38",
+        "Language": "FR",
+        "IdBusiness": "dad44300-74f1-461e-9ba9-acef010795a5",
+        "BusinessNumber": 20210426,
+        "BusinessShortNumber": "21.426",
+        "BusinessType": 4,
+        "BusinessTypeName": "Initiative parlementaire",
+        "BusinessTypeAbbreviation": "Iv. pa.",
+        "Title": "Méthodes de substitution à l'expérimentation animale. Davantage de ressources et d'incitations pour la recherche 3R",
+        "BillNumber": 1,
+        "BillType": 6,
+        "BillTypeName": "Loi fédérale",
+        "BusinessStatus": 205,
+        "BusinessStatusText": "Planifié au Conseil national",
+        "BusinessStatusDate": "/Date(1795192754753)/",
+        "Modified": "/Date(1796398934170)/",
+        "SubmissionDate": "/Date(1616025600000)/"
+      }
+    ]
+  }
+}
