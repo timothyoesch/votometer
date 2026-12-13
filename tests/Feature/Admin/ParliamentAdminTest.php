@@ -128,3 +128,17 @@ it('answers 404 instead of 500 for non-numeric record keys', function (string $u
     '/admin/users/abc/edit',
     '/portraits/abc',
 ]);
+
+it('lets admins set a member\'s language by hand', function () {
+    $salzmann = Person::query()->where('person_number', 4172)->sole();
+
+    Livewire::test(ViewPerson::class, ['record' => $salzmann->getRouteKey()])
+        ->callAction('setLanguage', ['language' => 'de'])
+        ->assertNotified();
+
+    expect($salzmann->refresh()->only('language', 'language_source'))->toBe(['language' => 'de', 'language_source' => 'admin'])
+        ->and(Activity::query()->where('event', 'person.language_set')->exists())->toBeTrue();
+
+    Livewire::test(ViewPerson::class, ['record' => $salzmann->getRouteKey()])->callAction('setLanguage', ['language' => '']);
+    expect($salzmann->refresh()->language_source)->toBeNull();
+});

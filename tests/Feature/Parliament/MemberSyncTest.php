@@ -233,8 +233,59 @@ it('marks the run as failed when the API is down', function () {
         ->and($run->finished_at)->not->toBeNull();
 });
 
-it('only talks to the parliament API', function () {
+it('only talks to the parliament API and OpenParlData', function () {
     syncMembers($this->parliament);
 
-    expect(collect($this->parliament->requested)->every(fn (string $url) => str_starts_with($url, 'https://ws.parlament.ch/odata.svc/')))->toBeTrue();
+    expect(collect($this->parliament->requested)->every(fn (string $url) => str_starts_with($url, 'https://ws.parlament.ch/odata.svc/')
+        || str_starts_with($url, 'https://api.openparldata.ch/v1/')))->toBeTrue();
+});
+
+describe('languages (D-048)', function () {
+    function language(int $personNumber): array
+    {
+        $person = Person::query()->where('person_number', $personNumber)->sole();
+
+        return [$person->language, $person->language_source];
+    }
+
+    it('takes the language from OpenParlData, else from a monolingual canton', function () {
+        $run = syncMembers($this->parliament);
+
+        expect(language(4252))->toBe(['de', 'openparldata'])   // Christ, BS
+            ->and(language(4168))->toBe(['fr', 'openparldata'])  // Nicolet, VD
+            ->and(language(4172))->toBe([null, null])             // Salzmann, BE: bilingual canton, not in OpenParlData
+            ->and($run->stats['languages']['openparldata'])->toBeGreaterThan(100)
+            ->and($run->stats['languages']['canton'])->toBeGreaterThan(0);
+    });
+
+    it('uses the canton for monolingual cantons', function () {
+        syncMembers($this->parliament);
+
+        $tessin = Person::query()
+            ->where('language_source', 'canton')
+            ->whereHas('councilMemberships.canton', fn ($q) => $q->where('abbreviation', 'TI'))
+            ->first();
+
+        expect($tessin?->language)->toBe('it');
+    });
+
+    it('never overwrites a language set by an admin', function () {
+        syncMembers($this->parliament);
+        Person::query()->where('person_number', 4172)->update(['language' => 'de', 'language_source' => 'admin']);
+
+        syncMembers(FakeParliament::make());
+
+        expect(language(4172))->toBe(['de', 'admin']);
+    });
+
+    it('keeps OpenParlData languages when OpenParlData is down', function () {
+        syncMembers($this->parliament);
+        Sleep::fake();
+
+        $run = syncMembers(FakeParliament::make()->respond('OpenParlData', Http::response('down', 503)));
+
+        expect($run->status)->toBe(SyncStatus::Succeeded)
+            ->and($run->stats['languages'])->toHaveKey('openparldata_error')
+            ->and(language(4252))->toBe(['de', 'openparldata']);
+    });
 });

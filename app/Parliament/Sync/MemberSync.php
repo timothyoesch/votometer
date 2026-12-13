@@ -33,13 +33,16 @@ use Illuminate\Support\Facades\DB;
  */
 class MemberSync
 {
-    /** @var array<string, array<string, int>> */
+    /** @var array<string, array<string, int|string>> */
     private array $stats = [];
 
-    public function __construct(private readonly ODataClient $odata) {}
+    public function __construct(
+        private readonly ODataClient $odata,
+        private readonly LanguageSync $languages,
+    ) {}
 
     /**
-     * @return array<string, array<string, int>>
+     * @return array<string, array<string, int|string>>
      */
     public function run(CarbonImmutable $today): array
     {
@@ -61,6 +64,8 @@ class MemberSync
             $this->syncCommitteeMemberships($people, $committees);
             $this->syncSeats($people, $today);
         });
+
+        $this->stats['languages'] = $this->languages->run($today);
 
         return $this->stats;
     }

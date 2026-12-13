@@ -1,0 +1,2243 @@
+{
+  "meta": {
+    "offset": 0,
+    "limit": 279,
+    "total_records": 279,
+    "has_more": false,
+    "next_page": null
+  },
+  "data": [
+    {
+      "id": 18682,
+      "external_id": "10805",
+      "fullname": "Pascal Broulis",
+      "language": null,
+      "parliament_sector": "SR",
+      "active": true
+    },
+    {
+      "id": 18711,
+      "external_id": "10831",
+      "fullname": "Martin Hübscher",
+      "language": null,
+      "parliament_sector": "NR",
+      "active": true
+    },
+    {
+      "id": 18717,
+      "external_id": "10838",
+      "fullname": "Erich Vontobel",
+      "language": null,
+      "parliament_sector": "NR",
+      "active": true
+    },
+    {
+      "id": 18737,
+      "external_id": "1106",
+      "fullname": "Brigitte Häberli-Koller",
+      "language": null,
+      "parliament_sector": "SR",
+      "active": true
+    },
+    {
+      "id": 22317,
+      "external_id": "15703",
+      "fullname": "Rachel Salzmann",
+      "language": null,
+      "parliament_sector": null,
+      "active": true
+    },
+    {
+      "id": 25154,
+      "external_id": "16905",
+      "fullname": "Loïc Dobler",
+      "language": null,
+      "parliament_sector": "NR",
+      "active": true
+    },
+    {
+      "id": 27320,
+      "external_id": "17704",
+      "fullname": "Nicole Lamon",
+      "language": null,
+      "parliament_sector": null,
+      "active": true
+    },
+    {
+      "id": 28316,
+      "external_id": "18120",
+      "fullname": "Adrian Schoop",
+      "language": null,
+      "parliament_sector": "NR",
+      "active": true
+    },
+    {
+      "id": 21552,
+      "external_id": "4083",
+      "fullname": "Jürg Grossen",
+      "language": null,
+      "parliament_sector": "NR",
+      "active": true
+    },
+    {
+      "id": 21633,
+      "external_id": "4167",
+      "fullname": "Magdalena Martullo-Blocher",
+      "language": null,
+      "parliament_sector": "NR",
+      "active": true
+    },
+    {
+      "id": 21691,
+      "external_id": "4223",
+      "fullname": "Fabian Molina",
+      "language": null,
+      "parliament_sector": "NR",
+      "active": true
+    },
+    {
+      "id": 21699,
+      "external_id": "4231",
+      "fullname": "Viktor Rossi",
+      "language": null,
+      "parliament_sector": null,
+      "active": true
+    },
+    {
+      "id": 21706,
+      "external_id": "4243",
+      "fullname": "Heidi Z'graggen",
+      "language": null,
+      "parliament_sector": "SR",
+      "active": true
+    },
+    {
+      "id": 21751,
+      "external_id": "4287",
+      "fullname": "Barbara Schaffner",
+      "language": null,
+      "parliament_sector": "NR",
+      "active": true
+    },
+    {
+      "id": 18725,
+      "external_id": "10846",
+      "fullname": "Rémy Wyssmann",
+      "language": "de",
+      "parliament_sector": "NR",
+      "active": true
+    },
+    {
+      "id": 21692,
+      "external_id": "4224",
+      "fullname": "Flavia Wasserfallen",
+      "language": null,
+      "parliament_sector": "SR",
+      "active": true
+    },
+    {
+      "id": 18230,
+      "external_id": "4236",
+      "fullname": "Martin Haab",
+      "language": "de",
+      "parliament_sector": "NR",
+      "active": true
+    },
+    {
+      "id": 9912,
+      "external_id": "963",
+      "fullname": "Mathias Reynard",
+      "language": null,
+      "parliament_sector": null,
+      "active": true
+    },
+    {
+      "id": 11776,
+      "external_id": "10847",
+      "fullname": "Thomas Stettler",
+      "language": "fr",
+      "parliament_sector": "NR",
+      "active": true
+    },
+    {
+      "id": 21749,
+      "external_id": "4285",
+      "fullname": "Monika Rüegger",
+      "language": "de",
+      "parliament_sector": "NR",
+      "active": true
+    },
+    {
+      "id": 21445,
+      "external_id": "3890",
+      "fullname": "Thomas Hurter",
+      "language": "de",
+      "parliament_sector": "NR",
+      "active": true
+    },
+    {
+      "id": 16916,
+      "external_id": "21",
+      "fullname": "Norman Gobbi",
+      "language": "it",
+      "parliament_sector": null,
+      "active": true
+    },
+    {
+      "id": 21717,
+      "external_id": "4253",
+      "fullname": "Christophe Clivaz",
+      "language": null,
+      "parliament_sector": "NR",
+      "active": true
+    },
+    {
+      "id": 21787,
+      "external_id": "4320",
+      "fullname": "Emmanuel Amoos",
+      "language": null,
+      "parliament_sector": "NR",
+      "active": true
+    },
+    {
+      "id": 21739,
+      "external_id": "4275",
+      "fullname": "Vincent Maitre",
+      "language": "fr",
+      "parliament_sector": "NR",
+      "active": true
+    },
+    {
+      "id": 21542,
+      "external_id": "4072",
+      "fullname": "Fabio Regazzi",
+      "language": "it",
+      "parliament_sector": "SR",
+      "active": true
+    },
+    {
+      "id": 18724,
+      "external_id": "10845",
+      "fullname": "Roman Bürgi",
+      "language": "de",
+      "parliament_sector": "NR",
+      "active": true
+    },
+    {
+      "id": 16273,
+      "external_id": "4046",
+      "fullname": "Lorenzo Quadri",
+      "language": "it",
+      "parliament_sector": "NR",
+      "active": true
+    },
+    {
+      "id": 21681,
+      "external_id": "4213",
+      "fullname": "Samuel Bendahan",
+      "language": "fr",
+      "parliament_sector": "NR",
+      "active": true
+    },
+    {
+      "id": 21793,
+      "external_id": "4329",
+      "fullname": "Daniel Ruch",
+      "language": "fr",
+      "parliament_sector": "NR",
+      "active": true
+    },
+    {
+      "id": 21649,
+      "external_id": "4181",
+      "fullname": "Andrea Gmür-Schönenberger",
+      "language": "de",
+      "parliament_sector": "SR",
+      "active": true
+    },
+    {
+      "id": 16948,
+      "external_id": "4204",
+      "fullname": "Beat Rieder",
+      "language": null,
+      "parliament_sector": "SR",
+      "active": true
+    },
+    {
+      "id": 8143,
+      "external_id": "1811",
+      "fullname": "Mustafa Atici",
+      "language": "de",
+      "parliament_sector": null,
+      "active": true
+    },
+    {
+      "id": 18705,
+      "external_id": "10826",
+      "fullname": "Nina Schläfli",
+      "language": "de",
+      "parliament_sector": "NR",
+      "active": true
+    },
+    {
+      "id": 21795,
+      "external_id": "4330",
+      "fullname": "Alexandre Berthoud",
+      "language": "fr",
+      "parliament_sector": null,
+      "active": true
+    },
+    {
+      "id": 21735,
+      "external_id": "4271",
+      "fullname": "Sidney Kamerzin",
+      "language": null,
+      "parliament_sector": "NR",
+      "active": true
+    },
+    {
+      "id": 21629,
+      "external_id": "4162",
+      "fullname": "Franz Grüter",
+      "language": "de",
+      "parliament_sector": "NR",
+      "active": true
+    },
+    {
+      "id": 21755,
+      "external_id": "4290",
+      "fullname": "Andri Silberschmidt",
+      "language": "de",
+      "parliament_sector": "NR",
+      "active": true
+    },
+    {
+      "id": 21593,
+      "external_id": "4125",
+      "fullname": "Gregor Rutz",
+      "language": "de",
+      "parliament_sector": "NR",
+      "active": true
+    },
+    {
+      "id": 21730,
+      "external_id": "4267",
+      "fullname": "Corina Gredig",
+      "language": "de",
+      "parliament_sector": "NR",
+      "active": true
+    },
+    {
+      "id": 21716,
+      "external_id": "4252",
+      "fullname": "Katja Christ",
+      "language": "de",
+      "parliament_sector": "NR",
+      "active": true
+    },
+    {
+      "id": 21747,
+      "external_id": "4283",
+      "fullname": "Franziska Roth",
+      "language": "de",
+      "parliament_sector": "SR",
+      "active": true
+    },
+    {
+      "id": 18700,
+      "external_id": "10821",
+      "fullname": "David Roth",
+      "language": "de",
+      "parliament_sector": "NR",
+      "active": true
+    },
+    {
+      "id": 21748,
+      "external_id": "4284",
+      "fullname": "Marie-France Roth Pasquier",
+      "language": "fr",
+      "parliament_sector": "NR",
+      "active": true
+    },
+    {
+      "id": 8084,
+      "external_id": "1746",
+      "fullname": "Christine Keller",
+      "language": "de",
+      "parliament_sector": null,
+      "active": true
+    },
+    {
+      "id": 16915,
+      "external_id": "2350",
+      "fullname": "Jean-Charles Rielle",
+      "language": "fr",
+      "parliament_sector": null,
+      "active": true
+    },
+    {
+      "id": 21639,
+      "external_id": "4173",
+      "fullname": "Sandra Sollberger",
+      "language": "de",
+      "parliament_sector": "NR",
+      "active": true
+    },
+    {
+      "id": 18718,
+      "external_id": "10840",
+      "fullname": "Yvan Pahud",
+      "language": "fr",
+      "parliament_sector": "NR",
+      "active": true
+    },
+    {
+      "id": 21696,
+      "external_id": "4229",
+      "fullname": "Mike Egger",
+      "language": "de",
+      "parliament_sector": "NR",
+      "active": true
+    },
+    {
+      "id": 21770,
+      "external_id": "4305",
+      "fullname": "Priska Wismer-Felder",
+      "language": "de",
+      "parliament_sector": "NR",
+      "active": true
+    },
+    {
+      "id": 9690,
+      "external_id": "1189",
+      "fullname": "Franz Ruppen",
+      "language": null,
+      "parliament_sector": null,
+      "active": true
+    },
+    {
+      "id": 18947,
+      "external_id": "14105",
+      "fullname": "Linda De Ventura",
+      "language": "de",
+      "parliament_sector": "NR",
+      "active": true
+    },
+    {
+      "id": 21511,
+      "external_id": "4040",
+      "fullname": "Elisabeth Schneider-Schneiter",
+      "language": "d",
+      "parliament_sector": "NR",
+      "active": true
+    },
+    {
+      "id": 21719,
+      "external_id": "4255",
+      "fullname": "Christian Dandrès",
+      "language": "fr",
+      "parliament_sector": "NR",
+      "active": true
+    },
+    {
+      "id": 21781,
+      "external_id": "4315",
+      "fullname": "Florence Brenzikofer",
+      "language": "de",
+      "parliament_sector": "NR",
+      "active": true
+    },
+    {
+      "id": 18706,
+      "external_id": "10827",
+      "fullname": "Jean Tschopp",
+      "language": "fr",
+      "parliament_sector": "NR",
+      "active": true
+    },
+    {
+      "id": 21731,
+      "external_id": "4268",
+      "fullname": "Greta Gysin",
+      "language": "it",
+      "parliament_sector": "NR",
+      "active": true
+    },
+    {
+      "id": 16278,
+      "external_id": "4238",
+      "fullname": "Elisabeth Baume-Schneider",
+      "language": "fr",
+      "parliament_sector": null,
+      "active": true
+    },
+    {
+      "id": 21527,
+      "external_id": "4058",
+      "fullname": "Jacqueline Badran",
+      "language": "de",
+      "parliament_sector": "NR",
+      "active": true
+    },
+    {
+      "id": 24724,
+      "external_id": "24703507",
+      "fullname": "Nicolas Walder",
+      "language": "fr",
+      "parliament_sector": null,
+      "active": true
+    },
+    {
+      "id": 21459,
+      "external_id": "3901",
+      "fullname": "Lukas Reimann",
+      "language": "de",
+      "parliament_sector": "NR",
+      "active": true
+    },
+    {
+      "id": 18686,
+      "external_id": "10809",
+      "fullname": "Nadine Gobet",
+      "language": "fr",
+      "parliament_sector": "NR",
+      "active": true
+    },
+    {
+      "id": 21698,
+      "external_id": "4230",
+      "fullname": "Philipp Matthias Bregy",
+      "language": null,
+      "parliament_sector": "NR",
+      "active": true
+    },
+    {
+      "id": 21785,
+      "external_id": "4319",
+      "fullname": "Michael Graber",
+      "language": null,
+      "parliament_sector": "NR",
+      "active": true
+    },
+    {
+      "id": 21661,
+      "external_id": "4194",
+      "fullname": "Laurent Wehrli",
+      "language": "fr",
+      "parliament_sector": "NR",
+      "active": true
+    },
+    {
+      "id": 18510,
+      "external_id": "73489",
+      "fullname": "Frédéric Borloz",
+      "language": "fr",
+      "parliament_sector": null,
+      "active": true
+    },
+    {
+      "id": 18707,
+      "external_id": "10828",
+      "fullname": "Hasan Candan",
+      "language": "de",
+      "parliament_sector": "NR",
+      "active": true
+    },
+    {
+      "id": 21720,
+      "external_id": "4256",
+      "fullname": "Simone de Montmollin",
+      "language": "fr",
+      "parliament_sector": "NR",
+      "active": true
+    },
+    {
+      "id": 21546,
+      "external_id": "4077",
+      "fullname": "Olivier Feller",
+      "language": "fr",
+      "parliament_sector": "NR",
+      "active": true
+    },
+    {
+      "id": 18716,
+      "external_id": "10836",
+      "fullname": "Nicolas Kolly",
+      "language": "fr",
+      "parliament_sector": "NR",
+      "active": true
+    },
+    {
+      "id": 18689,
+      "external_id": "10812",
+      "fullname": "Islam Alijaj",
+      "language": "de",
+      "parliament_sector": "NR",
+      "active": true
+    },
+    {
+      "id": 21736,
+      "external_id": "4272",
+      "fullname": "Delphine Klopfenstein Broggini",
+      "language": "fr",
+      "parliament_sector": "NR",
+      "active": true
+    },
+    {
+      "id": 18719,
+      "external_id": "10841",
+      "fullname": "Markus Schnyder",
+      "language": "de",
+      "parliament_sector": "NR",
+      "active": true
+    },
+    {
+      "id": 16973,
+      "external_id": "4260",
+      "fullname": "Fabien Fivaz",
+      "language": "fr",
+      "parliament_sector": "SR",
+      "active": true
+    },
+    {
+      "id": 19117,
+      "external_id": "15601",
+      "fullname": "Severin Brüngger",
+      "language": "de",
+      "parliament_sector": "SR",
+      "active": true
+    },
+    {
+      "id": 18687,
+      "external_id": "10810",
+      "fullname": "Simon Michel",
+      "language": "de",
+      "parliament_sector": "NR",
+      "active": true
+    },
+    {
+      "id": 18720,
+      "external_id": "10842",
+      "fullname": "Paolo Pamini",
+      "language": "it",
+      "parliament_sector": "NR",
+      "active": true
+    },
+    {
+      "id": 18739,
+      "external_id": "11404",
+      "fullname": "Daniel Sormanni",
+      "language": "fr",
+      "parliament_sector": "NR",
+      "active": true
+    },
+    {
+      "id": 25134,
+      "external_id": "16706",
+      "fullname": "Edgar Bischof",
+      "language": "de",
+      "parliament_sector": "NR",
+      "active": true
+    },
+    {
+      "id": 21588,
+      "external_id": "4137",
+      "fullname": "Roger Golay",
+      "language": "fr",
+      "parliament_sector": "NR",
+      "active": true
+    },
+    {
+      "id": 21641,
+      "external_id": "4175",
+      "fullname": "Mauro Tuena",
+      "language": "de",
+      "parliament_sector": "NR",
+      "active": true
+    },
+    {
+      "id": 21759,
+      "external_id": "4294",
+      "fullname": "Lilian Studer",
+      "language": "de",
+      "parliament_sector": null,
+      "active": true
+    },
+    {
+      "id": 21662,
+      "external_id": "4195",
+      "fullname": "Laurence Fehlmann Rielle",
+      "language": "fr",
+      "parliament_sector": "NR",
+      "active": true
+    },
+    {
+      "id": 21778,
+      "external_id": "4312",
+      "fullname": "Bruno Storni",
+      "language": "it",
+      "parliament_sector": "NR",
+      "active": true
+    },
+    {
+      "id": 21733,
+      "external_id": "4270",
+      "fullname": "Baptiste Hurni",
+      "language": "fr",
+      "parliament_sector": "SR",
+      "active": true
+    },
+    {
+      "id": 18722,
+      "external_id": "10844",
+      "fullname": "Roman Hug",
+      "language": "d",
+      "parliament_sector": "NR",
+      "active": true
+    },
+    {
+      "id": 21722,
+      "external_id": "4259",
+      "fullname": "Alex Farinelli",
+      "language": "it",
+      "parliament_sector": "NR",
+      "active": true
+    },
+    {
+      "id": 18701,
+      "external_id": "10822",
+      "fullname": "Ursula Zybach",
+      "language": null,
+      "parliament_sector": "NR",
+      "active": true
+    },
+    {
+      "id": 21625,
+      "external_id": "4158",
+      "fullname": "Thomas Burgherr",
+      "language": "de",
+      "parliament_sector": "NR",
+      "active": true
+    },
+    {
+      "id": 21656,
+      "external_id": "4189",
+      "fullname": "Thierry Burkart",
+      "language": "de",
+      "parliament_sector": "SR",
+      "active": true
+    },
+    {
+      "id": 21799,
+      "external_id": "4334",
+      "fullname": "Thomas Bläsi",
+      "language": "fr",
+      "parliament_sector": "NR",
+      "active": true
+    },
+    {
+      "id": 21602,
+      "external_id": "4135",
+      "fullname": "Raymond Clottu",
+      "language": "fr",
+      "parliament_sector": null,
+      "active": true
+    },
+    {
+      "id": 18691,
+      "external_id": "10814",
+      "fullname": "Pius Kaufmann",
+      "language": "de",
+      "parliament_sector": "NR",
+      "active": true
+    },
+    {
+      "id": 21689,
+      "external_id": "4221",
+      "fullname": "Michael Töngi",
+      "language": "de",
+      "parliament_sector": "NR",
+      "active": true
+    },
+    {
+      "id": 21512,
+      "external_id": "4041",
+      "fullname": "Peter Flück",
+      "language": "d",
+      "parliament_sector": null,
+      "active": true
+    },
+    {
+      "id": 21792,
+      "external_id": "4328",
+      "fullname": "Natalie Imboden",
+      "language": null,
+      "parliament_sector": null,
+      "active": true
+    },
+    {
+      "id": 18708,
+      "external_id": "10829",
+      "fullname": "Martine Docourt",
+      "language": "fr",
+      "parliament_sector": "NR",
+      "active": true
+    },
+    {
+      "id": 21624,
+      "external_id": "4157",
+      "fullname": "Manfred Bühler",
+      "language": null,
+      "parliament_sector": "NR",
+      "active": true
+    },
+    {
+      "id": 21712,
+      "external_id": "4249",
+      "fullname": "Marianne Binder-Keller",
+      "language": "de",
+      "parliament_sector": "SR",
+      "active": true
+    },
+    {
+      "id": 21775,
+      "external_id": "4310",
+      "fullname": "Lars Guggisberg",
+      "language": null,
+      "parliament_sector": "NR",
+      "active": true
+    },
+    {
+      "id": 21710,
+      "external_id": "4247",
+      "fullname": "Kilian Baumann",
+      "language": null,
+      "parliament_sector": "NR",
+      "active": true
+    },
+    {
+      "id": 18685,
+      "external_id": "10808",
+      "fullname": "Heinz Theiler",
+      "language": "de",
+      "parliament_sector": "NR",
+      "active": true
+    },
+    {
+      "id": 21613,
+      "external_id": "4146",
+      "fullname": "Heinz Siegenthaler",
+      "language": null,
+      "parliament_sector": null,
+      "active": true
+    },
+    {
+      "id": 21750,
+      "external_id": "4286",
+      "fullname": "Franziska Ryser",
+      "language": "de",
+      "parliament_sector": "NR",
+      "active": true
+    },
+    {
+      "id": 18714,
+      "external_id": "10834",
+      "fullname": "Ernst Wandfluh",
+      "language": null,
+      "parliament_sector": "NR",
+      "active": true
+    },
+    {
+      "id": 18694,
+      "external_id": "10816",
+      "fullname": "Dominik Blunschy",
+      "language": "de",
+      "parliament_sector": "NR",
+      "active": true
+    },
+    {
+      "id": 18579,
+      "external_id": "10803",
+      "fullname": "Cyril Aellen",
+      "language": "fr",
+      "parliament_sector": "NR",
+      "active": true
+    },
+    {
+      "id": 19024,
+      "external_id": "14803",
+      "fullname": "Christian Glur",
+      "language": "de",
+      "parliament_sector": "NR",
+      "active": true
+    },
+    {
+      "id": 21729,
+      "external_id": "4266",
+      "fullname": "Benjamin Giezendanner",
+      "language": "de",
+      "parliament_sector": "NR",
+      "active": true
+    },
+    {
+      "id": 18681,
+      "external_id": "10804",
+      "fullname": "Bettina Balmer",
+      "language": "de",
+      "parliament_sector": "NR",
+      "active": true
+    },
+    {
+      "id": 18730,
+      "external_id": "10851",
+      "fullname": "Andrea Zryd",
+      "language": null,
+      "parliament_sector": "NR",
+      "active": true
+    },
+    {
+      "id": 21685,
+      "external_id": "4218",
+      "fullname": "Irène Kälin",
+      "language": "de",
+      "parliament_sector": "NR",
+      "active": true
+    },
+    {
+      "id": 21780,
+      "external_id": "4314",
+      "fullname": "Stefanie Heimgartner",
+      "language": "de",
+      "parliament_sector": "NR",
+      "active": true
+    },
+    {
+      "id": 21675,
+      "external_id": "4208",
+      "fullname": "Matthias Samuel Jauslin",
+      "language": "de",
+      "parliament_sector": "NR",
+      "active": true
+    },
+    {
+      "id": 21789,
+      "external_id": "4324",
+      "fullname": "Patricia von Falkenstein",
+      "language": "de",
+      "parliament_sector": "NR",
+      "active": true
+    },
+    {
+      "id": 21522,
+      "external_id": "4053",
+      "fullname": "Thomas Aeschi",
+      "language": "d",
+      "parliament_sector": "NR",
+      "active": true
+    },
+    {
+      "id": 25179,
+      "external_id": "17201",
+      "fullname": "Miriam Locher",
+      "language": "de",
+      "parliament_sector": "NR",
+      "active": true
+    },
+    {
+      "id": 25190,
+      "external_id": "17401",
+      "fullname": "Anna-Béatrice Schmaltz",
+      "language": "de",
+      "parliament_sector": "NR",
+      "active": true
+    },
+    {
+      "id": 21784,
+      "external_id": "4318",
+      "fullname": "Sarah Wyss",
+      "language": "de",
+      "parliament_sector": "NR",
+      "active": true
+    },
+    {
+      "id": 21446,
+      "external_id": "3891",
+      "fullname": "Daniel Jositsch",
+      "language": "de",
+      "parliament_sector": "SR",
+      "active": true
+    },
+    {
+      "id": 21752,
+      "external_id": "4288",
+      "fullname": "Marionna Schlatter",
+      "language": "de",
+      "parliament_sector": "NR",
+      "active": true
+    },
+    {
+      "id": 16953,
+      "external_id": "15004",
+      "fullname": "Benoît Gaillard",
+      "language": "fr",
+      "parliament_sector": "NR",
+      "active": true
+    },
+    {
+      "id": 3408,
+      "external_id": "303323",
+      "fullname": "Rosmarie Quadranti",
+      "language": "de",
+      "parliament_sector": null,
+      "active": true
+    },
+    {
+      "id": 18704,
+      "external_id": "10825",
+      "fullname": "Brenda Tuosto",
+      "language": "fr",
+      "parliament_sector": "NR",
+      "active": true
+    },
+    {
+      "id": 21758,
+      "external_id": "4293",
+      "fullname": "Manuel Strupler",
+      "language": null,
+      "parliament_sector": "NR",
+      "active": true
+    },
+    {
+      "id": 25449,
+      "external_id": "17404",
+      "fullname": "Andrea de Meuron",
+      "language": "de",
+      "parliament_sector": "NR",
+      "active": true
+    },
+    {
+      "id": 21766,
+      "external_id": "4300",
+      "fullname": "Céline Widmer",
+      "language": "de",
+      "parliament_sector": null,
+      "active": true
+    },
+    {
+      "id": 16790,
+      "external_id": "4090",
+      "fullname": "Céline Amaudruz",
+      "language": "fr",
+      "parliament_sector": "NR",
+      "active": true
+    },
+    {
+      "id": 4185,
+      "external_id": "4163",
+      "fullname": "Erich Hess",
+      "language": "de",
+      "parliament_sector": "NR",
+      "active": true
+    },
+    {
+      "id": 7495,
+      "external_id": "10832",
+      "fullname": "Thomas Knutti",
+      "language": null,
+      "parliament_sector": "NR",
+      "active": true
+    },
+    {
+      "id": 18713,
+      "external_id": "10833",
+      "fullname": "Nina Fehr Düsel",
+      "language": "de",
+      "parliament_sector": "NR",
+      "active": true
+    },
+    {
+      "id": 21664,
+      "external_id": "4197",
+      "fullname": "Min Li Marti",
+      "language": "de",
+      "parliament_sector": "NR",
+      "active": true
+    },
+    {
+      "id": 119,
+      "external_id": "4246",
+      "fullname": "Christine Badertscher",
+      "language": null,
+      "parliament_sector": "NR",
+      "active": true
+    },
+    {
+      "id": 140,
+      "external_id": "4282",
+      "fullname": "Thomas Rechsteiner",
+      "language": null,
+      "parliament_sector": "NR",
+      "active": true
+    },
+    {
+      "id": 185,
+      "external_id": "4327",
+      "fullname": "Raphaël Mahaim",
+      "language": "fr",
+      "parliament_sector": "NR",
+      "active": true
+    },
+    {
+      "id": 345,
+      "external_id": "4292",
+      "fullname": "Simon Stadler",
+      "language": "de",
+      "parliament_sector": "NR",
+      "active": true
+    },
+    {
+      "id": 570,
+      "external_id": "4289",
+      "fullname": "Meret Schneider",
+      "language": "de",
+      "parliament_sector": "NR",
+      "active": true
+    },
+    {
+      "id": 1408,
+      "external_id": "73229",
+      "fullname": "Thomas Maier",
+      "language": "de",
+      "parliament_sector": null,
+      "active": true
+    },
+    {
+      "id": 6267,
+      "external_id": "21567",
+      "fullname": "Jörg Mäder",
+      "language": "de",
+      "parliament_sector": null,
+      "active": true
+    },
+    {
+      "id": 7157,
+      "external_id": "4331",
+      "fullname": "Marc Jost",
+      "language": null,
+      "parliament_sector": "NR",
+      "active": true
+    },
+    {
+      "id": 7423,
+      "external_id": "4130",
+      "fullname": "Nadine Masshardt",
+      "language": null,
+      "parliament_sector": "NR",
+      "active": true
+    },
+    {
+      "id": 8148,
+      "external_id": "4184",
+      "fullname": "Sibel Arslan",
+      "language": "de",
+      "parliament_sector": "NR",
+      "active": true
+    },
+    {
+      "id": 9527,
+      "external_id": "806",
+      "fullname": "Maya Graf",
+      "language": null,
+      "parliament_sector": "SR",
+      "active": true
+    },
+    {
+      "id": 9911,
+      "external_id": "2115",
+      "fullname": "Christophe Darbellay",
+      "language": null,
+      "parliament_sector": null,
+      "active": true
+    },
+    {
+      "id": 12196,
+      "external_id": "10000",
+      "fullname": "Jean-François Steiert",
+      "language": "de",
+      "parliament_sector": null,
+      "active": true
+    },
+    {
+      "id": 16277,
+      "external_id": "4237",
+      "fullname": "Benedikt Würth",
+      "language": null,
+      "parliament_sector": "SR",
+      "active": true
+    },
+    {
+      "id": 16279,
+      "external_id": "4239",
+      "fullname": "Eva Herzog",
+      "language": null,
+      "parliament_sector": "SR",
+      "active": true
+    },
+    {
+      "id": 16374,
+      "external_id": "1721",
+      "fullname": "Tamara Merlo",
+      "language": "it",
+      "parliament_sector": null,
+      "active": true
+    },
+    {
+      "id": 16826,
+      "external_id": "460",
+      "fullname": "Yves Nidegger",
+      "language": "fr",
+      "parliament_sector": null,
+      "active": true
+    },
+    {
+      "id": 16946,
+      "external_id": "4097",
+      "fullname": "Leo Müller",
+      "language": null,
+      "parliament_sector": "NR",
+      "active": true
+    },
+    {
+      "id": 16952,
+      "external_id": "10839",
+      "fullname": "Mauro Poggia",
+      "language": "fr",
+      "parliament_sector": "SR",
+      "active": true
+    },
+    {
+      "id": 16966,
+      "external_id": "14810",
+      "fullname": "Fabienne Stämpfli",
+      "language": null,
+      "parliament_sector": "NR",
+      "active": true
+    },
+    {
+      "id": 18577,
+      "external_id": "10801",
+      "fullname": "Christoph Riner",
+      "language": "de",
+      "parliament_sector": "NR",
+      "active": true
+    },
+    {
+      "id": 18578,
+      "external_id": "10802",
+      "fullname": "Benjamin Mühlemann",
+      "language": "de",
+      "parliament_sector": "SR",
+      "active": true
+    },
+    {
+      "id": 18581,
+      "external_id": "1108",
+      "fullname": "Guy Parmelin",
+      "language": null,
+      "parliament_sector": null,
+      "active": true
+    },
+    {
+      "id": 18582,
+      "external_id": "1109",
+      "fullname": "Gerhard Pfister",
+      "language": null,
+      "parliament_sector": "NR",
+      "active": true
+    },
+    {
+      "id": 18594,
+      "external_id": "1120",
+      "fullname": "Carlo Sommaruga",
+      "language": null,
+      "parliament_sector": "SR",
+      "active": true
+    },
+    {
+      "id": 18613,
+      "external_id": "1138",
+      "fullname": "Martin Bäumle",
+      "language": "de",
+      "parliament_sector": "NR",
+      "active": true
+    },
+    {
+      "id": 18683,
+      "external_id": "10806",
+      "fullname": "Kris Vietze",
+      "language": null,
+      "parliament_sector": "NR",
+      "active": true
+    },
+    {
+      "id": 18684,
+      "external_id": "10807",
+      "fullname": "Simone Gianini",
+      "language": null,
+      "parliament_sector": "NR",
+      "active": true
+    },
+    {
+      "id": 18688,
+      "external_id": "10811",
+      "fullname": "Reto Nause",
+      "language": null,
+      "parliament_sector": "NR",
+      "active": true
+    },
+    {
+      "id": 18690,
+      "external_id": "10813",
+      "fullname": "Simona Brizzi",
+      "language": "de",
+      "parliament_sector": "NR",
+      "active": true
+    },
+    {
+      "id": 18693,
+      "external_id": "10815",
+      "fullname": "Regina Durrer-Knobel",
+      "language": "de",
+      "parliament_sector": "NR",
+      "active": true
+    },
+    {
+      "id": 18696,
+      "external_id": "10817",
+      "fullname": "Isabelle Chappuis",
+      "language": null,
+      "parliament_sector": "NR",
+      "active": true
+    },
+    {
+      "id": 18697,
+      "external_id": "10818",
+      "fullname": "Nicole Barandun",
+      "language": null,
+      "parliament_sector": "NR",
+      "active": true
+    },
+    {
+      "id": 18698,
+      "external_id": "10819",
+      "fullname": "Yvonne Bürgin",
+      "language": "de",
+      "parliament_sector": "NR",
+      "active": true
+    },
+    {
+      "id": 18699,
+      "external_id": "10820",
+      "fullname": "Jessica Jaccoud",
+      "language": "fr",
+      "parliament_sector": "NR",
+      "active": true
+    },
+    {
+      "id": 18702,
+      "external_id": "10823",
+      "fullname": "Estelle Revaz",
+      "language": null,
+      "parliament_sector": "NR",
+      "active": true
+    },
+    {
+      "id": 18703,
+      "external_id": "10824",
+      "fullname": "Anna Rosenwasser",
+      "language": null,
+      "parliament_sector": "NR",
+      "active": true
+    },
+    {
+      "id": 18710,
+      "external_id": "10830",
+      "fullname": "Katja Stettler-Riem",
+      "language": null,
+      "parliament_sector": "NR",
+      "active": true
+    },
+    {
+      "id": 18715,
+      "external_id": "10835",
+      "fullname": "Sylvain Freymond",
+      "language": "fr",
+      "parliament_sector": "NR",
+      "active": true
+    },
+    {
+      "id": 18721,
+      "external_id": "10843",
+      "fullname": "Pascal Schmid",
+      "language": "de",
+      "parliament_sector": "NR",
+      "active": true
+    },
+    {
+      "id": 18727,
+      "external_id": "10848",
+      "fullname": "Walter Gartmann",
+      "language": "de",
+      "parliament_sector": "NR",
+      "active": true
+    },
+    {
+      "id": 18728,
+      "external_id": "10849",
+      "fullname": "Vroni Thalmann-Bieri",
+      "language": "de",
+      "parliament_sector": "NR",
+      "active": true
+    },
+    {
+      "id": 18729,
+      "external_id": "10850",
+      "fullname": "Didier Calame",
+      "language": "fr",
+      "parliament_sector": "NR",
+      "active": true
+    },
+    {
+      "id": 18731,
+      "external_id": "10852",
+      "fullname": "Hans Jörg Rüegsegger",
+      "language": null,
+      "parliament_sector": "NR",
+      "active": true
+    },
+    {
+      "id": 18752,
+      "external_id": "11505",
+      "fullname": "Giorgio Fonio",
+      "language": "it",
+      "parliament_sector": "NR",
+      "active": true
+    },
+    {
+      "id": 18753,
+      "external_id": "11506",
+      "fullname": "Farah Rumy",
+      "language": "de",
+      "parliament_sector": "NR",
+      "active": true
+    },
+    {
+      "id": 18754,
+      "external_id": "11507",
+      "fullname": "Patrick Hässig",
+      "language": "de",
+      "parliament_sector": "NR",
+      "active": true
+    },
+    {
+      "id": 18756,
+      "external_id": "11508",
+      "fullname": "Maya Bally",
+      "language": "de",
+      "parliament_sector": "NR",
+      "active": true
+    },
+    {
+      "id": 18765,
+      "external_id": "1159",
+      "fullname": "Pirmin Schwander",
+      "language": null,
+      "parliament_sector": "SR",
+      "active": true
+    },
+    {
+      "id": 19025,
+      "external_id": "14809",
+      "fullname": "Ueli Schmezer",
+      "language": null,
+      "parliament_sector": "NR",
+      "active": true
+    },
+    {
+      "id": 19037,
+      "external_id": "14904",
+      "fullname": "Martin Pfister",
+      "language": null,
+      "parliament_sector": null,
+      "active": true
+    },
+    {
+      "id": 19083,
+      "external_id": "15304",
+      "fullname": "Clarence Chollet",
+      "language": "fr",
+      "parliament_sector": "NR",
+      "active": true
+    },
+    {
+      "id": 21415,
+      "external_id": "3828",
+      "fullname": "Ignazio Cassis",
+      "language": null,
+      "parliament_sector": null,
+      "active": true
+    },
+    {
+      "id": 21426,
+      "external_id": "3871",
+      "fullname": "Pirmin Bischof",
+      "language": null,
+      "parliament_sector": "SR",
+      "active": true
+    },
+    {
+      "id": 21453,
+      "external_id": "3897",
+      "fullname": "Tiana Angelina Moser",
+      "language": null,
+      "parliament_sector": "SR",
+      "active": true
+    },
+    {
+      "id": 21470,
+      "external_id": "3912",
+      "fullname": "Christian Wasserfallen",
+      "language": null,
+      "parliament_sector": "NR",
+      "active": true
+    },
+    {
+      "id": 21493,
+      "external_id": "3999",
+      "fullname": "Katharina Prelicz-Huber",
+      "language": "de",
+      "parliament_sector": "NR",
+      "active": true
+    },
+    {
+      "id": 21502,
+      "external_id": "4025",
+      "fullname": "Roland Rino Büchel",
+      "language": "de",
+      "parliament_sector": "NR",
+      "active": true
+    },
+    {
+      "id": 21508,
+      "external_id": "4032",
+      "fullname": "Beat Jans",
+      "language": null,
+      "parliament_sector": null,
+      "active": true
+    },
+    {
+      "id": 21519,
+      "external_id": "4051",
+      "fullname": "Thomas de Courten",
+      "language": "d",
+      "parliament_sector": "NR",
+      "active": true
+    },
+    {
+      "id": 21521,
+      "external_id": "4052",
+      "fullname": "Markus Ritter",
+      "language": null,
+      "parliament_sector": "NR",
+      "active": true
+    },
+    {
+      "id": 21524,
+      "external_id": "4055",
+      "fullname": "Stefan Engler",
+      "language": null,
+      "parliament_sector": "SR",
+      "active": true
+    },
+    {
+      "id": 21525,
+      "external_id": "4056",
+      "fullname": "Daniel Fässler",
+      "language": null,
+      "parliament_sector": "SR",
+      "active": true
+    },
+    {
+      "id": 21526,
+      "external_id": "4057",
+      "fullname": "Cédric Wermuth",
+      "language": null,
+      "parliament_sector": "NR",
+      "active": true
+    },
+    {
+      "id": 21530,
+      "external_id": "4060",
+      "fullname": "Daniela Schneeberger",
+      "language": null,
+      "parliament_sector": "NR",
+      "active": true
+    },
+    {
+      "id": 21532,
+      "external_id": "4062",
+      "fullname": "Karin Keller-Sutter",
+      "language": null,
+      "parliament_sector": null,
+      "active": true
+    },
+    {
+      "id": 21533,
+      "external_id": "4063",
+      "fullname": "Stefan Müller-Altermatt",
+      "language": null,
+      "parliament_sector": "NR",
+      "active": true
+    },
+    {
+      "id": 21535,
+      "external_id": "4065",
+      "fullname": "Nadja Umbricht Pieren",
+      "language": null,
+      "parliament_sector": "NR",
+      "active": true
+    },
+    {
+      "id": 21540,
+      "external_id": "4070",
+      "fullname": "Martin Candinas",
+      "language": null,
+      "parliament_sector": "NR",
+      "active": true
+    },
+    {
+      "id": 21544,
+      "external_id": "4075",
+      "fullname": "Andrea Caroni",
+      "language": null,
+      "parliament_sector": "SR",
+      "active": true
+    },
+    {
+      "id": 21547,
+      "external_id": "4078",
+      "fullname": "Martin Schmid",
+      "language": null,
+      "parliament_sector": "SR",
+      "active": true
+    },
+    {
+      "id": 21563,
+      "external_id": "4094",
+      "fullname": "Lorenz Hess",
+      "language": null,
+      "parliament_sector": "NR",
+      "active": true
+    },
+    {
+      "id": 21569,
+      "external_id": "4100",
+      "fullname": "Albert Rösti",
+      "language": null,
+      "parliament_sector": null,
+      "active": true
+    },
+    {
+      "id": 21570,
+      "external_id": "4101",
+      "fullname": "Christine Bulliard-Marbach",
+      "language": null,
+      "parliament_sector": "NR",
+      "active": true
+    },
+    {
+      "id": 21571,
+      "external_id": "4102",
+      "fullname": "Kathrin Bertschy",
+      "language": null,
+      "parliament_sector": "NR",
+      "active": true
+    },
+    {
+      "id": 21578,
+      "external_id": "4109",
+      "fullname": "Valérie Piller Carrard",
+      "language": null,
+      "parliament_sector": "NR",
+      "active": true
+    },
+    {
+      "id": 21584,
+      "external_id": "4116",
+      "fullname": "Petra Gössi",
+      "language": null,
+      "parliament_sector": "SR",
+      "active": true
+    },
+    {
+      "id": 21586,
+      "external_id": "4118",
+      "fullname": "Christian Lohr",
+      "language": null,
+      "parliament_sector": "NR",
+      "active": true
+    },
+    {
+      "id": 21589,
+      "external_id": "4121",
+      "fullname": "Barbara Gysi",
+      "language": "de",
+      "parliament_sector": "NR",
+      "active": true
+    },
+    {
+      "id": 21592,
+      "external_id": "4124",
+      "fullname": "Peter Schilliger",
+      "language": null,
+      "parliament_sector": "NR",
+      "active": true
+    },
+    {
+      "id": 21608,
+      "external_id": "4141",
+      "fullname": "Hans-Peter Portmann",
+      "language": null,
+      "parliament_sector": "NR",
+      "active": true
+    },
+    {
+      "id": 21609,
+      "external_id": "4142",
+      "fullname": "Beat Walti",
+      "language": null,
+      "parliament_sector": "NR",
+      "active": true
+    },
+    {
+      "id": 21611,
+      "external_id": "4144",
+      "fullname": "Thomas Matter",
+      "language": null,
+      "parliament_sector": "NR",
+      "active": true
+    },
+    {
+      "id": 21618,
+      "external_id": "4151",
+      "fullname": "Josef Dittli",
+      "language": null,
+      "parliament_sector": "SR",
+      "active": true
+    },
+    {
+      "id": 21619,
+      "external_id": "4152",
+      "fullname": "Hans Wicki",
+      "language": null,
+      "parliament_sector": "SR",
+      "active": true
+    },
+    {
+      "id": 21620,
+      "external_id": "4153",
+      "fullname": "Peter Hegglin",
+      "language": null,
+      "parliament_sector": "SR",
+      "active": true
+    },
+    {
+      "id": 21621,
+      "external_id": "4154",
+      "fullname": "Jean-Luc Addor",
+      "language": null,
+      "parliament_sector": "NR",
+      "active": true
+    },
+    {
+      "id": 21623,
+      "external_id": "4156",
+      "fullname": "Michaël Buffat",
+      "language": "fr",
+      "parliament_sector": "NR",
+      "active": true
+    },
+    {
+      "id": 21627,
+      "external_id": "4160",
+      "fullname": "Marcel Dettling",
+      "language": null,
+      "parliament_sector": "NR",
+      "active": true
+    },
+    {
+      "id": 21628,
+      "external_id": "4161",
+      "fullname": "Andreas Glarner",
+      "language": "de",
+      "parliament_sector": "NR",
+      "active": true
+    },
+    {
+      "id": 21631,
+      "external_id": "4164",
+      "fullname": "Christian Imark",
+      "language": "de",
+      "parliament_sector": "NR",
+      "active": true
+    },
+    {
+      "id": 21634,
+      "external_id": "4226",
+      "fullname": "Adrian Wüthrich",
+      "language": null,
+      "parliament_sector": null,
+      "active": true
+    },
+    {
+      "id": 21635,
+      "external_id": "4168",
+      "fullname": "Jacques Nicolet",
+      "language": "fr",
+      "parliament_sector": "NR",
+      "active": true
+    },
+    {
+      "id": 21636,
+      "external_id": "4169",
+      "fullname": "Pierre-André Page",
+      "language": "fr",
+      "parliament_sector": "NR",
+      "active": true
+    },
+    {
+      "id": 21638,
+      "external_id": "4172",
+      "fullname": "Werner Salzmann",
+      "language": null,
+      "parliament_sector": "SR",
+      "active": true
+    },
+    {
+      "id": 21640,
+      "external_id": "4174",
+      "fullname": "Barbara Steinemann",
+      "language": null,
+      "parliament_sector": "NR",
+      "active": true
+    },
+    {
+      "id": 21644,
+      "external_id": "4177",
+      "fullname": "Bruno Walliser",
+      "language": null,
+      "parliament_sector": "NR",
+      "active": true
+    },
+    {
+      "id": 21657,
+      "external_id": "4190",
+      "fullname": "Marcel Dobler",
+      "language": null,
+      "parliament_sector": "NR",
+      "active": true
+    },
+    {
+      "id": 21660,
+      "external_id": "4193",
+      "fullname": "Philippe Nantermod",
+      "language": null,
+      "parliament_sector": "NR",
+      "active": true
+    },
+    {
+      "id": 21665,
+      "external_id": "4198",
+      "fullname": "Mattea Meyer",
+      "language": null,
+      "parliament_sector": "NR",
+      "active": true
+    },
+    {
+      "id": 21666,
+      "external_id": "4199",
+      "fullname": "Priska Seiler Graf",
+      "language": null,
+      "parliament_sector": "NR",
+      "active": true
+    },
+    {
+      "id": 21670,
+      "external_id": "4202",
+      "fullname": "Regine Sauter",
+      "language": null,
+      "parliament_sector": "NR",
+      "active": true
+    },
+    {
+      "id": 21673,
+      "external_id": "4206",
+      "fullname": "Erich Ettlin",
+      "language": null,
+      "parliament_sector": "SR",
+      "active": true
+    },
+    {
+      "id": 21674,
+      "external_id": "4207",
+      "fullname": "Damian Müller",
+      "language": "de",
+      "parliament_sector": "SR",
+      "active": true
+    },
+    {
+      "id": 21682,
+      "external_id": "4214",
+      "fullname": "Niklaus-Samuel Gugger",
+      "language": null,
+      "parliament_sector": "NR",
+      "active": true
+    },
+    {
+      "id": 21684,
+      "external_id": "4216",
+      "fullname": "Diana Gutjahr",
+      "language": null,
+      "parliament_sector": "NR",
+      "active": true
+    },
+    {
+      "id": 21686,
+      "external_id": "4219",
+      "fullname": "Brigitte Crottaz",
+      "language": "fr",
+      "parliament_sector": "NR",
+      "active": true
+    },
+    {
+      "id": 21688,
+      "external_id": "4220",
+      "fullname": "Benjamin Roduit",
+      "language": null,
+      "parliament_sector": "NR",
+      "active": true
+    },
+    {
+      "id": 21690,
+      "external_id": "4222",
+      "fullname": "Nicolò Paganini",
+      "language": null,
+      "parliament_sector": "NR",
+      "active": true
+    },
+    {
+      "id": 21693,
+      "external_id": "4225",
+      "fullname": "Philipp Kutter",
+      "language": null,
+      "parliament_sector": "NR",
+      "active": true
+    },
+    {
+      "id": 21695,
+      "external_id": "4228",
+      "fullname": "Samira Marti",
+      "language": null,
+      "parliament_sector": "NR",
+      "active": true
+    },
+    {
+      "id": 21701,
+      "external_id": "4234",
+      "fullname": "Therese Schläpfer",
+      "language": null,
+      "parliament_sector": "NR",
+      "active": true
+    },
+    {
+      "id": 21703,
+      "external_id": "4240",
+      "fullname": "Charles Juillard",
+      "language": null,
+      "parliament_sector": "SR",
+      "active": true
+    },
+    {
+      "id": 21704,
+      "external_id": "4241",
+      "fullname": "Jakob Stark",
+      "language": null,
+      "parliament_sector": "SR",
+      "active": true
+    },
+    {
+      "id": 21707,
+      "external_id": "4244",
+      "fullname": "Mathias Zopfi",
+      "language": "de",
+      "parliament_sector": "SR",
+      "active": true
+    },
+    {
+      "id": 21709,
+      "external_id": "4245",
+      "fullname": "Gerhard Andrey",
+      "language": null,
+      "parliament_sector": "NR",
+      "active": true
+    },
+    {
+      "id": 21718,
+      "external_id": "4254",
+      "fullname": "Damien Cottier",
+      "language": null,
+      "parliament_sector": "NR",
+      "active": true
+    },
+    {
+      "id": 21721,
+      "external_id": "4257",
+      "fullname": "Jacqueline de Quattro",
+      "language": null,
+      "parliament_sector": "NR",
+      "active": true
+    },
+    {
+      "id": 21724,
+      "external_id": "4261",
+      "fullname": "Esther Friedli",
+      "language": null,
+      "parliament_sector": "SR",
+      "active": true
+    },
+    {
+      "id": 21725,
+      "external_id": "4262",
+      "fullname": "Tamara Funiciello",
+      "language": "de",
+      "parliament_sector": "NR",
+      "active": true
+    },
+    {
+      "id": 21726,
+      "external_id": "4263",
+      "fullname": "Andreas Gafner",
+      "language": null,
+      "parliament_sector": "NR",
+      "active": true
+    },
+    {
+      "id": 21742,
+      "external_id": "4278",
+      "fullname": "Sophie Michaud Gigon",
+      "language": null,
+      "parliament_sector": "NR",
+      "active": true
+    },
+    {
+      "id": 21745,
+      "external_id": "4280",
+      "fullname": "Léonore Porchet",
+      "language": "fr",
+      "parliament_sector": "NR",
+      "active": true
+    },
+    {
+      "id": 21746,
+      "external_id": "4281",
+      "fullname": "Jon Pult",
+      "language": "de",
+      "parliament_sector": "NR",
+      "active": true
+    },
+    {
+      "id": 21760,
+      "external_id": "4295",
+      "fullname": "Gabriela Suter",
+      "language": "de",
+      "parliament_sector": "NR",
+      "active": true
+    },
+    {
+      "id": 21761,
+      "external_id": "4296",
+      "fullname": "Susanne Vincenz-Stauffacher",
+      "language": "de",
+      "parliament_sector": "NR",
+      "active": true
+    },
+    {
+      "id": 21762,
+      "external_id": "4298",
+      "fullname": "Manuela Weichelt",
+      "language": null,
+      "parliament_sector": "NR",
+      "active": true
+    },
+    {
+      "id": 21768,
+      "external_id": "4303",
+      "fullname": "Marianne Maret",
+      "language": null,
+      "parliament_sector": "SR",
+      "active": true
+    },
+    {
+      "id": 21771,
+      "external_id": "4306",
+      "fullname": "Johanna Gapany",
+      "language": "fr",
+      "parliament_sector": "SR",
+      "active": true
+    },
+    {
+      "id": 21774,
+      "external_id": "4309",
+      "fullname": "Matthias Michel",
+      "language": null,
+      "parliament_sector": "SR",
+      "active": true
+    },
+    {
+      "id": 21777,
+      "external_id": "4311",
+      "fullname": "Piero Marchesi",
+      "language": "it",
+      "parliament_sector": null,
+      "active": true
+    },
+    {
+      "id": 21783,
+      "external_id": "4317",
+      "fullname": "Alois Huber",
+      "language": null,
+      "parliament_sector": "NR",
+      "active": true
+    },
+    {
+      "id": 21788,
+      "external_id": "4323",
+      "fullname": "Céline Weber",
+      "language": null,
+      "parliament_sector": "NR",
+      "active": true
+    },
+    {
+      "id": 21790,
+      "external_id": "4325",
+      "fullname": "Isabelle Chassot",
+      "language": null,
+      "parliament_sector": "SR",
+      "active": true
+    },
+    {
+      "id": 21791,
+      "external_id": "4326",
+      "fullname": "Benjamin Fischer",
+      "language": null,
+      "parliament_sector": "NR",
+      "active": true
+    },
+    {
+      "id": 21797,
+      "external_id": "4332",
+      "fullname": "Mathilde Crevoisier Crelier",
+      "language": null,
+      "parliament_sector": "SR",
+      "active": true
+    },
+    {
+      "id": 21798,
+      "external_id": "4333",
+      "fullname": "Andreas Meier",
+      "language": null,
+      "parliament_sector": "NR",
+      "active": true
+    },
+    {
+      "id": 21800,
+      "external_id": "4335",
+      "fullname": "Michael Götte",
+      "language": null,
+      "parliament_sector": "NR",
+      "active": true
+    },
+    {
+      "id": 21850,
+      "external_id": "491",
+      "fullname": "Pierre-Yves Maillard",
+      "language": null,
+      "parliament_sector": "SR",
+      "active": true
+    },
+    {
+      "id": 22176,
+      "external_id": "825",
+      "fullname": "Hannes Germann",
+      "language": null,
+      "parliament_sector": "SR",
+      "active": true
+    },
+    {
+      "id": 23709,
+      "external_id": "16109",
+      "fullname": "Rudi Berli",
+      "language": null,
+      "parliament_sector": "NR",
+      "active": true
+    },
+    {
+      "id": 25098,
+      "external_id": "16804",
+      "fullname": "Laura Gantenbein",
+      "language": "de",
+      "parliament_sector": "NR",
+      "active": true
+    },
+    {
+      "id": 25145,
+      "external_id": "16902",
+      "fullname": "Arbër Bullakaj",
+      "language": null,
+      "parliament_sector": "NR",
+      "active": true
+    },
+    {
+      "id": 25166,
+      "external_id": "17101",
+      "fullname": "Barbara Portmann",
+      "language": null,
+      "parliament_sector": "NR",
+      "active": true
+    },
+    {
+      "id": 25189,
+      "external_id": "17301",
+      "fullname": "Michèle Dünki-Bättig",
+      "language": null,
+      "parliament_sector": "NR",
+      "active": true
+    },
+    {
+      "id": 28051,
+      "external_id": "18110",
+      "fullname": "Roberta Soldati",
+      "language": null,
+      "parliament_sector": "NR",
+      "active": true
+    },
+    {
+      "id": 28232,
+      "external_id": "18118",
+      "fullname": "Christian Rathgeb",
+      "language": null,
+      "parliament_sector": "NR",
+      "active": true
+    }
+  ]
+}

@@ -103,6 +103,11 @@ class PersonResource extends Resource
                             ->label(__('parliament.people.fields.gender'))
                             ->formatStateUsing(fn (string $state) => __("parliament.people.genders.{$state}"))
                             ->placeholder('–'),
+                        TextEntry::make('language')
+                            ->label(__('parliament.people.fields.language'))
+                            ->formatStateUsing(fn (string $state, Person $record) => __("parliament.people.languages.{$state}")
+                                .($record->language_source ? ' ('.__("parliament.people.language_sources.{$record->language_source}").')' : ''))
+                            ->placeholder('–'),
                         TextEntry::make('birth_date')
                             ->label(__('parliament.people.fields.birth_date'))
                             ->date('d.m.Y')

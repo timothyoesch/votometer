@@ -54,9 +54,10 @@ class PersonData extends Data
     }
 
     /**
-     * OData uses "D", "F", "I", "RM" (mostly empty, see docs/parliament-api.md).
+     * OData uses "D", "F", "I", "RM", OpenParlData "de", "d", "fr", … (mostly
+     * empty, D-048). The language is set by LanguageSync, not by this DTO.
      */
-    private static function language(mixed $value): ?string
+    public static function language(mixed $value): ?string
     {
         return match (strtoupper((string) O::text($value))) {
             'D', 'DE' => 'de',
@@ -81,7 +82,6 @@ class PersonData extends Data
             'gender' => $this->gender,
             'birth_date' => $this->birthDate?->toDateString(),
             'death_date' => $this->deathDate?->toDateString(),
-            'language' => $this->language,
             'raw' => json_encode($this->raw, JSON_THROW_ON_ERROR),
         ];
     }

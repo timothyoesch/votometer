@@ -126,6 +126,12 @@ class FakeParliament
         $url = $request->url();
         $this->requested[] = $url;
 
+        if (str_starts_with($url, 'https://api.openparldata.ch/v1/persons/')) {
+            return $this->responses['OpenParlData'] ?? Http::response(json_decode(
+                (string) file_get_contents(base_path('tests/Fixtures/openparldata/persons-active-che.json')), true,
+            ));
+        }
+
         if (str_contains($url, '/sitecollectionimages/profil/portrait-260/')) {
             if ($this->portraits !== null) {
                 return ($this->portraits)($url);

@@ -19,6 +19,7 @@ return [
     */
     'parliament' => [
         'odata_url' => env('PARLIAMENT_ODATA_URL', 'https://ws.parlament.ch/odata.svc'),
+        'openparldata_url' => env('OPENPARLDATA_URL', 'https://api.openparldata.ch/v1'),
         'portrait_url' => env('PARLIAMENT_PORTRAIT_URL', 'https://www.parlament.ch/sitecollectionimages/profil/portrait-260/{id}.jpg'),
         'user_agent' => env('PARLIAMENT_USER_AGENT', 'Votometer'),
         // The first request of a session can take 16 s (spike, 11.12.2026).
@@ -33,6 +34,13 @@ return [
         'council_sizes' => ['NR' => 200, 'SR' => 46],
         // Cantons with one SR seat (BV Art. 150 Abs. 2).
         'half_cantons' => ['OW', 'NW', 'BS', 'BL', 'AR', 'AI'],
+        // Language of the canton, for members without a known language (D-048).
+        // Bilingual cantons (BE, FR, VS) and GR are left out on purpose.
+        'canton_languages' => [
+            'de' => ['ZH', 'LU', 'UR', 'SZ', 'OW', 'NW', 'GL', 'ZG', 'SO', 'BS', 'BL', 'SH', 'AR', 'AI', 'SG', 'AG', 'TG'],
+            'fr' => ['VD', 'NE', 'GE', 'JU'],
+            'it' => ['TI'],
+        ],
         // Look back this many days when explaining vacancies.
         'vacancy_lookback_days' => 400,
     ],

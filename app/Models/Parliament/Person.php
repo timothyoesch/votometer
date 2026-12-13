@@ -24,6 +24,7 @@ use Illuminate\Database\Eloquent\Relations\HasOne;
  * @property CarbonImmutable|null $birth_date
  * @property CarbonImmutable|null $death_date
  * @property string|null $language
+ * @property string|null $language_source odata|openparldata|canton|admin (D-048)
  * @property string|null $portrait_path
  * @property CarbonImmutable|null $portrait_synced_at
  * @property array<string, mixed>|null $raw

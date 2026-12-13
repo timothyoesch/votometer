@@ -2,7 +2,7 @@
 // Records the OData fixtures used by the Phase-2 sync tests.
 //
 // Calls the LIVE parliament API (only this script does; tests never do).
-// Run from the repo root:  node scripts/fixtures/record-parliament.mjs [roster] [affairs]
+// Run from the repo root:  node scripts/fixtures/record-parliament.mjs [roster] [affairs] [openparldata]
 // (no argument records both). Recording "roster" moves the fixture day: the
 // tests in tests/Feature/Parliament then need FakeParliament::FIXTURE_DAY updated.
 //
@@ -206,4 +206,62 @@ if (record('affairs')) {
         'business-unknown-de.json',
         await fetchAll('Business', `${de} and BusinessShortNumber eq '99.999'`),
     );
+}
+
+// OpenParlData: active federal members (numeric external_id = PersonNumber),
+// trimmed to the fields we use (language, D-048).
+if (record('openparldata')) {
+    let url =
+        'https://api.openparldata.ch/v1/persons/?body_key=CHE&active=true&limit=500';
+    const people = [];
+
+    while (url) {
+        const response = await fetch(url, {
+            headers: { 'User-Agent': USER_AGENT },
+        });
+        if (!response.ok) throw new Error(`${response.status} for ${url}`);
+        const body = await response.json();
+        people.push(...body.data);
+        url = body.meta.has_more ? body.meta.next_page : null;
+    }
+
+    const federal = people
+        .filter((person) => /^\d+$/.test(String(person.external_id)))
+        .map(
+            ({
+                id,
+                external_id,
+                fullname,
+                language,
+                parliament_sector,
+                active,
+            }) => ({
+                id,
+                external_id,
+                fullname,
+                language,
+                parliament_sector,
+                active,
+            }),
+        );
+
+    mkdirSync('tests/Fixtures/openparldata', { recursive: true });
+    writeFileSync(
+        'tests/Fixtures/openparldata/persons-active-che.json',
+        JSON.stringify(
+            {
+                meta: {
+                    offset: 0,
+                    limit: federal.length,
+                    total_records: federal.length,
+                    has_more: false,
+                    next_page: null,
+                },
+                data: federal,
+            },
+            null,
+            2,
+        ) + '\n',
+    );
+    console.log(`  → openparldata/persons-active-che.json (${federal.length})`);
 }

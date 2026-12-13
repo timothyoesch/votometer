@@ -1,0 +1,69 @@
+<?php
+
+namespace App\Parliament;
+
+use Illuminate\Http\Client\ConnectionException;
+use Illuminate\Http\Client\Factory as HttpFactory;
+use Illuminate\Http\Client\RequestException;
+use Illuminate\Support\LazyCollection;
+use RuntimeException;
+
+/**
+ * Read-only client for https://api.openparldata.ch (licence CC BY 4.0,
+ * «Quelle: OpenParlData.ch»). Used for what the parliament OData lacks:
+ * members' languages (D-048) and, from Phase 6, Council of States votes.
+ */
+class OpenParlDataClient
+{
+    public function __construct(private readonly HttpFactory $http) {}
+
+    /**
+     * Active federal members (external_id = PersonNumber).
+     *
+     * @return LazyCollection<int, array<string, mixed>>
+     */
+    public function activeFederalPersons(): LazyCollection
+    {
+        /** @var LazyCollection<int, array<string, mixed>> $persons */
+        $persons = $this->paginate('/persons/', ['body_key' => 'CHE', 'active' => 'true', 'limit' => 500])
+            ->filter(fn (array $person) => ctype_digit((string) ($person['external_id'] ?? '')));
+
+        return $persons;
+    }
+
+    /**
+     * @param  array<string, scalar>  $query
+     * @return LazyCollection<int, array<string, mixed>>
+     */
+    private function paginate(string $path, array $query): LazyCollection
+    {
+        $url = rtrim((string) config('votometer.parliament.openparldata_url'), '/').$path.'?'.http_build_query($query);
+
+        return LazyCollection::make(function () use ($url) {
+            $next = $url;
+
+            while ($next !== null) {
+                try {
+                    /** @var array{data?: list<array<string, mixed>>, meta?: array<string, mixed>} $body */
+                    $body = $this->http
+                        ->withUserAgent((string) config('votometer.parliament.user_agent'))
+                        ->acceptJson()
+                        ->timeout((int) config('votometer.parliament.timeout'))
+                        ->retry(2, 2000, throw: true)
+                        ->get($next)
+                        ->throw()
+                        ->json();
+                } catch (RequestException|ConnectionException $e) {
+                    throw new RuntimeException('OpenParlData request failed: '.$e->getMessage(), previous: $e);
+                }
+
+                foreach ($body['data'] ?? [] as $row) {
+                    yield $row;
+                }
+
+                $meta = $body['meta'] ?? [];
+                $next = ($meta['has_more'] ?? false) && is_string($meta['next_page'] ?? null) ? $meta['next_page'] : null;
+            }
+        });
+    }
+}
