@@ -3,6 +3,9 @@
 namespace App\Providers;
 
 use App\Models\Organisation;
+use App\Models\Parliament\ParlGroup;
+use App\Models\Parliament\Person;
+use App\Models\SyncRun;
 use App\Models\User;
 use App\Models\Workspace;
 use App\Models\WorkspaceInvitation;
@@ -52,6 +55,9 @@ class AppServiceProvider extends ServiceProvider
             'organisation' => Organisation::class,
             'workspace' => Workspace::class,
             'workspace_invitation' => WorkspaceInvitation::class,
+            'person' => Person::class,
+            'parl_group' => ParlGroup::class,
+            'sync_run' => SyncRun::class,
         ]);
     }
 

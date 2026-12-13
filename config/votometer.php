@@ -14,4 +14,27 @@ return [
     */
     'actor_guards' => ['web'],
 
+    /*
+    | Parliament data (PLAN.md §5, docs/parliament-api.md).
+    */
+    'parliament' => [
+        'odata_url' => env('PARLIAMENT_ODATA_URL', 'https://ws.parlament.ch/odata.svc'),
+        'portrait_url' => env('PARLIAMENT_PORTRAIT_URL', 'https://www.parlament.ch/sitecollectionimages/profil/portrait-260/{id}.jpg'),
+        'user_agent' => env('PARLIAMENT_USER_AGENT', 'Votometer'),
+        // The first request of a session can take 16 s (spike, 11.12.2026).
+        'timeout' => (int) env('PARLIAMENT_TIMEOUT', 60),
+        'retries' => 3,
+        // Pause between portrait downloads, in milliseconds (be polite).
+        'portrait_delay_ms' => (int) env('PARLIAMENT_PORTRAIT_DELAY_MS', 250),
+        // Queue for the sync jobs; tests run them synchronously.
+        'queue_connection' => env('PARLIAMENT_QUEUE_CONNECTION', 'redis-long'),
+        'queue' => 'sync',
+        // Nominal chamber sizes (BV Art. 149, 150).
+        'council_sizes' => ['NR' => 200, 'SR' => 46],
+        // Cantons with one SR seat (BV Art. 150 Abs. 2).
+        'half_cantons' => ['OW', 'NW', 'BS', 'BL', 'AR', 'AI'],
+        // Look back this many days when explaining vacancies.
+        'vacancy_lookback_days' => 400,
+    ],
+
 ];

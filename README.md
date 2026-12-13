@@ -4,7 +4,7 @@ Votometer gives a coalition of lobbyists, NGOs and members of parliament a share
 
 The product plan is in [PLAN.md](PLAN.md); the build order is in [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md).
 
-> Status: Phase 1 (users, workspaces, admin). No parliament data yet.
+> Status: Phase 2 (parliament data sync). Affairs and votes come next.
 
 ## Stack
 
@@ -40,6 +40,23 @@ ddev artisan votometer:user:super-admin person@example.ch [--revoke]
 ```
 
 Super admins manage users, organisations and workspaces at `/admin`. Everyone else joins by invitation from a workspace. Owners and super admins must set up two-factor authentication after their first login; for local development only, `VOTOMETER_REQUIRE_2FA=false` turns that off.
+
+## Parliament data
+
+Members of both councils (with dated memberships, seats and presidents), topics and portraits come from the parliament's OData service ([docs/parliament-api.md](docs/parliament-api.md)).
+
+```sh
+ddev artisan votometer:parliament:sync            # topics, members, portraits – runs now, prints the roster check
+ddev artisan votometer:parliament:sync members    # or: topics, portraits (--force downloads all portraits again)
+ddev artisan votometer:parliament:sync --queue    # hand it to the queue instead
+```
+
+- Run it once after installation; afterwards the scheduler syncs nightly (topics 02:30, members 02:45, portraits Sundays 04:00). Locally the scheduler doesn't run by default: `ddev artisan schedule:work`.
+- Queue jobs run in Horizon, started by DDEV as a daemon. Dashboard: `/horizon` (super admins).
+- In `/admin` → «Parlamentsdaten»: members, parl groups (colours can be overridden), topics, and every sync run with its roster check (vacancies, announced changes). Syncs can be started there too.
+- After each member sync, roster checks run without fixed member counts: vacancies (e.g. after an election to the Bundesrat) are reported, broken invariants mark the run as failed (D-018, D-037).
+- Portraits are stored privately and served by the app; wherever they appear, the credit «© ParlCH» links to the original (D-019).
+- Refreshing the test fixtures: `node scripts/fixtures/record-parliament.mjs` (calls the live API).
 
 ## Workspaces and roles
 

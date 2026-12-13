@@ -1,6 +1,6 @@
 # Parliament API – findings from the Phase-0 spike
 
-Spike date: **11.12.2026**. Everything below was checked against the live services on that day. Sample payloads are saved as test fixtures (see [Fixtures](#fixtures)); tests never call the live APIs.
+Spike date: **11.12.2026**. Everything below was checked against the live services on that day. Sample payloads are saved as test fixtures (see [Fixtures](#8-fixtures)); tests never call the live APIs.
 
 ## 1. Sources
 
@@ -143,9 +143,27 @@ No rows with code 9 or higher. PLAN §4.1 lists only `yes|no|abstain|absent|excu
 | `official_votes`                      | NR: `Vote`; SR: OpenParlData `votings`                | NR: `Vote.ID`; SR: OpenParlData `external_id` |
 | `official_votings`                    | NR: `Voting`; SR: OpenParlData `votes`                |                                               |
 
-## 7. Fixtures
+## 7. Findings from Phase 2 (13.12.2026)
 
-`tests/Fixtures/parlament/` (OData, `__deferred` links removed, otherwise unchanged):
-`business-21.426-{de,fr}.json`, `bills-21.426-de.json`, `rapporteurs-21.426-de.json`, `related-business-21.426-de.json`, `tags-{de,fr}.json`, `votes-21.426-de.json`, `votings-vote-33896-de.json`, `member-council-active-de.json` (253 rows incl. BR and Bundeskanzler), `seat-organisation-{nr,sr}-de.json`, `parl-groups-active-{de,fr}.json`, `parties-de.json`, `cantons-de.json` (bare-list shape), `member-council-history-4172-de.json`, `member-parl-group-history-4172-de.json`, `member-party-history-4172-de.json`, `person-page-1-de.json` (3 rows of a 1’000-row page, with `__count` and `__next`).
+- **Dates are UTC midnight.** `/Date(1701648000000)/` = 04.12.2023 00:00 UTC. Read the epoch as a UTC date; no time zone conversion.
+- **Future dates exist.** Announced resignations have a `DateLeaving` in the future, successors a `DateJoining` in the future. "Current" must be computed for a date (D-034).
+- **`MemberCouncilHistory` repeats mandates.** One row per parl-group period inside a mandate, all with the same `ID` (753 extra rows out of 6’375). Deduplicate by `ID` (D-035). The other history entities have unique IDs.
+- **Council presidents** are the presidents (function 2) of committee 1 «Büro Nationalrat» and 14 «Büro Ständerat» (D-033).
+- **Colour of GL:** `ParlGroup` has none; the latest `Voting` row gives `#FFEE82EE` → `#EE82EE`. Query: `Voting?$filter=Language eq 'DE' and ParlGroupCode eq 'GL'&$orderby=IdVote desc&$top=1` (0.3 s, bare list shape).
+- **`Person.NativeLanguage`** is empty for almost everyone (D-041).
+- **Sizes:** `Person` 3’724, `MemberCouncilHistory` (NR+SR) 6’378, `MemberParlGroupHistory` 6’372, `MemberPartyHistory` 6’973, `MemberCommitteeHistory` 10’683, `Committee` 182, `ParlGroup` 31, `Party` 83. A full member sync takes about 25 s.
+- `$top=0` is rejected; use `$top=1` with `$inlinecount=allpages` to count.
+- Live check on 13.12.2026: **NR 200 / 200, SR 45 / 46** (vacant: TI, Marco Chiesa, left 09.12.2026), every member with canton, parl group, party and seat; 28 topics in DE and FR; 258 of 261 portraits available.
+
+## 8. Fixtures
+
+Recorded with `node scripts/fixtures/record-parliament.mjs` (calls the live API; tests never do). The Phase-2 files form a consistent "roster universe" of **12.12.2026**: everyone in the NR or SR on that day plus everyone who left in the 13 months before (incl. Marco Chiesa) with all their mandates. Long free-text fields (`Mandates`, `AdditionalActivity`, `AdditionalMandate`) and `__deferred` links are removed; everything else is unchanged.
+
+`tests/Fixtures/parlament/` (OData):
+
+- Reference data, DE and FR: `cantons-*` (bare-list shape), `parties-*`, `parl-groups-*`, `committees-*`, `tags-*`, `business-types-*`
+- Roster universe, DE: `roster-member-council-history-de.json`, `roster-persons-de.json`, `roster-member-parl-group-history-de.json`, `roster-member-party-history-de.json`, `roster-member-committee-history-de.json`, `seat-organisation-{nr,sr}-de.json`, `voting-colour-gl-de.json`
+- `portrait.jpg`: a generated 4×4 grey image (no real portrait in the repository)
+- From the Phase-0 spike (recorded by hand, 11.12.2026): `business-21.426-{de,fr}.json`, `bills-21.426-de.json`, `rapporteurs-21.426-de.json`, `related-business-21.426-de.json`, `votes-21.426-de.json`, `votings-vote-33896-de.json`, `member-council-active-de.json` (253 rows incl. BR and Bundeskanzler), `parl-groups-active-{de,fr}.json`, `member-council-history-4172-de.json`, `member-parl-group-history-4172-de.json`, `member-party-history-4172-de.json`, `person-page-1-de.json` (3 rows of a 1’000-row page, with `__count` and `__next`).
 
 `tests/Fixtures/openparldata/`: `voting-119690.json`, `votes-of-voting-119690.json` (SR Gesamtabstimmung, 46 rows).

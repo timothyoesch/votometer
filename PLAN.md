@@ -323,12 +323,12 @@ Expected stances of MPs and notes on private conversations are **politically sen
 
 **MVP = Phases 0–7**, released as `v0.1.0`. Guests are part of the MVP because most coalition partners will only ever join via an invite link.
 
-### Phase 0 – Spike & scaffold
+### Phase 0 – Spike & scaffold ✔
 - Laravel + Vue/Inertia starter kit, DDEV (Postgres, Redis), Pint/Larastan/ESLint/Pest, CI workflow green (incl. the «ß» check, §1).
 - `docs/parliament-api.md` from the API spike (§5). `docs/decisions.md` started.
 - ✅ `ddev start && ddev composer test` passes; CI green; API findings documented with sample payloads saved as fixtures.
 
-### Phase 1 – Users, workspaces, admin
+### Phase 1 – Users, workspaces, admin ✔
 - Organisations, workspaces, roles, invites of registered users, 2FA, Filament admin for super admin.
 - Workspace switcher in UI; `BelongsToWorkspace` scope + policies.
 - Authorization is designed for **two actor types from the start** (user and guest): an `Actor` abstraction / guard so that policies, `updated_by` columns and events work for both (guests themselves come in Phase 5).

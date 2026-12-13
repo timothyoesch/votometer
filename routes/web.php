@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\InvitationController;
+use App\Http\Controllers\PortraitController;
 use App\Http\Controllers\Workspaces\WorkspaceController;
 use App\Http\Controllers\Workspaces\WorkspaceInvitationController;
 use App\Http\Controllers\Workspaces\WorkspaceMemberController;
@@ -24,6 +25,9 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
     Route::middleware('two-factor.required')->group(function () {
         Route::get('dashboard', DashboardController::class)->name('dashboard');
+
+        // Global parliament data (not workspace-scoped).
+        Route::get('portraits/{person}', PortraitController::class)->name('portraits.show');
 
         Route::get('workspaces', [WorkspaceController::class, 'index'])->name('workspaces.index');
         Route::post('workspaces', [WorkspaceController::class, 'store'])->name('workspaces.store');

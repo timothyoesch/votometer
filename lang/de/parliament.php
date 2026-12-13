@@ -1,0 +1,153 @@
+<?php
+
+return [
+
+    'councils' => [
+        'NR' => 'Nationalrat',
+        'SR' => 'Ständerat',
+    ],
+
+    'navigation_group' => 'Parlamentsdaten',
+
+    'credit' => '© ParlCH',
+
+    'people' => [
+        'singular' => 'Ratsmitglied',
+        'plural' => 'Ratsmitglieder',
+        'fields' => [
+            'portrait' => 'Porträt',
+            'name' => 'Name',
+            'person_number' => 'Personennummer',
+            'council' => 'Rat',
+            'canton' => 'Kanton',
+            'parl_group' => 'Fraktion',
+            'party' => 'Partei',
+            'seat' => 'Sitz',
+            'gender' => 'Geschlecht',
+            'birth_date' => 'Geburtsdatum',
+            'language' => 'Sprache',
+            'synced_at' => 'Zuletzt synchronisiert',
+        ],
+        'filters' => [
+            'active_today' => 'Heute im Amt',
+        ],
+        'genders' => [
+            'f' => 'weiblich',
+            'm' => 'männlich',
+        ],
+        'portrait_credit' => 'Porträt: :credit',
+        'no_portrait' => 'Kein Porträt',
+    ],
+
+    'memberships' => [
+        'council' => 'Ratsmandate',
+        'parl_group' => 'Fraktionen',
+        'party' => 'Parteien',
+        'committee' => 'Kommissionen',
+        'fields' => [
+            'start_date' => 'Von',
+            'end_date' => 'Bis',
+            'function' => 'Funktion',
+            'committee' => 'Kommission',
+        ],
+    ],
+
+    'parl_groups' => [
+        'singular' => 'Fraktion',
+        'plural' => 'Fraktionen',
+        'fields' => [
+            'abbreviation' => 'Kürzel',
+            'name' => 'Name',
+            'name_fr' => 'Name (französisch)',
+            'color' => 'Farbe',
+            'color_hex' => 'Farbe aus den Parlamentsdaten',
+            'color_override' => 'Eigene Farbe',
+            'color_override_help' => 'Leer lassen, um die Farbe aus den Parlamentsdaten zu verwenden.',
+            'active' => 'Aktiv',
+            'members_today' => 'Mitglieder heute',
+        ],
+    ],
+
+    'topics' => [
+        'singular' => 'Thema',
+        'plural' => 'Themen',
+        'fields' => [
+            'parl_tag_id' => 'ID',
+            'name_de' => 'Deutsch',
+            'name_fr' => 'Französisch',
+            'affairs_count' => 'Geschäfte',
+        ],
+    ],
+
+    'sync' => [
+        'singular' => 'Synchronisierung',
+        'plural' => 'Synchronisierungen',
+        'types' => [
+            'members' => 'Ratsmitglieder',
+            'topics' => 'Themen und Geschäftstypen',
+            'portraits' => 'Porträts',
+        ],
+        'statuses' => [
+            'running' => 'Läuft',
+            'succeeded' => 'Erfolgreich',
+            'failed' => 'Fehlgeschlagen',
+        ],
+        'fields' => [
+            'type' => 'Art',
+            'status' => 'Status',
+            'started_at' => 'Gestartet',
+            'finished_at' => 'Beendet',
+            'duration' => 'Dauer',
+            'triggered_by' => 'Ausgelöst von',
+            'scheduled' => 'Zeitplan',
+            'error' => 'Fehler',
+            'stats' => 'Statistik',
+        ],
+        'actions' => [
+            'start' => 'Synchronisieren',
+            'start_members' => 'Ratsmitglieder synchronisieren',
+            'start_topics' => 'Themen synchronisieren',
+            'start_portraits' => 'Porträts synchronisieren',
+            'queued' => 'Die Synchronisierung wurde gestartet. Das Ergebnis erscheint in dieser Liste.',
+            'already_running' => 'Diese Synchronisierung läuft bereits.',
+        ],
+        'command' => [
+            'unknown' => 'Unbekannte Auswahl «:what». Erlaubt sind members, topics, portraits oder all.',
+            'queued' => 'Die Synchronisierung wurde in die Warteschlange gestellt.',
+        ],
+    ],
+
+    'roster' => [
+        'heading' => 'Zusammensetzung der Räte',
+        'description' => 'Stand heute, aus der letzten Synchronisierung.',
+        'members' => ':active von :size Sitzen besetzt',
+        'president' => 'Präsidium: :name',
+        'vacancies' => 'Vakanzen',
+        'no_vacancies' => 'Keine Vakanzen',
+        'upcoming' => 'Angekündigte Wechsel',
+        'leaves' => ':person (:canton) scheidet am :date aus',
+        'joins' => ':person (:canton) tritt am :date ein',
+        'never_synced' => 'Noch nicht synchronisiert.',
+        'last_sync' => 'Ratsmitglieder, zuletzt am :date',
+    ],
+
+    'health' => [
+        'errors' => 'Fehler',
+        'warnings' => 'Hinweise',
+        'vacancy' => ':canton: Sitz von :person (ausgeschieden am :left_on) ist vakant',
+        'several_mandates' => ':council: :person hat mehrere gültige Mandate.',
+        'no_canton' => ':council: :person hat keinen Kanton.',
+        'no_parl_group' => ':council: :person gehört keiner Fraktion an.',
+        'several_parl_groups' => ':council: :person gehört mehreren Fraktionen an.',
+        'no_party' => ':council: :person gehört keiner Partei an.',
+        'several_parties' => ':council: :person gehört mehreren Parteien an.',
+        'no_seat' => ':council: :person hat keine Sitznummer.',
+        'seat_used_twice' => ':council: Sitz :seat ist doppelt vergeben.',
+        'too_many_for_canton' => 'Ständerat: :canton hat :count statt höchstens :limit Mitglieder.',
+        'too_many_members' => ':council: :count Mitglieder bei :size Sitzen.',
+        'in_both_councils' => ':person ist in beiden Räten.',
+        'no_president' => ':council: Kein Präsidium gefunden.',
+        'vacancies_unexplained' => ':council: :open freie Sitze, aber nur :explained erklärbare Vakanzen.',
+    ],
+
+];

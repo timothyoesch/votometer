@@ -185,3 +185,45 @@ Filament's German strings use «ß». A decorator around Laravel's translation l
 ### D-032 Gender asterisk in German texts (Accepted)
 
 All German UI texts, e-mails, CLI output and the Handbuch use the gender asterisk («Inhaber\*in», «Benutzer\*innen»), not slash, colon or paired forms. Escape it in Markdown. Data from the parliament API is shown unchanged. Guideline in the README («Language and wording»).
+
+---
+
+## Phase 2 – parliament data sync
+
+### D-033 Council presidents come from the Büro committees (Accepted)
+
+OData has no "president" field. The president of each council chairs its office: committee 1 «Büro Nationalrat» and 14 «Büro Ständerat», function code 2 «Präsident/in» in `MemberCommitteeHistory`, with dates. Checked on 13.12.2026: the NR president from the Büro (Christ, 4252) is the member with decision code 7 «Präsident stimmt nicht» in the latest NR vote. Stored in `council_presidencies` (PLAN §4.1 allowed a separate table) and used by the tally in Phase 4 (D-016).
+
+### D-034 "Current" always means "valid on a date" (Accepted)
+
+The API has future dates: announced resignations (leaving 31.12.2026, 28.02.2027) and successors starting on 01.03.2027. Rows with `DateLeaving = null` are therefore not "today's members". Every query uses `start_date ≤ day ≤ end_date` (both inclusive, checked against the NR→SR move of Werner Salzmann). Dates arrive as UTC midnight and are stored as plain dates.
+
+### D-035 One row per mandate (Accepted)
+
+`MemberCouncilHistory` repeats a mandate once per parl-group period inside it (same GUID; e.g. a function change or a group switch). We keep one row per GUID; parl groups come from `MemberParlGroupHistory`.
+
+### D-036 Scope and safety of the sync (Accepted)
+
+- People: everyone who ever sat in the NR or SR (about 3’700), with all their dated memberships. Committees: full history. Small enough to sync in full every night (about 25 s).
+- Upserts keyed on parliament IDs; rows that disappeared upstream are deleted. If the API returns less than half of the rows we have, the run aborts instead of deleting (an incomplete response must never wipe data).
+- Seat numbers are only kept for today's mandates (the API has no seat history).
+
+### D-037 Roster checks and vacancies (Accepted)
+
+Implements D-018. Errors (the run is marked as failed, data is kept): more members than seats, several mandates or parl groups or parties for one member, a member without canton/parl group/party/seat, a seat used twice, a member of both councils, more SR members per canton than allowed. Warnings: no president found, open seats that can't be explained. A vacancy is a departure in the last 400 days without a successor from the same canton. Limitation: when cantons get a different number of NR seats at the start of a legislature, pairing by canton can misreport a vacancy; the warning "open seats … explained vacancies" shows that.
+
+### D-038 Portraits in private storage (Accepted)
+
+Implements D-019: portraits of current members and of those who left in the last 400 days are downloaded weekly into `storage/app/private/portraits` (refreshed after 30 days) and served by the app at `/portraits/{person}` to signed-in users. Plain files instead of the media library: one image per person, no conversions needed. Every place showing a portrait carries the «© ParlCH» credit with a link to the original.
+
+### D-039 Queue, Horizon and schedule (Accepted)
+
+Sync jobs run on their own queue `sync` (Redis connection `redis-long`, `retry_after` 2000 s, one process, 30 min timeout), never twice at once, without automatic retries: the next nightly run or the button in Filament retries. Schedule: topics 02:30, members 02:45, portraits Sundays 04:00. Horizon (`/horizon`) is open to super admins only, also in the local environment (Horizon's default opens it to everyone locally). The default user agent is a plain «Votometer»; operators can add a contact via `PARLIAMENT_USER_AGENT`.
+
+### D-040 Official affair and vote tables now, filled later (Accepted)
+
+All PLAN §4.1 tables exist from Phase 2. Affairs are imported in Phase 3, votes in Phase 6. `official_votes` uses `source` (odata | openparldata) + `source_id` instead of a single `parl_vote_id`, because SR votes come from OpenParlData (D-014).
+
+### D-041 Members' language is missing (Open)
+
+`Person.NativeLanguage` is empty for 260 of 261 current and recent members. PLAN §6.2 wants mass selection by language. Options: OpenParlData person data, deriving it from the canton (wrong for bilingual cantons), or entering it in Filament. To decide before Phase 4.
