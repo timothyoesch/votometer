@@ -28,6 +28,7 @@
         <env name="DB_URL" value=""/>
         <env name="MAIL_MAILER" value="array"/>
         <env name="QUEUE_CONNECTION" value="sync"/>
+        <env name="BROADCAST_CONNECTION" value="null"/>
         <env name="PARLIAMENT_QUEUE_CONNECTION" value="sync"/>
         <env name="PARLIAMENT_PORTRAIT_DELAY_MS" value="0"/>
         <env name="SESSION_DRIVER" value="array"/>

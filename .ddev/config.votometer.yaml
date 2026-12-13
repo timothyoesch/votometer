@@ -9,3 +9,7 @@ web_extra_daemons:
     - name: horizon
       command: php artisan horizon
       directory: /var/www/html
+    # Live updates (Phase 4). Restart after config changes: ddev restart
+    - name: reverb
+      command: php artisan reverb:start --host=0.0.0.0 --port=8080
+      directory: /var/www/html

@@ -309,3 +309,8 @@ web_extra_exposed_ports:
       container_port: 5173
       http_port: 5172
       https_port: 5173
+    # Reverb (WebSockets, Phase 4): wss://votometer.ddev.site:8080
+    - name: reverb
+      container_port: 8080
+      http_port: 8079
+      https_port: 8080
