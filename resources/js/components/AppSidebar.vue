@@ -1,6 +1,13 @@
 <script setup lang="ts">
 import { Link, usePage } from '@inertiajs/vue3';
-import { House, Settings, ShieldCheck, Users } from '@lucide/vue';
+import {
+    House,
+    Landmark,
+    Settings,
+    ShieldCheck,
+    Tags,
+    Users,
+} from '@lucide/vue';
 import { computed } from 'vue';
 import AppLogo from '@/components/AppLogo.vue';
 import NavMain from '@/components/NavMain.vue';
@@ -19,6 +26,8 @@ import WorkspaceSwitcher from '@/components/WorkspaceSwitcher.vue';
 import { t } from '@/i18n';
 import { dashboard } from '@/routes';
 import { edit, show } from '@/routes/workspaces';
+import { index as affairs } from '@/routes/workspaces/affairs';
+import { index as labels } from '@/routes/workspaces/labels';
 import { index as members } from '@/routes/workspaces/members';
 import type { NavItem } from '@/types';
 
@@ -33,6 +42,12 @@ const mainNavItems = computed<NavItem[]>(() => {
 
     const items: NavItem[] = [
         { title: t('nav.dashboard'), href: show(workspace.slug), icon: House },
+        {
+            title: t('nav.affairs'),
+            href: affairs(workspace.slug),
+            icon: Landmark,
+        },
+        { title: t('nav.labels'), href: labels(workspace.slug), icon: Tags },
         { title: t('nav.members'), href: members(workspace.slug), icon: Users },
     ];
 

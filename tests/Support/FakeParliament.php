@@ -35,6 +35,17 @@ class FakeParliament
         'Voting' => 'voting-colour-gl',
     ];
 
+    /** Affair entities: fixture prefix, e.g. business-21.426-de.json. */
+    private const AFFAIR_FILES = [
+        'Business' => 'business',
+        'Bill' => 'bills',
+        'RelatedBusiness' => 'related-business',
+        'Rapporteur' => 'rapporteurs',
+    ];
+
+    /** Affairs with fixtures: Business.ID => short number. */
+    private const AFFAIRS = [20210426 => '21.426'];
+
     /** @var array<string, Closure(array<string, mixed>): array<string, mixed>> */
     private array $transforms = [];
 
@@ -133,20 +144,48 @@ class FakeParliament
             return $this->responses[$entity];
         }
 
-        if (! isset(self::FILES[$entity])) {
+        parse_str((string) parse_url($url, PHP_URL_QUERY), $query);
+        $filter = (string) ($query['$filter'] ?? '');
+        $language = preg_match("/Language eq '(\w+)'/", $filter, $lang) === 1 ? strtolower($lang[1]) : 'de';
+
+        if (isset(self::AFFAIR_FILES[$entity])) {
+            $body = $this->affairBody($entity, $filter, $language);
+        } elseif (isset(self::FILES[$entity])) {
+            $body = self::load(self::FILES[$entity].'-'.$language.'.json');
+        } else {
             throw new RuntimeException("FakeParliament: no fixture for entity {$entity}");
         }
-
-        parse_str((string) parse_url($url, PHP_URL_QUERY), $query);
-        $language = preg_match("/Language eq '(\w+)'/", (string) ($query['$filter'] ?? ''), $lang) === 1 ? strtolower($lang[1]) : 'de';
-
-        $body = self::load(self::FILES[$entity].'-'.$language.'.json');
 
         if (isset($this->transforms[$entity])) {
             $body = ($this->transforms[$entity])($body);
         }
 
         return Http::response($body);
+    }
+
+    /**
+     * Fixture of an affair entity, found by short number or Business.ID in the
+     * filter; an empty result for affairs without fixtures (like the real API).
+     *
+     * @return array<string, mixed>
+     */
+    private function affairBody(string $entity, string $filter, string $language): array
+    {
+        $shortNumber = null;
+
+        if (preg_match("/BusinessShortNumber eq '([^']+)'/", $filter, $match) === 1) {
+            $shortNumber = $match[1];
+        } elseif (preg_match('/BusinessNumber eq (\d+)/', $filter, $match) === 1) {
+            $shortNumber = self::AFFAIRS[(int) $match[1]] ?? null;
+        }
+
+        $file = self::AFFAIR_FILES[$entity]."-{$shortNumber}-{$language}.json";
+
+        if ($shortNumber === null || ! is_file(base_path("tests/Fixtures/parlament/{$file}"))) {
+            return ['d' => ['results' => []]];
+        }
+
+        return self::load($file);
     }
 
     /**

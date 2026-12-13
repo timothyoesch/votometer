@@ -2,11 +2,15 @@
 
 namespace App\Providers;
 
+use App\Models\Affair;
+use App\Models\AffairDocument;
+use App\Models\Label;
 use App\Models\Organisation;
 use App\Models\Parliament\ParlGroup;
 use App\Models\Parliament\Person;
 use App\Models\SyncRun;
 use App\Models\User;
+use App\Models\Vote;
 use App\Models\Workspace;
 use App\Models\WorkspaceInvitation;
 use App\Support\CurrentActor;
@@ -58,6 +62,10 @@ class AppServiceProvider extends ServiceProvider
             'person' => Person::class,
             'parl_group' => ParlGroup::class,
             'sync_run' => SyncRun::class,
+            'affair' => Affair::class,
+            'affair_document' => AffairDocument::class,
+            'label' => Label::class,
+            'vote' => Vote::class,
         ]);
     }
 

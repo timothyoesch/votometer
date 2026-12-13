@@ -1,5 +1,9 @@
 <?php
 
+use App\Http\Controllers\Affairs\AffairController;
+use App\Http\Controllers\Affairs\AffairDocumentController;
+use App\Http\Controllers\Affairs\LabelController;
+use App\Http\Controllers\Affairs\VoteController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\InvitationController;
 use App\Http\Controllers\PortraitController;
@@ -46,6 +50,32 @@ Route::middleware(['auth', 'verified'])->group(function () {
                 Route::get('members', [WorkspaceMemberController::class, 'index'])->name('members.index');
                 Route::patch('members/{member}', [WorkspaceMemberController::class, 'update'])->name('members.update');
                 Route::delete('members/{member}', [WorkspaceMemberController::class, 'destroy'])->name('members.destroy');
+
+                Route::get('affairs', [AffairController::class, 'index'])->name('affairs.index');
+                Route::get('affairs/create', [AffairController::class, 'create'])->name('affairs.create');
+                Route::post('affairs', [AffairController::class, 'store'])->name('affairs.store');
+                Route::post('affairs/import', [AffairController::class, 'import'])->middleware('throttle:20,1')->name('affairs.import');
+                Route::get('affairs/{affair}', [AffairController::class, 'show'])->name('affairs.show');
+                Route::get('affairs/{affair}/edit', [AffairController::class, 'edit'])->name('affairs.edit');
+                Route::patch('affairs/{affair}', [AffairController::class, 'update'])->name('affairs.update');
+                Route::delete('affairs/{affair}', [AffairController::class, 'destroy'])->name('affairs.destroy');
+                Route::post('affairs/{affair}/resync', [AffairController::class, 'resync'])->middleware('throttle:10,1')->name('affairs.resync');
+
+                Route::get('affairs/{affair}/votes/create', [VoteController::class, 'create'])->name('affairs.votes.create');
+                Route::post('affairs/{affair}/votes', [VoteController::class, 'store'])->name('affairs.votes.store');
+                Route::get('affairs/{affair}/votes/{vote}/edit', [VoteController::class, 'edit'])->name('affairs.votes.edit');
+                Route::patch('affairs/{affair}/votes/{vote}', [VoteController::class, 'update'])->name('affairs.votes.update');
+                Route::delete('affairs/{affair}/votes/{vote}', [VoteController::class, 'destroy'])->name('affairs.votes.destroy');
+                Route::post('affairs/{affair}/votes/{vote}/move', [VoteController::class, 'move'])->name('affairs.votes.move');
+
+                Route::post('affairs/{affair}/documents', [AffairDocumentController::class, 'store'])->name('affairs.documents.store');
+                Route::get('affairs/{affair}/documents/{document}', [AffairDocumentController::class, 'show'])->name('affairs.documents.show');
+                Route::delete('affairs/{affair}/documents/{document}', [AffairDocumentController::class, 'destroy'])->name('affairs.documents.destroy');
+
+                Route::get('labels', [LabelController::class, 'index'])->name('labels.index');
+                Route::post('labels', [LabelController::class, 'store'])->name('labels.store');
+                Route::patch('labels/{label}', [LabelController::class, 'update'])->name('labels.update');
+                Route::delete('labels/{label}', [LabelController::class, 'destroy'])->name('labels.destroy');
 
                 Route::post('invitations', [WorkspaceInvitationController::class, 'store'])->name('invitations.store');
                 Route::delete('invitations/{invitation}', [WorkspaceInvitationController::class, 'destroy'])->name('invitations.destroy');

@@ -5,6 +5,7 @@ namespace App\Filament\Resources\SyncRuns\Pages;
 use App\Enums\SyncStatus;
 use App\Enums\SyncType;
 use App\Filament\Resources\SyncRuns\SyncRunResource;
+use App\Jobs\Parliament\SyncAffairsJob;
 use App\Jobs\Parliament\SyncParliamentMembersJob;
 use App\Jobs\Parliament\SyncPortraitsJob;
 use App\Jobs\Parliament\SyncTopicsJob;
@@ -27,6 +28,7 @@ class ListSyncRuns extends ListRecords
                 $this->startAction('start_members', SyncType::Members),
                 $this->startAction('start_topics', SyncType::Topics),
                 $this->startAction('start_portraits', SyncType::Portraits),
+                $this->startAction('start_affairs', SyncType::Affairs),
             ])
                 ->label(__('parliament.sync.actions.start'))
                 ->icon(Heroicon::OutlinedArrowPath)
@@ -52,6 +54,7 @@ class ListSyncRuns extends ListRecords
                     SyncType::Members => new SyncParliamentMembersJob($userId),
                     SyncType::Topics => new SyncTopicsJob($userId),
                     SyncType::Portraits => new SyncPortraitsJob($userId),
+                    SyncType::Affairs => new SyncAffairsJob($userId),
                 };
 
                 dispatch($job);

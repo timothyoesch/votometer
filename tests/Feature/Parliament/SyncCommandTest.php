@@ -32,7 +32,7 @@ it('runs everything with "all"', function () {
 
     $this->artisan('votometer:parliament:sync')->assertSuccessful();
 
-    expect(SyncRun::query()->pluck('type')->map->value->all())->toBe(['topics', 'members', 'portraits']);
+    expect(SyncRun::query()->orderBy('id')->pluck('type')->map->value->all())->toBe(['topics', 'members', 'portraits', 'affairs']);
 });
 
 it('puts the jobs on the sync queue with --queue', function () {
@@ -52,7 +52,7 @@ it('rejects an unknown selection', function () {
 it('schedules the nightly syncs', function () {
     $names = collect(app(Schedule::class)->events())->map->description->filter()->values()->all();
 
-    expect($names)->toContain('parliament:topics', 'parliament:members', 'parliament:portraits');
+    expect($names)->toContain('parliament:topics', 'parliament:members', 'parliament:portraits', 'parliament:affairs');
 });
 
 it('opens Horizon to super admins only', function () {

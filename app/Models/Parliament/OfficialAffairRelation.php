@@ -9,6 +9,8 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  * @property int $id
  * @property int $official_affair_id
  * @property string $related_short_number
+ * @property string|null $related_title
+ * @property string|null $related_type_abbreviation
  * @property int|null $related_official_affair_id
  * @property string|null $relation_type
  */

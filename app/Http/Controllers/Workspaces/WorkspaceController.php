@@ -5,9 +5,13 @@ namespace App\Http\Controllers\Workspaces;
 use App\Actions\Workspaces\CreateWorkspace;
 use App\Enums\WorkspaceRole;
 use App\Http\Controllers\Controller;
+use App\Http\Presenters\AffairPresenter;
+use App\Models\Affair;
 use App\Models\User;
+use App\Models\Vote;
 use App\Models\Workspace;
 use App\Support\Audit;
+use Carbon\CarbonImmutable;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
@@ -65,6 +69,26 @@ class WorkspaceController extends Controller
         $user = $request->user();
         $role = $user->roleIn($workspace) ?? WorkspaceRole::Viewer;
 
+        $upcoming = Vote::query()
+            ->with('affair:id,title,short_number')
+            ->whereDate('planned_date', '>=', CarbonImmutable::today())
+            ->orderBy('planned_date')
+            ->limit(10)
+            ->get()
+            ->map(fn (Vote $vote) => [
+                ...AffairPresenter::vote($vote),
+                'affairId' => $vote->affair_id,
+                'affairTitle' => $vote->affair->title,
+                'affairShortNumber' => $vote->affair->short_number,
+            ]);
+
+        $recent = Affair::query()
+            ->with(['businessType', 'labels', 'topics'])
+            ->latest('updated_at')
+            ->limit(5)
+            ->get()
+            ->map(fn (Affair $affair) => AffairPresenter::listItem($affair));
+
         return Inertia::render('workspaces/Show', [
             'workspace' => [
                 'name' => $workspace->name,
@@ -72,6 +96,10 @@ class WorkspaceController extends Controller
                 'membersCount' => $workspace->members()->count(),
                 'roleLabel' => $role->label(),
             ],
+            'upcomingVotes' => $upcoming,
+            'recentAffairs' => $recent,
+            'affairsCount' => Affair::query()->count(),
+            'can' => ['createAffairs' => Gate::allows('create', Affair::class)],
         ]);
     }
 

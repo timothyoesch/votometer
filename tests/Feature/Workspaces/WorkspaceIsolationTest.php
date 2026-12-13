@@ -1,7 +1,11 @@
 <?php
 
 use App\Enums\WorkspaceRole;
+use App\Models\Affair;
+use App\Models\AffairDocument;
+use App\Models\Label;
 use App\Models\User;
+use App\Models\Vote;
 use App\Models\Workspace;
 use App\Models\WorkspaceInvitation;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -71,6 +75,28 @@ const WORKSPACE_ROUTES = [
     'workspaces.members.destroy',
     'workspaces.invitations.store',
     'workspaces.invitations.destroy',
+    'workspaces.affairs.index',
+    'workspaces.affairs.create',
+    'workspaces.affairs.store',
+    'workspaces.affairs.import',
+    'workspaces.affairs.show',
+    'workspaces.affairs.edit',
+    'workspaces.affairs.update',
+    'workspaces.affairs.destroy',
+    'workspaces.affairs.resync',
+    'workspaces.affairs.votes.create',
+    'workspaces.affairs.votes.store',
+    'workspaces.affairs.votes.edit',
+    'workspaces.affairs.votes.update',
+    'workspaces.affairs.votes.destroy',
+    'workspaces.affairs.votes.move',
+    'workspaces.affairs.documents.store',
+    'workspaces.affairs.documents.show',
+    'workspaces.affairs.documents.destroy',
+    'workspaces.labels.index',
+    'workspaces.labels.store',
+    'workspaces.labels.update',
+    'workspaces.labels.destroy',
 ];
 
 dataset('workspace routes', WORKSPACE_ROUTES);
@@ -82,8 +108,22 @@ function childModelsOf(Workspace $workspace): array
 {
     $member = memberOf($workspace, WorkspaceRole::Viewer);
     $invitation = WorkspaceInvitation::factory()->for($workspace)->create();
+    $affair = Affair::factory()->create(['workspace_id' => $workspace->id]);
+    $vote = Vote::factory()->for_($affair)->create();
+    $document = new AffairDocument(['kind' => 'other', 'title' => 'Link', 'url' => 'https://example.ch']);
+    $document->workspace_id = $workspace->id;
+    $document->affair_id = $affair->id;
+    $document->save();
+    $label = Label::factory()->create(['workspace_id' => $workspace->id]);
 
-    return ['member' => $member->id, 'invitation' => $invitation->id];
+    return [
+        'member' => $member->id,
+        'invitation' => $invitation->id,
+        'affair' => $affair->id,
+        'vote' => $vote->id,
+        'document' => $document->id,
+        'label' => $label->id,
+    ];
 }
 
 it('covers every workspace route', function () {

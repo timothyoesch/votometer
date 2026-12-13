@@ -224,6 +224,37 @@ Sync jobs run on their own queue `sync` (Redis connection `redis-long`, `retry_a
 
 All PLAN §4.1 tables exist from Phase 2. Affairs are imported in Phase 3, votes in Phase 6. `official_votes` uses `source` (odata | openparldata) + `source_id` instead of a single `parl_vote_id`, because SR votes come from OpenParlData (D-014).
 
-### D-041 Members' language is missing (Open)
+### D-041 Members' language from OpenParlData (Accepted)
 
-`Person.NativeLanguage` is empty for 260 of 261 current and recent members. PLAN §6.2 wants mass selection by language. Options: OpenParlData person data, deriving it from the canton (wrong for bilingual cantons), or entering it in Filament. To decide before Phase 4.
+`Person.NativeLanguage` is empty for 260 of 261 current and recent members (13.12.2026: one row in all 3’724 people). PLAN §6.2 wants mass selection by language. Decision: take the language from OpenParlData; implemented before Phase 4 needs it. The OData mapping stays in place, and [issue #2](https://github.com/timothyoesch/votometer/issues/2) tracks whether OData ever fills the field, so we could drop the second source.
+
+---
+
+## Phase 3 – affairs and votes
+
+### D-042 Imported affairs: official fields stay official (Proposed)
+
+A workspace affair copies title, type, status, dates and topics from the official affair. For imported affairs these fields are read-only in the app and are refreshed by the re-sync button and every night (`SyncAffairsJob`, 03:15) for **all** workspaces tracking the affair. Summary, labels, documents and votes belong to the workspace and are never touched by a sync. Affairs entered by hand have all fields editable, including the official topics (PLAN §7.1). An official affair can be tracked once per workspace (partial unique index); several workspaces share the global official data.
+
+### D-043 Import runs in the request (Proposed)
+
+«Geschäft importieren: 21.426» runs synchronously (4–6 requests, usually under a second), so the user lands directly on the affair or sees the error («nicht gefunden», «Parlamentsdaten nicht erreichbar») at the input. The nightly refresh uses the queue. Rate limit: 20 imports per minute and user.
+
+### D-044 Documents in the media library, on the private disk (Proposed)
+
+`spatie/laravel-medialibrary` with the default disk switched to `local` (private) and string morph columns (affairs use UUIDs). PDFs only (MIME type checked on the content), at most 20 MB. Files are served only through `/w/{workspace}/affairs/{affair}/documents/{document}` after a policy check, with `Cache-Control: private, no-store` and `nosniff`. Link documents (http/https only) redirect from the same URL.
+
+### D-045 Votes (Proposed)
+
+- URL nested under the affair (`/w/{ws}/affairs/{affair}/votes/{vote}`); the vote page with the tally comes in Phase 4.
+- `roster_date` is stored: the given date, else the planned date, else today (PLAN §3.2). It does not follow later changes of the planned date automatically; the form shows both.
+- `official_bill_id` only accepts bills of the affair's official affair.
+- Order within an affair: `position`, changed with up/down buttons.
+
+### D-046 Deleting (Proposed)
+
+Affairs and votes are soft-deleted (PLAN §4: soft deletes on workspace content) and logged. Documents (with their file) and labels are deleted for good, also logged. There is no restore UI yet; restoring is possible in the database.
+
+### D-047 Policies check the record's workspace (Proposed)
+
+Besides the global workspace scope, every content policy checks the role of the user in the workspace **of the record** (not of the URL). A record that slipped through a missing scope would still be refused. Owners and editors change content, viewers read.

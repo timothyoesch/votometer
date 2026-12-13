@@ -334,7 +334,7 @@ Expected stances of MPs and notes on private conversations are **politically sen
 - Authorization is designed for **two actor types from the start** (user and guest): an `Actor` abstraction / guard so that policies, `updated_by` columns and events work for both (guests themselves come in Phase 5).
 - ✅ Cross-workspace isolation tests exist and pass.
 
-### Phase 2 – Parliament data sync
+### Phase 2 – Parliament data sync ✔
 - Models/migrations §4.1 incl. `topics`, `business_types`, relations, rapporteurs, seat numbers; sync jobs, schedule, Filament sync buttons & `sync_runs`.
 - ✅ Fixture-based tests; running the sync against the live API locally produces 200 NR + 46 SR active members with correct parl group, party, canton and seat number, and the ~28 topics in DE and FR.
 

@@ -3,6 +3,7 @@
 namespace App\Console\Commands;
 
 use App\Enums\SyncStatus;
+use App\Jobs\Parliament\SyncAffairsJob;
 use App\Jobs\Parliament\SyncJob;
 use App\Jobs\Parliament\SyncParliamentMembersJob;
 use App\Jobs\Parliament\SyncPortraitsJob;
@@ -17,7 +18,7 @@ use Illuminate\Console\Command;
 class SyncParliamentCommand extends Command
 {
     protected $signature = 'votometer:parliament:sync
-        {what=all : members, topics, portraits oder all}
+        {what=all : members, topics, portraits, affairs oder all}
         {--queue : In die Warteschlange stellen statt sofort ausführen}
         {--force : Porträts neu herunterladen, auch wenn sie aktuell sind}';
 
@@ -30,7 +31,8 @@ class SyncParliamentCommand extends Command
             'members' => [new SyncParliamentMembersJob],
             'topics' => [new SyncTopicsJob],
             'portraits' => [new SyncPortraitsJob(force: (bool) $this->option('force'))],
-            'all' => [new SyncTopicsJob, new SyncParliamentMembersJob, new SyncPortraitsJob(force: (bool) $this->option('force'))],
+            'affairs' => [new SyncAffairsJob],
+            'all' => [new SyncTopicsJob, new SyncParliamentMembersJob, new SyncPortraitsJob(force: (bool) $this->option('force')), new SyncAffairsJob],
             default => null,
         };
 

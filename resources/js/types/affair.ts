@@ -1,0 +1,73 @@
+export type LabelChip = { id: string; name: string; color: string };
+export type TopicChip = { id: number; name: string };
+
+export type AffairListItem = {
+    id: string;
+    shortNumber: string | null;
+    title: string;
+    type: string | null;
+    status: string | null;
+    imported: boolean;
+    labels: LabelChip[];
+    topics: TopicChip[];
+    nextVote: {
+        id: string;
+        title: string;
+        council: string;
+        plannedDate: string | null;
+    } | null;
+    updatedAt: string | null;
+};
+
+export type VoteItem = {
+    id: string;
+    council: 'NR' | 'SR';
+    title: string;
+    description: string | null;
+    kind: string;
+    kindLabel: string;
+    officialBillId: number | null;
+    billNumber: string | null;
+    plannedDate: string | null;
+    rosterDate: string;
+    ourPosition: 'yes' | 'no';
+    majorityRule: 'simple' | 'absolute_members';
+    majorityRuleLabel: string;
+    position: number;
+};
+
+export type DocumentItem = {
+    id: string;
+    kind: string;
+    kindLabel: string;
+    title: string;
+    url: string | null;
+    file: { name: string; size: number } | null;
+    createdAt: string | null;
+};
+
+export type AffairDetail = AffairListItem & {
+    typeName: string | null;
+    businessTypeId: number | null;
+    statusDate: string | null;
+    submissionDate: string | null;
+    summary: string | null;
+    curiaVistaUrl: string | null;
+    official: {
+        submittedBy: string | null;
+        submissionCouncil: string | null;
+        firstCouncil: string | null;
+        department: string | null;
+        syncedAt: string | null;
+        bills: { id: number; number: string; title: string | null }[];
+        rapporteurs: { name: string; bill: string | null }[];
+    } | null;
+    documents: DocumentItem[];
+    votes: VoteItem[];
+};
+
+export type AffairFormOptions = {
+    topics: TopicChip[];
+    labels: LabelChip[];
+    types: Record<string, string>;
+};

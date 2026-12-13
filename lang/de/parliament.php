@@ -86,6 +86,7 @@ return [
             'members' => 'Ratsmitglieder',
             'topics' => 'Themen und Geschäftstypen',
             'portraits' => 'Porträts',
+            'affairs' => 'Verfolgte Geschäfte',
         ],
         'statuses' => [
             'running' => 'Läuft',
@@ -108,11 +109,12 @@ return [
             'start_members' => 'Ratsmitglieder synchronisieren',
             'start_topics' => 'Themen synchronisieren',
             'start_portraits' => 'Porträts synchronisieren',
+            'start_affairs' => 'Verfolgte Geschäfte aktualisieren',
             'queued' => 'Die Synchronisierung wurde gestartet. Das Ergebnis erscheint in dieser Liste.',
             'already_running' => 'Diese Synchronisierung läuft bereits.',
         ],
         'command' => [
-            'unknown' => 'Unbekannte Auswahl «:what». Erlaubt sind members, topics, portraits oder all.',
+            'unknown' => 'Unbekannte Auswahl «:what». Erlaubt sind members, topics, portraits, affairs oder all.',
             'queued' => 'Die Synchronisierung wurde in die Warteschlange gestellt.',
         ],
     ],

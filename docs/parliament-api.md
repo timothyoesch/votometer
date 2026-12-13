@@ -1,6 +1,6 @@
 # Parliament API – findings from the Phase-0 spike
 
-Spike date: **11.12.2026**. Everything below was checked against the live services on that day. Sample payloads are saved as test fixtures (see [Fixtures](#8-fixtures)); tests never call the live APIs.
+Spike date: **11.12.2026**. Everything below was checked against the live services on that day. Sample payloads are saved as test fixtures (see [Fixtures](#9-fixtures)); tests never call the live APIs.
 
 ## 1. Sources
 
@@ -155,7 +155,16 @@ No rows with code 9 or higher. PLAN §4.1 lists only `yes|no|abstain|absent|excu
 - `$top=0` is rejected; use `$top=1` with `$inlinecount=allpages` to count.
 - Live check on 13.12.2026: **NR 200 / 200, SR 45 / 46** (vacant: TI, Marco Chiesa, left 09.12.2026), every member with canton, parl group, party and seat; 28 topics in DE and FR; 258 of 261 portraits available.
 
-## 8. Fixtures
+## 8. Findings from Phase 3 (13.12.2026)
+
+- Business lookup by number: `Business?$filter=Language eq 'DE' and BusinessShortNumber eq '21.426'`; an unknown number returns an empty result (no 404).
+- Bills, related affairs and rapporteurs are queried by `BusinessNumber eq {Business.ID}`.
+- `Rapporteur.IdBill` matches `Bill.ID` (GUID) → `rapporteurs.official_bill_id`.
+- The title of bill 1 of 21.426 is the affair title (the type «Bundesgesetz» is not in `Title`).
+- `RelatedBusiness` carries title and type of the related affair, so they can be shown before it is imported.
+- Live check: importing 21.426 gives type «Parlamentarische Initiative», status «Beratung in Kommission des Nationalrates abgeschlossen», topics Finanzwesen, Wissenschaft und Forschung, Umwelt, bill 21.426-1, related 21.2004 and 24.2014 (petitions), rapporteurs Christ, Meier, de Montmollin.
+
+## 9. Fixtures
 
 Recorded with `node scripts/fixtures/record-parliament.mjs` (calls the live API; tests never do). The Phase-2 files form a consistent "roster universe" of **12.12.2026**: everyone in the NR or SR on that day plus everyone who left in the 13 months before (incl. Marco Chiesa) with all their mandates. Long free-text fields (`Mandates`, `AdditionalActivity`, `AdditionalMandate`) and `__deferred` links are removed; everything else is unchanged.
 
@@ -164,6 +173,7 @@ Recorded with `node scripts/fixtures/record-parliament.mjs` (calls the live API;
 - Reference data, DE and FR: `cantons-*` (bare-list shape), `parties-*`, `parl-groups-*`, `committees-*`, `tags-*`, `business-types-*`
 - Roster universe, DE: `roster-member-council-history-de.json`, `roster-persons-de.json`, `roster-member-parl-group-history-de.json`, `roster-member-party-history-de.json`, `roster-member-committee-history-de.json`, `seat-organisation-{nr,sr}-de.json`, `voting-colour-gl-de.json`
 - `portrait.jpg`: a generated 4×4 grey image (no real portrait in the repository)
-- From the Phase-0 spike (recorded by hand, 11.12.2026): `business-21.426-{de,fr}.json`, `bills-21.426-de.json`, `rapporteurs-21.426-de.json`, `related-business-21.426-de.json`, `votes-21.426-de.json`, `votings-vote-33896-de.json`, `member-council-active-de.json` (253 rows incl. BR and Bundeskanzler), `parl-groups-active-{de,fr}.json`, `member-council-history-4172-de.json`, `member-parl-group-history-4172-de.json`, `member-party-history-4172-de.json`, `person-page-1-de.json` (3 rows of a 1’000-row page, with `__count` and `__next`).
+- Affairs (`affairs` section, 13.12.2026): `business-21.426-{de,fr}.json`, `bills-21.426-{de,fr}.json`, `rapporteurs-21.426-de.json`, `related-business-21.426-de.json`, `business-unknown-de.json` (empty result)
+- From the Phase-0 spike (recorded by hand, 11.12.2026): `votes-21.426-de.json`, `votings-vote-33896-de.json`, `member-council-active-de.json` (253 rows incl. BR and Bundeskanzler), `parl-groups-active-{de,fr}.json`, `member-council-history-4172-de.json`, `member-parl-group-history-4172-de.json`, `member-party-history-4172-de.json`, `person-page-1-de.json` (3 rows of a 1’000-row page, with `__count` and `__next`).
 
 `tests/Fixtures/openparldata/`: `voting-119690.json`, `votes-of-voting-119690.json` (SR Gesamtabstimmung, 46 rows).

@@ -78,6 +78,22 @@ class Workspace extends Model
     }
 
     /**
+     * @return HasMany<Affair, $this>
+     */
+    public function affairs(): HasMany
+    {
+        return $this->hasMany(Affair::class);
+    }
+
+    /**
+     * @return HasMany<Label, $this>
+     */
+    public function labels(): HasMany
+    {
+        return $this->hasMany(Label::class)->orderBy('name');
+    }
+
+    /**
      * @return HasMany<WorkspaceInvitation, $this>
      */
     public function invitations(): HasMany

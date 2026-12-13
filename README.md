@@ -4,7 +4,7 @@ Votometer gives a coalition of lobbyists, NGOs and members of parliament a share
 
 The product plan is in [PLAN.md](PLAN.md); the build order is in [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md).
 
-> Status: Phase 2 (parliament data sync). Affairs and votes come next.
+> Status: Phase 3 (affairs and votes). The vote count (tally) comes next.
 
 ## Stack
 
@@ -47,16 +47,24 @@ Members of both councils (with dated memberships, seats and presidents), topics 
 
 ```sh
 ddev artisan votometer:parliament:sync            # topics, members, portraits – runs now, prints the roster check
-ddev artisan votometer:parliament:sync members    # or: topics, portraits (--force downloads all portraits again)
+ddev artisan votometer:parliament:sync members    # or: topics, portraits, affairs (--force downloads all portraits again)
 ddev artisan votometer:parliament:sync --queue    # hand it to the queue instead
 ```
 
-- Run it once after installation; afterwards the scheduler syncs nightly (topics 02:30, members 02:45, portraits Sundays 04:00). Locally the scheduler doesn't run by default: `ddev artisan schedule:work`.
+- Run it once after installation; afterwards the scheduler syncs nightly (topics 02:30, members 02:45, tracked affairs 03:15, portraits Sundays 04:00). Locally the scheduler doesn't run by default: `ddev artisan schedule:work`.
 - Queue jobs run in Horizon, started by DDEV as a daemon. Dashboard: `/horizon` (super admins).
 - In `/admin` → «Parlamentsdaten»: members, parl groups (colours can be overridden), topics, and every sync run with its roster check (vacancies, announced changes). Syncs can be started there too.
 - After each member sync, roster checks run without fixed member counts: vacancies (e.g. after an election to the Bundesrat) are reported, broken invariants mark the run as failed (D-018, D-037).
 - Portraits are stored privately and served by the app; wherever they appear, the credit «© ParlCH» links to the original (D-019).
-- Refreshing the test fixtures: `node scripts/fixtures/record-parliament.mjs` (calls the live API).
+- Refreshing the test fixtures: `node scripts/fixtures/record-parliament.mjs [roster] [affairs]` (calls the live API).
+
+## Affairs and votes
+
+- **Geschäfte** (`/w/{slug}/affairs`): import by number (e.g. `21.426`: title, type, status, bills, topics, related affairs, rapporteurs) or enter by hand. Filters: topic, label, type, status, council, text.
+- Imported affairs are refreshed every night and with «Aus Curia Vista aktualisieren»; the workspace's own summary, labels, documents and votes are never overwritten (D-042).
+- **Labels** are the workspace's own, finer topics (e.g. «Tierschutz»).
+- **Documents**: PDF upload (private, served only to members) or link.
+- **Votes** per affair and council, with our position (Ja/Nein), the majority rule (simple or spending brake) and the roster day. The count itself comes in Phase 4.
 
 ## Workspaces and roles
 

@@ -22,7 +22,20 @@
         "showPassword": "Passwort anzeigen",
         "hidePassword": "Passwort verbergen",
         "sidebar": "Seitenleiste",
-        "sidebarDescription": "Zeigt die Seitenleiste auf Mobilgeräten an."
+        "sidebarDescription": "Zeigt die Seitenleiste auf Mobilgeräten an.",
+        "edit": "Bearbeiten",
+        "delete": "Löschen",
+        "create": "Erstellen",
+        "search": "Suchen",
+        "all": "Alle",
+        "none": "Keine",
+        "reset": "Zurücksetzen",
+        "moveUp": "Nach oben",
+        "moveDown": "Nach unten",
+        "open": "Öffnen",
+        "previous": "Zurück",
+        "next": "Weiter",
+        "optional": "optional"
     },
     "fields": {
         "name": "Name",
@@ -43,7 +56,9 @@
         "allWorkspaces": "Alle Arbeitsbereiche",
         "switchWorkspace": "Arbeitsbereich wechseln",
         "noWorkspace": "Kein Arbeitsbereich",
-        "admin": "Administration"
+        "admin": "Administration",
+        "affairs": "Geschäfte",
+        "labels": "Labels"
     },
     "welcome": {
         "pageTitle": "Willkommen",
@@ -213,9 +228,12 @@
         "show": {
             "yourRole": "Ihre Rolle: {role}",
             "membersCount": "{count} Mitglied | {count} Mitglieder",
-            "placeholderTitle": "Hier entstehen Ihre Geschäfte und Abstimmungen",
-            "placeholderText": "Geschäfte, Abstimmungen und Einschätzungen folgen in den nächsten Ausbauschritten. Sie können bereits Mitglieder einladen.",
-            "manageMembers": "Mitglieder ansehen"
+            "emptyTitle": "Noch keine Geschäfte",
+            "emptyText": "Importieren Sie das erste Geschäft mit seiner Nummer (z. B. 21.426) oder erfassen Sie es von Hand. Danach können Sie Abstimmungen planen.",
+            "upcomingVotes": "Nächste Abstimmungen",
+            "noUpcomingVotes": "Keine geplanten Abstimmungen.",
+            "recentAffairs": "Zuletzt geändert",
+            "allAffairs": "Alle {count} Geschäfte"
         },
         "settings": {
             "pageTitle": "Einstellungen des Arbeitsbereichs",
@@ -275,5 +293,129 @@
             "description": "Erstellen Sie Ihr Konto für {email}, um die Einladung anzunehmen.",
             "submit": "Konto erstellen und beitreten"
         }
+    },
+    "affairs": {
+        "index": {
+            "pageTitle": "Geschäfte",
+            "heading": "Geschäfte",
+            "description": "Die Geschäfte, die Ihr Arbeitsbereich verfolgt.",
+            "empty": "Noch keine Geschäfte. Importieren Sie ein Geschäft mit seiner Nummer oder erfassen Sie eines von Hand.",
+            "noResults": "Keine Geschäfte passen zu diesen Filtern.",
+            "new": "Geschäft hinzufügen",
+            "searchPlaceholder": "Titel oder Nummer",
+            "nextVote": "Nächste Abstimmung: {council}, {date}",
+            "noNextVote": "Keine Abstimmung geplant",
+            "manual": "von Hand erfasst",
+            "count": "{count} Geschäft | {count} Geschäfte"
+        },
+        "filters": {
+            "topic": "Thema",
+            "label": "Label",
+            "type": "Geschäftstyp",
+            "status": "Status",
+            "council": "Rat"
+        },
+        "create": {
+            "pageTitle": "Geschäft hinzufügen",
+            "importHeading": "Aus Curia Vista importieren",
+            "importDescription": "Titel, Status, Vorlagen, Themen, verwandte Geschäfte und Berichterstattende werden übernommen und jede Nacht aktualisiert.",
+            "shortNumber": "Geschäftsnummer",
+            "shortNumberPlaceholder": "z. B. 21.426",
+            "importSubmit": "Importieren",
+            "importing": "Wird importiert …",
+            "manualHeading": "Von Hand erfassen",
+            "manualDescription": "Für Geschäfte, die (noch) nicht in Curia Vista sind.",
+            "manualSubmit": "Geschäft erfassen"
+        },
+        "fields": {
+            "title": "Titel",
+            "type": "Geschäftstyp",
+            "status": "Status",
+            "statusDate": "Stand vom",
+            "submissionDate": "Eingereicht am",
+            "summary": "Zusammenfassung",
+            "summaryHelp": "Nur für Ihren Arbeitsbereich sichtbar.",
+            "topics": "Themen",
+            "labels": "Labels",
+            "submittedBy": "Urheber*in",
+            "firstCouncil": "Erstrat",
+            "department": "Zuständiges Departement"
+        },
+        "show": {
+            "curiaVista": "In Curia Vista öffnen",
+            "resync": "Aus Curia Vista aktualisieren",
+            "syncedAt": "Zuletzt aktualisiert: {date}",
+            "officialFields": "Titel, Typ, Status und Themen kommen aus Curia Vista und werden automatisch aktualisiert.",
+            "bills": "Vorlagen",
+            "noBills": "Keine Vorlagen.",
+            "rapporteurs": "Berichterstattung",
+            "related": "Verwandte Geschäfte",
+            "relatedImport": "Importieren",
+            "relatedOpen": "Öffnen",
+            "topicsAndLabels": "Themen und Labels",
+            "noTopics": "Keine Themen",
+            "noLabels": "Keine Labels",
+            "deleteTitle": "Geschäft löschen?",
+            "deleteDescription": "Das Geschäft wird mit seinen Abstimmungen und Dokumenten aus dem Arbeitsbereich entfernt."
+        },
+        "votes": {
+            "heading": "Abstimmungen",
+            "empty": "Noch keine Abstimmungen erfasst.",
+            "new": "Abstimmung erfassen",
+            "ourPosition": "Unsere Position: {position}",
+            "rosterDate": "Ratszusammensetzung vom {date}",
+            "planned": "Geplant am {date}",
+            "unplanned": "Datum offen",
+            "deleteTitle": "Abstimmung löschen?",
+            "deleteDescription": "Die Abstimmung wird gelöscht."
+        },
+        "documents": {
+            "heading": "Dokumente",
+            "empty": "Noch keine Dokumente.",
+            "add": "Dokument hinzufügen",
+            "kind": "Art",
+            "title": "Titel",
+            "url": "Link",
+            "file": "PDF-Datei",
+            "fileHelp": "Höchstens 20 MB. Wird nur Mitgliedern des Arbeitsbereichs angezeigt.",
+            "linkOrFile": "Geben Sie einen Link an oder laden Sie eine PDF-Datei hoch.",
+            "modeLink": "Link",
+            "modeFile": "Datei hochladen",
+            "deleteTitle": "Dokument löschen?"
+        }
+    },
+    "votes": {
+        "form": {
+            "createTitle": "Abstimmung erfassen",
+            "editTitle": "Abstimmung bearbeiten",
+            "council": "Rat",
+            "title": "Titel",
+            "titlePlaceholder": "z. B. Gesamtabstimmung",
+            "description": "Beschreibung",
+            "kind": "Art",
+            "bill": "Vorlage",
+            "noBill": "Keine Vorlage",
+            "plannedDate": "Geplantes Datum",
+            "rosterDate": "Ratszusammensetzung vom",
+            "rosterDateHelp": "Die Mitglieder des Rates an diesem Tag bilden die Liste für die Auszählung. Leer: geplantes Datum, sonst heute.",
+            "ourPosition": "Unsere Position",
+            "ourPositionHelp": "Welchen Knopf sollen die Ratsmitglieder drücken? Bei Minderheitsanträgen kann das «Nein» sein.",
+            "majorityRule": "Mehr",
+            "majorityRuleHelp": "Bei der Ausgabenbremse braucht es die Mehrheit aller Mitglieder (Nationalrat 101, Ständerat 24).",
+            "submitCreate": "Abstimmung erfassen",
+            "submitEdit": "Speichern"
+        }
+    },
+    "labels": {
+        "pageTitle": "Labels",
+        "heading": "Labels",
+        "description": "Eigene Themen Ihres Arbeitsbereichs, feiner als die offiziellen Themen (z. B. «Tierschutz»).",
+        "empty": "Noch keine Labels.",
+        "name": "Name",
+        "color": "Farbe",
+        "add": "Label erstellen",
+        "affairsCount": "{count} Geschäft | {count} Geschäfte",
+        "deleteTitle": "Label «{name}» löschen?",
+        "deleteDescription": "Das Label wird von allen Geschäften entfernt."
     }
 }
