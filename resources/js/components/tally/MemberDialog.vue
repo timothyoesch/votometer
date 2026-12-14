@@ -1,11 +1,11 @@
 <script setup lang="ts">
-import { router } from "@inertiajs/vue3";
-import { computed, ref, watch } from "vue";
-import CommentSection from "@/components/comments/CommentSection.vue";
-import CommentThread from "@/components/comments/CommentThread.vue";
-import NativeSelect from "@/components/NativeSelect.vue";
-import TextArea from "@/components/TextArea.vue";
-import { Button } from "@/components/ui/button";
+import { router } from '@inertiajs/vue3';
+import { computed, ref, watch } from 'vue';
+import CommentSection from '@/components/comments/CommentSection.vue';
+import CommentThread from '@/components/comments/CommentThread.vue';
+import NativeSelect from '@/components/NativeSelect.vue';
+import TextArea from '@/components/TextArea.vue';
+import { Button } from '@/components/ui/button';
 import {
     Dialog,
     DialogContent,
@@ -13,12 +13,12 @@ import {
     DialogFooter,
     DialogHeader,
     DialogTitle,
-} from "@/components/ui/dialog";
-import { Label } from "@/components/ui/label";
-import { STANCE_KEYS, stanceStyle } from "@/composables/useStanceStyle";
-import { formatDateTime } from "@/composables/useFormat";
-import { getJson } from "@/lib/http";
-import type { OurPosition, Stance } from "@/lib/tally";
+} from '@/components/ui/dialog';
+import { Label } from '@/components/ui/label';
+import { STANCE_KEYS, stanceStyle } from '@/composables/useStanceStyle';
+import { formatDateTime } from '@/composables/useFormat';
+import { getJson } from '@/lib/http';
+import type { OurPosition, Stance } from '@/lib/tally';
 import type {
     AssessmentPatch,
     AssessmentState,
@@ -27,7 +27,7 @@ import type {
     Member,
     Mentionable,
     TallyOptions,
-} from "@/types";
+} from '@/types';
 
 const props = defineProps<{
     member: Member | null;
@@ -56,18 +56,18 @@ const props = defineProps<{
 }>();
 const emit = defineEmits<{ save: [patch: AssessmentPatch]; close: [] }>();
 
-const stance = ref<Stance>("unknown");
-const confidence = ref("");
-const source = ref("");
-const note = ref("");
+const stance = ref<Stance>('unknown');
+const confidence = ref('');
+const source = ref('');
+const note = ref('');
 
 watch(
     () => [props.member, props.assessment] as const,
     () => {
-        stance.value = props.assessment?.stance ?? "unknown";
-        confidence.value = props.assessment?.confidence ?? "";
-        source.value = props.assessment?.source ?? "";
-        note.value = props.assessment?.note ?? "";
+        stance.value = props.assessment?.stance ?? 'unknown';
+        confidence.value = props.assessment?.confidence ?? '';
+        source.value = props.assessment?.source ?? '';
+        note.value = props.assessment?.note ?? '';
     },
     { immediate: true },
 );
@@ -99,7 +99,7 @@ const saveOwners = () => {
     router.put(
         props.context.ownersUrl,
         { person_id: props.member.id, user_ids: owners.value },
-        { preserveScroll: true, only: ["owners"] },
+        { preserveScroll: true, only: ['owners'] },
     );
 };
 
@@ -139,14 +139,14 @@ const memberNotes = computed(() =>
 const memberComments = computed(() =>
     props.context.comments.filter(
         (c) =>
-            c.subject.type === "person" &&
+            c.subject.type === 'person' &&
             c.subject.id === String(props.member?.id),
     ),
 );
 
 const save = () => {
     if (!props.member) return;
-    emit("save", {
+    emit('save', {
         person_id: props.member.id,
         stance: stance.value,
         confidence: confidence.value || null,
@@ -187,7 +187,7 @@ const save = () => {
                                     member.canton,
                                 ]
                                     .filter(Boolean)
-                                    .join(" · ")
+                                    .join(' · ')
                             }}
                         </span>
                     </span>
@@ -201,21 +201,21 @@ const save = () => {
                         target="_blank"
                         rel="noopener noreferrer"
                         class="hover:underline"
-                        >{{ $t("tally.portraitCredit") }}</a
+                        >{{ $t('tally.portraitCredit') }}</a
                     >
                 </DialogDescription>
                 <a
                     :href="context.personUrl"
                     class="text-sm underline-offset-4 hover:underline"
                     data-test="person-link"
-                    >{{ $t("people.open") }}</a
+                    >{{ $t('people.open') }}</a
                 >
             </DialogHeader>
 
             <form class="space-y-4" @submit.prevent="save">
                 <fieldset class="grid gap-2" :disabled="!canAssess">
                     <legend class="mb-1 text-sm font-medium">
-                        {{ $t("tally.dialog.stance") }}
+                        {{ $t('tally.dialog.stance') }}
                     </legend>
                     <div class="flex flex-wrap gap-2">
                         <label
@@ -245,7 +245,7 @@ const save = () => {
                 <div class="grid gap-4 sm:grid-cols-2">
                     <div class="grid gap-1">
                         <Label for="confidence">{{
-                            $t("tally.dialog.confidence")
+                            $t('tally.dialog.confidence')
                         }}</Label>
                         <NativeSelect
                             id="confidence"
@@ -256,7 +256,7 @@ const save = () => {
                     </div>
                     <div class="grid gap-1">
                         <Label for="source">{{
-                            $t("tally.dialog.source")
+                            $t('tally.dialog.source')
                         }}</Label>
                         <NativeSelect
                             id="source"
@@ -268,7 +268,7 @@ const save = () => {
                 </div>
 
                 <div class="grid gap-1">
-                    <Label for="note">{{ $t("tally.dialog.note") }}</Label>
+                    <Label for="note">{{ $t('tally.dialog.note') }}</Label>
                     <TextArea
                         id="note"
                         v-model="note"
@@ -280,7 +280,7 @@ const save = () => {
 
                 <p class="text-xs text-muted-foreground">
                     <template v-if="assessment?.updated_at">{{
-                        $t("tally.dialog.updatedAt", {
+                        $t('tally.dialog.updatedAt', {
                             date: formatDateTime(assessment.updated_at),
                         })
                     }}</template>
@@ -291,7 +291,7 @@ const save = () => {
                         data-test="show-history"
                         @click="showHistory"
                     >
-                        {{ $t("tally.dialog.history") }}
+                        {{ $t('tally.dialog.history') }}
                     </button>
                 </p>
                 <ol
@@ -300,14 +300,14 @@ const save = () => {
                     data-test="history"
                 >
                     <li v-if="history.length === 0">
-                        {{ $t("tally.dialog.noHistory") }}
+                        {{ $t('tally.dialog.noHistory') }}
                     </li>
                     <li v-for="event in history" :key="event.id">
-                        {{ formatDateTime(event.at) }} · {{ event.by ?? "?" }}:
+                        {{ formatDateTime(event.at) }} · {{ event.by ?? '?' }}:
                         {{ options.stances[event.old] }} →
                         {{ options.stances[event.new] }}
                         <template v-if="event.undo"
-                            >({{ $t("tally.undo") }})</template
+                            >({{ $t('tally.undo') }})</template
                         >
                         <template v-if="event.note">
                             · «{{ event.note }}»</template
@@ -320,13 +320,13 @@ const save = () => {
                         type="button"
                         variant="secondary"
                         @click="emit('close')"
-                        >{{ $t("common.close") }}</Button
+                        >{{ $t('common.close') }}</Button
                     >
                     <Button
                         v-if="canAssess"
                         type="submit"
                         data-test="save-assessment"
-                        >{{ $t("common.save") }}</Button
+                        >{{ $t('common.save') }}</Button
                     >
                 </DialogFooter>
             </form>
@@ -334,7 +334,7 @@ const save = () => {
             <div class="space-y-5 border-t pt-4">
                 <section class="space-y-2">
                     <h3 class="text-sm font-medium">
-                        {{ $t("people.ownersHere") }}
+                        {{ $t('people.ownersHere') }}
                     </h3>
                     <div
                         v-if="context.canAssignOwners"
@@ -360,7 +360,7 @@ const save = () => {
                             context.workspaceMembers
                                 .filter((u) => owners.includes(u.id))
                                 .map((u) => u.name)
-                                .join(", ") || $t("people.noOwners")
+                                .join(', ') || $t('people.noOwners')
                         }}
                     </p>
                 </section>
@@ -369,9 +369,9 @@ const save = () => {
                     <summary
                         class="cursor-pointer text-sm font-medium marker:text-muted-foreground"
                     >
-                        {{ $t("people.hints") }}
+                        {{ $t('people.hints') }}
                         <span class="text-muted-foreground tabular-nums"
-                            >({{ hints === null ? "…" : hints.length }})</span
+                            >({{ hints === null ? '…' : hints.length }})</span
                         >
                     </summary>
                     <p
@@ -384,7 +384,7 @@ const save = () => {
                         v-else-if="hints.length === 0"
                         class="text-xs text-muted-foreground"
                     >
-                        {{ $t("people.noHints") }}
+                        {{ $t('people.noHints') }}
                     </p>
                     <ul v-else class="space-y-1 text-xs" data-test="hints">
                         <li v-for="(hint, i) in hints" :key="i">
@@ -401,16 +401,16 @@ const save = () => {
                                 }}<template v-if="hint.forUs !== null">
                                     ({{
                                         hint.forUs
-                                            ? $t("people.forUs")
-                                            : $t("people.againstUs")
+                                            ? $t('people.forUs')
+                                            : $t('people.againstUs')
                                     }})</template
                                 >
                             </span>
-                            · {{ hint.affair.shortNumber ?? "" }}
+                            · {{ hint.affair.shortNumber ?? '' }}
                             {{ hint.affair.title }}, {{ hint.vote.council }} –
                             {{ hint.vote.title }}
                             <span class="text-muted-foreground"
-                                >({{ hint.shared.join(", ") }})</span
+                                >({{ hint.shared.join(', ') }})</span
                             >
                         </li>
                     </ul>
@@ -424,7 +424,7 @@ const save = () => {
                     <summary
                         class="cursor-pointer text-sm font-medium marker:text-muted-foreground"
                     >
-                        {{ $t("people.generalNotes") }}
+                        {{ $t('people.generalNotes') }}
                         <span class="text-muted-foreground tabular-nums"
                             >({{ memberNotes.length }})</span
                         >

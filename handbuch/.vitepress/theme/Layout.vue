@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import DefaultTheme from "vitepress/theme";
+import DefaultTheme from 'vitepress/theme';
 
 // The app lives outside the handbook's base, so this is a plain link.
 const { Layout } = DefaultTheme;

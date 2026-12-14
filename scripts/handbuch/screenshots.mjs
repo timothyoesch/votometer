@@ -6,31 +6,31 @@
 // Env: HANDBUCH_URL (default http://127.0.0.1:8123), PLAYWRIGHT_CORE (path to
 // playwright-core's index.mjs, if it isn't installed where Node finds it).
 
-import { mkdir } from "node:fs/promises";
-import { dirname, join } from "node:path";
-import { fileURLToPath } from "node:url";
+import { mkdir } from 'node:fs/promises';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
 const { chromium } = await import(
-    process.env.PLAYWRIGHT_CORE ?? "playwright-core"
+    process.env.PLAYWRIGHT_CORE ?? 'playwright-core'
 );
 
-const BASE = process.env.HANDBUCH_URL ?? "http://127.0.0.1:8123";
+const BASE = process.env.HANDBUCH_URL ?? 'http://127.0.0.1:8123';
 const OUT = join(
     dirname(fileURLToPath(import.meta.url)),
-    "../../handbuch/bilder",
+    '../../handbuch/bilder',
 );
-const WS = "/w/allianz-tierversuche-beispiel";
+const WS = '/w/allianz-tierversuche-beispiel';
 const only = process.argv.slice(2);
 
 await mkdir(OUT, { recursive: true });
 
-const browser = await chromium.launch({ channel: "chrome" });
+const browser = await chromium.launch({ channel: 'chrome' });
 const context = await browser.newContext({
     viewport: { width: 1280, height: 800 },
     deviceScaleFactor: 2,
-    locale: "de-CH",
-    timezoneId: "Europe/Zurich",
-    colorScheme: "light",
+    locale: 'de-CH',
+    timezoneId: 'Europe/Zurich',
+    colorScheme: 'light',
 });
 const page = await context.newPage();
 // Fail fast: a wrong selector should not wait 30 s.
@@ -39,19 +39,19 @@ page.setDefaultTimeout(5000);
 async function login(email) {
     await context.clearCookies();
     await page.goto(`${BASE}/login`);
-    await page.fill("#email", email);
-    await page.fill("#password", "handbuch");
-    await page.click("[data-test=login-button]");
+    await page.fill('#email', email);
+    await page.fill('#password', 'handbuch');
+    await page.click('[data-test=login-button]');
     await page.waitForURL(/\/w\//);
 }
 
 async function open(path) {
     await page.goto(BASE + path);
-    await page.waitForLoadState("networkidle");
+    await page.waitForLoadState('networkidle');
     if (
-        path !== "/login" &&
-        path !== "/" &&
-        new URL(page.url()).pathname === "/login"
+        path !== '/login' &&
+        path !== '/' &&
+        new URL(page.url()).pathname === '/login'
     ) {
         throw new Error(`${path} redirected to the login page`);
     }
@@ -91,9 +91,9 @@ async function firstAffair() {
     await open(`${WS}/affairs`);
     const href = await page
         .locator('a[href*="/affairs/"]')
-        .filter({ hasText: "3R-Forschung" })
+        .filter({ hasText: '3R-Forschung' })
         .first()
-        .getAttribute("href");
+        .getAttribute('href');
     return new URL(href, BASE).pathname;
 }
 
@@ -102,7 +102,7 @@ async function nrVote(affair) {
     // The first vote of the affair (NR); not «Abstimmung erfassen» or «bearbeiten».
     const hrefs = await page
         .locator('a[href*="/votes/"]')
-        .evaluateAll((links) => links.map((a) => a.getAttribute("href")));
+        .evaluateAll((links) => links.map((a) => a.getAttribute('href')));
     const href = hrefs.find(
         (h) => !/\/(create|edit)$/.test(new URL(h, BASE).pathname),
     );
@@ -111,104 +111,104 @@ async function nrVote(affair) {
 
 // A member with a contact log, a general note and a Gotte in the example data
 // (HandbuchDemoSeeder is seeded, so the invented names stay the same).
-const EXAMPLE_MEMBER = "Weber Alex";
+const EXAMPLE_MEMBER = 'Weber Alex';
 
 /** Opens the details dialog of a member on the vote page (list view). */
 async function openMember(name) {
-    await page.locator("[data-test=view-list]").click();
+    await page.locator('[data-test=view-list]').click();
     await page
-        .locator("tr", { hasText: name })
+        .locator('tr', { hasText: name })
         .first()
-        .locator("[data-test=cycle]")
-        .click({ button: "right" });
-    await page.getByRole("dialog").waitFor();
+        .locator('[data-test=cycle]')
+        .click({ button: 'right' });
+    await page.getByRole('dialog').waitFor();
     await settle();
 }
 
 const shots = {
     async anmelden() {
         await context.clearCookies();
-        await open("/login");
-        await shot("anmelden");
+        await open('/login');
+        await shot('anmelden');
     },
 
     async startseite() {
         await context.clearCookies();
-        await open("/");
-        await shot("startseite");
+        await open('/');
+        await shot('startseite');
     },
 
     async uebersicht() {
         await open(WS);
-        await shot("uebersicht");
+        await shot('uebersicht');
     },
 
     async mitglieder() {
         await open(`${WS}/members`);
-        await shot("mitglieder", { fullPage: true });
+        await shot('mitglieder', { fullPage: true });
     },
 
     async importieren() {
         await open(`${WS}/affairs/create`);
-        await page.getByPlaceholder("z. B. 21.426").fill("21.426");
-        await shot("geschaeft-importieren", {
+        await page.getByPlaceholder('z. B. 21.426').fill('21.426');
+        await shot('geschaeft-importieren', {
             clip: { x: 256, y: 0, width: 1024, height: 240 },
         });
     },
 
     async geschaefte() {
         await open(`${WS}/affairs`);
-        await shot("geschaefte-liste");
+        await shot('geschaefte-liste');
     },
 
     async geschaeft() {
         const affair = await firstAffair();
         await open(affair);
-        await shot("geschaeft-uebersicht");
-        await page.getByRole("tab", { name: /Texte/ }).click();
+        await shot('geschaeft-uebersicht');
+        await page.getByRole('tab', { name: /Texte/ }).click();
         await settle();
-        await shot("geschaeft-texte");
-        await page.getByRole("tab", { name: /Details/ }).click();
+        await shot('geschaeft-texte');
+        await page.getByRole('tab', { name: /Details/ }).click();
         await settle();
-        await shot("geschaeft-details");
+        await shot('geschaeft-details');
     },
 
     async labelPicker() {
         const affair = await firstAffair();
         await open(affair);
-        await page.locator("[data-test=label-picker]").first().click();
+        await page.locator('[data-test=label-picker]').first().click();
         await settle();
-        await shot("label-picker", {
+        await shot('label-picker', {
             clip: { x: 256, y: 60, width: 760, height: 420 },
         });
     },
 
     async labels() {
         await open(`${WS}/labels`);
-        await page.locator("[data-test=label-color]").first().click();
+        await page.locator('[data-test=label-color]').first().click();
         await settle();
-        await shot("labels");
+        await shot('labels');
     },
 
     async abstimmungErfassen() {
         const affair = await firstAffair();
         await open(`${affair}/votes/create`);
-        await shot("abstimmung-erfassen", { fullPage: true });
+        await shot('abstimmung-erfassen', { fullPage: true });
     },
 
     async abstimmung() {
         const vote = await nrVote(await firstAffair());
         await open(vote);
-        await shot("abstimmung");
-        await shot("zaehlung", {
-            locator: page.locator("[data-test=tally-headline]"),
+        await shot('abstimmung');
+        await shot('zaehlung', {
+            locator: page.locator('[data-test=tally-headline]'),
         });
 
         for (const [view, name] of [
-            ["groups", "ansicht-fraktionen"],
-            ["stance", "ansicht-haltung"],
-            ["cantons", "ansicht-kantone"],
-            ["hemicycle", "ansicht-sitzplan"],
+            ['groups', 'ansicht-fraktionen'],
+            ['stance', 'ansicht-haltung'],
+            ['cantons', 'ansicht-kantone'],
+            ['hemicycle', 'ansicht-sitzplan'],
         ]) {
             await page.locator(`[data-test=view-${view}]`).click();
             await settle();
@@ -222,9 +222,9 @@ const shots = {
     async auswahl() {
         const vote = await nrVote(await firstAffair());
         await open(`${vote}`);
-        await page.locator("[data-test=view-list]").click();
+        await page.locator('[data-test=view-list]').click();
         const boxes = page.locator(
-            "table input[type=checkbox], table [role=checkbox]",
+            'table input[type=checkbox], table [role=checkbox]',
         );
         for (const i of [1, 2, 4]) {
             await boxes.nth(i).click();
@@ -232,101 +232,101 @@ const shots = {
         await settle();
         await page.evaluate(() => window.scrollTo(0, 420));
         await settle();
-        await shot("auswahl");
+        await shot('auswahl');
     },
 
     async fraktionslinie() {
         const vote = await nrVote(await firstAffair());
         await open(vote);
-        await page.getByText("Filter und Auswahl").click();
+        await page.getByText('Filter und Auswahl').click();
         await page
-            .getByRole("button", { name: "Fraktionslinie anwenden" })
+            .getByRole('button', { name: 'Fraktionslinie anwenden' })
             .click();
         const mitte = await page
-            .locator("#l-group option")
+            .locator('#l-group option')
             .evaluateAll(
                 (options) =>
                     options.find((o) => /M-E|Mitte/.test(o.textContent))?.value,
             );
-        await page.selectOption("#l-group", mitte);
-        await page.selectOption("#l-stance", "lean_yes");
+        await page.selectOption('#l-group', mitte);
+        await page.selectOption('#l-stance', 'lean_yes');
         await settle();
-        await shot("fraktionslinie");
+        await shot('fraktionslinie');
     },
 
     async details() {
         const vote = await nrVote(await firstAffair());
         await open(vote);
         await openMember(EXAMPLE_MEMBER);
-        await shot("details");
+        await shot('details');
         // The lower half: Pat*in and the contact log.
         await page
-            .getByRole("dialog")
+            .getByRole('dialog')
             .evaluate((d) => (d.scrollTop = d.scrollHeight));
         await settle();
-        await shot("details-kontakte");
+        await shot('details-kontakte');
     },
 
     async szenarien() {
         const vote = await nrVote(await firstAffair());
         await open(vote);
-        await page.locator("[data-test=scenario-actions]").click();
+        await page.locator('[data-test=scenario-actions]').click();
         await settle();
-        await shot("szenario-menue", {
+        await shot('szenario-menue', {
             clip: { x: 256, y: 160, width: 1024, height: 420 },
         });
-        await page.keyboard.press("Escape");
-        await page.locator("[data-test=compare]").click();
-        await page.getByRole("dialog").waitFor();
+        await page.keyboard.press('Escape');
+        await page.locator('[data-test=compare]').click();
+        await page.getByRole('dialog').waitFor();
         await settle();
-        await shot("szenario-vergleich");
+        await shot('szenario-vergleich');
     },
 
     async diskussion() {
         const vote = await nrVote(await firstAffair());
         await open(`${vote}#diskussion`);
-        await page.locator("[data-test=discussion-panel]").waitFor();
+        await page.locator('[data-test=discussion-panel]').waitFor();
         await settle();
-        await shot("diskussion");
+        await shot('diskussion');
     },
 
     async kontakt() {
         const vote = await nrVote(await firstAffair());
         await open(vote);
         await openMember(EXAMPLE_MEMBER);
-        const dialog = page.getByRole("dialog");
-        await dialog.locator("[data-test=open-composer]").first().click();
-        await dialog.locator("[data-test=kind-contact]").click();
+        const dialog = page.getByRole('dialog');
+        await dialog.locator('[data-test=open-composer]').first().click();
+        await dialog.locator('[data-test=kind-contact]').click();
         await settle();
         await dialog.evaluate((d) => (d.scrollTop = d.scrollHeight));
         await settle();
-        await shot("kontaktprotokoll");
+        await shot('kontaktprotokoll');
     },
 
     async ratsmitglieder() {
         await open(`${WS}/people`);
-        await shot("ratsmitglieder");
-        await page.getByPlaceholder("Name oder Partei").fill("Weber");
+        await shot('ratsmitglieder');
+        await page.getByPlaceholder('Name oder Partei').fill('Weber');
         await settle();
         await page
-            .getByRole("link", { name: new RegExp(EXAMPLE_MEMBER) })
+            .getByRole('link', { name: new RegExp(EXAMPLE_MEMBER) })
             .first()
             .click();
         await page.waitForURL(/\/people\/\d+/);
-        await page.waitForLoadState("networkidle");
+        await page.waitForLoadState('networkidle');
         await settle();
-        await shot("person");
+        await shot('person');
     },
 };
 
 // Signed-in pages first; the two public pages sign out, so they come last.
-const GUEST = ["anmelden", "startseite"];
+const GUEST = ['anmelden', 'startseite'];
 const order = [
     ...Object.keys(shots).filter((n) => !GUEST.includes(n)),
     ...GUEST,
 ];
 
-await login("lea.brunner@example.ch");
+await login('lea.brunner@example.ch');
 
 for (const name of order) {
     if (only.length > 0 && !only.includes(name)) {
@@ -335,7 +335,7 @@ for (const name of order) {
     try {
         await shots[name]();
     } catch (error) {
-        console.error(`✗ ${name}: ${error.message.split("\n")[0]}`);
+        console.error(`✗ ${name}: ${error.message.split('\n')[0]}`);
     }
 }
 
