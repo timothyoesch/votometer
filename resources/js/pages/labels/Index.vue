@@ -12,6 +12,7 @@ import ConfirmDialog from '@/components/ConfirmDialog.vue';
 import Heading from '@/components/Heading.vue';
 import InputError from '@/components/InputError.vue';
 import LabelBadge from '@/components/LabelBadge.vue';
+import LabelColorPicker from '@/components/LabelColorPicker.vue';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -21,7 +22,11 @@ import type { LabelChip } from '@/types';
 
 type LabelRow = LabelChip & { affairsCount: number };
 
-defineProps<{ labels: LabelRow[]; can: { manage: boolean } }>();
+const props = defineProps<{
+    labels: LabelRow[];
+    palette: string[];
+    can: { manage: boolean };
+}>();
 
 const page = usePage();
 const slug = computed(() => page.props.currentWorkspace?.slug ?? '');
@@ -30,11 +35,20 @@ setLayoutProps({
     breadcrumbs: [{ title: t('nav.labels'), href: index(slug.value) }],
 });
 
-const form = useForm({ name: '', color: '#2563EB' });
+// New labels start with the first palette colour not used yet.
+const nextColor = () => {
+    const used = new Set(props.labels.map((l) => l.color.toUpperCase()));
+
+    return props.palette.find((c) => !used.has(c)) ?? props.palette[0];
+};
+const form = useForm({ name: '', color: nextColor() });
 const add = () =>
     form.post(store(slug.value).url, {
         preserveScroll: true,
-        onSuccess: () => form.reset('name'),
+        onSuccess: () => {
+            form.reset('name');
+            form.color = nextColor();
+        },
     });
 
 const recolor = (label: LabelRow, color: string) =>
@@ -89,18 +103,10 @@ const remove = () => {
                 class="flex items-center gap-3 p-3"
             >
                 <template v-if="can.manage">
-                    <input
-                        type="color"
-                        :value="label.color"
-                        :aria-label="$t('labels.color')"
-                        class="size-8 cursor-pointer rounded border"
-                        @change="
-                            (e) =>
-                                recolor(
-                                    label,
-                                    (e.target as HTMLInputElement).value,
-                                )
-                        "
+                    <LabelColorPicker
+                        :model-value="label.color"
+                        :palette="palette"
+                        @update:model-value="(color) => recolor(label, color)"
                     />
                     <Input
                         :default-value="label.name"
@@ -141,10 +147,10 @@ const remove = () => {
 
         <form
             v-if="can.manage"
-            class="flex flex-col gap-3 sm:flex-row sm:items-start"
+            class="flex flex-row flex-wrap items-start gap-3"
             @submit.prevent="add"
         >
-            <div class="grid flex-1 gap-2">
+            <div class="grid min-w-48 flex-1 gap-2">
                 <Label for="label-name" class="sr-only">{{
                     $t('labels.name')
                 }}</Label>
@@ -157,12 +163,9 @@ const remove = () => {
                 />
                 <InputError :message="form.errors.name" />
             </div>
-            <input
-                v-model="form.color"
-                type="color"
-                :aria-label="$t('labels.color')"
-                class="h-9 w-12 cursor-pointer rounded border"
-            />
+            <div class="flex h-9 items-center">
+                <LabelColorPicker v-model="form.color" :palette="palette" />
+            </div>
             <Button
                 type="submit"
                 :disabled="form.processing"

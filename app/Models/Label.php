@@ -28,10 +28,14 @@ class Label extends Model
     protected $fillable = ['name', 'color'];
 
     /**
-     * Colours for labels created on the fly (label picker), readable as
-     * badge backgrounds in light and dark mode.
+     * The default colours: offered on the labels page and used for labels
+     * created on the fly (label picker). All are dark enough for white text.
      */
-    public const array PALETTE = ['#2563EB', '#16A34A', '#DC2626', '#D97706', '#7C3AED', '#DB2777', '#0891B2', '#4D7C0F', '#9333EA', '#475569'];
+    public const array PALETTE = [
+        '#DC2626', '#EA580C', '#D97706', '#65A30D', '#16A34A', '#0D9488',
+        '#0891B2', '#2563EB', '#4F46E5', '#7C3AED', '#C026D3', '#DB2777',
+        '#475569', '#78716C',
+    ];
 
     /**
      * A stable palette colour for a name, so the same name gets the same colour.

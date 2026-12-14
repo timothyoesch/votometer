@@ -446,6 +446,29 @@
             "create": "Label «{name}» erstellen",
             "help": "Labels sind eigene Stichworte Ihres Arbeitsbereichs; die Themen kommen aus Curia Vista.",
             "manage": "Labels verwalten"
+        },
+        "colorPicker": {
+            "choose": "Farbe wählen",
+            "palette": "Farbpalette",
+            "custom": "Eigene Farbe",
+            "customHelp": "Beliebige Farbe als Hex-Wert, z. B. #1F6F5C.",
+            "current": "Aktuelle Farbe: {color}"
+        },
+        "colors": {
+            "DC2626": "Rot",
+            "EA580C": "Orange",
+            "D97706": "Bernstein",
+            "65A30D": "Limette",
+            "16A34A": "Grün",
+            "0D9488": "Petrol",
+            "0891B2": "Cyan",
+            "2563EB": "Blau",
+            "4F46E5": "Indigo",
+            "7C3AED": "Violett",
+            "C026D3": "Fuchsia",
+            "DB2777": "Pink",
+            "475569": "Schiefer",
+            "78716C": "Stein"
         }
     },
     "tally": {

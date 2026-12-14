@@ -123,7 +123,7 @@ describe('labels', function () {
 
         $this->get(route('workspaces.labels.index', $this->workspace))
             ->assertOk()
-            ->assertInertia(fn ($page) => $page->has('labels', 1)->where('can.manage', false));
+            ->assertInertia(fn ($page) => $page->has('labels', 1)->where('palette', Label::PALETTE)->where('can.manage', false));
         $this->patch(route('workspaces.labels.update', [$this->workspace, $label]), ['name' => 'X', 'color' => '#000000'])->assertForbidden();
     });
 });

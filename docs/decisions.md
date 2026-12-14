@@ -309,11 +309,11 @@ Click cycles the stance (Offen → Ja → eher Ja → Enthaltung → eher Nein �
 
 ## Phase 8 – comments, contact log, owners, person timeline
 
-### D-055 Comment HTML is rendered by the server from a whitelist (Proposed)
+### D-055 Comment HTML is rendered by the server from a whitelist (Accepted)
 
 PLAN wanted «sanitised HTML via an HTML sanitiser». Instead, the browser only sends the Tiptap JSON; the server renders the HTML itself (`app/Support/RichText/TiptapRenderer.php`) and refuses anything not on its list: paragraphs, lists, quotes, hard breaks, bold/italic/underline/strike/code, links (http, https, mailto only; `rel="noopener noreferrer nofollow"`), and mentions of members of the workspace. All text is escaped; depth (12), nodes (5'000) and text (20'000 characters) are capped. No sanitiser package is needed, and there is no HTML from the browser to clean. The editor (Tiptap 3) offers only these formats.
 
-### D-056 Comments and contact logs (Proposed)
+### D-056 Comments and contact logs (Accepted)
 
 - **Roll-up** (PLAN §4.2, tested): affair page = all comments of the affair; vote page = comments on the vote, its scenarios and on persons in that affair; person page = the person's comments across the workspace's affairs, never from other workspaces.
 - **Who:** every member comments, viewers too (guests from Phase 5, like PLAN §7.4). Authors edit their own; authors and owners delete (logged). A deleted comment with replies stays as «gelöscht».
@@ -321,13 +321,13 @@ PLAN wanted «sanitised HTML via an HTML sanitiser». Instead, the browser only 
 - **Contact log:** always about a member; date (not in the future) and channel (Gespräch, Telefon, E-Mail, Wandelhalle, Anlass, Andere). On the vote page it can carry the resulting stance, written into the vote's main scenario through AssessmentService (source «Direkter Kontakt», history, live update, undoable); only for people allowed to assess, never into a locked scenario.
 - **Mentions:** only members of the workspace; each person gets one e-mail per comment (also when added later by editing), never the author. The e-mail contains no comment text, affair or stance – only a link (PLAN §7.5).
 
-### D-057 Gotte/Götti, person page and hints (Proposed)
+### D-057 Gotte/Götti, person page and hints (Accepted)
 
 - **Gotte/Götti** per member and affair: editors assign workspace members in the member dialog on the vote page; the list can be filtered to «meine Ratsmitglieder».
 - **Person page** (`/w/{workspace}/people/{person}`): profile, Gotte/Götti, stances in the workspace's main scenarios, comments and contact logs (a comment about a person is always filed under an affair), and the history of stance changes – all limited to the current workspace.
 - **Hints** (PLAN §7.1): in the member dialog, the member's stance in the main scenarios of other affairs that share a label or an official topic, with «dafür/dagegen» relative to that vote's position. Shown only, never applied. Official results follow in Phase 6.
 
-### D-058 General notes about a member (Proposed)
+### D-058 General notes about a member (Accepted)
 
 Changes PLAN §4.2 («affair_id NOT NULL»): a comment belongs to an affair, **or** it is a general note about a member of the workspace (no affair; only for the subject «person», enforced by a database check). Notes and contact logs both; a general contact log has no resulting stance (that needs a vote).
 
@@ -335,21 +335,21 @@ Roll-up: affair and vote pages are unchanged (comments of the affair only). The 
 
 Also: a member list (`/w/{workspace}/people`, «Ratsmitglieder») with today's members of both councils, search, filters and «meine Ratsmitglieder», linking to the person pages.
 
-### D-059 Every request starts without a current workspace (Proposed)
+### D-059 Every request starts without a current workspace (Accepted)
 
 Route bindings run before `ResolveWorkspace`. In a long-running process (the test suite, later possibly Octane) the workspace scope still held the previous request's workspace, so a record could be looked up in the wrong workspace (found by a test as a wrong 404; it could never expose data, because policies check the record's own workspace). `ForgetCurrentWorkspace` runs first in the `web` group and clears it.
 
-### D-060 Guests move to the backlog; a UI phase before Phase 6 (Proposed)
+### D-060 Guests move to the backlog; a UI phase before Phase 6 (Accepted)
 
 At the user's request, Phase 5 (guests and invite links) moves to the backlog: `v0.1.0` ships without guest links unless it is pulled back before the release. In its place, a phase «8c UI-Überarbeitung» comes before Phase 6. It grew out of the first real use: comments got lost, the affair page was overloaded, the texts of a Vorstoss were missing, and labels were hard to find. Where earlier decisions mention guests (D-056, D-058), that still holds once Phase 5 is built.
 
-### D-061 Texts of an affair from Curia Vista (Proposed)
+### D-061 Texts of an affair from Curia Vista (Accepted)
 
 The import already stored the whole Business record (`official_affairs.raw`). Its texts now get their own columns: `submitted_text` (Eingereichter Text), `reason_text` (Begründung), `federal_council_response_text` (Antwort des Bundesrats), `federal_council_proposal_text` with `federal_council_proposal_date` (Antrag des Bundesrats), and `initial_situation` (Ausgangslage). They are filled on every import and resync. The migration fills them for affairs that were already imported, from `raw`, so no resync is needed. German only, like the rest of the UI.
 
 The API returns HTML, which is external input. Unlike comments (D-055), there is no JSON to render from, so this needs a real sanitiser: `symfony/html-sanitizer` in `App\Parliament\ParliamentHtml`. It keeps paragraphs, line breaks, lists, bold, italic, underline, h2–h4 and blockquotes, plus links (http, https and mailto only; `rel="noopener noreferrer nofollow"`, new tab). Classes, styles, scripts, images and iframes are removed, as are empty paragraphs. The HTML is cleaned before it is stored, and the page shows it in a «Texte» tab.
 
-### D-062 Comments: the feed first, the form on demand (Proposed)
+### D-062 Comments: the feed first, the form on demand (Accepted)
 
 One component (`CommentSection.vue`) is used for comments on the affair page, the vote page, the person page and in the member dialog. The form is hidden until someone clicks «Kommentar schreiben» (in the member dialog: «Notiz hinzufügen»). It then opens above the feed, which stays newest first. It closes after sending, or on «Abbrechen»; if a draft would be lost, it asks first.
 
@@ -357,6 +357,10 @@ On the vote page, comments move out from under the list of members into a non-mo
 
 The affair page now uses tabs: Übersicht (summary and votes), Texte, Diskussion, Dokumente and Details (facts, topics, bills, rapporteurs, related affairs). The tab is kept in `?tab=`. A `#comment-…` link, such as the one in a mention e-mail, opens the Diskussion tab. Secondary actions (edit, resync, delete; on each vote: edit, move, delete) move into «⋯» menus, and documents are added in a dialog. The person page has tabs too: Kommentare, Haltungen and Verlauf.
 
-### D-063 Assigning labels directly (Proposed)
+### D-063 Assigning labels directly (Accepted)
 
 Labels are the workspace's own tags. They never come from Curia Vista; the official topics do. Until now, labels could only be set under «Bearbeiten». A label picker now sits on the affair page and on each row of the affair list. It saves every tick at once, and typing a new name creates the label (with a stable colour from a fixed palette; a name that differs only in case reuses the existing label). Clicking a label in the list filters the list by it. Endpoint: `PUT /w/{workspace}/affairs/{affair}/labels`, for editors, audited and part of the isolation test. In the list, the search field stays visible, and the other filters sit behind «Filter» and show as removable chips while active.
+
+### D-064 Label colours from a palette (Proposed)
+
+On the labels page, a colour is chosen from a palette of 14 named colours (`Label::PALETTE`, sent to the page). The same palette colours labels created in the label picker (D-063). Any other colour is possible under «Eigene Farbe» (colour field or hex value). That field opens by itself for a label whose colour is not in the palette. A new label starts with the first palette colour not yet used. The server accepts any `#RRGGBB` as before.

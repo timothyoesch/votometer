@@ -29,6 +29,7 @@ class LabelController extends Controller
                 ...AffairPresenter::label($label),
                 'affairsCount' => $label->getAttribute('affairs_count'),
             ]),
+            'palette' => Label::PALETTE,
             'can' => ['manage' => Gate::allows('create', Label::class)],
         ]);
     }
