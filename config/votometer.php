@@ -9,6 +9,33 @@ return [
     'require_two_factor' => (bool) env('VOTOMETER_REQUIRE_2FA', true),
 
     /*
+    | Content Security Policy (App\Http\Middleware\SecurityHeaders, D-068).
+    */
+    'csp' => (bool) env('VOTOMETER_CSP', true),
+
+    /*
+    | Where the browser connects to Reverb (App\Support\ReverbClient). Without
+    | a host the app's own host is used. The VITE_REVERB_* fallbacks keep
+    | older local .env files working.
+    */
+    'reverb_client' => [
+        'key' => env('REVERB_APP_KEY'),
+        'host' => env('REVERB_PUBLIC_HOST', env('VITE_REVERB_HOST')),
+        'port' => env('REVERB_PUBLIC_PORT', env('VITE_REVERB_PORT', 443)),
+        'scheme' => env('REVERB_PUBLIC_SCHEME', env('VITE_REVERB_SCHEME', 'https')),
+    ],
+
+    /*
+    | Nightly encrypted backups of the database and the uploaded files
+    | (App\Console\Commands\BackupCommand, docs/deploy.md).
+    */
+    'backup' => [
+        'path' => env('BACKUP_PATH', storage_path('backups')),
+        'passphrase' => env('BACKUP_PASSPHRASE'),
+        'keep_days' => (int) env('BACKUP_KEEP_DAYS', 14),
+    ],
+
+    /*
     | Auth guards whose users count as actors (see App\Contracts\Actor).
     | Phase 5 adds the "guest" guard for invite-link guests.
     */

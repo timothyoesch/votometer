@@ -2,6 +2,7 @@
 
 namespace App\Providers\Filament;
 
+use App\Filament\InitialsAvatarProvider;
 use App\Http\Middleware\EnsureTwoFactorIsEnabled;
 use App\Http\Middleware\EnsureUserIsActive;
 use Filament\Http\Middleware\Authenticate;
@@ -32,6 +33,7 @@ class AdminPanelProvider extends PanelProvider
             // (2FA, passkeys, deactivation check). Unauthenticated requests are
             // redirected to route('login').
             ->brandName('Votometer – Administration')
+            ->defaultAvatarProvider(InitialsAvatarProvider::class)
             ->homeUrl(fn () => route('dashboard'))
             ->colors([
                 'primary' => Color::Slate,

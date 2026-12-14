@@ -7,8 +7,21 @@ import SettingsLayout from '@/layouts/settings/Layout.vue';
 import { initializeFlashToast } from '@/lib/flashToast';
 import { configureEcho } from '@laravel/echo-vue';
 
+// Reverb's address comes from the server at runtime (D-067), so the same
+// build works on every domain.
+const reverb =
+    document.querySelector<HTMLMetaElement>('meta[name="reverb"]')?.dataset ??
+    {};
+const reverbPort = Number(reverb.port || 443);
+
 configureEcho({
     broadcaster: 'reverb',
+    key: reverb.key,
+    wsHost: reverb.host || window.location.hostname,
+    wsPort: reverbPort,
+    wssPort: reverbPort,
+    forceTLS: reverb.scheme !== 'http',
+    enabledTransports: ['ws', 'wss'],
 });
 
 const appName = import.meta.env.VITE_APP_NAME || 'Votometer';
