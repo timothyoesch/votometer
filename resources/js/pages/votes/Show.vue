@@ -1,15 +1,14 @@
 <script setup lang="ts">
 import { Head, Link, setLayoutProps, usePage } from '@inertiajs/vue3';
-import { Pencil, Undo2, Users } from '@lucide/vue';
-import { computed, reactive, ref, watch } from 'vue';
+import { MessageSquare, Pencil, Undo2, Users } from '@lucide/vue';
+import { computed, nextTick, onMounted, reactive, ref, watch } from 'vue';
 import NativeSelect from '@/components/NativeSelect.vue';
 import GroupedView from '@/components/tally/GroupedView.vue';
 import type { Group } from '@/components/tally/GroupedView.vue';
 import HemicycleView from '@/components/tally/HemicycleView.vue';
 import ListView from '@/components/tally/ListView.vue';
 import MemberDialog from '@/components/tally/MemberDialog.vue';
-import CommentComposer from '@/components/comments/CommentComposer.vue';
-import CommentThread from '@/components/comments/CommentThread.vue';
+import CommentSection from '@/components/comments/CommentSection.vue';
 import CompareDialog from '@/components/tally/CompareDialog.vue';
 import ScenarioBar from '@/components/tally/ScenarioBar.vue';
 import TallyHeadline from '@/components/tally/TallyHeadline.vue';
@@ -23,6 +22,13 @@ import {
     DialogTitle,
 } from '@/components/ui/dialog';
 import { Input } from '@/components/ui/input';
+import {
+    Sheet,
+    SheetContent,
+    SheetDescription,
+    SheetHeader,
+    SheetTitle,
+} from '@/components/ui/sheet';
 import { Label } from '@/components/ui/label';
 import { formatDate } from '@/composables/useFormat';
 import { useMemberFilter } from '@/composables/useMemberFilter';
@@ -277,16 +283,28 @@ const parlGroupList = computed(() => {
 // --- Comments on the vote or on the scenario shown --------------------------
 const commentSubject = ref<'vote' | 'scenario'>('vote');
 const commentFilter = ref<'all' | 'vote' | 'scenario' | 'person'>('all');
-const composerAnchor = ref<HTMLElement | null>(null);
+const commentSection = ref<InstanceType<typeof CommentSection> | null>(null);
 
-// «Kommentieren» in the scenario menu: preselect the scenario and jump there.
-const commentOn = (subject: 'vote' | 'scenario') => {
+// Side panel (D-062): the tally stays visible and usable next to it. Its
+// state lives in the URL hash, so #diskussion opens it.
+const discussionOpen = ref(false);
+onMounted(() => {
+    if (window.location.hash === '#diskussion') discussionOpen.value = true;
+});
+watch(discussionOpen, (open) => {
+    const url = new URL(window.location.href);
+    url.hash = open ? 'diskussion' : '';
+    window.history.replaceState(window.history.state, '', url);
+});
+
+// «Kommentieren» in the scenario menu: open the panel and the form, with the
+// scenario preselected.
+const commentOn = async (subject: 'vote' | 'scenario') => {
     commentSubject.value = subject;
-    composerAnchor.value?.scrollIntoView({
-        behavior: 'smooth',
-        block: 'center',
-    });
-    composerAnchor.value?.querySelector<HTMLElement>('.ProseMirror')?.focus();
+    discussionOpen.value = true;
+    await nextTick();
+    await nextTick();
+    commentSection.value?.open();
 };
 
 const matches = (
@@ -361,7 +379,11 @@ const cantonColumns = computed<Group[]>(() =>
 <template>
     <Head :title="`${vote.council}: ${vote.title}`" />
 
-    <div class="mx-auto flex w-full max-w-7xl flex-col gap-4 p-4 md:p-6">
+    <!-- With the discussion open, wide screens make room so the tally stays visible. -->
+    <div
+        class="mx-auto flex w-full max-w-7xl flex-col gap-4 p-4 transition-[padding] md:p-6"
+        :class="{ 'xl:pr-[34rem]': discussionOpen }"
+    >
         <!-- Header -->
         <header class="flex flex-wrap items-start justify-between gap-3">
             <div class="min-w-0 space-y-1">
@@ -427,10 +449,29 @@ const cantonColumns = computed<Group[]>(() =>
                 >
                     <Undo2 class="size-4" />{{ $t('tally.undo') }}
                 </Button>
-                <Button variant="ghost" size="sm" as-child>
+                <Button
+                    variant="outline"
+                    size="sm"
+                    :aria-pressed="discussionOpen"
+                    data-test="open-discussion"
+                    @click="discussionOpen = !discussionOpen"
+                >
+                    <MessageSquare class="size-4" />
+                    {{ $t('comments.discussion') }}
+                    <span class="text-xs text-muted-foreground tabular-nums">{{
+                        comments.length
+                    }}</span>
+                </Button>
+                <Button
+                    variant="ghost"
+                    size="icon"
+                    as-child
+                    :aria-label="$t('common.edit')"
+                    :title="$t('common.edit')"
+                >
                     <Link :href="editVote(params)"
-                        ><Pencil class="size-4" />{{ $t('common.edit') }}</Link
-                    >
+                        ><Pencil class="size-4"
+                    /></Link>
                 </Button>
             </div>
         </header>
@@ -728,105 +769,120 @@ const cantonColumns = computed<Group[]>(() =>
         />
 
         <p class="text-xs text-muted-foreground">{{ $t('tally.help') }}</p>
-
-        <!-- Comments on the vote, its scenarios and on members of this affair (PLAN.md §4.2). -->
-        <section id="comments" class="space-y-3">
-            <h2 class="font-medium">{{ $t('comments.heading') }}</h2>
-            <p class="text-sm text-muted-foreground">
-                {{ $t('comments.voteHelp') }}
-            </p>
-            <template v-if="can.comment">
-                <!-- What the new comment is about: the vote or the scenario shown above. -->
-                <div
-                    class="flex flex-wrap gap-1 rounded-lg bg-muted p-1 text-sm"
-                    role="radiogroup"
-                    :aria-label="$t('comments.subjectLabel')"
-                >
-                    <button
-                        v-for="option in ['vote', 'scenario'] as const"
-                        :key="option"
-                        type="button"
-                        role="radio"
-                        :aria-checked="commentSubject === option"
-                        class="rounded-md px-3 py-1"
-                        :class="
-                            commentSubject === option
-                                ? 'bg-background shadow-xs'
-                                : 'text-muted-foreground hover:text-foreground'
-                        "
-                        :data-test="`comment-subject-${option}`"
-                        @click="commentSubject = option"
-                    >
-                        {{
-                            option === 'vote'
-                                ? $t('comments.aboutVote')
-                                : $t('comments.aboutScenario', {
-                                      name: props.scenario.name,
-                                  })
-                        }}
-                    </button>
-                </div>
-                <div ref="composerAnchor">
-                    <CommentComposer
-                        :workspace="slug"
-                        :affair-id="affair.id"
-                        :subject="
-                            commentSubject === 'vote'
-                                ? { type: 'vote', id: vote.id }
-                                : { type: 'scenario', id: props.scenario.id }
-                        "
-                        :mentionable="mentionable"
-                        :placeholder="
-                            commentSubject === 'vote'
-                                ? $t('comments.placeholderVote')
-                                : $t('comments.placeholderScenario', {
-                                      name: props.scenario.name,
-                                  })
-                        "
-                        :reload-only="['comments']"
-                    />
-                </div>
-            </template>
-
-            <div
-                v-if="comments.length"
-                class="flex flex-wrap gap-2 text-xs"
-                :aria-label="$t('comments.filterLabel')"
-            >
-                <button
-                    v-for="option in [
-                        'all',
-                        'vote',
-                        'scenario',
-                        'person',
-                    ] as const"
-                    :key="option"
-                    type="button"
-                    class="rounded-full border px-2.5 py-0.5"
-                    :class="
-                        commentFilter === option
-                            ? 'border-foreground bg-foreground text-background'
-                            : 'text-muted-foreground hover:text-foreground'
-                    "
-                    :aria-pressed="commentFilter === option"
-                    @click="commentFilter = option"
-                >
-                    {{ $t(`comments.filters.${option}`) }} ({{
-                        countFor(option)
-                    }})
-                </button>
-            </div>
-            <CommentThread
-                :comments="filteredComments"
-                :workspace="slug"
-                :mentionable="mentionable"
-                :can-comment="can.comment"
-                :stances="options.stances"
-                show-subject
-                :reload-only="['comments', 'assessments']"
-            />
-        </section>
     </div>
+
+    <!-- Discussion: comments on the vote, its scenarios and on members of this
+         affair (PLAN.md §4.2), in a non-modal side panel (D-062). -->
+    <Sheet v-model:open="discussionOpen" :modal="false">
+        <SheetContent
+            side="right"
+            class="w-full gap-0 overflow-y-auto sm:max-w-lg"
+            data-test="discussion-panel"
+            @interact-outside="(event: Event) => event.preventDefault()"
+        >
+            <SheetHeader class="border-b">
+                <SheetTitle>{{ $t('comments.discussion') }}</SheetTitle>
+                <SheetDescription>{{
+                    $t('comments.voteHelp')
+                }}</SheetDescription>
+            </SheetHeader>
+            <div class="p-4">
+                <CommentSection
+                    ref="commentSection"
+                    compact
+                    :title="$t('comments.heading')"
+                    :count="comments.length"
+                    :comments="filteredComments"
+                    :workspace="slug"
+                    :affair-id="affair.id"
+                    :subject="
+                        commentSubject === 'vote'
+                            ? { type: 'vote', id: vote.id }
+                            : { type: 'scenario', id: props.scenario.id }
+                    "
+                    :mentionable="mentionable"
+                    :can-comment="can.comment"
+                    :placeholder="
+                        commentSubject === 'vote'
+                            ? $t('comments.placeholderVote')
+                            : $t('comments.placeholderScenario', {
+                                  name: props.scenario.name,
+                              })
+                    "
+                    :stances="options.stances"
+                    :empty-text="
+                        comments.length
+                            ? $t('comments.noneForFilter')
+                            : $t('comments.empty')
+                    "
+                    show-subject
+                    :reload-only="['comments', 'assessments']"
+                >
+                    <template #composer-extra>
+                        <!-- What the new comment is about: the vote or the scenario shown. -->
+                        <div
+                            class="flex flex-wrap gap-1 rounded-lg bg-muted p-1 text-sm"
+                            role="radiogroup"
+                            :aria-label="$t('comments.subjectLabel')"
+                        >
+                            <button
+                                v-for="option in ['vote', 'scenario'] as const"
+                                :key="option"
+                                type="button"
+                                role="radio"
+                                :aria-checked="commentSubject === option"
+                                class="rounded-md px-3 py-1"
+                                :class="
+                                    commentSubject === option
+                                        ? 'bg-background shadow-xs'
+                                        : 'text-muted-foreground hover:text-foreground'
+                                "
+                                :data-test="`comment-subject-${option}`"
+                                @click="commentSubject = option"
+                            >
+                                {{
+                                    option === 'vote'
+                                        ? $t('comments.aboutVote')
+                                        : $t('comments.aboutScenario', {
+                                              name: props.scenario.name,
+                                          })
+                                }}
+                            </button>
+                        </div>
+                    </template>
+                    <template v-if="comments.length" #filters>
+                        <div
+                            class="flex flex-wrap gap-2 text-xs"
+                            :aria-label="$t('comments.filterLabel')"
+                        >
+                            <button
+                                v-for="option in [
+                                    'all',
+                                    'vote',
+                                    'scenario',
+                                    'person',
+                                ] as const"
+                                :key="option"
+                                type="button"
+                                class="rounded-full border px-2.5 py-0.5"
+                                :class="
+                                    commentFilter === option
+                                        ? 'border-foreground bg-foreground text-background'
+                                        : 'text-muted-foreground hover:text-foreground'
+                                "
+                                :aria-pressed="commentFilter === option"
+                                @click="commentFilter = option"
+                            >
+                                {{ $t(`comments.filters.${option}`) }} ({{
+                                    countFor(option)
+                                }})
+                            </button>
+                        </div>
+                    </template>
+                </CommentSection>
+            </div>
+        </SheetContent>
+    </Sheet>
 
     <CompareDialog
         v-model:open="compareOpen"

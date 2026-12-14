@@ -26,10 +26,14 @@ const props = defineProps<{
     stances?: Record<string, string>;
     reloadOnly?: string[];
     placeholder?: string;
+    autofocus?: boolean;
+    /** Show «Abbrechen» (the form was opened on demand, D-062). */
+    cancellable?: boolean;
 }>();
-const emit = defineEmits<{ done: [] }>();
+const emit = defineEmits<{ done: []; cancel: [] }>();
 
 const editor = ref<InstanceType<typeof RichTextEditor> | null>(null);
+defineExpose({ isEmpty: () => editor.value?.isEmpty() ?? true });
 const today = new Date().toISOString().slice(0, 10);
 const state = reactive({
     kind: 'note' as 'note' | 'contact_log',
@@ -153,6 +157,7 @@ const submit = () => {
             ref="editor"
             :mentionable="mentionable"
             :placeholder="placeholder ?? $t('comments.placeholder')"
+            :autofocus="autofocus"
             @submit="submit"
         />
         <InputError
@@ -167,14 +172,26 @@ const submit = () => {
             <p class="text-xs text-muted-foreground">
                 {{ $t('comments.help') }}
             </p>
-            <Button
-                type="submit"
-                size="sm"
-                :disabled="state.processing"
-                data-test="send-comment"
-            >
-                {{ parentId ? $t('comments.reply') : $t('comments.send') }}
-            </Button>
+            <div class="flex shrink-0 gap-2">
+                <Button
+                    v-if="cancellable"
+                    type="button"
+                    size="sm"
+                    variant="ghost"
+                    data-test="cancel-comment"
+                    @click="emit('cancel')"
+                >
+                    {{ $t('common.cancel') }}
+                </Button>
+                <Button
+                    type="submit"
+                    size="sm"
+                    :disabled="state.processing"
+                    data-test="send-comment"
+                >
+                    {{ parentId ? $t('comments.reply') : $t('comments.send') }}
+                </Button>
+            </div>
         </div>
     </form>
 </template>

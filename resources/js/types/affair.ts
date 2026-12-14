@@ -46,6 +46,15 @@ export type DocumentItem = {
     createdAt: string | null;
 };
 
+export type OfficialTexts = {
+    submitted: string | null;
+    reason: string | null;
+    councilResponse: string | null;
+    councilProposal: string | null;
+    councilProposalDate: string | null;
+    initialSituation: string | null;
+};
+
 export type AffairDetail = AffairListItem & {
     typeName: string | null;
     businessTypeId: number | null;
@@ -61,6 +70,8 @@ export type AffairDetail = AffairListItem & {
         syncedAt: string | null;
         bills: { id: number; number: string; title: string | null }[];
         rapporteurs: { name: string; bill: string | null }[];
+        /** Sanitised HTML from the parliament API (D-061). */
+        texts: OfficialTexts;
     } | null;
     documents: DocumentItem[];
     votes: VoteItem[];

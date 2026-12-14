@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import { Link, usePage } from "@inertiajs/vue3";
-import { Check, ChevronsUpDown, LayoutList } from "@lucide/vue";
-import { computed } from "vue";
+import { Link, usePage } from '@inertiajs/vue3';
+import { Check, ChevronsUpDown, LayoutList } from '@lucide/vue';
+import { computed } from 'vue';
 import {
     DropdownMenu,
     DropdownMenuContent,
@@ -9,14 +9,14 @@ import {
     DropdownMenuLabel,
     DropdownMenuSeparator,
     DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
+} from '@/components/ui/dropdown-menu';
 import {
     SidebarMenu,
     SidebarMenuButton,
     SidebarMenuItem,
     useSidebar,
-} from "@/components/ui/sidebar";
-import { index, show } from "@/routes/workspaces";
+} from '@/components/ui/sidebar';
+import { index, show } from '@/routes/workspaces';
 
 const page = usePage();
 const workspaces = computed(() => page.props.workspaces ?? []);
@@ -41,7 +41,7 @@ const initial = (name: string) => name.trim().charAt(0).toUpperCase();
                             class="flex aspect-square size-8 items-center justify-center rounded-md bg-sidebar-primary text-sm font-semibold text-white dark:text-black"
                             aria-hidden="true"
                         >
-                            {{ current ? initial(current.name) : "–" }}
+                            {{ current ? initial(current.name) : '–' }}
                         </div>
                         <div
                             class="grid flex-1 text-left text-sm leading-tight"
@@ -49,10 +49,10 @@ const initial = (name: string) => name.trim().charAt(0).toUpperCase();
                             <span
                                 class="truncate text-xs text-muted-foreground"
                             >
-                                {{ $t("nav.workspace") }}
+                                {{ $t('nav.workspace') }}
                             </span>
                             <span class="truncate font-medium">
-                                {{ current?.name ?? $t("nav.noWorkspace") }}
+                                {{ current?.name ?? $t('nav.noWorkspace') }}
                             </span>
                         </div>
                         <ChevronsUpDown class="ml-auto size-4" />
@@ -65,7 +65,7 @@ const initial = (name: string) => name.trim().charAt(0).toUpperCase();
                     :side-offset="4"
                 >
                     <DropdownMenuLabel class="text-xs text-muted-foreground">
-                        {{ $t("nav.switchWorkspace") }}
+                        {{ $t('nav.switchWorkspace') }}
                     </DropdownMenuLabel>
                     <DropdownMenuItem
                         v-for="workspace in workspaces"
@@ -90,7 +90,7 @@ const initial = (name: string) => name.trim().charAt(0).toUpperCase();
                             class="flex w-full items-center gap-2"
                         >
                             <LayoutList class="size-4" />
-                            {{ $t("nav.allWorkspaces") }}
+                            {{ $t('nav.allWorkspaces') }}
                         </Link>
                     </DropdownMenuItem>
                 </DropdownMenuContent>

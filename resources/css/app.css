@@ -175,6 +175,31 @@
     .mention {
         @apply rounded bg-accent px-0.5 font-medium;
     }
+
+    /* Texts from Curia Vista, sanitised on import (D-061). */
+    .prose-official {
+        @apply text-sm leading-relaxed;
+    }
+    .prose-official p {
+        @apply my-2;
+    }
+    .prose-official h2,
+    .prose-official h3,
+    .prose-official h4 {
+        @apply mt-4 mb-1 font-medium;
+    }
+    .prose-official ul {
+        @apply my-2 list-disc pl-5;
+    }
+    .prose-official ol {
+        @apply my-2 list-decimal pl-5;
+    }
+    .prose-official blockquote {
+        @apply my-2 border-l-2 pl-3 text-muted-foreground;
+    }
+    .prose-official a {
+        @apply underline underline-offset-2;
+    }
     .prose-comment p.is-editor-empty:first-child::before {
         content: attr(data-placeholder);
         @apply pointer-events-none float-left h-0 text-muted-foreground;

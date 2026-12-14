@@ -17,11 +17,13 @@ const props = defineProps<{
     mentionable: Mentionable[];
     placeholder?: string;
     initial?: Record<string, unknown> | null;
+    autofocus?: boolean;
 }>();
 const emit = defineEmits<{ submit: [] }>();
 
 const editor = useEditor({
     content: props.initial ?? '',
+    autofocus: props.autofocus ? 'end' : false,
     extensions: [
         StarterKit.configure({
             heading: false,

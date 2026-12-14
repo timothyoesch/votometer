@@ -314,7 +314,10 @@
             "label": "Label",
             "type": "Geschäftstyp",
             "status": "Status",
-            "council": "Rat"
+            "council": "Rat",
+            "toggle": "Filter",
+            "remove": "Filter {name}: {value} entfernen",
+            "byLabel": "Nach diesem Label filtern"
         },
         "create": {
             "pageTitle": "Geschäft hinzufügen",
@@ -384,6 +387,22 @@
             "modeLink": "Link",
             "modeFile": "Datei hochladen",
             "deleteTitle": "Dokument löschen?"
+        },
+        "tabs": {
+            "label": "Bereiche des Geschäfts",
+            "overview": "Übersicht",
+            "texts": "Texte",
+            "discussion": "Diskussion",
+            "documents": "Dokumente",
+            "details": "Details"
+        },
+        "texts": {
+            "submitted": "Eingereichter Text",
+            "reason": "Begründung",
+            "councilResponse": "Antwort des Bundesrats",
+            "councilProposal": "Antrag des Bundesrats",
+            "initialSituation": "Ausgangslage",
+            "source": "Quelle: Curia Vista. Die Texte werden bei jeder Aktualisierung neu übernommen."
         }
     },
     "votes": {
@@ -411,14 +430,23 @@
     "labels": {
         "pageTitle": "Labels",
         "heading": "Labels",
-        "description": "Eigene Themen Ihres Arbeitsbereichs, feiner als die offiziellen Themen (z. B. «Tierschutz»).",
+        "description": "Eigene Stichworte Ihres Arbeitsbereichs, z. B. «Kernanliegen» oder «Allianz Tierwohl». Anders als die Themen kommen Labels nicht aus Curia Vista: Sie vergeben sie selbst, direkt auf dem Geschäft oder in der Liste.",
         "empty": "Noch keine Labels.",
         "name": "Name",
         "color": "Farbe",
         "add": "Label erstellen",
         "affairsCount": "{count} Geschäft | {count} Geschäfte",
         "deleteTitle": "Label «{name}» löschen?",
-        "deleteDescription": "Das Label wird von allen Geschäften entfernt."
+        "deleteDescription": "Das Label wird von allen Geschäften entfernt.",
+        "picker": {
+            "trigger": "Label",
+            "search": "Label suchen",
+            "searchOrCreate": "Suchen oder neues Label eingeben",
+            "none": "Keine passenden Labels.",
+            "create": "Label «{name}» erstellen",
+            "help": "Labels sind eigene Stichworte Ihres Arbeitsbereichs; die Themen kommen aus Curia Vista.",
+            "manage": "Labels verwalten"
+        }
     },
     "tally": {
         "stances": {
@@ -621,7 +649,15 @@
             "vote": "Abstimmung",
             "scenario": "Dieses Szenario",
             "person": "Ratsmitglieder"
-        }
+        },
+        "write": "Kommentar schreiben",
+        "addNote": "Notiz hinzufügen",
+        "discussion": "Diskussion",
+        "discardTitle": "Entwurf verwerfen?",
+        "discardDescription": "Der Text, den Sie geschrieben haben, geht verloren.",
+        "discard": "Verwerfen",
+        "openPanel": "Diskussion öffnen",
+        "noneForFilter": "Keine Kommentare für diesen Filter."
     },
     "people": {
         "open": "Personenseite öffnen →",
@@ -649,6 +685,13 @@
         "searchPlaceholder": "Name oder Partei",
         "count": "{count} Ratsmitglied | {count} Ratsmitglieder",
         "mine": "Gotte/Götti",
-        "commentCount": "{count} Kommentar | {count} Kommentare"
+        "commentCount": "{count} Kommentar | {count} Kommentare",
+        "tabs": {
+            "label": "Bereiche der Personenseite",
+            "comments": "Kommentare und Kontakte",
+            "assessments": "Haltungen",
+            "history": "Verlauf"
+        },
+        "addNote": "Notiz hinzufügen"
     }
 }
