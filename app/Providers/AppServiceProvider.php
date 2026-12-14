@@ -10,6 +10,7 @@ use App\Models\Organisation;
 use App\Models\Parliament\ParlGroup;
 use App\Models\Parliament\Person;
 use App\Models\Scenario;
+use App\Models\ScenarioVerification;
 use App\Models\SyncRun;
 use App\Models\User;
 use App\Models\Vote;
@@ -82,6 +83,7 @@ class AppServiceProvider extends ServiceProvider
             'vote' => Vote::class,
             'scenario' => Scenario::class,
             'assessment' => Assessment::class,
+            'scenario_verification' => ScenarioVerification::class,
         ]);
     }
 

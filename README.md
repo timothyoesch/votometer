@@ -4,7 +4,7 @@ Votometer gives a coalition of lobbyists, NGOs and members of parliament a share
 
 The product plan is in [PLAN.md](PLAN.md); the build order is in [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md).
 
-> Status: Phase 4 (vote count). Guests and invite links come next.
+> Status: Phase 7 (scenario management). Comments and contact log (Phase 8) come next.
 
 ## Stack
 
@@ -73,6 +73,7 @@ Open a vote from its affair. One main scenario per vote holds the expected stanc
 - Views: list (default, keyboard: j/k, 1–7), parl groups, stance (drag & drop), cantons, seat plan.
 - Several people can work on the same vote: changes appear for the others within about a second (Reverb), and the page shows who else is looking.
 - Mass changes (selection, filter, «Fraktionslinie anwenden») can be undone.
+- Scenarios: besides the main scenario, a vote can have variants (copy, empty or from parl-group lines). Scenarios can be compared, locked (unlock: whoever locked it, or an owner) and verified; a verification shows «veraltet» once a stance changes. The member dialog shows each member's history (D-053).
 - Reverb runs as a DDEV daemon (`wss://votometer.ddev.site:8080`). Keys: `ddev artisan reverb:install` writes them into `.env`; see `.env.example`.
 - Seat maps: `resources/seat-maps/{nr,sr}.json`, generated from the official seating plans with `node scripts/seat-maps/extract.mjs` (D-017, D-049).
 - `ddev npm run test` runs Vitest (the same count vectors as Pest).

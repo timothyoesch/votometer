@@ -14,10 +14,12 @@ import {
 import { Label } from '@/components/ui/label';
 import { STANCE_KEYS, stanceStyle } from '@/composables/useStanceStyle';
 import { formatDateTime } from '@/composables/useFormat';
+import { getJson } from '@/lib/http';
 import type { OurPosition, Stance } from '@/lib/tally';
 import type {
     AssessmentPatch,
     AssessmentState,
+    HistoryEvent,
     Member,
     TallyOptions,
 } from '@/types';
@@ -28,6 +30,7 @@ const props = defineProps<{
     options: TallyOptions;
     ourPosition: OurPosition;
     canAssess: boolean;
+    historyUrl: string;
 }>();
 const emit = defineEmits<{ save: [patch: AssessmentPatch]; close: [] }>();
 
@@ -45,6 +48,21 @@ watch(
         note.value = props.assessment?.note ?? '';
     },
     { immediate: true },
+);
+
+// History of this member in the scenario (Phase 7), loaded on demand.
+const history = ref<HistoryEvent[] | null>(null);
+const showHistory = async () => {
+    if (!props.member) return;
+    history.value = (
+        await getJson<{ events: HistoryEvent[] }>(
+            `${props.historyUrl}?person=${props.member.id}`,
+        )
+    ).events;
+};
+watch(
+    () => props.member?.id,
+    () => (history.value = null),
 );
 
 const save = () => {
@@ -170,16 +188,42 @@ const save = () => {
                     />
                 </div>
 
-                <p
-                    v-if="assessment?.updated_at"
-                    class="text-xs text-muted-foreground"
-                >
-                    {{
+                <p class="text-xs text-muted-foreground">
+                    <template v-if="assessment?.updated_at">{{
                         $t('tally.dialog.updatedAt', {
                             date: formatDateTime(assessment.updated_at),
                         })
-                    }}
+                    }}</template>
+                    <button
+                        v-if="history === null"
+                        type="button"
+                        class="ml-2 underline"
+                        data-test="show-history"
+                        @click="showHistory"
+                    >
+                        {{ $t('tally.dialog.history') }}
+                    </button>
                 </p>
+                <ol
+                    v-if="history"
+                    class="max-h-40 space-y-1 overflow-y-auto text-xs text-muted-foreground"
+                    data-test="history"
+                >
+                    <li v-if="history.length === 0">
+                        {{ $t('tally.dialog.noHistory') }}
+                    </li>
+                    <li v-for="event in history" :key="event.id">
+                        {{ formatDateTime(event.at) }} · {{ event.by ?? '?' }}:
+                        {{ options.stances[event.old] }} →
+                        {{ options.stances[event.new] }}
+                        <template v-if="event.undo"
+                            >({{ $t('tally.undo') }})</template
+                        >
+                        <template v-if="event.note">
+                            · «{{ event.note }}»</template
+                        >
+                    </li>
+                </ol>
 
                 <DialogFooter class="gap-2">
                     <Button

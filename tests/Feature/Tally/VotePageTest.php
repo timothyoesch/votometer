@@ -13,6 +13,7 @@ use App\Models\Scenario;
 use App\Models\User;
 use App\Models\Vote;
 use App\Models\Workspace;
+use App\Tally\ScenarioRoster;
 use Carbon\CarbonImmutable;
 use Illuminate\Broadcasting\BroadcastManager;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -37,9 +38,14 @@ function voteUrl(string $name, array $extra = []): string
     return route($name, [test()->workspace, test()->affair, test()->vote, ...$extra]);
 }
 
+function mainScenario(): Scenario
+{
+    return app(ScenarioRoster::class)->mainScenario(test()->vote);
+}
+
 function changeStances(array $changes, ?User $as = null): TestResponse
 {
-    return test()->actingAs($as ?? test()->editor)->postJson(voteUrl('workspaces.affairs.votes.assessments.update'), ['changes' => $changes]);
+    return test()->actingAs($as ?? test()->editor)->postJson(voteUrl('workspaces.affairs.votes.scenarios.assessments.update', [mainScenario()]), ['changes' => $changes]);
 }
 
 it('shows the vote with all 200 members, the president and the seat map', function () {
@@ -109,7 +115,7 @@ describe('changing assessments', function () {
 
         expect(AssessmentEvent::query()->where('batch_id', $batch)->count())->toBe(3);
 
-        $this->postJson(voteUrl('workspaces.affairs.votes.assessments.undo'), ['batch_id' => $batch])
+        $this->postJson(voteUrl('workspaces.affairs.votes.scenarios.assessments.undo', [mainScenario()]), ['batch_id' => $batch])
             ->assertOk()
             ->assertJsonPath('message', __('tally.undone'));
         expect(Assessment::query()->whereIn('person_id', $this->people)->pluck('stance')->unique()->all())->toEqual([Stance::Unknown]);

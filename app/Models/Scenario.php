@@ -9,6 +9,7 @@ use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\MorphTo;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
 /**
@@ -59,6 +60,30 @@ class Scenario extends Model
     public function assessments(): HasMany
     {
         return $this->hasMany(Assessment::class);
+    }
+
+    /**
+     * @return HasMany<ScenarioVerification, $this>
+     */
+    public function verifications(): HasMany
+    {
+        return $this->hasMany(ScenarioVerification::class)->latest('verified_at')->latest('id');
+    }
+
+    /**
+     * @return BelongsTo<Scenario, $this>
+     */
+    public function parent(): BelongsTo
+    {
+        return $this->belongsTo(Scenario::class, 'parent_scenario_id');
+    }
+
+    /**
+     * @return MorphTo<Model, $this>
+     */
+    public function lockedBy(): MorphTo
+    {
+        return $this->actorRelation('locked_by');
     }
 
     /**

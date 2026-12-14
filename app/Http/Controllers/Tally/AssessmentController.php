@@ -14,7 +14,6 @@ use App\Models\Workspace;
 use App\Tally\AssessmentChange;
 use App\Tally\AssessmentService;
 use App\Tally\ScenarioLockedException;
-use App\Tally\ScenarioRoster;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
@@ -28,9 +27,8 @@ class AssessmentController extends Controller
 {
     private const MAX_CHANGES = 250;
 
-    public function update(Request $request, Workspace $workspace, Affair $affair, Vote $vote, AssessmentService $service): JsonResponse
+    public function update(Request $request, Workspace $workspace, Affair $affair, Vote $vote, Scenario $scenario, AssessmentService $service): JsonResponse
     {
-        $scenario = $this->scenario($vote);
         Gate::authorize('assess', $scenario);
 
         $validated = $request->validate([
@@ -60,9 +58,8 @@ class AssessmentController extends Controller
         }
     }
 
-    public function undo(Request $request, Workspace $workspace, Affair $affair, Vote $vote, AssessmentService $service): JsonResponse
+    public function undo(Request $request, Workspace $workspace, Affair $affair, Vote $vote, Scenario $scenario, AssessmentService $service): JsonResponse
     {
-        $scenario = $this->scenario($vote);
         Gate::authorize('assess', $scenario);
 
         $batchId = $request->validate(['batch_id' => ['required', 'uuid']])['batch_id'];
@@ -82,11 +79,5 @@ class AssessmentController extends Controller
                 ? __('tally.undone')
                 : __('tally.undone_partly', ['count' => count($result['skipped'])]),
         ]);
-    }
-
-    private function scenario(Vote $vote): Scenario
-    {
-        // Phase 7 adds a scenario parameter; until then the main scenario.
-        return app(ScenarioRoster::class)->mainScenario($vote);
     }
 }

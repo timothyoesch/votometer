@@ -59,3 +59,45 @@ export type TallyOptions = {
     sources: Record<string, string>;
     languages: Record<string, string>;
 };
+
+export type ScenarioSummary = {
+    id: string;
+    name: string;
+    isMain: boolean;
+    locked: boolean;
+};
+
+export type ScenarioDetail = ScenarioSummary & {
+    lockedBy: string | null;
+    lockedAt: string | null;
+    parentName: string | null;
+    verification: {
+        by: string | null;
+        at: string;
+        comment: string | null;
+        outdated: boolean;
+    } | null;
+};
+
+export type ScenarioPermissions = {
+    assess: boolean;
+    createScenario: boolean;
+    rename: boolean;
+    setMain: boolean;
+    lock: boolean;
+    unlock: boolean;
+    verify: boolean;
+    delete: boolean;
+};
+
+export type HistoryEvent = {
+    id: number;
+    at: string;
+    by: string | null;
+    old: Stance;
+    new: Stance;
+    confidence: string | null;
+    source: string | null;
+    note: string | null;
+    undo: boolean;
+};

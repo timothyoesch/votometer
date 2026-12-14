@@ -342,7 +342,7 @@ Expected stances of MPs and notes on private conversations are **politically sen
 - Affair CRUD + import by number; bills; documents; official topics + workspace labels; votes per affair with `our_position`, `majority_rule`, `roster_date`.
 - ✅ Importing `21.426` creates an affair with its bills and the topics «Finanzwesen», «Wissenschaft und Forschung», «Umwelt»; affairs list filters by topic and label; votes can be created for NR and SR.
 
-### Phase 4 – Tally core
+### Phase 4 – Tally core ✔
 - One main scenario auto-created per vote, assessments (incl. a short free-text note per assessment as a stop-gap until comments exist), `TallyCalculator`, events.
 - Views: **table/list and by parl group first**, then by stance (kanban), by canton, hemicycle.
 - Click-cycle, direct pick, keyboard, multi-select, filter-based mass assignment, Fraktion line, undo of batch.

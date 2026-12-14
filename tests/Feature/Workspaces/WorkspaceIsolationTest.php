@@ -4,6 +4,7 @@ use App\Enums\WorkspaceRole;
 use App\Models\Affair;
 use App\Models\AffairDocument;
 use App\Models\Label;
+use App\Models\Scenario;
 use App\Models\User;
 use App\Models\Vote;
 use App\Models\Workspace;
@@ -86,8 +87,18 @@ const WORKSPACE_ROUTES = [
     'workspaces.affairs.resync',
     'workspaces.affairs.votes.create',
     'workspaces.affairs.votes.show',
-    'workspaces.affairs.votes.assessments.update',
-    'workspaces.affairs.votes.assessments.undo',
+    'workspaces.affairs.votes.scenarios.store',
+    'workspaces.affairs.votes.scenarios.show',
+    'workspaces.affairs.votes.scenarios.update',
+    'workspaces.affairs.votes.scenarios.destroy',
+    'workspaces.affairs.votes.scenarios.main',
+    'workspaces.affairs.votes.scenarios.lock',
+    'workspaces.affairs.votes.scenarios.unlock',
+    'workspaces.affairs.votes.scenarios.verify',
+    'workspaces.affairs.votes.scenarios.compare',
+    'workspaces.affairs.votes.scenarios.history',
+    'workspaces.affairs.votes.scenarios.assessments.update',
+    'workspaces.affairs.votes.scenarios.assessments.undo',
     'workspaces.affairs.votes.store',
     'workspaces.affairs.votes.edit',
     'workspaces.affairs.votes.update',
@@ -118,6 +129,10 @@ function childModelsOf(Workspace $workspace): array
     $document->affair_id = $affair->id;
     $document->save();
     $label = Label::factory()->create(['workspace_id' => $workspace->id]);
+    $scenario = new Scenario(['name' => 'Variante', 'is_main' => false]);
+    $scenario->workspace_id = $workspace->id;
+    $scenario->vote_id = $vote->id;
+    $scenario->save();
 
     return [
         'member' => $member->id,
@@ -126,6 +141,7 @@ function childModelsOf(Workspace $workspace): array
         'vote' => $vote->id,
         'document' => $document->id,
         'label' => $label->id,
+        'scenario' => $scenario->id,
     ];
 }
 

@@ -51,6 +51,12 @@ export function useScenario(options: {
         ),
     );
 
+    /** Replaces the whole state, e.g. when the server sends fresh props. */
+    function reset(rows: AssessmentState[]) {
+        assessments.clear();
+        merge(rows);
+    }
+
     function merge(rows: AssessmentState[]) {
         for (const row of rows) assessments.set(row.person_id, row);
     }
@@ -173,6 +179,7 @@ export function useScenario(options: {
         tally,
         apply,
         undo,
+        reset,
         history,
         pending,
         viewers,

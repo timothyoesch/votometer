@@ -263,19 +263,19 @@ Besides the global workspace scope, every content policy checks the role of the 
 
 ## Phase 4 – tally core
 
-### D-048 Members' language: several sources (Proposed)
+### D-048 Members' language: several sources (Accepted)
 
 D-041 chose OpenParlData. Measured on 13.12.2026, it has a language for only 127 of 245 current members (NR 113/200, SR 14/45). Order now: OData `NativeLanguage` (issue #2) → OpenParlData → the canton's language for the 22 monolingual cantons → none. About 35 members in BE, FR, VS and GR stay without a language; admins set it in Filament («Sprache festlegen»), and a manual value is never overwritten. If OpenParlData is down, the languages from the last successful sync are kept.
 
-### D-049 Seat maps from the printed labels (Proposed)
+### D-049 Seat maps from the printed labels (Accepted)
 
 Step 4.0 (D-017): the portrait images in the PDFs are clipped and larger than what is visible, so their centres are unreliable. `scripts/seat-maps/extract.mjs` reads the printed seat labels («35 ZG», often split into single glyphs) and places each seat 14 pt above its label. Result: NR seats 1–200, SR 46 seats (incl. 14 TI, vacant). The cantons printed in the plan match the API except NR seats 105/127 (Gaillard and Molina swapped seats after the plan was printed) – expected, because the skeleton only stores positions. Room decoration (rostrum, press) is not extracted; members without a seat on the map are listed below the plan.
 
-### D-050 Counting details (Proposed)
+### D-050 Counting details (Accepted)
 
 The rules in `docs/tally.md`, in particular: margin and «knapp» (NR 5, SR 2 votes), leaning presidents decide only the expected outcome, and the best/worst case moves leaning and open members (and an undecided president) entirely to one side.
 
-### D-051 Writing and live updates (Proposed)
+### D-051 Writing and live updates (Accepted)
 
 - Clicks are JSON requests (`…/votes/{vote}/assessments`), not page visits; the page updates optimistically and rolls back on errors. Rate limit 180 per minute and user.
 - One request is one batch; the last own batches can be undone (members changed by others since are skipped).
@@ -283,6 +283,24 @@ The rules in `docs/tally.md`, in particular: margin and «knapp» (NR 5, SR 2 vo
 - Reverb accepts messages up to 10 KB: large batches are split into several messages. A failed broadcast is logged and never fails the save (viewers catch up on reload).
 - The main scenario is created on first use (vote page or first change), with one «Offen» row per roster member; changing the roster day adds new members and flags leavers as off roster (kept, not counted).
 
-### D-052 Interaction on the vote page (Proposed)
+### D-052 Interaction on the vote page (Accepted)
 
 Click cycles the stance (Offen → Ja → eher Ja → Enthaltung → eher Nein → Nein → Abwesend); Ctrl/⌘ or Shift click selects; right click or a long press opens the details (stance, confidence, source, note). List view: j/k or arrows, 1–7, space, enter. Mass assignment: select by filter (parl group, party, canton, committee, language, gender, stance), by group header, by lasso on the seat plan, or «Fraktionslinie anwenden» (optionally only members still open; source «Fraktionslinie»). Colours are relative to our position (green for us, red against, light = leaning); the raw Ja/Nein is always shown as text. The chosen view is remembered per browser.
+
+---
+
+## Phase 7 – scenario management
+
+### D-053 Scenarios (Proposed)
+
+- **New scenario:** a copy of the current one (branch; history starts with the copy), empty (all «Offen»), or from parl-group lines (stance per group, source «Fraktionslinie»).
+- **Main scenario:** exactly one per vote (partial unique index); the vote page opens it. The main scenario can't be deleted; others are soft-deleted and logged.
+- **Lock:** a locked scenario is read-only (assessments, rename, delete). Unlocking: the person who locked it, or a workspace owner (PLAN §6.2). Everything is logged.
+- **Verify:** stores who, when, an optional comment and a fingerprint (`state_hash`, SHA-256 of person, stance, confidence and source of every member on the roster, sorted). If the scenario no longer matches, it shows «verifiziert (veraltet)». Notes are not part of the fingerprint (they don't change the count); changing a stance back makes the verification current again.
+- **Compare:** members whose stance differs from another scenario of the same vote, plus that scenario's count.
+- **History per member:** the events of one member in the scenario (who, when, old → new, undo, note), shown in the member dialog.
+- URLs: `…/votes/{vote}` shows the main scenario, `…/votes/{vote}/scenarios/{scenario}` any scenario; assessments are written under the scenario.
+
+### D-054 Vitest without the Laravel plugin (Proposed)
+
+`laravel-vite-plugin` refuses to start a dev server when `CI=true`, which broke the Vitest step in CI. Under Vitest (`VITEST` set) `vite.config.ts` loads only the Vue plugin and the `@` alias.

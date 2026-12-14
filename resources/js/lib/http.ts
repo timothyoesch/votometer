@@ -35,3 +35,22 @@ export async function postJson<T>(url: string, body: unknown): Promise<T> {
 
     return data as T;
 }
+
+export async function getJson<T>(url: string): Promise<T> {
+    const response = await fetch(url, {
+        headers: {
+            Accept: 'application/json',
+            'X-Requested-With': 'XMLHttpRequest',
+        },
+        credentials: 'same-origin',
+    });
+    const data = await response.json().catch(() => ({}));
+
+    if (!response.ok) {
+        throw new Error(
+            (data as { message?: string }).message ?? `HTTP ${response.status}`,
+        );
+    }
+
+    return data as T;
+}

@@ -12,12 +12,14 @@ use App\Models\Affair;
 use App\Models\Assessment;
 use App\Models\Parliament\CommitteeMembership;
 use App\Models\Parliament\CouncilMembership;
+use App\Models\Scenario;
 use App\Models\User;
 use App\Models\Vote;
 use App\Models\Workspace;
 use App\Parliament\Roster;
 use App\Tally\AssessmentService;
 use App\Tally\ScenarioRoster;
+use App\Tally\ScenarioService;
 use App\Tally\TallyCalculator;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
@@ -29,13 +31,29 @@ use Inertia\Response;
  */
 class VoteTallyController extends Controller
 {
-    public function show(Request $request, Workspace $workspace, Affair $affair, Vote $vote, ScenarioRoster $scenarios, Roster $roster, TallyCalculator $calculator): Response
-    {
+    public function show(
+        Request $request,
+        Workspace $workspace,
+        Affair $affair,
+        Vote $vote,
+        ScenarioRoster $scenarios,
+        ScenarioService $service,
+        Roster $roster,
+        TallyCalculator $calculator,
+        ?Scenario $scenario = null,
+    ): Response {
         Gate::authorize('view', $vote);
 
         /** @var User $user */
         $user = $request->user();
-        $scenario = $scenarios->mainScenario($vote, $user);
+        $main = $scenarios->mainScenario($vote, $user);
+
+        if ($scenario === null) {
+            $scenario = $main;
+        } else {
+            Gate::authorize('view', $scenario);
+            $scenarios->sync($scenario, $vote);
+        }
         $day = $vote->roster_date;
 
         $members = $roster->members($vote->council, $day)->load('person.committeeMemberships');
@@ -71,7 +89,23 @@ class VoteTallyController extends Controller
         return Inertia::render('votes/Show', [
             'affair' => ['id' => $affair->id, 'title' => $affair->title, 'shortNumber' => $affair->short_number],
             'vote' => AffairPresenter::vote($vote),
-            'scenario' => ['id' => $scenario->id, 'name' => $scenario->name, 'locked' => $scenario->isLocked()],
+            'scenario' => [
+                'id' => $scenario->id,
+                'name' => $scenario->name,
+                'isMain' => $scenario->is_main,
+                'locked' => $scenario->isLocked(),
+                // @phpstan-ignore-next-line nullsafe.neverNull (the locking user may be deleted)
+                'lockedBy' => $scenario->isLocked() ? $scenario->lockedBy?->actorName() : null,
+                'lockedAt' => $scenario->locked_at?->toIso8601String(),
+                'parentName' => $scenario->parent?->name,
+                'verification' => $service->verificationState($scenario),
+            ],
+            'scenarios' => $vote->scenarios()->orderByDesc('is_main')->orderBy('created_at')->get()->map(fn (Scenario $s) => [
+                'id' => $s->id,
+                'name' => $s->name,
+                'isMain' => $s->is_main,
+                'locked' => $s->isLocked(),
+            ]),
             'members' => $memberRows,
             'assessments' => $assessments->map(fn (Assessment $a) => AssessmentService::payload($a))->values(),
             'tally' => $calculator->forMembers(
@@ -98,7 +132,16 @@ class VoteTallyController extends Controller
                 'sources' => AssessmentSource::options(),
                 'languages' => __('parliament.people.languages'),
             ],
-            'can' => ['assess' => Gate::allows('assess', $scenario)],
+            'can' => [
+                'assess' => Gate::allows('assess', $scenario),
+                'createScenario' => Gate::allows('create', [Scenario::class, $vote]),
+                'rename' => Gate::allows('update', $scenario),
+                'setMain' => Gate::allows('setMain', $scenario),
+                'lock' => Gate::allows('lock', $scenario),
+                'unlock' => Gate::allows('unlock', $scenario),
+                'verify' => Gate::allows('verify', $scenario),
+                'delete' => Gate::allows('delete', $scenario),
+            ],
         ]);
     }
 

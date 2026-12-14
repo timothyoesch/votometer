@@ -8,6 +8,7 @@ use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\InvitationController;
 use App\Http\Controllers\PortraitController;
 use App\Http\Controllers\Tally\AssessmentController;
+use App\Http\Controllers\Tally\ScenarioController;
 use App\Http\Controllers\Tally\VoteTallyController;
 use App\Http\Controllers\Workspaces\WorkspaceController;
 use App\Http\Controllers\Workspaces\WorkspaceInvitationController;
@@ -65,10 +66,24 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
                 Route::get('affairs/{affair}/votes/create', [VoteController::class, 'create'])->name('affairs.votes.create');
                 Route::get('affairs/{affair}/votes/{vote}', [VoteTallyController::class, 'show'])->name('affairs.votes.show');
-                Route::post('affairs/{affair}/votes/{vote}/assessments', [AssessmentController::class, 'update'])
-                    ->middleware('throttle:assessments')->name('affairs.votes.assessments.update');
-                Route::post('affairs/{affair}/votes/{vote}/assessments/undo', [AssessmentController::class, 'undo'])
-                    ->middleware('throttle:assessments')->name('affairs.votes.assessments.undo');
+
+                // Scenarios of a vote (Phase 7) and their assessments (Phase 4).
+                Route::prefix('affairs/{affair}/votes/{vote}/scenarios')->name('affairs.votes.scenarios.')->group(function () {
+                    Route::post('/', [ScenarioController::class, 'store'])->name('store');
+                    Route::get('{scenario}', [VoteTallyController::class, 'show'])->name('show');
+                    Route::patch('{scenario}', [ScenarioController::class, 'update'])->name('update');
+                    Route::delete('{scenario}', [ScenarioController::class, 'destroy'])->name('destroy');
+                    Route::post('{scenario}/main', [ScenarioController::class, 'setMain'])->name('main');
+                    Route::post('{scenario}/lock', [ScenarioController::class, 'lock'])->name('lock');
+                    Route::post('{scenario}/unlock', [ScenarioController::class, 'unlock'])->name('unlock');
+                    Route::post('{scenario}/verify', [ScenarioController::class, 'verify'])->name('verify');
+                    Route::get('{scenario}/compare', [ScenarioController::class, 'compare'])->name('compare');
+                    Route::get('{scenario}/history', [ScenarioController::class, 'history'])->name('history');
+                    Route::post('{scenario}/assessments', [AssessmentController::class, 'update'])
+                        ->middleware('throttle:assessments')->name('assessments.update');
+                    Route::post('{scenario}/assessments/undo', [AssessmentController::class, 'undo'])
+                        ->middleware('throttle:assessments')->name('assessments.undo');
+                });
                 Route::post('affairs/{affair}/votes', [VoteController::class, 'store'])->name('affairs.votes.store');
                 Route::get('affairs/{affair}/votes/{vote}/edit', [VoteController::class, 'edit'])->name('affairs.votes.edit');
                 Route::patch('affairs/{affair}/votes/{vote}', [VoteController::class, 'update'])->name('affairs.votes.update');

@@ -8,6 +8,8 @@ import type { Group } from '@/components/tally/GroupedView.vue';
 import HemicycleView from '@/components/tally/HemicycleView.vue';
 import ListView from '@/components/tally/ListView.vue';
 import MemberDialog from '@/components/tally/MemberDialog.vue';
+import CompareDialog from '@/components/tally/CompareDialog.vue';
+import ScenarioBar from '@/components/tally/ScenarioBar.vue';
 import TallyHeadline from '@/components/tally/TallyHeadline.vue';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -37,11 +39,15 @@ import {
 import {
     undo as undoRoute,
     update as updateRoute,
-} from '@/routes/workspaces/affairs/votes/assessments';
+} from '@/routes/workspaces/affairs/votes/scenarios/assessments';
+import { history as historyRoute } from '@/routes/workspaces/affairs/votes/scenarios';
 import type {
     AssessmentPatch,
     AssessmentState,
     Member,
+    ScenarioDetail,
+    ScenarioPermissions,
+    ScenarioSummary,
     SeatMap,
     TallyOptions,
     VoteItem,
@@ -50,14 +56,15 @@ import type {
 const props = defineProps<{
     affair: { id: string; title: string; shortNumber: string | null };
     vote: VoteItem;
-    scenario: { id: string; name: string; locked: boolean };
+    scenario: ScenarioDetail;
+    scenarios: ScenarioSummary[];
     members: Member[];
     assessments: AssessmentState[];
     tally: Tally;
     seatMap: SeatMap | null;
     committees: { id: number; name: string; title: string }[];
     options: TallyOptions;
-    can: { assess: boolean };
+    can: ScenarioPermissions;
 }>();
 
 const page = usePage();
@@ -92,9 +99,16 @@ const scenario = useScenario({
     size: props.tally.size,
     rule: props.vote.majorityRule,
     ourPosition: props.vote.ourPosition,
-    updateUrl: updateRoute(params.value).url,
-    undoUrl: undoRoute(params.value).url,
+    updateUrl: updateRoute({ ...params.value, scenario: props.scenario.id })
+        .url,
+    undoUrl: undoRoute({ ...params.value, scenario: props.scenario.id }).url,
 });
+// Fresh assessments from the server (any reload of this scenario) replace
+// the local state; switching to another scenario reloads the page (ScenarioBar).
+watch(
+    () => props.assessments,
+    (rows) => scenario.reset(rows),
+);
 const assessmentOf = (id: number) => scenario.assessments.get(id);
 const canAssess = computed(() => props.can.assess && !props.scenario.locked);
 
@@ -224,6 +238,24 @@ const applyLine = async () => {
         lineOpen.value = false;
     }
 };
+
+// --- Scenarios (Phase 7) -------------------------------------------------------
+const compareOpen = ref(false);
+// One entry per parl group. Every member has its own copy of the group
+// object, so deduplicate by ID (a Set of objects would keep them all).
+const parlGroupList = computed(() => {
+    const groups = new Map<number, { id: number; abbreviation: string }>();
+    for (const member of props.members) {
+        if (member.parlGroup)
+            groups.set(member.parlGroup.id, {
+                id: member.parlGroup.id,
+                abbreviation: member.parlGroup.abbreviation,
+            });
+    }
+    return [...groups.values()].sort((a, b) =>
+        a.abbreviation.localeCompare(b.abbreviation, 'de-CH'),
+    );
+});
 
 // --- Member dialog -----------------------------------------------------------
 const openId = ref<number | null>(null);
@@ -368,6 +400,16 @@ const cantonColumns = computed<Group[]>(() =>
                 })
             }}
         </p>
+
+        <ScenarioBar
+            :params="params"
+            :scenario="props.scenario"
+            :scenarios="scenarios"
+            :can="can"
+            :parl-groups="parlGroupList"
+            :stances="options.stances"
+            @compare="compareOpen = true"
+        />
 
         <TallyHeadline :tally="scenario.tally.value" />
 
@@ -631,7 +673,21 @@ const cantonColumns = computed<Group[]>(() =>
         <p class="text-xs text-muted-foreground">{{ $t('tally.help') }}</p>
     </div>
 
+    <CompareDialog
+        v-model:open="compareOpen"
+        :params="{ ...params, scenario: props.scenario.id }"
+        :scenario-name="props.scenario.name"
+        :scenarios="scenarios"
+        :members="members"
+        :tally="scenario.tally.value"
+        :rule="vote.majorityRule"
+        :our-position="vote.ourPosition"
+    />
+
     <MemberDialog
+        :history-url="
+            historyRoute({ ...params, scenario: props.scenario.id }).url
+        "
         :member="openMember"
         :assessment="openId !== null ? (assessmentOf(openId) ?? null) : null"
         :options="options"

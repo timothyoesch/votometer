@@ -516,7 +516,9 @@
             "confidence": "Sicherheit",
             "source": "Quelle",
             "note": "Notiz",
-            "updatedAt": "Zuletzt geändert: {date}"
+            "updatedAt": "Zuletzt geändert: {date}",
+            "history": "Verlauf anzeigen",
+            "noHistory": "Noch keine Änderungen."
         },
         "forUs": "{count} dafür",
         "againstUs": "{count} dagegen",
@@ -530,5 +532,39 @@
         "viewers": "{count} weitere Person schaut zu | {count} weitere Personen schauen zu",
         "remoteChange": "{name} hat {count} Einschätzungen geändert.",
         "help": "Klick auf ein Ratsmitglied ändert die Haltung der Reihe nach (Offen → Ja → eher Ja → Enthaltung → eher Nein → Nein → Abwesend). Ctrl/⌘- oder Shift-Klick wählt aus, Rechtsklick oder langes Drücken öffnet die Details."
+    },
+    "scenarios": {
+        "label": "Szenario",
+        "main": "Hauptszenario",
+        "branchOf": "Abzweigung von «{name}»",
+        "lockedBy": "Gesperrt von {name}",
+        "verified": "Verifiziert von {name}, {date}",
+        "verifiedOutdated": "Verifiziert von {name}, {date} (veraltet)",
+        "compare": "Vergleichen",
+        "actions": "Aktionen zum Szenario",
+        "new": "Neues Szenario",
+        "rename": "Umbenennen",
+        "setMain": "Als Hauptszenario festlegen",
+        "verify": "Verifizieren",
+        "lock": "Sperren",
+        "unlock": "Entsperren",
+        "delete": "Löschen",
+        "name": "Name",
+        "namePlaceholder": "z. B. Optimistisch",
+        "startWith": "Beginnen mit",
+        "create": "Szenario erstellen",
+        "modes": {
+            "branch": "Kopie von «{name}»",
+            "empty": "Leer (alle offen)",
+            "lines": "Fraktionslinien"
+        },
+        "verifyHelp": "Bestätigt, dass dieses Szenario dem aktuellen Wissensstand entspricht. Jede spätere Änderung einer Haltung macht die Verifizierung «veraltet».",
+        "verifyComment": "Kommentar (optional)",
+        "deleteTitle": "Szenario «{name}» löschen?",
+        "deleteDescription": "Das Szenario und seine Einschätzungen werden aus der Abstimmung entfernt.",
+        "compareTitle": "Szenarien vergleichen",
+        "compareHelp": "Ratsmitglieder mit unterschiedlicher Haltung.",
+        "compareWith": "Vergleichen mit",
+        "noDifferences": "Keine Unterschiede."
     }
 }
