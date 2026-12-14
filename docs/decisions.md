@@ -375,3 +375,46 @@ At the user's request, Phase 6 (official results and the expected-vs-actual comp
 - **Handbuch** with VitePress 1.6 in `handbuch/`, German (`de-CH`), built into `public/handbuch` (gitignored) and served by the app at `/handbuch/`. Local search, bundled fonts, no external requests (checked in a browser). Pages only for what the app can do now; guests and official results are mentioned as «kommt später» (D-060, D-065). CI builds it; the «ß» check covers it. Dev server: `ddev npm run handbuch:dev` on port 5175 (new DDEV port, needs `ddev restart`).
 - **esbuild** is added as a dev dependency: VitePress 1.6 still calls `transformWithEsbuild`, which Vite+ no longer bundles. The build also logs a harmless Rolldown warning about VitePress assigning to the bundle. Both go away with VitePress 2 (still alpha).
 - **Screenshots** come from example data only: `HandbuchDemoSeeder` fills a separate database `handbuch` from the recorded test fixtures (real parl groups, cantons, seats) and gives every member of parliament an invented name in the language of their canton, and no portrait. Stances, comments and users are invented too. It refuses to run against any other database. `scripts/handbuch/screenshots.mjs` takes the pictures with `playwright-core`, which is installed outside the project (not a dependency). How-to: `scripts/handbuch/README.md`.
+
+### D-067 Deployment: one FrankenPHP image behind the host's Caddy (Proposed)
+
+- **Runtime:** FrankenPHP (classic mode, not Octane) instead of PHP-FPM plus nginx. It is one process per container that serves PHP and the static files (build, Handbuch), so there is no process manager and no second web server. Classic mode keeps PHP's request lifecycle, so no code has to become Octane-safe.
+- **One image, five roles** (`docker/entrypoint.sh`): `web`, `horizon`, `scheduler`, `reverb`, `migrate`. Anything else runs as a command, e.g. `php artisan votometer:user:create`. Long-running roles run `php artisan optimize` on start. Migrations run only through `migrate`. The containers run as uid 1000 (`votometer`).
+- **TLS** is done by the Caddy already on the server. `web` (8000) and `reverb` (8001) are published on `127.0.0.1` only, and Caddy sends `/app/*` to Reverb, so the browser uses `wss://<domain>/app` on port 443. Laravel trusts `X-Forwarded-*` from private addresses.
+- **Reverb's address is read at runtime** (`App\Support\ReverbClient`, `<meta name="reverb">`), not baked into the Vite build through `VITE_REVERB_*`. That way the same image works on any domain. Without settings, the browser connects to the app's own host on 443. The old `VITE_REVERB_*` values still work as a fallback for local `.env` files.
+- **pg_dump 17** comes from the PostgreSQL apt repository, because Debian's client is older than the server.
+- **The release** is built only for `linux/amd64`. The release workflow first calls the CI workflow (`workflow_call`).
+- **The Handbuch** is served as static files by the Caddy in the image. VitePress on Vite+ (Rolldown) emits no `*.lean.js` chunks, so Caddy answers those with the full chunk.
+
+### D-068 Content Security Policy and security headers (Proposed)
+
+`App\Http\Middleware\SecurityHeaders` runs on every response:
+
+- **CSP:** `default-src 'self'`.
+    - Scripts need a per-request nonce (`Vite::useCspNonce()`). Vite, Filament and Livewire add it themselves, and the inline dark-mode script in `app.blade.php` has it too.
+    - `/admin` also gets `'unsafe-eval'` (Alpine in Livewire).
+    - `/horizon` gets `'unsafe-inline' 'unsafe-eval'` instead of the nonce. Its dashboard has an inline script without a nonce and compiles Vue templates at runtime. It is open to super admins only.
+    - Styles allow `'unsafe-inline'`, because Vue and the UI components set style attributes.
+    - `connect-src` includes the Reverb origin. With the Vite dev server running (`public/hot`), its origin is added.
+    - `frame-ancestors`, `object-src`, `base-uri` and `form-action` are locked down.
+- **Other headers:** `X-Frame-Options: DENY`, `X-Content-Type-Options`, `Referrer-Policy: strict-origin-when-cross-origin`, `Permissions-Policy`, and HSTS over HTTPS.
+- **Switch:** `VOTOMETER_CSP=false` turns off the CSP, but not the other headers.
+- **Third-party requests the CSP uncovered:**
+    - Filament's default avatars came from `ui-avatars.com`, which sent user names to a third party. They are now drawn locally as an inline SVG (`App\Filament\InitialsAvatarProvider`).
+    - Horizon's dashboard loads a font from `fonts.bunny.net`. That request stays blocked, and the dashboard uses a system font.
+- **Broadcast auth:** a channel name with an ID that is not a UUID now returns 403 instead of a database error (500).
+
+### D-069 Backups: nightly, encrypted, in a local volume (Proposed)
+
+- **What it does:** `php artisan votometer:backup` runs every night at 01:30, in production only (before the parliament syncs).
+    - It runs `pg_dump --format=custom`, packs the dump with `storage/app` into a `tar.gz` and encrypts it with GnuPG (symmetric, AES-256).
+    - The passphrase comes from `BACKUP_PASSPHRASE`. It is passed through a temporary file with mode 0600 and never appears on a command line.
+    - Files go to `/backups` (a Docker volume, at the user's choice) with mode 0600.
+- **Retention:** files older than `BACKUP_KEEP_DAYS` (14) are deleted, but the newest one is always kept. A failed run deletes nothing and logs an error.
+- **Why GnuPG:** a backup can be restored on any machine with GnuPG, without the app.
+- **Restore:** documented in `docs/deploy.md`, and tested against the Compose stack: workspace and file deleted, restored, both back.
+- **Limit:** the backups live on the same server, so they don't protect against losing the server. Copying them off the server is up to the operator for now (documented).
+
+### D-070 Workspace export and deletion move to the backlog (Proposed)
+
+PLAN.md §8 asks for data export and deletion per workspace, for owners. Neither exists yet, and `v0.1.0` ships without them. Until then, the operator can delete a workspace on request.

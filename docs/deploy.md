@@ -1,0 +1,167 @@
+# Deployment
+
+Votometer runs as one Docker image in several roles, next to Postgres and Redis, on a server where Caddy terminates TLS (PLAN.md §9, D-067). The server holds no source code: only `docker-compose.yml`, `.env` and the Docker volumes.
+
+```
+Browser ──https──> Caddy (host) ──> 127.0.0.1:8000  web        FrankenPHP: app, Handbuch, /up
+                                └─> 127.0.0.1:8001  reverb     WebSockets (/app/*)
+                                                    horizon    queue workers
+                                                    scheduler  syncs, nightly backup
+                                                    postgres, redis
+```
+
+| Volume     | Contents                                                     |
+| ---------- | ------------------------------------------------------------ |
+| `postgres` | the database                                                 |
+| `redis`    | queues and cache (append-only file)                          |
+| `storage`  | `storage/app`: uploaded documents, portraits                 |
+| `backups`  | encrypted nightly backups (`/backups` in the scheduler only) |
+
+## Releasing a version
+
+1. On `main`, with green CI: `git tag v0.1.0 && git push origin v0.1.0`.
+2. The `release` workflow runs the full CI again, builds the image for `linux/amd64` and pushes it to GHCR as `ghcr.io/timothyoesch/votometer:0.1.0`, `:0.1` and `:latest`. Then it creates a GitHub release with generated notes. It takes around 10 minutes.
+
+For an ARM server, set `platforms: linux/amd64,linux/arm64` in `.github/workflows/release.yml` (the build gets much slower).
+
+## First install
+
+You need Docker with Compose and Caddy on the server, a domain pointing at it, and SMTP credentials from Mailgun.
+
+**1. Allow the server to pull the image.** The repository is private, so its packages are too. Create a GitHub token (classic) with only the `read:packages` scope, then on the server:
+
+```sh
+echo <token> | docker login ghcr.io -u timothyoesch --password-stdin
+```
+
+**2. Put the two files in place.**
+
+```sh
+sudo mkdir -p /opt/votometer && cd /opt/votometer
+# copy deploy/docker-compose.yml and deploy/.env.example from the repository
+mv .env.example .env && chmod 600 .env
+```
+
+**3. Fill in `.env`.** Every line marked `CHANGE`. Generate the secrets on the server:
+
+```sh
+openssl rand -hex 24     # DB_PASSWORD
+openssl rand -hex 16     # REVERB_APP_ID, REVERB_APP_KEY, REVERB_APP_SECRET (one each)
+openssl rand -base64 32  # BACKUP_PASSPHRASE
+docker compose run --rm --no-deps web php artisan key:generate --show   # APP_KEY
+```
+
+Store `BACKUP_PASSPHRASE` in your password manager as well: without it, no backup can be restored.
+
+**4. Start the database and migrate.**
+
+```sh
+docker compose up -d postgres redis
+docker compose run --rm migrate
+```
+
+**5. Start everything.**
+
+```sh
+docker compose up -d
+docker compose ps          # web, reverb and horizon should turn "healthy"
+curl -fsS http://127.0.0.1:8000/up
+```
+
+**6. Caddy.** Add the block from `deploy/Caddyfile.example` to the server's Caddyfile with your domain, then `caddy reload` (or `systemctl reload caddy`). Open `https://<domain>/`: the landing page should appear, and `/handbuch/` should show the Handbuch.
+
+**7. Load the parliament data.** The first sync takes a few minutes, and the portraits take longer. After that, the scheduler syncs every night.
+
+```sh
+docker compose exec web php artisan votometer:parliament:sync members
+docker compose exec web php artisan votometer:parliament:sync topics
+docker compose exec web php artisan votometer:parliament:sync portraits --queue
+```
+
+**8. Create the first administrator.** The password is asked for interactively and never stored in `.env` (D-024):
+
+```sh
+docker compose exec web php artisan votometer:user:create --super-admin
+```
+
+Sign in at `https://<domain>/login` and set up two-factor authentication, which is required for administrators. Then create a workspace and invite people; invitations go out by e-mail.
+
+**9. Check the e-mail.** Use «Passwort vergessen» with your own address. If no mail arrives, the cause is in `docker compose logs web horizon`.
+
+## Updating
+
+```sh
+cd /opt/votometer
+# set VOTOMETER_VERSION=0.1.1 in .env
+docker compose pull
+docker compose run --rm migrate
+docker compose up -d
+```
+
+Migrations run once, with `migrate`, never on every container start. The release notes say when a migration cannot be rolled back. In that case, take a backup first (see below).
+
+## Rolling back
+
+Set the previous `VOTOMETER_VERSION` in `.env` and run `docker compose up -d`. If the newer version ran migrations that the old one does not understand, restore the backup taken before the update.
+
+## Backups
+
+Every night at 01:30 the scheduler runs `php artisan votometer:backup`:
+
+1. `pg_dump` of the database,
+2. packed with `storage/app` (documents, portraits) into a `tar.gz`,
+3. encrypted with GnuPG (AES-256, `BACKUP_PASSPHRASE`) into `/backups/votometer-<date>_<time>.tar.gz.gpg`.
+
+Backups older than `BACKUP_KEEP_DAYS` (14) are deleted, but the newest one is always kept. A failed backup is logged as an error in `docker compose logs scheduler`.
+
+Run one by hand, for example before an update:
+
+```sh
+docker compose exec scheduler php artisan votometer:backup
+docker compose exec scheduler ls -la /backups
+```
+
+**The backups live on the same server.** They protect against mistakes, not against losing the server. Copy them elsewhere now and then, for example:
+
+```sh
+docker compose cp scheduler:/backups ./backups-copy
+```
+
+### Restoring
+
+This replaces the database and the files with the backup's state. Everything written since then is lost.
+
+```sh
+cd /opt/votometer
+docker compose exec scheduler ls /backups        # pick the file
+docker compose stop web horizon scheduler reverb
+docker compose run --rm --no-deps scheduler sh -c '
+  set -e; cd "$(mktemp -d)"
+  printf %s "$BACKUP_PASSPHRASE" | GNUPGHOME="$PWD" gpg --batch --quiet --pinentry-mode=loopback --passphrase-fd 0 \
+    --decrypt /backups/votometer-2026-12-15_013000.tar.gz.gpg | tar -xz
+  PGPASSWORD="$DB_PASSWORD" pg_restore --clean --if-exists --no-owner --no-privileges \
+    --host="$DB_HOST" --username="$DB_USERNAME" --dbname="$DB_DATABASE" database.dump
+  cp -a app/. /app/storage/app/'
+docker compose up -d
+```
+
+If the server itself is gone, use a copied backup file. It can be decrypted on any machine with GnuPG, using the passphrase from the password manager: `gpg --decrypt votometer-….tar.gz.gpg > backup.tar.gz`. The archive contains `database.dump` (for `pg_restore`) and `app/` (for `storage/app`). Install the server as above (steps 1–5), copy the file into the `backups` volume with `docker compose cp <file> scheduler:/backups/`, and restore as shown.
+
+## Security
+
+- **Ports.** `web` and `reverb` are bound to `127.0.0.1` only; Caddy is the only way in. The app trusts `X-Forwarded-*` headers only from private addresses.
+- **Headers.** Every app response carries a strict Content Security Policy with a per-request nonce, and also `X-Frame-Options`, `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy` and (over HTTPS) HSTS (D-068). The Handbuch gets its own, slightly looser policy from the Caddy inside the image.
+- **WebSockets.** Reverb accepts connections only from `REVERB_ALLOWED_ORIGINS`. Every channel is authorised by workspace membership.
+- **Admin areas.** `/admin` and `/horizon` are open to super admins only, and they must use two factors.
+- **Containers.** The containers run as an unprivileged user (`votometer`, uid 1000) with `no-new-privileges`.
+
+## Troubleshooting
+
+| Symptom                                     | Look at                                                                                                                                         |
+| ------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
+| 502 from Caddy                              | `docker compose ps`, `docker compose logs web`                                                                                                  |
+| Changes by others only show after reloading | The browser console (WebSocket to `wss://<domain>/app/…`), the Caddy block for `/app/*`, `REVERB_ALLOWED_ORIGINS`, `docker compose logs reverb` |
+| No e-mails                                  | `docker compose logs horizon web`, Mailgun → Logs                                                                                               |
+| Login loops or «419 Page expired»           | `APP_URL` must be `https://<domain>`, and `SESSION_SECURE_COOKIE=true` only works over HTTPS                                                    |
+| Parliament data missing                     | `/horizon` (failed jobs), `docker compose logs scheduler`                                                                                       |
+| Changed `.env` has no effect                | `docker compose up -d` (recreates the containers; `restart` does not reread `.env`)                                                             |

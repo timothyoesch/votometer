@@ -4,7 +4,7 @@ Votometer gives a coalition of lobbyists, NGOs and members of parliament a share
 
 The product plan is in [PLAN.md](PLAN.md); the build order is in [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md).
 
-> Status: Phase 8b (landing page and Handbuch). The MVP release (Phase 9) comes next; guests and invite links (Phase 5) and official results (Phase 6) are in the backlog (D-060, D-065).
+> Status: Phase 9 (MVP release `v0.1.0`): Docker image, Compose setup, CSP and backups; see [docs/deploy.md](docs/deploy.md). Guests and invite links (Phase 5), official results (Phase 6) and workspace export and deletion are in the backlog (D-060, D-065, D-070).
 
 ## Stack
 
@@ -131,6 +131,7 @@ The asterisk is markup in Markdown: escape it there (`Inhaber\*in`), for example
 
 ## Documentation
 
+- [docs/deploy.md](docs/deploy.md) – production setup with Docker and Caddy: install, update, backup and restore, rollback
 - [docs/parliament-api.md](docs/parliament-api.md) – what the parliament APIs provide, their quirks, and how they map to our tables
 - [docs/decisions.md](docs/decisions.md) – decision records, including open questions
 - [handbuch/](handbuch/) – the user handbook in German (VitePress), served by the app at `/handbuch/`. `ddev npm run handbuch:build` builds it into `public/handbuch`; `ddev npm run handbuch:dev` serves it with hot reload at `https://votometer.ddev.site:5175/handbuch/` (after `ddev restart`, for the new port). Its screenshots come from invented example data: [scripts/handbuch/README.md](scripts/handbuch/README.md).
