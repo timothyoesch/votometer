@@ -62,8 +62,80 @@
         "people": "Ratsmitglieder"
     },
     "welcome": {
-        "pageTitle": "Willkommen",
-        "toDashboard": "Zur Übersicht"
+        "pageTitle": "Stimmenzählung für Allianzen",
+        "toDashboard": "Zur Übersicht",
+        "handbook": "Handbuch",
+        "readHandbook": "Handbuch lesen",
+        "hero": {
+            "title": "Die Stimmenzählung Ihrer Allianz – gemeinsam statt in Excel",
+            "lead": "Votometer zeigt für jede Abstimmung im National- und Ständerat, wie die Ratsmitglieder voraussichtlich stimmen, wer schon kontaktiert wurde und wo die Mehrheit noch fehlt. Alle in Ihrer Allianz arbeiten an derselben Liste, und jede Änderung ist sofort bei allen sichtbar.",
+            "exampleLabel": "Beispiel einer Stimmenzählung im Nationalrat",
+            "exampleTitle": "Nationalrat, 200 Sitze",
+            "exampleNote": "Beispiel",
+            "legend": {
+                "for": "Dafür",
+                "open": "Offen",
+                "abstain": "Ent.",
+                "against": "Dagegen"
+            }
+        },
+        "compare": {
+            "title": "Kommt Ihnen das bekannt vor?",
+            "beforeTitle": "Bisher",
+            "afterTitle": "Mit Votometer",
+            "before": {
+                "files": "Eine Excel-Liste pro Abstimmung, per E-Mail hin- und hergeschickt. Welche Version ist die aktuelle?",
+                "contacts": "Wer mit wem gesprochen hat, steht in Notizen, in Mails oder nur im Kopf.",
+                "roster": "Neue Ratsmitglieder, Fraktionswechsel und Sitzplätze tragen Sie von Hand nach.",
+                "majority": "Ob es für eine Mehrheit reicht, rechnen Sie selbst nach."
+            },
+            "after": {
+                "live": "Eine Liste für alle. Änderungen erscheinen sofort bei allen, ohne Speichern und Verschicken.",
+                "contacts": "Gespräche halten Sie direkt beim Ratsmitglied fest, zusammen mit der Einschätzung, die daraus folgt.",
+                "roster": "Ratsmitglieder, Fraktionen, Parteien und Sitzordnung kommen jede Nacht direkt vom Parlament.",
+                "majority": "Dafür, dagegen und offen werden laufend gezählt, auch die Mehrheit, die es braucht."
+            }
+        },
+        "steps": {
+            "title": "So funktioniert es",
+            "import": {
+                "title": "Geschäft importieren",
+                "text": "Geben Sie die Geschäftsnummer ein, zum Beispiel 21.426. Titel, Texte, Vorlagen und Themen kommen aus Curia Vista."
+            },
+            "assess": {
+                "title": "Einschätzen",
+                "text": "Legen Sie für jedes Ratsmitglied fest, wie es voraussichtlich stimmt: Ja, eher Ja, Enthaltung, eher Nein oder Nein. Eine ganze Fraktion setzen Sie auf einmal."
+            },
+            "follow": {
+                "title": "Nachfassen",
+                "text": "Sehen Sie, wer noch offen ist und wer sich darum kümmert. In Szenarien spielen Sie durch, was passiert, wenn einzelne umschwenken."
+            },
+            "views": "Die Zählung sehen Sie als Liste, nach Fraktion, nach Haltung, nach Kanton oder im Sitzplan des Saals – auch auf dem Telefon."
+        },
+        "privacy": {
+            "title": "Vertraulich, weil es politisch heikel ist",
+            "lead": "Einschätzungen über Ratsmitglieder sind besonders schützenswerte Personendaten. Votometer ist darauf ausgelegt.",
+            "workspaces": {
+                "title": "Getrennte Arbeitsbereiche",
+                "text": "Jede Allianz arbeitet in ihrem eigenen Arbeitsbereich. Wer nicht eingeladen ist, sieht nichts davon."
+            },
+            "tracking": {
+                "title": "Kein Tracking",
+                "text": "Keine Werbung, keine Analyse-Dienste, keine fremden Server. Schriften und Skripte liegen auf dem eigenen Server."
+            },
+            "hosting": {
+                "title": "Betrieb in der Schweiz",
+                "text": "Votometer läuft auf eigener Infrastruktur in der Schweiz."
+            },
+            "security": {
+                "title": "Abgesichert und nachvollziehbar",
+                "text": "Inhaber*innen melden sich mit zwei Faktoren an. Wichtige Änderungen werden protokolliert."
+            }
+        },
+        "access": {
+            "title": "Zugang per Einladung",
+            "text": "Eine öffentliche Registrierung gibt es nicht. Sie erhalten eine Einladung per E-Mail von jemandem aus Ihrem Arbeitsbereich und legen dabei Ihr Konto an."
+        }
     },
     "auth": {
         "login": {
@@ -528,7 +600,7 @@
             "female": "Frauen",
             "male": "Männer",
             "selectAll": "Alle {count} auswählen",
-            "mine": "Nur meine Ratsmitglieder (Gotte/Götti)"
+            "mine": "Nur meine Ratsmitglieder (Pat*in)"
         },
         "selection": {
             "count": "{count} ausgewählt | {count} ausgewählt",
@@ -685,7 +757,7 @@
     "people": {
         "open": "Personenseite öffnen →",
         "owners": "Zuständig",
-        "ownersHere": "Zuständig in diesem Geschäft (Gotte/Götti)",
+        "ownersHere": "Zuständig in diesem Geschäft (Pat*in)",
         "noOwners": "Niemand",
         "hints": "Haltung in ähnlichen Geschäften",
         "noHints": "Keine Einschätzungen in Geschäften mit gleichen Labels oder Themen.",
@@ -707,7 +779,7 @@
         "listDescription": "Alle heutigen Mitglieder von Nationalrat und Ständerat. Notizen und Kontakte sehen nur Mitglieder dieses Arbeitsbereichs.",
         "searchPlaceholder": "Name oder Partei",
         "count": "{count} Ratsmitglied | {count} Ratsmitglieder",
-        "mine": "Gotte/Götti",
+        "mine": "Pat*in",
         "commentCount": "{count} Kommentar | {count} Kommentare",
         "tabs": {
             "label": "Bereiche der Personenseite",

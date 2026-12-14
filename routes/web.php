@@ -14,12 +14,13 @@ use App\Http\Controllers\PortraitController;
 use App\Http\Controllers\Tally\AssessmentController;
 use App\Http\Controllers\Tally\ScenarioController;
 use App\Http\Controllers\Tally\VoteTallyController;
+use App\Http\Controllers\WelcomeController;
 use App\Http\Controllers\Workspaces\WorkspaceController;
 use App\Http\Controllers\Workspaces\WorkspaceInvitationController;
 use App\Http\Controllers\Workspaces\WorkspaceMemberController;
 use Illuminate\Support\Facades\Route;
 
-Route::inertia('/', 'Welcome')->name('home');
+Route::get('/', WelcomeController::class)->name('home');
 
 // Invitation links from e-mails (signed in or not).
 Route::middleware('throttle:30,1')->group(function () {
