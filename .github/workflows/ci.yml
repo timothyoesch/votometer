@@ -5,6 +5,8 @@ on:
     branches:
       - main
   pull_request:
+  # The release workflow runs the full CI before it builds the image.
+  workflow_call:
 
 permissions:
   contents: read

@@ -1,0 +1,47 @@
+# Caddy inside the container (FrankenPHP). TLS is done by the Caddy on the
+# host (deploy/Caddyfile.example), so this one only speaks plain HTTP.
+{
+	frankenphp
+	auto_https off
+	admin off
+}
+
+:8080 {
+	root * /app/public
+	encode zstd gzip
+
+	# The Handbuch is static (VitePress). Its pages need inline scripts for
+	# the theme switch; the app's own headers come from Laravel (SecurityHeaders).
+	redir /handbuch /handbuch/ 308
+	@handbuch path /handbuch/*
+	header @handbuch {
+		Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'"
+		X-Content-Type-Options "nosniff"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		X-Frame-Options "DENY"
+	}
+
+	@hashed path /build/assets/* /handbuch/assets/*
+	header @hashed Cache-Control "public, max-age=31536000, immutable"
+
+	# Static files only, never PHP.
+	handle /handbuch/* {
+		# The Vite+ build emits no *.lean.js chunks; the full chunk works too.
+		@lean path_regexp lean ^(.+)\.lean\.js$
+		rewrite @lean {re.lean.1}.js
+		try_files {path} {path}index.html {path}.html
+		file_server
+	}
+
+	handle {
+		php_server
+	}
+
+	handle_errors 404 {
+		@handbuchMissing path /handbuch/*
+		handle @handbuchMissing {
+			rewrite * /handbuch/404.html
+			file_server
+		}
+	}
+}
