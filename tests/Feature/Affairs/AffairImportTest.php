@@ -198,3 +198,33 @@ it('ignores deleted affairs in the nightly refresh', function () {
 
     expect(SyncRun::latestOf(SyncType::Affairs)->stats['affairs'])->toBe(0);
 });
+
+it('stores the sanitised texts of the affair and shows them (D-061)', function () {
+    $this->actingAs($this->editor);
+    importAffair($this->workspace);
+
+    $official = OfficialAffair::query()->sole();
+    expect($official->submitted_text)->toStartWith('<p>Die gesetzlichen Grundlagen werden so angepasst')
+        ->and($official->reason_text)->toStartWith('<p>Der Bundesrat hat die Zeichen bereits erkannt')
+        ->and($official->initial_situation)->toStartWith('<h2><strong>Medienmitteilung')
+        ->and($official->initial_situation)->not->toContain('class=')
+        ->and($official->federal_council_response_text)->toBeNull();
+
+    $this->get(route('workspaces.affairs.show', [$this->workspace, Affair::query()->sole()]))
+        ->assertInertia(fn ($page) => $page
+            ->where('affair.official.texts.submitted', $official->submitted_text)
+            ->where('affair.official.texts.councilResponse', null)
+            ->etc());
+});
+
+it('backfills the texts of already imported affairs from the raw record', function () {
+    $this->actingAs($this->editor);
+    importAffair($this->workspace);
+    OfficialAffair::query()->update(['submitted_text' => null, 'reason_text' => null]);
+
+    $migration = require database_path('migrations/2026_12_15_000001_add_texts_to_official_affairs.php');
+    $migration->down();
+    $migration->up();
+
+    expect(OfficialAffair::query()->sole()->submitted_text)->toStartWith('<p>Die gesetzlichen Grundlagen');
+});

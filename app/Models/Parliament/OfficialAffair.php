@@ -26,6 +26,12 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
  * @property Council|null $submission_council
  * @property Council|null $first_council
  * @property string|null $responsible_department
+ * @property string|null $submitted_text sanitised HTML (D-061)
+ * @property string|null $reason_text
+ * @property string|null $federal_council_response_text
+ * @property string|null $federal_council_proposal_text
+ * @property CarbonImmutable|null $federal_council_proposal_date
+ * @property string|null $initial_situation
  * @property array<string, mixed>|null $raw
  * @property CarbonImmutable|null $synced_at
  */
@@ -40,6 +46,7 @@ class OfficialAffair extends Model
         return [
             'status_date' => 'immutable_date',
             'submission_date' => 'immutable_date',
+            'federal_council_proposal_date' => 'immutable_date',
             'submission_council' => Council::class,
             'first_council' => Council::class,
             'raw' => 'array',

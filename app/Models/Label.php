@@ -28,6 +28,20 @@ class Label extends Model
     protected $fillable = ['name', 'color'];
 
     /**
+     * Colours for labels created on the fly (label picker), readable as
+     * badge backgrounds in light and dark mode.
+     */
+    public const array PALETTE = ['#2563EB', '#16A34A', '#DC2626', '#D97706', '#7C3AED', '#DB2777', '#0891B2', '#4D7C0F', '#9333EA', '#475569'];
+
+    /**
+     * A stable palette colour for a name, so the same name gets the same colour.
+     */
+    public static function colorFor(string $name): string
+    {
+        return self::PALETTE[crc32(mb_strtolower($name)) % count(self::PALETTE)];
+    }
+
+    /**
      * @return BelongsToMany<Affair, $this>
      */
     public function affairs(): BelongsToMany

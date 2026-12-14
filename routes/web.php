@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Affairs\AffairController;
 use App\Http\Controllers\Affairs\AffairDocumentController;
+use App\Http\Controllers\Affairs\AffairLabelController;
 use App\Http\Controllers\Affairs\LabelController;
 use App\Http\Controllers\Affairs\VoteController;
 use App\Http\Controllers\Comments\AffairOwnerController;
@@ -110,6 +111,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
                 Route::post('people/{person}/comments', [CommentController::class, 'storeForPerson'])
                     ->withoutScopedBindings()->middleware('throttle:60,1')->name('people.comments.store');
 
+                Route::put('affairs/{affair}/labels', [AffairLabelController::class, 'update'])->name('affairs.labels.update');
                 Route::get('labels', [LabelController::class, 'index'])->name('labels.index');
                 Route::post('labels', [LabelController::class, 'store'])->name('labels.store');
                 Route::patch('labels/{label}', [LabelController::class, 'update'])->name('labels.update');

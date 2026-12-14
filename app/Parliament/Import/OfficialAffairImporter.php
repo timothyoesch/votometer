@@ -12,6 +12,7 @@ use App\Models\Parliament\Person;
 use App\Models\Parliament\Rapporteur;
 use App\Models\Parliament\Topic;
 use App\Parliament\ODataClient as O;
+use App\Parliament\ParliamentHtml;
 use App\Parliament\Sync\Upserter;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
@@ -91,6 +92,8 @@ class OfficialAffairImporter
                 'submission_council' => Council::fromODataCode($de['SubmissionCouncil'] ?? null),
                 'first_council' => Council::fromODataCode($de['FirstCouncil1'] ?? null),
                 'responsible_department' => O::text($de['ResponsibleDepartmentName'] ?? null),
+                ...ParliamentHtml::texts($de),
+                'federal_council_proposal_date' => O::date($de['FederalCouncilProposalDate'] ?? null),
                 'raw' => $de,
                 'synced_at' => now(),
             ],

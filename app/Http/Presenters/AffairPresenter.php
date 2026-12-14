@@ -61,6 +61,14 @@ class AffairPresenter
                 'firstCouncil' => $official->first_council?->value,
                 'department' => $official->responsible_department,
                 'syncedAt' => $official->synced_at?->toIso8601String(),
+                'texts' => [
+                    'submitted' => $official->submitted_text,
+                    'reason' => $official->reason_text,
+                    'councilResponse' => $official->federal_council_response_text,
+                    'councilProposal' => $official->federal_council_proposal_text,
+                    'councilProposalDate' => $official->federal_council_proposal_date?->toDateString(),
+                    'initialSituation' => $official->initial_situation,
+                ],
                 'bills' => $official->bills->map(fn ($bill) => [
                     'id' => $bill->id,
                     'number' => $bill->number,

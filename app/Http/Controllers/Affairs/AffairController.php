@@ -91,7 +91,11 @@ class AffairController extends Controller
                 'statuses' => Affair::query()->whereNotNull('status')->distinct()->orderBy('status')->pluck('status'),
                 'councils' => Council::options(),
             ],
-            'can' => ['create' => Gate::allows('create', Affair::class)],
+            'can' => [
+                'create' => Gate::allows('create', Affair::class),
+                // Label picker on each row (editors).
+                'labels' => Gate::allows('create', Label::class),
+            ],
         ]);
     }
 
@@ -199,9 +203,11 @@ class AffairController extends Controller
                 'councils' => Council::options(),
                 'positions' => OurPosition::options(),
                 'majorityRules' => MajorityRule::options(),
+                'labels' => $workspace->labels->map(AffairPresenter::label(...)),
             ],
             'can' => [
                 'update' => $canEdit,
+                'createLabels' => Gate::allows('create', Label::class),
                 'delete' => Gate::allows('delete', $affair),
                 'createVotes' => $canEdit,
                 'manageDocuments' => $canEdit,

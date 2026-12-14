@@ -127,3 +127,52 @@ describe('labels', function () {
         $this->patch(route('workspaces.labels.update', [$this->workspace, $label]), ['name' => 'X', 'color' => '#000000'])->assertForbidden();
     });
 });
+
+describe('label picker', function () {
+    it('assigns labels and creates a new one in the same request', function () {
+        $existing = Label::factory()->create(['workspace_id' => $this->workspace->id, 'name' => 'Kernanliegen']);
+        $this->actingAs($this->editor);
+
+        $this->put(route('workspaces.affairs.labels.update', [$this->workspace, $this->affair]), [
+            'labels' => [$existing->id],
+            'create' => ' Allianz Tierwohl ',
+        ])->assertSessionHasNoErrors()->assertRedirect();
+
+        $created = Label::query()->where('name', 'Allianz Tierwohl')->sole();
+        expect($this->affair->labels()->pluck('labels.id')->sort()->values()->all())->toBe(collect([$existing->id, $created->id])->sort()->values()->all())
+            ->and($created->color)->toBeIn(Label::PALETTE)
+            ->and(Activity::query()->where('event', 'affair.labels_changed')->exists())->toBeTrue();
+
+        // Same name again (other case) reuses the label.
+        $this->put(route('workspaces.affairs.labels.update', [$this->workspace, $this->affair]), [
+            'labels' => [], 'create' => 'allianz tierwohl',
+        ])->assertSessionHasNoErrors();
+        expect(Label::query()->count())->toBe(2)
+            ->and($this->affair->labels()->pluck('labels.id')->all())->toBe([$created->id]);
+    });
+
+    it('removes all labels with an empty list', function () {
+        $label = Label::factory()->create(['workspace_id' => $this->workspace->id]);
+        $this->affair->labels()->sync([$label->id]);
+
+        $this->actingAs($this->editor)
+            ->put(route('workspaces.affairs.labels.update', [$this->workspace, $this->affair]), ['labels' => []])
+            ->assertSessionHasNoErrors();
+
+        expect($this->affair->labels()->count())->toBe(0);
+    });
+
+    it('rejects labels of another workspace', function () {
+        $foreign = Label::factory()->create(['workspace_id' => Workspace::factory()->create()->id]);
+
+        $this->actingAs($this->editor)
+            ->put(route('workspaces.affairs.labels.update', [$this->workspace, $this->affair]), ['labels' => [$foreign->id]])
+            ->assertSessionHasErrors('labels.0');
+    });
+
+    it('forbids viewers', function () {
+        $this->actingAs(memberOf($this->workspace, WorkspaceRole::Viewer))
+            ->put(route('workspaces.affairs.labels.update', [$this->workspace, $this->affair]), ['labels' => []])
+            ->assertForbidden();
+    });
+});
