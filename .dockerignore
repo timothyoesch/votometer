@@ -25,6 +25,7 @@ storage/framework/sessions/*
 storage/framework/views/*
 storage/logs/*
 storage/backups
+storage/inertia-devtools
 storage/*.key
 bootstrap/cache/*.php
 deploy

@@ -19,8 +19,9 @@ Browser ──https──> Caddy (host) ──> 127.0.0.1:8000  web        Frank
 
 ## Releasing a version
 
-1. On `main`, with green CI: `git tag v0.1.0 && git push origin v0.1.0`.
-2. The `release` workflow runs the full CI again, builds the image for `linux/amd64` and pushes it to GHCR as `ghcr.io/timothyoesch/votometer:0.1.0`, `:0.1` and `:latest`. Then it creates a GitHub release with generated notes. It takes around 10 minutes.
+1. On `main`, with green CI, push a tag: `git tag v0.1.0 && git push origin v0.1.0`. Creating the release by hand on GitHub (with a new tag `v0.1.0`) works too, because it creates the tag.
+2. The `release` workflow runs the full CI again, builds the image for `linux/amd64` and pushes it to GHCR as `ghcr.io/timothyoesch/votometer:0.1.0`, `:0.1` and `:latest`. Then it creates the GitHub release with generated notes, unless one already exists. It takes around 10 minutes; follow it under Actions.
+3. **Only after the first release:** GitHub creates the package as private, even for a public repository. Make it public once: GitHub → your profile → Packages → `votometer` → Package settings → Change visibility → Public. Then servers can pull without logging in.
 
 For an ARM server, set `platforms: linux/amd64,linux/arm64` in `.github/workflows/release.yml` (the build gets much slower).
 
@@ -28,11 +29,13 @@ For an ARM server, set `platforms: linux/amd64,linux/arm64` in `.github/workflow
 
 You need Docker with Compose and Caddy on the server, a domain pointing at it, and SMTP credentials from Mailgun.
 
-**1. Allow the server to pull the image.** The repository is private, so its packages are too. Create a GitHub token (classic) with only the `read:packages` scope, then on the server:
+**1. Check that the server can pull the image.**
 
 ```sh
-echo <token> | docker login ghcr.io -u timothyoesch --password-stdin
+docker pull ghcr.io/timothyoesch/votometer:0.1.0
 ```
+
+If this says `denied` or `unauthorized`, the package is still private: make it public (see «Releasing a version»), or log in with a GitHub token (classic) that has only the `read:packages` scope: `echo <token> | docker login ghcr.io -u timothyoesch --password-stdin`.
 
 **2. Put the two files in place.**
 

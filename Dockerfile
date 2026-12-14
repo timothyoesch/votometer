@@ -53,7 +53,7 @@ RUN composer dump-autoload --optimize --classmap-authoritative --no-dev \
     && php artisan filament:assets \
     && npm run build \
     && npm run handbuch:build \
-    && rm -rf node_modules tests handbuch/.vitepress/cache \
+    && rm -rf node_modules tests handbuch scripts docs \
     && rm -f public/hot bootstrap/cache/*.php
 
 # ---------------------------------------------------------------------------
