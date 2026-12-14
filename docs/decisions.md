@@ -361,22 +361,22 @@ The affair page now uses tabs: Übersicht (summary and votes), Texte, Diskussion
 
 Labels are the workspace's own tags. They never come from Curia Vista; the official topics do. Until now, labels could only be set under «Bearbeiten». A label picker now sits on the affair page and on each row of the affair list. It saves every tick at once, and typing a new name creates the label (with a stable colour from a fixed palette; a name that differs only in case reuses the existing label). Clicking a label in the list filters the list by it. Endpoint: `PUT /w/{workspace}/affairs/{affair}/labels`, for editors, audited and part of the isolation test. In the list, the search field stays visible, and the other filters sit behind «Filter» and show as removable chips while active.
 
-### D-064 Label colours from a palette (Proposed)
+### D-064 Label colours from a palette (Accepted)
 
 On the labels page, a colour is chosen from a palette of 14 named colours (`Label::PALETTE`, sent to the page). The same palette colours labels created in the label picker (D-063). Any other colour is possible under «Eigene Farbe» (colour field or hex value). That field opens by itself for a label whose colour is not in the palette. A new label starts with the first palette colour not yet used. The server accepts any `#RRGGBB` as before.
 
-### D-065 Official results move to the backlog; 8b before the release (Proposed)
+### D-065 Official results move to the backlog; 8b before the release (Accepted)
 
 At the user's request, Phase 6 (official results and the expected-vs-actual comparison) moves to the backlog, like guests (D-060). The `official_votes` and `official_votings` tables stay (D-040) and are not filled. Before `v0.1.0`, Phase 8b is still built: the landing page and the Handbuch. The Handbuch describes only what the app can do now, so it has no pages on guests and invite links or on official results.
 
-### D-066 Landing page and Handbuch (Phase 8b) (Proposed)
+### D-066 Landing page and Handbuch (Phase 8b) (Accepted)
 
 - **Landing page** at `/`: one Inertia page in German, written for people who have run their lobbying from Excel lists: what changes («Bisher / Mit Votometer»), three steps, data protection, access by invitation only. The seating chart in it is a fixed example drawn in the browser, not data. It loads nothing from the database; signed-in users are sent to their workspace (`WelcomeController`).
 - **Handbuch** with VitePress 1.6 in `handbuch/`, German (`de-CH`), built into `public/handbuch` (gitignored) and served by the app at `/handbuch/`. Local search, bundled fonts, no external requests (checked in a browser). Pages only for what the app can do now; guests and official results are mentioned as «kommt später» (D-060, D-065). CI builds it; the «ß» check covers it. Dev server: `ddev npm run handbuch:dev` on port 5175 (new DDEV port, needs `ddev restart`).
 - **esbuild** is added as a dev dependency: VitePress 1.6 still calls `transformWithEsbuild`, which Vite+ no longer bundles. The build also logs a harmless Rolldown warning about VitePress assigning to the bundle. Both go away with VitePress 2 (still alpha).
 - **Screenshots** come from example data only: `HandbuchDemoSeeder` fills a separate database `handbuch` from the recorded test fixtures (real parl groups, cantons, seats) and gives every member of parliament an invented name in the language of their canton, and no portrait. Stances, comments and users are invented too. It refuses to run against any other database. `scripts/handbuch/screenshots.mjs` takes the pictures with `playwright-core`, which is installed outside the project (not a dependency). How-to: `scripts/handbuch/README.md`.
 
-### D-067 Deployment: one FrankenPHP image behind the host's Caddy (Proposed)
+### D-067 Deployment: one FrankenPHP image behind the host's Caddy (Accepted)
 
 - **Runtime:** FrankenPHP (classic mode, not Octane) instead of PHP-FPM plus nginx. It is one process per container that serves PHP and the static files (build, Handbuch), so there is no process manager and no second web server. Classic mode keeps PHP's request lifecycle, so no code has to become Octane-safe.
 - **One image, five roles** (`docker/entrypoint.sh`): `web`, `horizon`, `scheduler`, `reverb`, `migrate`. Anything else runs as a command, e.g. `php artisan votometer:user:create`. Long-running roles run `php artisan optimize` on start. Migrations run only through `migrate`. The containers run as uid 1000 (`votometer`).
@@ -386,7 +386,7 @@ At the user's request, Phase 6 (official results and the expected-vs-actual comp
 - **The release** is built only for `linux/amd64`. The release workflow first calls the CI workflow (`workflow_call`).
 - **The Handbuch** is served as static files by the Caddy in the image. VitePress on Vite+ (Rolldown) emits no `*.lean.js` chunks, so Caddy answers those with the full chunk.
 
-### D-068 Content Security Policy and security headers (Proposed)
+### D-068 Content Security Policy and security headers (Accepted)
 
 `App\Http\Middleware\SecurityHeaders` runs on every response:
 
@@ -404,7 +404,7 @@ At the user's request, Phase 6 (official results and the expected-vs-actual comp
     - Horizon's dashboard loads a font from `fonts.bunny.net`. That request stays blocked, and the dashboard uses a system font.
 - **Broadcast auth:** a channel name with an ID that is not a UUID now returns 403 instead of a database error (500).
 
-### D-069 Backups: nightly, encrypted, in a local volume (Proposed)
+### D-069 Backups: nightly, encrypted, in a local volume (Accepted)
 
 - **What it does:** `php artisan votometer:backup` runs every night at 01:30, in production only (before the parliament syncs).
     - It runs `pg_dump --format=custom`, packs the dump with `storage/app` into a `tar.gz` and encrypts it with GnuPG (symmetric, AES-256).
@@ -415,6 +415,6 @@ At the user's request, Phase 6 (official results and the expected-vs-actual comp
 - **Restore:** documented in `docs/deploy.md`, and tested against the Compose stack: workspace and file deleted, restored, both back.
 - **Limit:** the backups live on the same server, so they don't protect against losing the server. Copying them off the server is up to the operator for now (documented).
 
-### D-070 Workspace export and deletion move to the backlog (Proposed)
+### D-070 Workspace export and deletion move to the backlog (Accepted)
 
 PLAN.md §8 asks for data export and deletion per workspace, for owners. Neither exists yet, and `v0.1.0` ships without them. Until then, the operator can delete a workspace on request.
