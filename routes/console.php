@@ -13,3 +13,6 @@ Schedule::job(new SyncPortraitsJob)->weeklyOn(0, '04:00')->name('parliament:port
 Schedule::job(new SyncAffairsJob)->dailyAt('03:15')->name('parliament:affairs');
 
 Schedule::command('horizon:snapshot')->everyFiveMinutes();
+
+// Encrypted backup before the nightly syncs (docs/deploy.md).
+Schedule::command('votometer:backup')->dailyAt('01:30')->environments('production');
