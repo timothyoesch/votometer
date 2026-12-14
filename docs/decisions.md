@@ -321,10 +321,10 @@ PLAN wanted «sanitised HTML via an HTML sanitiser». Instead, the browser only 
 - **Contact log:** always about a member; date (not in the future) and channel (Gespräch, Telefon, E-Mail, Wandelhalle, Anlass, Andere). On the vote page it can carry the resulting stance, written into the vote's main scenario through AssessmentService (source «Direkter Kontakt», history, live update, undoable); only for people allowed to assess, never into a locked scenario.
 - **Mentions:** only members of the workspace; each person gets one e-mail per comment (also when added later by editing), never the author. The e-mail contains no comment text, affair or stance – only a link (PLAN §7.5).
 
-### D-057 Gotte/Götti, person page and hints (Accepted)
+### D-057 Pat\*in, person page and hints (Accepted)
 
-- **Gotte/Götti** per member and affair: editors assign workspace members in the member dialog on the vote page; the list can be filtered to «meine Ratsmitglieder».
-- **Person page** (`/w/{workspace}/people/{person}`): profile, Gotte/Götti, stances in the workspace's main scenarios, comments and contact logs (a comment about a person is always filed under an affair), and the history of stance changes – all limited to the current workspace.
+- **Pat\*in** per member and affair: editors assign workspace members in the member dialog on the vote page; the list can be filtered to «meine Ratsmitglieder».
+- **Person page** (`/w/{workspace}/people/{person}`): profile, Pat\*in, stances in the workspace's main scenarios, comments and contact logs (a comment about a person is always filed under an affair), and the history of stance changes – all limited to the current workspace.
 - **Hints** (PLAN §7.1): in the member dialog, the member's stance in the main scenarios of other affairs that share a label or an official topic, with «dafür/dagegen» relative to that vote's position. Shown only, never applied. Official results follow in Phase 6.
 
 ### D-058 General notes about a member (Accepted)
@@ -364,3 +364,14 @@ Labels are the workspace's own tags. They never come from Curia Vista; the offic
 ### D-064 Label colours from a palette (Proposed)
 
 On the labels page, a colour is chosen from a palette of 14 named colours (`Label::PALETTE`, sent to the page). The same palette colours labels created in the label picker (D-063). Any other colour is possible under «Eigene Farbe» (colour field or hex value). That field opens by itself for a label whose colour is not in the palette. A new label starts with the first palette colour not yet used. The server accepts any `#RRGGBB` as before.
+
+### D-065 Official results move to the backlog; 8b before the release (Proposed)
+
+At the user's request, Phase 6 (official results and the expected-vs-actual comparison) moves to the backlog, like guests (D-060). The `official_votes` and `official_votings` tables stay (D-040) and are not filled. Before `v0.1.0`, Phase 8b is still built: the landing page and the Handbuch. The Handbuch describes only what the app can do now, so it has no pages on guests and invite links or on official results.
+
+### D-066 Landing page and Handbuch (Phase 8b) (Proposed)
+
+- **Landing page** at `/`: one Inertia page in German, written for people who have run their lobbying from Excel lists: what changes («Bisher / Mit Votometer»), three steps, data protection, access by invitation only. The seating chart in it is a fixed example drawn in the browser, not data. It loads nothing from the database; signed-in users are sent to their workspace (`WelcomeController`).
+- **Handbuch** with VitePress 1.6 in `handbuch/`, German (`de-CH`), built into `public/handbuch` (gitignored) and served by the app at `/handbuch/`. Local search, bundled fonts, no external requests (checked in a browser). Pages only for what the app can do now; guests and official results are mentioned as «kommt später» (D-060, D-065). CI builds it; the «ß» check covers it. Dev server: `ddev npm run handbuch:dev` on port 5175 (new DDEV port, needs `ddev restart`).
+- **esbuild** is added as a dev dependency: VitePress 1.6 still calls `transformWithEsbuild`, which Vite+ no longer bundles. The build also logs a harmless Rolldown warning about VitePress assigning to the bundle. Both go away with VitePress 2 (still alpha).
+- **Screenshots** come from example data only: `HandbuchDemoSeeder` fills a separate database `handbuch` from the recorded test fixtures (real parl groups, cantons, seats) and gives every member of parliament an invented name in the language of their canton, and no portrait. Stances, comments and users are invented too. It refuses to run against any other database. `scripts/handbuch/screenshots.mjs` takes the pictures with `playwright-core`, which is installed outside the project (not a dependency). How-to: `scripts/handbuch/README.md`.

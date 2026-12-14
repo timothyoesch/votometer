@@ -4,7 +4,7 @@ Votometer gives a coalition of lobbyists, NGOs and members of parliament a share
 
 The product plan is in [PLAN.md](PLAN.md); the build order is in [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md).
 
-> Status: Phase 8c (UI-Überarbeitung: tabs, comment side panel, Curia Vista texts, label picker). Official results (Phase 6) come next; guests and invite links (Phase 5) are in the backlog (D-060).
+> Status: Phase 8b (landing page and Handbuch). The MVP release (Phase 9) comes next; guests and invite links (Phase 5) and official results (Phase 6) are in the backlog (D-060, D-065).
 
 ## Stack
 
@@ -82,7 +82,7 @@ Open a vote from its affair. One main scenario per vote holds the expected stanc
 
 - Comments (Tiptap, with @mentions) on affairs, votes, scenarios and members; contact logs about a member, optionally with the resulting stance for the vote (written into the main scenario).
 - Which comments appear where follows the roll-up rule (D-056); the HTML is rendered by the server from the editor's JSON (D-055).
-- Gotte/Götti per member in the member dialog; person page with timeline and hints from affairs with the same labels or topics (D-057).
+- Pat\*in per member in the member dialog; person page with timeline and hints from affairs with the same labels or topics (D-057).
 - «Ratsmitglieder»: list of all current members; general notes about a member without an affair (D-058).
 
 ## Workspaces and roles
@@ -133,6 +133,7 @@ The asterisk is markup in Markdown: escape it there (`Inhaber\*in`), for example
 
 - [docs/parliament-api.md](docs/parliament-api.md) – what the parliament APIs provide, their quirks, and how they map to our tables
 - [docs/decisions.md](docs/decisions.md) – decision records, including open questions
+- [handbuch/](handbuch/) – the user handbook in German (VitePress), served by the app at `/handbuch/`. `ddev npm run handbuch:build` builds it into `public/handbuch`; `ddev npm run handbuch:dev` serves it with hot reload at `https://votometer.ddev.site:5175/handbuch/` (after `ddev restart`, for the new port). Its screenshots come from invented example data: [scripts/handbuch/README.md](scripts/handbuch/README.md).
 
 ## Licence
 
