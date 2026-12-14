@@ -291,7 +291,7 @@ Click cycles the stance (Offen → Ja → eher Ja → Enthaltung → eher Nein �
 
 ## Phase 7 – scenario management
 
-### D-053 Scenarios (Proposed)
+### D-053 Scenarios (Accepted)
 
 - **New scenario:** a copy of the current one (branch; history starts with the copy), empty (all «Offen»), or from parl-group lines (stance per group, source «Fraktionslinie»).
 - **Main scenario:** exactly one per vote (partial unique index); the vote page opens it. The main scenario can't be deleted; others are soft-deleted and logged.
@@ -301,6 +301,40 @@ Click cycles the stance (Offen → Ja → eher Ja → Enthaltung → eher Nein �
 - **History per member:** the events of one member in the scenario (who, when, old → new, undo, note), shown in the member dialog.
 - URLs: `…/votes/{vote}` shows the main scenario, `…/votes/{vote}/scenarios/{scenario}` any scenario; assessments are written under the scenario.
 
-### D-054 Vitest without the Laravel plugin (Proposed)
+### D-054 Vitest without the Laravel plugin (Accepted)
 
 `laravel-vite-plugin` refuses to start a dev server when `CI=true`, which broke the Vitest step in CI. Under Vitest (`VITEST` set) `vite.config.ts` loads only the Vue plugin and the `@` alias.
+
+---
+
+## Phase 8 – comments, contact log, owners, person timeline
+
+### D-055 Comment HTML is rendered by the server from a whitelist (Proposed)
+
+PLAN wanted «sanitised HTML via an HTML sanitiser». Instead, the browser only sends the Tiptap JSON; the server renders the HTML itself (`app/Support/RichText/TiptapRenderer.php`) and refuses anything not on its list: paragraphs, lists, quotes, hard breaks, bold/italic/underline/strike/code, links (http, https, mailto only; `rel="noopener noreferrer nofollow"`), and mentions of members of the workspace. All text is escaped; depth (12), nodes (5'000) and text (20'000 characters) are capped. No sanitiser package is needed, and there is no HTML from the browser to clean. The editor (Tiptap 3) offers only these formats.
+
+### D-056 Comments and contact logs (Proposed)
+
+- **Roll-up** (PLAN §4.2, tested): affair page = all comments of the affair; vote page = comments on the vote, its scenarios and on persons in that affair; person page = the person's comments across the workspace's affairs, never from other workspaces.
+- **Who:** every member comments, viewers too (guests from Phase 5, like PLAN §7.4). Authors edit their own; authors and owners delete (logged). A deleted comment with replies stays as «gelöscht».
+- **Threads:** one level of replies; a reply belongs to the subject of its thread.
+- **Contact log:** always about a member; date (not in the future) and channel (Gespräch, Telefon, E-Mail, Wandelhalle, Anlass, Andere). On the vote page it can carry the resulting stance, written into the vote's main scenario through AssessmentService (source «Direkter Kontakt», history, live update, undoable); only for people allowed to assess, never into a locked scenario.
+- **Mentions:** only members of the workspace; each person gets one e-mail per comment (also when added later by editing), never the author. The e-mail contains no comment text, affair or stance – only a link (PLAN §7.5).
+
+### D-057 Gotte/Götti, person page and hints (Proposed)
+
+- **Gotte/Götti** per member and affair: editors assign workspace members in the member dialog on the vote page; the list can be filtered to «meine Ratsmitglieder».
+- **Person page** (`/w/{workspace}/people/{person}`): profile, Gotte/Götti, stances in the workspace's main scenarios, comments and contact logs (a comment about a person is always filed under an affair), and the history of stance changes – all limited to the current workspace.
+- **Hints** (PLAN §7.1): in the member dialog, the member's stance in the main scenarios of other affairs that share a label or an official topic, with «dafür/dagegen» relative to that vote's position. Shown only, never applied. Official results follow in Phase 6.
+
+### D-058 General notes about a member (Proposed)
+
+Changes PLAN §4.2 («affair_id NOT NULL»): a comment belongs to an affair, **or** it is a general note about a member of the workspace (no affair; only for the subject «person», enforced by a database check). Notes and contact logs both; a general contact log has no resulting stance (that needs a vote).
+
+Roll-up: affair and vote pages are unchanged (comments of the affair only). The person page shows the affair comments and the general notes about the member, from the current workspace only. The member dialog on the vote page shows the general notes separately. Guests (Phase 5) only ever see comments of their affair, so general notes stay internal. Mentions in a general note link to the person page.
+
+Also: a member list (`/w/{workspace}/people`, «Ratsmitglieder») with today's members of both councils, search, filters and «meine Ratsmitglieder», linking to the person pages.
+
+### D-059 Every request starts without a current workspace (Proposed)
+
+Route bindings run before `ResolveWorkspace`. In a long-running process (the test suite, later possibly Octane) the workspace scope still held the previous request's workspace, so a record could be looked up in the wrong workspace (found by a test as a wrong 404; it could never expose data, because policies check the record's own workspace). `ForgetCurrentWorkspace` runs first in the `web` group and clears it.

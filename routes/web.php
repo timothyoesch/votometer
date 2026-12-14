@@ -4,6 +4,9 @@ use App\Http\Controllers\Affairs\AffairController;
 use App\Http\Controllers\Affairs\AffairDocumentController;
 use App\Http\Controllers\Affairs\LabelController;
 use App\Http\Controllers\Affairs\VoteController;
+use App\Http\Controllers\Comments\AffairOwnerController;
+use App\Http\Controllers\Comments\CommentController;
+use App\Http\Controllers\Comments\PersonController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\InvitationController;
 use App\Http\Controllers\PortraitController;
@@ -93,6 +96,19 @@ Route::middleware(['auth', 'verified'])->group(function () {
                 Route::post('affairs/{affair}/documents', [AffairDocumentController::class, 'store'])->name('affairs.documents.store');
                 Route::get('affairs/{affair}/documents/{document}', [AffairDocumentController::class, 'show'])->name('affairs.documents.show');
                 Route::delete('affairs/{affair}/documents/{document}', [AffairDocumentController::class, 'destroy'])->name('affairs.documents.destroy');
+
+                // Comments and contact logs (Phase 8).
+                Route::post('affairs/{affair}/comments', [CommentController::class, 'store'])->middleware('throttle:60,1')->name('affairs.comments.store');
+                Route::patch('comments/{comment}', [CommentController::class, 'update'])->name('comments.update');
+                Route::delete('comments/{comment}', [CommentController::class, 'destroy'])->name('comments.destroy');
+                Route::put('affairs/{affair}/owners', [AffairOwnerController::class, 'update'])->name('affairs.owners.update');
+                Route::get('affairs/{affair}/hints', [PersonController::class, 'hints'])->name('affairs.hints');
+                // Persons are global parliament data: no scoped binding; the
+                // page only shows what the current workspace knows.
+                Route::get('people', [PersonController::class, 'index'])->name('people.index');
+                Route::get('people/{person}', [PersonController::class, 'show'])->withoutScopedBindings()->name('people.show');
+                Route::post('people/{person}/comments', [CommentController::class, 'storeForPerson'])
+                    ->withoutScopedBindings()->middleware('throttle:60,1')->name('people.comments.store');
 
                 Route::get('labels', [LabelController::class, 'index'])->name('labels.index');
                 Route::post('labels', [LabelController::class, 'store'])->name('labels.store');

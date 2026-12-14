@@ -58,6 +58,7 @@ export type TallyOptions = {
     confidence: Record<string, string>;
     sources: Record<string, string>;
     languages: Record<string, string>;
+    channels: Record<string, string>;
 };
 
 export type ScenarioSummary = {
@@ -88,6 +89,8 @@ export type ScenarioPermissions = {
     unlock: boolean;
     verify: boolean;
     delete: boolean;
+    comment: boolean;
+    assignOwners: boolean;
 };
 
 export type HistoryEvent = {

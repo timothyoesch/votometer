@@ -5,6 +5,7 @@ namespace App\Providers;
 use App\Models\Affair;
 use App\Models\AffairDocument;
 use App\Models\Assessment;
+use App\Models\Comment;
 use App\Models\Label;
 use App\Models\Organisation;
 use App\Models\Parliament\ParlGroup;
@@ -84,6 +85,7 @@ class AppServiceProvider extends ServiceProvider
             'scenario' => Scenario::class,
             'assessment' => Assessment::class,
             'scenario_verification' => ScenarioVerification::class,
+            'comment' => Comment::class,
         ]);
     }
 

@@ -4,3 +4,4 @@ export * from './ui';
 export * from './workspace';
 export * from './affair';
 export * from './tally';
+export * from './comments';

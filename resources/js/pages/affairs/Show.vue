@@ -19,6 +19,8 @@ import {
     Trash2,
 } from '@lucide/vue';
 import { computed, ref } from 'vue';
+import CommentComposer from '@/components/comments/CommentComposer.vue';
+import CommentThread from '@/components/comments/CommentThread.vue';
 import ConfirmDialog from '@/components/ConfirmDialog.vue';
 import Heading from '@/components/Heading.vue';
 import InputError from '@/components/InputError.vue';
@@ -50,7 +52,13 @@ import {
     move as moveVote,
     show as showVote,
 } from '@/routes/workspaces/affairs/votes';
-import type { AffairDetail, DocumentItem, VoteItem } from '@/types';
+import type {
+    AffairDetail,
+    CommentItem,
+    DocumentItem,
+    Mentionable,
+    VoteItem,
+} from '@/types';
 
 const props = defineProps<{
     affair: AffairDetail;
@@ -72,7 +80,10 @@ const props = defineProps<{
         delete: boolean;
         createVotes: boolean;
         manageDocuments: boolean;
+        comment: boolean;
     };
+    comments: CommentItem[];
+    mentionable: Mentionable[];
 }>();
 
 const page = usePage();
@@ -586,6 +597,31 @@ const councilName = (code: string | null) =>
                     </Button>
                 </div>
             </form>
+        </section>
+
+        <!-- Discussion: all comments of the affair (roll-up rule, PLAN.md §4.2) -->
+        <section id="comments" class="space-y-3">
+            <Heading
+                variant="small"
+                :title="$t('comments.heading')"
+                :description="$t('comments.affairHelp')"
+            />
+            <CommentComposer
+                v-if="can.comment"
+                :workspace="slug"
+                :affair-id="affair.id"
+                :subject="{ type: 'affair', id: affair.id }"
+                :mentionable="mentionable"
+                :reload-only="['comments']"
+            />
+            <CommentThread
+                :comments="comments"
+                :workspace="slug"
+                :mentionable="mentionable"
+                :can-comment="can.comment"
+                show-subject
+                :reload-only="['comments']"
+            />
         </section>
 
         <!-- Official details -->

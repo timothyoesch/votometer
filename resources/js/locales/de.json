@@ -58,7 +58,8 @@
         "noWorkspace": "Kein Arbeitsbereich",
         "admin": "Administration",
         "affairs": "Geschäfte",
-        "labels": "Labels"
+        "labels": "Labels",
+        "people": "Ratsmitglieder"
     },
     "welcome": {
         "pageTitle": "Willkommen",
@@ -475,7 +476,8 @@
             "languageUnknown": "Unbekannt",
             "female": "Frauen",
             "male": "Männer",
-            "selectAll": "Alle {count} auswählen"
+            "selectAll": "Alle {count} auswählen",
+            "mine": "Nur meine Ratsmitglieder (Gotte/Götti)"
         },
         "selection": {
             "count": "{count} ausgewählt | {count} ausgewählt",
@@ -565,6 +567,88 @@
         "compareTitle": "Szenarien vergleichen",
         "compareHelp": "Ratsmitglieder mit unterschiedlicher Haltung.",
         "compareWith": "Vergleichen mit",
-        "noDifferences": "Keine Unterschiede."
+        "noDifferences": "Keine Unterschiede.",
+        "comment": "Kommentieren"
+    },
+    "comments": {
+        "heading": "Kommentare und Kontakte",
+        "affairHelp": "Alle Kommentare zu diesem Geschäft, auch zu seinen Abstimmungen, Szenarien und Ratsmitgliedern.",
+        "voteHelp": "Kommentare zu dieser Abstimmung, ihren Szenarien und zu Ratsmitgliedern in diesem Geschäft.",
+        "placeholder": "Kommentar schreiben … mit {'@'} erwähnen Sie Mitglieder des Arbeitsbereichs",
+        "help": "Ctrl/⌘ + Enter sendet. Erwähnte Personen erhalten eine E-Mail ohne Inhalt.",
+        "send": "Senden",
+        "reply": "Antworten",
+        "edited": "bearbeitet",
+        "deleted": "Dieser Kommentar wurde gelöscht.",
+        "empty": "Noch keine Kommentare.",
+        "noMatches": "Keine Treffer",
+        "deleteTitle": "Kommentar löschen?",
+        "deleteDescription": "Der Kommentar wird gelöscht. Antworten bleiben sichtbar.",
+        "kinds": {
+            "note": "Notiz",
+            "contact_log": "Kontaktprotokoll"
+        },
+        "channels": {
+            "conversation": "Gespräch",
+            "phone": "Telefon",
+            "email": "E-Mail",
+            "lobby": "Wandelhalle",
+            "event": "Anlass",
+            "other": "Andere"
+        },
+        "contactDate": "Datum des Kontakts",
+        "channel": "Kanal",
+        "resultingStance": "Daraus folgende Haltung",
+        "noStanceChange": "Haltung nicht ändern",
+        "resultedIn": "Haltung «{stance}» übernommen ({vote})",
+        "format": {
+            "bold": "Fett",
+            "italic": "Kursiv",
+            "bulletList": "Aufzählung",
+            "orderedList": "Nummerierte Liste",
+            "quote": "Zitat",
+            "link": "Link"
+        },
+        "general": "Allgemein (kein Geschäft)",
+        "subjectLabel": "Kommentar zu",
+        "aboutVote": "Zur Abstimmung",
+        "aboutScenario": "Zum Szenario «{name}»",
+        "placeholderVote": "Kommentar zur Abstimmung …",
+        "placeholderScenario": "Kommentar zum Szenario «{name}» …",
+        "filterLabel": "Kommentare filtern",
+        "filters": {
+            "all": "Alle",
+            "vote": "Abstimmung",
+            "scenario": "Dieses Szenario",
+            "person": "Ratsmitglieder"
+        }
+    },
+    "people": {
+        "open": "Personenseite öffnen →",
+        "owners": "Zuständig",
+        "ownersHere": "Zuständig in diesem Geschäft (Gotte/Götti)",
+        "noOwners": "Niemand",
+        "hints": "Haltung in ähnlichen Geschäften",
+        "noHints": "Keine Einschätzungen in Geschäften mit gleichen Labels oder Themen.",
+        "commentsHere": "Kommentare und Kontakte in diesem Geschäft",
+        "assessments": "Haltungen in Ihren Geschäften",
+        "assessmentsHelp": "Aus den Hauptszenarien dieses Arbeitsbereichs.",
+        "noAssessments": "Noch keine Einschätzungen.",
+        "forUs": "dafür",
+        "againstUs": "dagegen",
+        "comments": "Kommentare und Kontakte",
+        "commentsHelp": "Aus allen Geschäften dieses Arbeitsbereichs, dazu allgemeine Notizen ohne Geschäft.",
+        "commentAffair": "Geschäft",
+        "history": "Verlauf der Haltungen",
+        "historyHelp": "Alle Änderungen in diesem Arbeitsbereich, neueste zuerst.",
+        "noHistory": "Noch keine Änderungen.",
+        "generalNote": "Allgemein (kein Geschäft)",
+        "generalNotes": "Allgemeine Notizen zu dieser Person",
+        "listTitle": "Ratsmitglieder",
+        "listDescription": "Alle heutigen Mitglieder von Nationalrat und Ständerat. Notizen und Kontakte sehen nur Mitglieder dieses Arbeitsbereichs.",
+        "searchPlaceholder": "Name oder Partei",
+        "count": "{count} Ratsmitglied | {count} Ratsmitglieder",
+        "mine": "Gotte/Götti",
+        "commentCount": "{count} Kommentar | {count} Kommentare"
     }
 }

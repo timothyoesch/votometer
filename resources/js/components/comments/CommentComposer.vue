@@ -1,0 +1,180 @@
+<script setup lang="ts">
+import { router } from '@inertiajs/vue3';
+import { computed, reactive, ref } from 'vue';
+import RichTextEditor from '@/components/comments/RichTextEditor.vue';
+import InputError from '@/components/InputError.vue';
+import NativeSelect from '@/components/NativeSelect.vue';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
+import { store } from '@/routes/workspaces/affairs/comments';
+import { store as storeForPerson } from '@/routes/workspaces/people/comments';
+import type { Mentionable } from '@/types';
+
+const props = defineProps<{
+    workspace: string;
+    /** null: a general note about the person (subject «person», D-058). */
+    affairId: string | null;
+    subject: { type: 'affair' | 'vote' | 'scenario' | 'person'; id: string };
+    mentionable: Mentionable[];
+    parentId?: string;
+    /** Contact logs are about a member (subject «person»). */
+    allowContactLog?: boolean;
+    channels?: Record<string, string>;
+    /** Resulting stance: written into the main scenario of this vote. */
+    resultingVote?: { id: string; label: string } | null;
+    stances?: Record<string, string>;
+    reloadOnly?: string[];
+    placeholder?: string;
+}>();
+const emit = defineEmits<{ done: [] }>();
+
+const editor = ref<InstanceType<typeof RichTextEditor> | null>(null);
+const today = new Date().toISOString().slice(0, 10);
+const state = reactive({
+    kind: 'note' as 'note' | 'contact_log',
+    contactDate: today,
+    channel: 'conversation',
+    stance: '',
+    processing: false,
+    errors: {} as Record<string, string>,
+});
+const isContact = computed(
+    () => props.allowContactLog && state.kind === 'contact_log',
+);
+
+const submit = () => {
+    const body = editor.value?.json();
+    if (!body || editor.value?.isEmpty()) return;
+
+    const url =
+        props.affairId === null
+            ? storeForPerson({
+                  workspace: props.workspace,
+                  person: Number(props.subject.id),
+              }).url
+            : store({ workspace: props.workspace, affair: props.affairId }).url;
+
+    router.post(
+        url,
+        {
+            subject_type: props.subject.type,
+            subject_id: props.subject.id,
+            parent_id: props.parentId ?? null,
+            kind: isContact.value ? 'contact_log' : 'note',
+            body,
+            contact_date: isContact.value ? state.contactDate : null,
+            contact_channel: isContact.value ? state.channel : null,
+            resulting_stance:
+                isContact.value && state.stance && props.resultingVote
+                    ? state.stance
+                    : null,
+            resulting_vote_id:
+                isContact.value && state.stance && props.resultingVote
+                    ? props.resultingVote.id
+                    : null,
+        },
+        {
+            preserveScroll: true,
+            only: props.reloadOnly,
+            onStart: () => ((state.processing = true), (state.errors = {})),
+            onFinish: () => (state.processing = false),
+            onError: (errors) => (state.errors = errors),
+            onSuccess: () => {
+                editor.value?.clear();
+                state.stance = '';
+                emit('done');
+            },
+        },
+    );
+};
+</script>
+
+<template>
+    <form
+        class="space-y-2"
+        data-test="comment-composer"
+        @submit.prevent="submit"
+    >
+        <div v-if="allowContactLog && !parentId" class="flex gap-4 text-sm">
+            <label class="flex items-center gap-1.5"
+                ><input v-model="state.kind" type="radio" value="note" />
+                {{ $t('comments.kinds.note') }}</label
+            >
+            <label class="flex items-center gap-1.5"
+                ><input
+                    v-model="state.kind"
+                    type="radio"
+                    value="contact_log"
+                    data-test="kind-contact"
+                />
+                {{ $t('comments.kinds.contact_log') }}</label
+            >
+        </div>
+
+        <div v-if="isContact" class="grid gap-2 sm:grid-cols-3">
+            <div class="grid gap-1">
+                <Label for="contact-date">{{
+                    $t('comments.contactDate')
+                }}</Label>
+                <Input
+                    id="contact-date"
+                    v-model="state.contactDate"
+                    type="date"
+                    :max="today"
+                    required
+                />
+                <InputError :message="state.errors.contact_date" />
+            </div>
+            <div class="grid gap-1">
+                <Label for="contact-channel">{{
+                    $t('comments.channel')
+                }}</Label>
+                <NativeSelect
+                    id="contact-channel"
+                    v-model="state.channel"
+                    :options="channels ?? {}"
+                />
+            </div>
+            <div v-if="resultingVote && stances" class="grid gap-1">
+                <Label for="contact-stance">{{
+                    $t('comments.resultingStance')
+                }}</Label>
+                <NativeSelect
+                    id="contact-stance"
+                    v-model="state.stance"
+                    :options="{ '': $t('comments.noStanceChange'), ...stances }"
+                />
+                <InputError :message="state.errors.resulting_stance" />
+            </div>
+        </div>
+
+        <RichTextEditor
+            ref="editor"
+            :mentionable="mentionable"
+            :placeholder="placeholder ?? $t('comments.placeholder')"
+            @submit="submit"
+        />
+        <InputError
+            :message="
+                state.errors.body ??
+                state.errors.kind ??
+                state.errors.subject_id
+            "
+        />
+
+        <div class="flex items-center justify-between gap-2">
+            <p class="text-xs text-muted-foreground">
+                {{ $t('comments.help') }}
+            </p>
+            <Button
+                type="submit"
+                size="sm"
+                :disabled="state.processing"
+                data-test="send-comment"
+            >
+                {{ parentId ? $t('comments.reply') : $t('comments.send') }}
+            </Button>
+        </div>
+    </form>
+</template>

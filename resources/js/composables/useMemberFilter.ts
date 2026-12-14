@@ -11,6 +11,8 @@ export type MemberFilter = {
     language: string;
     gender: string;
     stance: '' | Stance;
+    /** «Meine Ratsmitglieder»: members where I am Gotte/Götti (PLAN.md §7.1). */
+    mine: boolean;
 };
 
 /**
@@ -19,6 +21,7 @@ export type MemberFilter = {
 export function useMemberFilter(
     members: () => Member[],
     stanceOf: (id: number) => Stance,
+    isMine: (id: number) => boolean = () => false,
 ) {
     const filter = reactive<MemberFilter>({
         q: '',
@@ -29,9 +32,12 @@ export function useMemberFilter(
         language: '',
         gender: '',
         stance: '',
+        mine: false,
     });
 
-    const active = computed(() => Object.values(filter).some((v) => v !== ''));
+    const active = computed(() =>
+        Object.values(filter).some((v) => v !== '' && v !== false),
+    );
 
     const filtered = computed(() => {
         const q = filter.q.trim().toLowerCase();
@@ -52,7 +58,8 @@ export function useMemberFilter(
                         ? m.language === null
                         : m.language === filter.language)) &&
                 (filter.gender === '' || m.gender === filter.gender) &&
-                (filter.stance === '' || stanceOf(m.id) === filter.stance),
+                (filter.stance === '' || stanceOf(m.id) === filter.stance) &&
+                (!filter.mine || isMine(m.id)),
         );
     });
 
@@ -66,6 +73,7 @@ export function useMemberFilter(
             language: '',
             gender: '',
             stance: '',
+            mine: false,
         });
 
     return { filter, filtered, active, reset };

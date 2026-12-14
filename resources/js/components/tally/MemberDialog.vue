@@ -1,5 +1,8 @@
 <script setup lang="ts">
-import { ref, watch } from 'vue';
+import { router } from '@inertiajs/vue3';
+import { computed, ref, watch } from 'vue';
+import CommentComposer from '@/components/comments/CommentComposer.vue';
+import CommentThread from '@/components/comments/CommentThread.vue';
 import NativeSelect from '@/components/NativeSelect.vue';
 import TextArea from '@/components/TextArea.vue';
 import { Button } from '@/components/ui/button';
@@ -19,8 +22,10 @@ import type { OurPosition, Stance } from '@/lib/tally';
 import type {
     AssessmentPatch,
     AssessmentState,
+    CommentItem,
     HistoryEvent,
     Member,
+    Mentionable,
     TallyOptions,
 } from '@/types';
 
@@ -31,6 +36,23 @@ const props = defineProps<{
     ourPosition: OurPosition;
     canAssess: boolean;
     historyUrl: string;
+    /** Phase 8: comments, owners and hints for this member in this affair. */
+    context: {
+        workspace: string;
+        affairId: string;
+        vote: { id: string; label: string };
+        comments: CommentItem[];
+        /** General notes about members, without an affair (D-058). */
+        personNotes: CommentItem[];
+        mentionable: Mentionable[];
+        canComment: boolean;
+        owners: number[];
+        workspaceMembers: Mentionable[];
+        canAssignOwners: boolean;
+        ownersUrl: string;
+        hintsUrl: string;
+        personUrl: string;
+    };
 }>();
 const emit = defineEmits<{ save: [patch: AssessmentPatch]; close: [] }>();
 
@@ -65,6 +87,63 @@ watch(
     () => (history.value = null),
 );
 
+// --- Gotte/Götti ---------------------------------------------------------
+const owners = ref<number[]>([]);
+watch(
+    () => [props.member?.id, props.context.owners] as const,
+    () => (owners.value = [...props.context.owners]),
+    { immediate: true },
+);
+const saveOwners = () => {
+    if (!props.member) return;
+    router.put(
+        props.context.ownersUrl,
+        { person_id: props.member.id, user_ids: owners.value },
+        { preserveScroll: true, only: ['owners'] },
+    );
+};
+
+// --- Hints from affairs sharing a label or topic (PLAN.md §7.1) -------------
+type Hint = {
+    affair: { title: string; shortNumber: string | null };
+    vote: { title: string; council: string };
+    stance: Stance;
+    forUs: boolean | null;
+    shared: string[];
+};
+const hints = ref<Hint[] | null>(null);
+watch(
+    () => props.member?.id,
+    async (id) => {
+        hints.value = null;
+        if (!id) return;
+        try {
+            hints.value = (
+                await getJson<{ hints: Hint[] }>(
+                    `${props.context.hintsUrl}?person=${id}`,
+                )
+            ).hints;
+        } catch {
+            hints.value = [];
+        }
+    },
+    { immediate: true },
+);
+
+const memberNotes = computed(() =>
+    props.context.personNotes.filter(
+        (c) => c.subject.id === String(props.member?.id),
+    ),
+);
+
+const memberComments = computed(() =>
+    props.context.comments.filter(
+        (c) =>
+            c.subject.type === 'person' &&
+            c.subject.id === String(props.member?.id),
+    ),
+);
+
 const save = () => {
     if (!props.member) return;
     emit('save', {
@@ -82,7 +161,10 @@ const save = () => {
         :open="member !== null"
         @update:open="(open) => !open && emit('close')"
     >
-        <DialogContent v-if="member" class="sm:max-w-lg">
+        <DialogContent
+            v-if="member"
+            class="max-h-[90vh] overflow-y-auto sm:max-w-2xl"
+        >
             <DialogHeader>
                 <DialogTitle class="flex items-center gap-3">
                     <img
@@ -240,6 +322,138 @@ const save = () => {
                     >
                 </DialogFooter>
             </form>
+
+            <div class="space-y-5 border-t pt-4">
+                <a
+                    :href="context.personUrl"
+                    class="text-sm underline-offset-4 hover:underline"
+                    data-test="person-link"
+                    >{{ $t('people.open') }}</a
+                >
+
+                <section class="space-y-2">
+                    <h3 class="text-sm font-medium">
+                        {{ $t('people.ownersHere') }}
+                    </h3>
+                    <div
+                        v-if="context.canAssignOwners"
+                        class="flex flex-wrap gap-3 text-sm"
+                    >
+                        <label
+                            v-for="user in context.workspaceMembers"
+                            :key="user.id"
+                            class="flex items-center gap-1.5"
+                        >
+                            <input
+                                v-model="owners"
+                                type="checkbox"
+                                :value="user.id"
+                                class="size-4"
+                                @change="saveOwners"
+                            />
+                            {{ user.name }}
+                        </label>
+                    </div>
+                    <p v-else class="text-sm text-muted-foreground">
+                        {{
+                            context.workspaceMembers
+                                .filter((u) => owners.includes(u.id))
+                                .map((u) => u.name)
+                                .join(', ') || $t('people.noOwners')
+                        }}
+                    </p>
+                </section>
+
+                <section class="space-y-2">
+                    <h3 class="text-sm font-medium">
+                        {{ $t('people.hints') }}
+                    </h3>
+                    <p
+                        v-if="hints === null"
+                        class="text-xs text-muted-foreground"
+                    >
+                        …
+                    </p>
+                    <p
+                        v-else-if="hints.length === 0"
+                        class="text-xs text-muted-foreground"
+                    >
+                        {{ $t('people.noHints') }}
+                    </p>
+                    <ul v-else class="space-y-1 text-xs" data-test="hints">
+                        <li v-for="(hint, i) in hints" :key="i">
+                            <span
+                                :class="
+                                    hint.forUs === true
+                                        ? 'text-emerald-700 dark:text-emerald-400'
+                                        : hint.forUs === false
+                                          ? 'text-rose-700 dark:text-rose-400'
+                                          : ''
+                                "
+                            >
+                                {{ options.stances[hint.stance]
+                                }}<template v-if="hint.forUs !== null">
+                                    ({{
+                                        hint.forUs
+                                            ? $t('people.forUs')
+                                            : $t('people.againstUs')
+                                    }})</template
+                                >
+                            </span>
+                            · {{ hint.affair.shortNumber ?? '' }}
+                            {{ hint.affair.title }}, {{ hint.vote.council }} –
+                            {{ hint.vote.title }}
+                            <span class="text-muted-foreground"
+                                >({{ hint.shared.join(', ') }})</span
+                            >
+                        </li>
+                    </ul>
+                </section>
+
+                <section
+                    v-if="memberNotes.length"
+                    class="space-y-2"
+                    data-test="general-notes"
+                >
+                    <h3 class="text-sm font-medium">
+                        {{ $t('people.generalNotes') }}
+                    </h3>
+                    <CommentThread
+                        :comments="memberNotes"
+                        :workspace="context.workspace"
+                        :mentionable="context.mentionable"
+                        :can-comment="context.canComment"
+                        :reload-only="['personNotes']"
+                    />
+                </section>
+
+                <section class="space-y-2">
+                    <h3 class="text-sm font-medium">
+                        {{ $t('people.commentsHere') }}
+                    </h3>
+                    <CommentComposer
+                        v-if="context.canComment"
+                        :key="member.id"
+                        :workspace="context.workspace"
+                        :affair-id="context.affairId"
+                        :subject="{ type: 'person', id: String(member.id) }"
+                        :mentionable="context.mentionable"
+                        allow-contact-log
+                        :channels="options.channels"
+                        :resulting-vote="canAssess ? context.vote : null"
+                        :stances="options.stances"
+                        :reload-only="['comments', 'assessments']"
+                    />
+                    <CommentThread
+                        :comments="memberComments"
+                        :workspace="context.workspace"
+                        :mentionable="context.mentionable"
+                        :can-comment="context.canComment"
+                        :stances="options.stances"
+                        :reload-only="['comments', 'assessments']"
+                    />
+                </section>
+            </div>
         </DialogContent>
     </Dialog>
 </template>

@@ -360,7 +360,7 @@ Expected stances of MPs and notes on private conversations are **politically sen
 - Find and link official vote, import votings, expected-vs-actual view, surprise list.
 - ✅ Fixture test with a real past vote produces correct per-member comparison.
 
-### Phase 7 – Scenario management
+### Phase 7 – Scenario management ✔
 - Branch, compare, set main, lock/unlock, verify (+ outdated detection), history per member.
 - ✅ Policy tests for lock/unlock; verification becomes «veraltet» after a change.
 

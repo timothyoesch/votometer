@@ -4,7 +4,7 @@ Votometer gives a coalition of lobbyists, NGOs and members of parliament a share
 
 The product plan is in [PLAN.md](PLAN.md); the build order is in [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md).
 
-> Status: Phase 7 (scenario management). Comments and contact log (Phase 8) come next.
+> Status: Phase 8 (comments, contact log, person page). Guests and invite links (Phase 5) come next.
 
 ## Stack
 
@@ -77,6 +77,13 @@ Open a vote from its affair. One main scenario per vote holds the expected stanc
 - Reverb runs as a DDEV daemon (`wss://votometer.ddev.site:8080`). Keys: `ddev artisan reverb:install` writes them into `.env`; see `.env.example`.
 - Seat maps: `resources/seat-maps/{nr,sr}.json`, generated from the official seating plans with `node scripts/seat-maps/extract.mjs` (D-017, D-049).
 - `ddev npm run test` runs Vitest (the same count vectors as Pest).
+
+## Comments and contacts
+
+- Comments (Tiptap, with @mentions) on affairs, votes, scenarios and members; contact logs about a member, optionally with the resulting stance for the vote (written into the main scenario).
+- Which comments appear where follows the roll-up rule (D-056); the HTML is rendered by the server from the editor's JSON (D-055).
+- Gotte/Götti per member in the member dialog; person page with timeline and hints from affairs with the same labels or topics (D-057).
+- «Ratsmitglieder»: list of all current members; general notes about a member without an affair (D-058).
 
 ## Workspaces and roles
 

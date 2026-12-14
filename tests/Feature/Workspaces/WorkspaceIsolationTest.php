@@ -3,7 +3,9 @@
 use App\Enums\WorkspaceRole;
 use App\Models\Affair;
 use App\Models\AffairDocument;
+use App\Models\Comment;
 use App\Models\Label;
+use App\Models\Parliament\Person;
 use App\Models\Scenario;
 use App\Models\User;
 use App\Models\Vote;
@@ -107,6 +109,14 @@ const WORKSPACE_ROUTES = [
     'workspaces.affairs.documents.store',
     'workspaces.affairs.documents.show',
     'workspaces.affairs.documents.destroy',
+    'workspaces.affairs.comments.store',
+    'workspaces.comments.update',
+    'workspaces.comments.destroy',
+    'workspaces.affairs.owners.update',
+    'workspaces.affairs.hints',
+    'workspaces.people.index',
+    'workspaces.people.show',
+    'workspaces.people.comments.store',
     'workspaces.labels.index',
     'workspaces.labels.store',
     'workspaces.labels.update',
@@ -133,6 +143,13 @@ function childModelsOf(Workspace $workspace): array
     $scenario->workspace_id = $workspace->id;
     $scenario->vote_id = $vote->id;
     $scenario->save();
+    $comment = new Comment([
+        'affair_id' => $affair->id, 'commentable_type' => 'affair', 'commentable_id' => $affair->id, 'kind' => 'note',
+        'body_json' => ['type' => 'doc'], 'body_html' => '<p>x</p>', 'body_text' => 'x',
+    ]);
+    $comment->workspace_id = $workspace->id;
+    $comment->setActor('author', $member);
+    $comment->save();
 
     return [
         'member' => $member->id,
@@ -142,6 +159,9 @@ function childModelsOf(Workspace $workspace): array
         'document' => $document->id,
         'label' => $label->id,
         'scenario' => $scenario->id,
+        'comment' => $comment->id,
+        // Global parliament data, not owned by a workspace.
+        'person' => Person::factory()->create()->id,
     ];
 }
 
@@ -175,7 +195,8 @@ it('returns 404 for a workspace the user is not a member of', function (string $
 it('returns 404 for child models from another workspace', function (string $name) {
     $route = RouteFacade::getRoutes()->getByName($name);
 
-    if ($route->parameterNames() === ['workspace']) {
+    // Parameters that are global parliament data, not owned by a workspace.
+    if (array_diff($route->parameterNames(), ['workspace', 'person']) === []) {
         expect(true)->toBeTrue();
 
         return;
@@ -221,4 +242,15 @@ it('shares only the user\'s own workspaces with the page', function () {
             ->has('workspaces', 1)
             ->where('workspaces.0.name', 'Meiner')
             ->where('currentWorkspace.slug', $mine->slug));
+});
+
+it('starts every request without the previous request\'s workspace', function () {
+    $a = Workspace::factory()->create();
+    $b = Workspace::factory()->create();
+    $user = memberOf($a, WorkspaceRole::Owner);
+    $b->addMember($user, WorkspaceRole::Owner);
+    $affair = Affair::factory()->create(['workspace_id' => $a->id]);
+
+    $this->actingAs($user)->get(route('workspaces.show', $b))->assertOk();
+    $this->get(route('workspaces.affairs.show', [$a, $affair]))->assertOk();
 });

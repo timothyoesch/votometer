@@ -8,6 +8,8 @@ import type { Group } from '@/components/tally/GroupedView.vue';
 import HemicycleView from '@/components/tally/HemicycleView.vue';
 import ListView from '@/components/tally/ListView.vue';
 import MemberDialog from '@/components/tally/MemberDialog.vue';
+import CommentComposer from '@/components/comments/CommentComposer.vue';
+import CommentThread from '@/components/comments/CommentThread.vue';
 import CompareDialog from '@/components/tally/CompareDialog.vue';
 import ScenarioBar from '@/components/tally/ScenarioBar.vue';
 import TallyHeadline from '@/components/tally/TallyHeadline.vue';
@@ -30,8 +32,11 @@ import { t } from '@/i18n';
 import type { Stance, Tally } from '@/lib/tally';
 import {
     index as affairsIndex,
+    hints as hintsRoute,
     show as showAffair,
 } from '@/routes/workspaces/affairs';
+import { update as ownersRoute } from '@/routes/workspaces/affairs/owners';
+import { show as personRoute } from '@/routes/workspaces/people';
 import {
     edit as editVote,
     show as showVote,
@@ -44,7 +49,9 @@ import { history as historyRoute } from '@/routes/workspaces/affairs/votes/scena
 import type {
     AssessmentPatch,
     AssessmentState,
+    CommentItem,
     Member,
+    Mentionable,
     ScenarioDetail,
     ScenarioPermissions,
     ScenarioSummary,
@@ -65,6 +72,12 @@ const props = defineProps<{
     committees: { id: number; name: string; title: string }[];
     options: TallyOptions;
     can: ScenarioPermissions;
+    comments: CommentItem[];
+    personNotes: CommentItem[];
+    mentionable: Mentionable[];
+    owners: Record<string, number[]>;
+    workspaceMembers: Mentionable[];
+    me: number;
 }>();
 
 const page = usePage();
@@ -139,7 +152,11 @@ const {
     filtered,
     active: filterActive,
     reset: resetFilter,
-} = useMemberFilter(() => props.members, scenario.stanceOf);
+} = useMemberFilter(
+    () => props.members,
+    scenario.stanceOf,
+    (id) => (props.owners[id] ?? []).includes(props.me),
+);
 const visible = computed(() => new Set(filtered.value.map((m) => m.id)));
 const selected = reactive(new Set<number>());
 const toggle = (id: number) =>
@@ -256,6 +273,36 @@ const parlGroupList = computed(() => {
         a.abbreviation.localeCompare(b.abbreviation, 'de-CH'),
     );
 });
+
+// --- Comments on the vote or on the scenario shown --------------------------
+const commentSubject = ref<'vote' | 'scenario'>('vote');
+const commentFilter = ref<'all' | 'vote' | 'scenario' | 'person'>('all');
+const composerAnchor = ref<HTMLElement | null>(null);
+
+// «Kommentieren» in the scenario menu: preselect the scenario and jump there.
+const commentOn = (subject: 'vote' | 'scenario') => {
+    commentSubject.value = subject;
+    composerAnchor.value?.scrollIntoView({
+        behavior: 'smooth',
+        block: 'center',
+    });
+    composerAnchor.value?.querySelector<HTMLElement>('.ProseMirror')?.focus();
+};
+
+const matches = (
+    comment: CommentItem,
+    filter: 'all' | 'vote' | 'scenario' | 'person',
+) =>
+    filter === 'all' ||
+    (filter === 'scenario'
+        ? comment.subject.type === 'scenario' &&
+          comment.subject.id === props.scenario.id
+        : comment.subject.type === filter);
+const countFor = (filter: 'all' | 'vote' | 'scenario' | 'person') =>
+    props.comments.filter((c) => matches(c, filter)).length;
+const filteredComments = computed(() =>
+    props.comments.filter((c) => matches(c, commentFilter.value)),
+);
 
 // --- Member dialog -----------------------------------------------------------
 const openId = ref<number | null>(null);
@@ -409,6 +456,7 @@ const cantonColumns = computed<Group[]>(() =>
             :parl-groups="parlGroupList"
             :stances="options.stances"
             @compare="compareOpen = true"
+            @comment="commentOn('scenario')"
         />
 
         <TallyHeadline :tally="scenario.tally.value" />
@@ -520,6 +568,15 @@ const cantonColumns = computed<Group[]>(() =>
                         :options="all(filterOptions.genders)"
                     />
                 </div>
+                <label class="flex items-end gap-2 pb-2 text-sm">
+                    <input
+                        v-model="filter.mine"
+                        type="checkbox"
+                        class="size-4"
+                        data-test="filter-mine"
+                    />
+                    {{ $t('tally.filters.mine') }}
+                </label>
                 <div class="grid gap-1">
                     <Label for="f-stance">{{
                         $t('tally.filters.stance')
@@ -671,6 +728,104 @@ const cantonColumns = computed<Group[]>(() =>
         />
 
         <p class="text-xs text-muted-foreground">{{ $t('tally.help') }}</p>
+
+        <!-- Comments on the vote, its scenarios and on members of this affair (PLAN.md §4.2). -->
+        <section id="comments" class="space-y-3">
+            <h2 class="font-medium">{{ $t('comments.heading') }}</h2>
+            <p class="text-sm text-muted-foreground">
+                {{ $t('comments.voteHelp') }}
+            </p>
+            <template v-if="can.comment">
+                <!-- What the new comment is about: the vote or the scenario shown above. -->
+                <div
+                    class="flex flex-wrap gap-1 rounded-lg bg-muted p-1 text-sm"
+                    role="radiogroup"
+                    :aria-label="$t('comments.subjectLabel')"
+                >
+                    <button
+                        v-for="option in ['vote', 'scenario'] as const"
+                        :key="option"
+                        type="button"
+                        role="radio"
+                        :aria-checked="commentSubject === option"
+                        class="rounded-md px-3 py-1"
+                        :class="
+                            commentSubject === option
+                                ? 'bg-background shadow-xs'
+                                : 'text-muted-foreground hover:text-foreground'
+                        "
+                        :data-test="`comment-subject-${option}`"
+                        @click="commentSubject = option"
+                    >
+                        {{
+                            option === 'vote'
+                                ? $t('comments.aboutVote')
+                                : $t('comments.aboutScenario', {
+                                      name: props.scenario.name,
+                                  })
+                        }}
+                    </button>
+                </div>
+                <div ref="composerAnchor">
+                    <CommentComposer
+                        :workspace="slug"
+                        :affair-id="affair.id"
+                        :subject="
+                            commentSubject === 'vote'
+                                ? { type: 'vote', id: vote.id }
+                                : { type: 'scenario', id: props.scenario.id }
+                        "
+                        :mentionable="mentionable"
+                        :placeholder="
+                            commentSubject === 'vote'
+                                ? $t('comments.placeholderVote')
+                                : $t('comments.placeholderScenario', {
+                                      name: props.scenario.name,
+                                  })
+                        "
+                        :reload-only="['comments']"
+                    />
+                </div>
+            </template>
+
+            <div
+                v-if="comments.length"
+                class="flex flex-wrap gap-2 text-xs"
+                :aria-label="$t('comments.filterLabel')"
+            >
+                <button
+                    v-for="option in [
+                        'all',
+                        'vote',
+                        'scenario',
+                        'person',
+                    ] as const"
+                    :key="option"
+                    type="button"
+                    class="rounded-full border px-2.5 py-0.5"
+                    :class="
+                        commentFilter === option
+                            ? 'border-foreground bg-foreground text-background'
+                            : 'text-muted-foreground hover:text-foreground'
+                    "
+                    :aria-pressed="commentFilter === option"
+                    @click="commentFilter = option"
+                >
+                    {{ $t(`comments.filters.${option}`) }} ({{
+                        countFor(option)
+                    }})
+                </button>
+            </div>
+            <CommentThread
+                :comments="filteredComments"
+                :workspace="slug"
+                :mentionable="mentionable"
+                :can-comment="can.comment"
+                :stances="options.stances"
+                show-subject
+                :reload-only="['comments', 'assessments']"
+            />
+        </section>
     </div>
 
     <CompareDialog
@@ -685,6 +840,24 @@ const cantonColumns = computed<Group[]>(() =>
     />
 
     <MemberDialog
+        :context="{
+            workspace: slug,
+            affairId: affair.id,
+            vote: { id: vote.id, label: `${vote.council} – ${vote.title}` },
+            comments,
+            personNotes,
+            mentionable,
+            canComment: can.comment,
+            owners: openId !== null ? (owners[openId] ?? []) : [],
+            workspaceMembers,
+            canAssignOwners: can.assignOwners,
+            ownersUrl: ownersRoute({ workspace: slug, affair: affair.id }).url,
+            hintsUrl: hintsRoute({ workspace: slug, affair: affair.id }).url,
+            personUrl:
+                openId !== null
+                    ? personRoute({ workspace: slug, person: openId }).url
+                    : '',
+        }"
         :history-url="
             historyRoute({ ...params, scenario: props.scenario.id }).url
         "

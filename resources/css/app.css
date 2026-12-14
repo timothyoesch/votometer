@@ -141,3 +141,42 @@
         @apply bg-background text-foreground;
     }
 }
+
+/* Comments (Phase 8): editor and rendered HTML share the same styles. */
+@layer components {
+    .prose-comment,
+    .comment-body {
+        @apply text-sm leading-relaxed;
+    }
+    .prose-comment p,
+    .comment-body p {
+        @apply my-1;
+    }
+    .prose-comment ul,
+    .comment-body ul {
+        @apply my-1 list-disc pl-5;
+    }
+    .prose-comment ol,
+    .comment-body ol {
+        @apply my-1 list-decimal pl-5;
+    }
+    .prose-comment blockquote,
+    .comment-body blockquote {
+        @apply my-1 border-l-2 pl-3 text-muted-foreground;
+    }
+    .prose-comment a,
+    .comment-body a {
+        @apply underline underline-offset-2;
+    }
+    .prose-comment code,
+    .comment-body code {
+        @apply rounded bg-muted px-1 text-xs;
+    }
+    .mention {
+        @apply rounded bg-accent px-0.5 font-medium;
+    }
+    .prose-comment p.is-editor-empty:first-child::before {
+        content: attr(data-placeholder);
+        @apply pointer-events-none float-left h-0 text-muted-foreground;
+    }
+}

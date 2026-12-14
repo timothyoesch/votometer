@@ -5,14 +5,18 @@ namespace App\Http\Controllers\Affairs;
 use App\Actions\Affairs\AffairAlreadyTrackedException;
 use App\Actions\Affairs\ImportAffair;
 use App\Actions\Affairs\RefreshOfficialAffair;
+use App\Comments\CommentFeed;
 use App\Enums\Council;
 use App\Enums\DocumentKind;
 use App\Enums\MajorityRule;
 use App\Enums\OurPosition;
 use App\Enums\VoteKind;
+use App\Http\Controllers\Comments\PersonController;
 use App\Http\Controllers\Controller;
 use App\Http\Presenters\AffairPresenter;
+use App\Http\Presenters\CommentPresenter;
 use App\Models\Affair;
+use App\Models\Comment;
 use App\Models\Label;
 use App\Models\Parliament\BusinessType;
 use App\Models\Parliament\OfficialAffair;
@@ -180,8 +184,14 @@ class AffairController extends Controller
 
         $canEdit = Gate::allows('update', $affair);
 
+        /** @var User $user */
+        $user = $request->user();
+
         return Inertia::render('affairs/Show', [
             'affair' => AffairPresenter::detail($affair),
+            // Roll-up rule: all comments of the affair (PLAN.md §4.2).
+            'comments' => CommentPresenter::threads(CommentFeed::forAffair($affair)->get(), $user, $user->roleIn($workspace)),
+            'mentionable' => PersonController::mentionable($workspace),
             'relations' => AffairPresenter::relations($relations, $tracked),
             'options' => [
                 'documentKinds' => DocumentKind::options(),
@@ -195,6 +205,7 @@ class AffairController extends Controller
                 'delete' => Gate::allows('delete', $affair),
                 'createVotes' => $canEdit,
                 'manageDocuments' => $canEdit,
+                'comment' => Gate::allows('create', Comment::class),
             ],
         ]);
     }

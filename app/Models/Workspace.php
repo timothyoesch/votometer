@@ -86,6 +86,14 @@ class Workspace extends Model
     }
 
     /**
+     * @return HasMany<Comment, $this>
+     */
+    public function comments(): HasMany
+    {
+        return $this->hasMany(Comment::class);
+    }
+
+    /**
      * @return HasMany<Label, $this>
      */
     public function labels(): HasMany

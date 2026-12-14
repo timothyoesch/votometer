@@ -2,6 +2,7 @@
 
 use App\Http\Middleware\EnsureTwoFactorIsEnabled;
 use App\Http\Middleware\EnsureUserIsActive;
+use App\Http\Middleware\ForgetCurrentWorkspace;
 use App\Http\Middleware\HandleAppearance;
 use App\Http\Middleware\HandleInertiaRequests;
 use App\Http\Middleware\ResolveWorkspace;
@@ -25,6 +26,10 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->alias([
             'workspace' => ResolveWorkspace::class,
             'two-factor.required' => EnsureTwoFactorIsEnabled::class,
+        ]);
+
+        $middleware->web(prepend: [
+            ForgetCurrentWorkspace::class,
         ]);
 
         $middleware->web(append: [

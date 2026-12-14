@@ -6,6 +6,7 @@ import {
     Settings,
     ShieldCheck,
     Tags,
+    UserRound,
     Users,
 } from '@lucide/vue';
 import { computed } from 'vue';
@@ -29,6 +30,7 @@ import { edit, show } from '@/routes/workspaces';
 import { index as affairs } from '@/routes/workspaces/affairs';
 import { index as labels } from '@/routes/workspaces/labels';
 import { index as members } from '@/routes/workspaces/members';
+import { index as people } from '@/routes/workspaces/people';
 import type { NavItem } from '@/types';
 
 const page = usePage();
@@ -48,6 +50,11 @@ const mainNavItems = computed<NavItem[]>(() => {
             icon: Landmark,
         },
         { title: t('nav.labels'), href: labels(workspace.slug), icon: Tags },
+        {
+            title: t('nav.people'),
+            href: people(workspace.slug),
+            icon: UserRound,
+        },
         { title: t('nav.members'), href: members(workspace.slug), icon: Users },
     ];
 

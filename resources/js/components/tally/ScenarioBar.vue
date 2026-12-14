@@ -5,6 +5,7 @@ import {
     GitBranch,
     Lock,
     LockOpen,
+    MessageSquare,
     MoreHorizontal,
     Pencil,
     Scale,
@@ -52,7 +53,7 @@ const props = defineProps<{
     parlGroups: { id: number; abbreviation: string }[];
     stances: Record<Stance, string>;
 }>();
-const emit = defineEmits<{ compare: [] }>();
+const emit = defineEmits<{ compare: []; comment: [] }>();
 
 const at = computed(() => ({ ...props.params, scenario: props.scenario.id }));
 const options = { preserveScroll: true };
@@ -220,6 +221,15 @@ const stanceOptions = computed(() => ({ '': '–', ...props.stances }));
                     /></Button>
                 </DropdownMenuTrigger>
                 <DropdownMenuContent align="end">
+                    <DropdownMenuItem
+                        v-if="can.comment"
+                        data-test="comment-scenario"
+                        @click="emit('comment')"
+                    >
+                        <MessageSquare class="size-4" />{{
+                            $t('scenarios.comment')
+                        }}
+                    </DropdownMenuItem>
                     <DropdownMenuItem
                         v-if="can.createScenario"
                         @click="createOpen = true"
