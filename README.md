@@ -4,7 +4,7 @@ Votometer gives a coalition of lobbyists, NGOs and members of parliament a share
 
 The product plan is in [PLAN.md](PLAN.md); the build order is in [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md).
 
-> Status: Phase 8 (comments, contact log, person page). Guests and invite links (Phase 5) come next.
+> Status: Phase 8c (UI-Überarbeitung: tabs, comment side panel, Curia Vista texts, label picker). Official results (Phase 6) come next; guests and invite links (Phase 5) are in the backlog (D-060).
 
 ## Stack
 

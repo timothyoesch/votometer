@@ -338,3 +338,25 @@ Also: a member list (`/w/{workspace}/people`, «Ratsmitglieder») with today's m
 ### D-059 Every request starts without a current workspace (Proposed)
 
 Route bindings run before `ResolveWorkspace`. In a long-running process (the test suite, later possibly Octane) the workspace scope still held the previous request's workspace, so a record could be looked up in the wrong workspace (found by a test as a wrong 404; it could never expose data, because policies check the record's own workspace). `ForgetCurrentWorkspace` runs first in the `web` group and clears it.
+
+### D-060 Guests move to the backlog; a UI phase before Phase 6 (Proposed)
+
+At the user's request, Phase 5 (guests and invite links) moves to the backlog: `v0.1.0` ships without guest links unless it is pulled back before the release. In its place, a phase «8c UI-Überarbeitung» comes before Phase 6. It grew out of the first real use: comments got lost, the affair page was overloaded, the texts of a Vorstoss were missing, and labels were hard to find. Where earlier decisions mention guests (D-056, D-058), that still holds once Phase 5 is built.
+
+### D-061 Texts of an affair from Curia Vista (Proposed)
+
+The import already stored the whole Business record (`official_affairs.raw`). Its texts now get their own columns: `submitted_text` (Eingereichter Text), `reason_text` (Begründung), `federal_council_response_text` (Antwort des Bundesrats), `federal_council_proposal_text` with `federal_council_proposal_date` (Antrag des Bundesrats), and `initial_situation` (Ausgangslage). They are filled on every import and resync. The migration fills them for affairs that were already imported, from `raw`, so no resync is needed. German only, like the rest of the UI.
+
+The API returns HTML, which is external input. Unlike comments (D-055), there is no JSON to render from, so this needs a real sanitiser: `symfony/html-sanitizer` in `App\Parliament\ParliamentHtml`. It keeps paragraphs, line breaks, lists, bold, italic, underline, h2–h4 and blockquotes, plus links (http, https and mailto only; `rel="noopener noreferrer nofollow"`, new tab). Classes, styles, scripts, images and iframes are removed, as are empty paragraphs. The HTML is cleaned before it is stored, and the page shows it in a «Texte» tab.
+
+### D-062 Comments: the feed first, the form on demand (Proposed)
+
+One component (`CommentSection.vue`) is used for comments on the affair page, the vote page, the person page and in the member dialog. The form is hidden until someone clicks «Kommentar schreiben» (in the member dialog: «Notiz hinzufügen»). It then opens above the feed, which stays newest first. It closes after sending, or on «Abbrechen»; if a draft would be lost, it asks first.
+
+On the vote page, comments move out from under the list of members into a non-modal side panel («Diskussion», `#diskussion` in the URL). The tally stays usable while it is open, and on wide screens the page makes room for it. «Kommentieren» in the scenario menu opens the panel with the form, and the scenario is preselected.
+
+The affair page now uses tabs: Übersicht (summary and votes), Texte, Diskussion, Dokumente and Details (facts, topics, bills, rapporteurs, related affairs). The tab is kept in `?tab=`. A `#comment-…` link, such as the one in a mention e-mail, opens the Diskussion tab. Secondary actions (edit, resync, delete; on each vote: edit, move, delete) move into «⋯» menus, and documents are added in a dialog. The person page has tabs too: Kommentare, Haltungen and Verlauf.
+
+### D-063 Assigning labels directly (Proposed)
+
+Labels are the workspace's own tags. They never come from Curia Vista; the official topics do. Until now, labels could only be set under «Bearbeiten». A label picker now sits on the affair page and on each row of the affair list. It saves every tick at once, and typing a new name creates the label (with a stable colour from a fixed palette; a name that differs only in case reuses the existing label). Clicking a label in the list filters the list by it. Endpoint: `PUT /w/{workspace}/affairs/{affair}/labels`, for editors, audited and part of the isolation test. In the list, the search field stays visible, and the other filters sit behind «Filter» and show as removable chips while active.
