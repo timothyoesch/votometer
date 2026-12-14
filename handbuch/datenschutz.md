@@ -1,0 +1,30 @@
+---
+title: Datenschutz
+---
+
+# Datenschutz
+
+Einschätzungen darüber, wie Ratsmitglieder abstimmen, und Notizen zu vertraulichen Gesprächen sind heikel. Nach dem Schweizer Datenschutzgesetz gelten Angaben über politische Ansichten als **besonders schützenswerte Personendaten**. Würden sie bekannt, schadete das Ihrer Allianz und den Ratsmitgliedern. Votometer ist darum auf Vertraulichkeit ausgelegt.
+
+## Was Votometer dafür tut
+
+- **Getrennte Arbeitsbereiche.** Inhalte sind nur für Mitglieder des eigenen Arbeitsbereichs sichtbar. Auch wer den Server betreut, sieht ohne Einladung nichts davon.
+- **Zugang nur per Einladung.** Es gibt keine öffentliche Registrierung.
+- **Zwei-Faktor-Anmeldung** ist für Inhaber\*innen Pflicht und für alle anderen möglich.
+- **Keine Inhalte in E-Mails.** Einladungen und Erwähnungen enthalten nur einen Link, keinen Text und keine Haltung.
+- **Kein Tracking.** Keine Werbung, keine Analyse-Dienste, keine Schriften oder Skripte von fremden Servern. Auch dieses Handbuch lädt nichts von aussen.
+- **Dokumente** liegen nicht öffentlich auf dem Server, sondern werden nur angemeldeten Mitgliedern des Arbeitsbereichs ausgeliefert.
+- **Nachvollziehbar.** Jede Änderung einer Haltung wird mit Person und Zeitpunkt festgehalten. Wichtige Vorgänge wie Einladungen, Rollenwechsel, Sperren und Löschungen werden protokolliert.
+- **Betrieb in der Schweiz** auf eigener Infrastruktur.
+
+## Was Sie selbst tun können
+
+- **Schreiben Sie sachlich.** Halten Sie fest, was für die Arbeit nötig ist, und vermeiden Sie persönliche Wertungen über Ratsmitglieder.
+- **Laden Sie gezielt ein.** Geben Sie Personen, die nur mitlesen sollen, die Rolle Leser\*in.
+- **Räumen Sie auf.** Entfernen Sie Personen, die nicht mehr zur Allianz gehören, über die Seite **Mitglieder**.
+- **Richten Sie die Zwei-Faktor-Anmeldung ein**, auch wenn sie für Ihre Rolle nicht Pflicht ist.
+- **Teilen Sie keine Bildschirmfotos** der Zählung ausserhalb der Allianz.
+
+## Herkunft der Daten
+
+Die Angaben zu Ratsmitgliedern, Geschäften und Sitzordnung stammen von den Parlamentsdiensten (Curia Vista). Die Sprache der Ratsmitglieder ergänzt Votometer aus OpenParlData.ch. Porträts stammen ebenfalls von den Parlamentsdiensten: © ParlCH.
