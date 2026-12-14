@@ -1,3 +1,4 @@
+import { fileURLToPath } from 'node:url';
 import inertia from '@inertiajs/vite';
 import { wayfinder } from '@laravel/vite-plugin-wayfinder';
 import tailwindcss from '@tailwindcss/vite';
@@ -6,31 +7,48 @@ import laravel from 'laravel-vite-plugin';
 import { bunny } from 'laravel-vite-plugin/fonts';
 import { defineConfig, lazyPlugins } from 'vite-plus';
 
+// Vitest only needs Vue. The Laravel plugin refuses to start a dev server
+// when CI=true, and Wayfinder would run artisan.
+const testing = process.env.VITEST !== undefined;
+
 export default defineConfig({
-    plugins: lazyPlugins(() => [
-        laravel({
-            input: ['resources/css/app.css', 'resources/js/app.ts'],
-            refresh: true,
-            fonts: [
-                bunny('Instrument Sans', {
-                    weights: [400, 500, 600],
-                }),
-            ],
-        }),
-        inertia(),
-        tailwindcss(),
-        vue({
-            template: {
-                transformAssetUrls: {
-                    base: null,
-                    includeAbsolute: false,
-                },
-            },
-        }),
-        wayfinder({
-            formVariants: true,
-        }),
-    ]),
+    resolve: testing
+        ? {
+              alias: {
+                  '@': fileURLToPath(
+                      new URL('./resources/js', import.meta.url),
+                  ),
+              },
+          }
+        : undefined,
+    plugins: lazyPlugins(() =>
+        testing
+            ? [vue()]
+            : [
+                  laravel({
+                      input: ['resources/css/app.css', 'resources/js/app.ts'],
+                      refresh: true,
+                      fonts: [
+                          bunny('Instrument Sans', {
+                              weights: [400, 500, 600],
+                          }),
+                      ],
+                  }),
+                  inertia(),
+                  tailwindcss(),
+                  vue({
+                      template: {
+                          transformAssetUrls: {
+                              base: null,
+                              includeAbsolute: false,
+                          },
+                      },
+                  }),
+                  wayfinder({
+                      formVariants: true,
+                  }),
+              ],
+    ),
     server: {
         // Inside DDEV the dev server is reached through the DDEV router on
         // port 5173 (see .ddev/config.yaml, web_extra_exposed_ports).
