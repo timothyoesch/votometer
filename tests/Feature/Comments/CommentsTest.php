@@ -256,7 +256,7 @@ describe('editing and deleting', function () {
 });
 
 describe('owners and hints', function () {
-    it('assigns «Gotte/Götti» per member, only workspace members', function () {
+    it('assigns «Pat*in» per member, only workspace members', function () {
         $url = route('workspaces.affairs.owners.update', [$this->workspace, $this->affair]);
 
         $this->actingAs($this->editor)->put($url, ['person_id' => $this->person->id, 'user_ids' => [$this->editor->id, $this->owner->id]])->assertRedirect();

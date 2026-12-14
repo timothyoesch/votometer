@@ -13,7 +13,7 @@ use Illuminate\Support\Facades\Gate;
 use Illuminate\Validation\Rule;
 
 /**
- * «Gotte/Götti»: who talks to which member about this affair (PLAN.md §7.1).
+ * «Pat*in»: who talks to which member about this affair (PLAN.md §7.1).
  */
 class AffairOwnerController extends Controller
 {

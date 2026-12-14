@@ -77,7 +77,7 @@ return new class extends Migration
             $table->timestamps();
         });
 
-        // "Gotte/Götti": who talks to which member about this affair (UI in Phase 8).
+        // "Pat*in": who talks to which member about this affair (UI in Phase 8).
         Schema::create('affair_member_owners', function (Blueprint $table) {
             $table->id();
             $table->foreignUuid('workspace_id')->constrained()->cascadeOnDelete();
