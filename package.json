@@ -9,7 +9,10 @@
         "check": "vp check",
         "check:fix": "vp check --fix",
         "types:check": "vue-tsc --noEmit",
-        "test": "vp test run"
+        "test": "vp test run",
+        "handbuch:dev": "vitepress dev handbuch --host 0.0.0.0 --port 5175",
+        "handbuch:build": "vitepress build handbuch",
+        "handbuch:preview": "vitepress preview handbuch --host 0.0.0.0 --port 5175"
     },
     "dependencies": {
         "@inertiajs/vite": "^3.0.0",
@@ -45,11 +48,13 @@
         "@vitejs/plugin-vue": "^6.0.0",
         "@vue/test-utils": "^2.6.0",
         "concurrently": "^10.0.3",
+        "esbuild": "^0.28.2",
         "happy-dom": "^21.0.4",
         "pdfjs-dist": "^6.5.438",
         "typescript": "^5.2.2",
         "vite": "npm:@voidzero-dev/vite-plus-core@8.3.8001",
         "vite-plus": "1.8.0",
+        "vitepress": "^1.6.4",
         "vue-tsc": "^3.3.13"
     },
     "optionalDependencies": {

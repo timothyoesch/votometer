@@ -81,6 +81,9 @@ jobs:
       - name: Build frontend (also generates Wayfinder routes)
         run: npm run build
 
+      - name: Build the Handbuch (VitePress)
+        run: npm run handbuch:build
+
       - name: Lint and format (Vite+)
         run: npm run check
 

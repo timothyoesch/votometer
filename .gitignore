@@ -46,3 +46,6 @@ yarn-error.log
 /boost.json
 /opencode.json
 /opencode.jsonc
+/public/handbuch
+/handbuch/.vitepress/cache
+/handbuch/.vitepress/dist

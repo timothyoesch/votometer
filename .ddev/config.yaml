@@ -314,3 +314,8 @@ web_extra_exposed_ports:
       container_port: 8080
       http_port: 8079
       https_port: 8080
+    # Handbuch (VitePress, Phase 8b): ddev npm run handbuch:dev → https://votometer.ddev.site:5175/handbuch/
+    - name: handbuch
+      container_port: 5175
+      http_port: 5176
+      https_port: 5175
