@@ -324,7 +324,10 @@ const reset = () => {
                         }}</Badge>
                         <span v-if="affair.status">{{ affair.status }}</span>
                         <span v-if="!affair.imported"
-                            >· {{ $t('affairs.index.manual') }}</span
+                            ><template v-if="affair.type || affair.status"
+                                >·
+                            </template>
+                            {{ $t('affairs.index.manual') }}</span
                         >
                         <span
                             v-if="affair.labels.length || can.labels"
