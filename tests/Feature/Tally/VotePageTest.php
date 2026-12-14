@@ -179,6 +179,11 @@ describe('channels', function () {
         authChannel('private-scenario.00000000-0000-0000-0000-000000000000', $this->editor)->assertForbidden();
     });
 
+    it('refuses ids that are no UUID instead of failing', function () {
+        authChannel('private-scenario.999999', $this->editor)->assertForbidden();
+        authChannel('presence-scenario-presence.not-a-uuid', $this->editor)->assertForbidden();
+    });
+
     it('tells who is viewing', function () {
         $response = authChannel("presence-scenario-presence.{$this->scenario->id}", $this->editor)->assertOk();
 
