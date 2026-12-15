@@ -8,6 +8,7 @@ use App\Models\Vote;
 use App\Parliament\ODataClient;
 use App\Parliament\OpenParlDataClient;
 use Illuminate\Support\Facades\Cache;
+use RuntimeException;
 
 /**
  * Official votes on an affair in one council: NR from OData, SR from
@@ -24,23 +25,17 @@ class OfficialVoteFinder
     ) {}
 
     /**
-     * The likeliest first: same bill, then closest to the planned date;
-     * without a date the newest.
+     * All votes of the council on the affair, the newest first. For a vote,
+     * the likeliest first: same bill, then closest to the planned date.
      *
      * @return list<OfficialVoteCandidate>
      *
-     * @throws \RuntimeException when the source can't be reached
+     * @throws RuntimeException when the source can't be reached
      */
-    public function forVote(Vote $vote): array
+    public function forAffair(OfficialAffair $affair, Council $council, ?Vote $for = null): array
     {
-        $affair = $vote->affair->officialAffair;
-
-        if ($affair === null) {
-            return [];
-        }
-
-        $bill = $vote->officialBill?->bill_number;
-        $planned = $vote->planned_date?->startOfDay()->getTimestamp();
+        $bill = $for?->officialBill?->bill_number;
+        $planned = $for?->planned_date?->startOfDay()->getTimestamp();
 
         $rank = function (OfficialVoteCandidate $c) use ($bill, $planned): array {
             $time = $c->votedAt?->getTimestamp() ?? 0;
@@ -52,7 +47,7 @@ class OfficialVoteFinder
             ];
         };
 
-        $candidates = $this->candidates($affair, $vote->council);
+        $candidates = $this->candidates($affair, $council);
         usort($candidates, fn ($a, $b) => $rank($a) <=> $rank($b));
 
         return $candidates;
@@ -61,12 +56,55 @@ class OfficialVoteFinder
     /**
      * @return list<OfficialVoteCandidate>
      */
-    private function candidates(OfficialAffair $affair, Council $council): array
+    public function forVote(Vote $vote): array
     {
-        $key = "official-votes:{$council->value}:{$affair->parl_business_id}";
+        $affair = $vote->affair->officialAffair;
+
+        return $affair === null ? [] : $this->forAffair($affair, $vote->council, $vote);
+    }
+
+    /**
+     * Votes of the affair with this number. The councils count separately, so
+     * there can be one in each (D-083).
+     *
+     * @return list<OfficialVoteCandidate>
+     *
+     * @throws RuntimeException when nothing was found, but a source couldn't be reached
+     */
+    public function byNumber(OfficialAffair $affair, string $number, ?Council $council = null): array
+    {
+        $found = [];
+        $failure = null;
+
+        foreach ($council === null ? Council::cases() : [$council] as $in) {
+            $matching = fn (bool $fresh) => array_filter($this->candidates($affair, $in, $fresh), fn (OfficialVoteCandidate $c) => $c->registrationNumber === $number);
+
+            try {
+                // The vote may be newer than a stored list: then ask again.
+                $stored = $this->isStored($affair, $in);
+                $matches = $matching(false);
+                $found = [...$found, ...($matches === [] && $stored ? $matching(true) : $matches)];
+            } catch (RuntimeException $e) {
+                $failure = $e;
+            }
+        }
+
+        if ($found === [] && $failure !== null) {
+            throw $failure;
+        }
+
+        return $found;
+    }
+
+    /**
+     * @return list<OfficialVoteCandidate>
+     */
+    private function candidates(OfficialAffair $affair, Council $council, bool $fresh = false): array
+    {
+        $key = $this->key($affair, $council);
 
         /** @var list<array<string, mixed>>|null $rows */
-        $rows = Cache::get($key);
+        $rows = $fresh ? null : Cache::get($key);
 
         if ($rows === null) {
             $rows = $council === Council::NR ? $this->nationalCouncil($affair) : $this->councilOfStates($affair);
@@ -78,6 +116,16 @@ class OfficialVoteFinder
         }
 
         return array_map($council === Council::NR ? OfficialVoteCandidate::fromOData(...) : OfficialVoteCandidate::fromOpenParlData(...), $rows);
+    }
+
+    private function isStored(OfficialAffair $affair, Council $council): bool
+    {
+        return Cache::has($this->key($affair, $council));
+    }
+
+    private function key(OfficialAffair $affair, Council $council): string
+    {
+        return "official-votes:{$council->value}:{$affair->parl_business_id}";
     }
 
     /**

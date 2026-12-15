@@ -7,6 +7,24 @@ return [
     'frozen' => 'Mit dem Resultat ist diese Abstimmung abgeschlossen. Ihre Szenarien lassen sich nicht mehr ändern.',
     'vote_fixed' => 'Das lässt sich nicht ändern, solange ein Resultat verknüpft ist.',
 
+    'added' => 'Das Resultat wurde hinzugefügt.',
+    'saved' => 'Das Resultat wurde gespeichert.',
+    'deleted' => 'Das Resultat wurde gelöscht.',
+    'in_use' => 'Mit diesem Resultat wird eine Abstimmung verglichen. Entfernen Sie dort zuerst die Verknüpfung.',
+    'untitled' => 'Abstimmung Nr. :number',
+
+    // Looking up a vote by what people copy from the Amtliches Bulletin.
+    'reference' => [
+        'empty' => 'Fügen Sie den Verweis aus dem Amtlichen Bulletin ein, zum Beispiel «25.059/31147».',
+        'unreadable' => 'Darin ist keine Abstimmungsnummer zu erkennen. Sie steht im Amtlichen Bulletin beim Wort «namentlich» und sieht so aus: «25.059/31147».',
+        'number_missing' => '«:affair» ist nur die Nummer des Geschäfts. Es fehlt die Nummer der Abstimmung nach dem Schrägstrich, zum Beispiel «:affair/31147».',
+        'several' => 'Der Text enthält mehrere Abstimmungen: :found. Fügen Sie nur eine davon ein.',
+        'wrong_link' => 'Dieser Link führt nicht zu einem Abstimmungsprotokoll. Kopieren Sie im Amtlichen Bulletin den Link, der mit «namentlich» beginnt.',
+        'other_affair' => '«:reference» gehört zum Geschäft :other, nicht zu :affair. Fügen Sie das Resultat dort hinzu.',
+        'unknown_affair' => '«:reference» gehört zum Geschäft :other, nicht zu :affair. Erfassen Sie zuerst das Geschäft :other und fügen Sie das Resultat dort hinzu.',
+        'not_found' => 'Im Geschäft :affair gibt es keine Abstimmung mit der Nummer :number. Prüfen Sie die Nummer. Resultate des Ständerates erscheinen meist erst am Morgen nach der Abstimmung.',
+    ],
+
     'errors' => [
         'unavailable' => 'Die Resultate sind im Moment nicht erreichbar. Versuchen Sie es später noch einmal.',
         'not_found' => 'Dieses Resultat gehört nicht zu diesem Geschäft und diesem Rat.',
