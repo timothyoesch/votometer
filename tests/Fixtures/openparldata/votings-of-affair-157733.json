@@ -1,0 +1,61 @@
+{
+  "data": [
+    {
+      "id": 25709,
+      "body_id": 42,
+      "body_key": "CHE",
+      "external_id": "33896",
+      "date": "2024-12-20T08:05:34.159000",
+      "external_alternative_id": "30156",
+      "affair_id": 157733,
+      "results_yes": 123,
+      "results_no": 63,
+      "results_abstention": 2,
+      "results_absent": 12,
+      "results_string": null,
+      "decision": null,
+      "meeting_id": 15121,
+      "group_id": 1663,
+      "group_external_id": "Council_1",
+      "title": {
+        "de": "Mehr Ressourcen und Anreize für die 3R-Forschung, um Alternativen zu den Tierversuchen rascher voranzutreiben",
+        "fr": "Méthodes de substitution à l'expérimentation animale. Davantage de ressources et d'incitations pour la recherche 3R",
+        "it": "Più risorse e incentivi a favore della ricerca 3R per accelerare lo sviluppo di metodi alternativi alla sperimentazione animale"
+      },
+      "url_external": {
+        "de": "https://www.parlament.ch/de/ratsbetrieb/abstimmungen/abstimmungs-datenbank-nr?BusinessNumber=21.426",
+        "fr": "https://www.parlament.ch/fr/ratsbetrieb/abstimmungen/abstimmungs-datenbank-nr?BusinessNumber=21.426",
+        "it": "https://www.parlament.ch/it/ratsbetrieb/abstimmungen/abstimmungs-datenbank-nr?BusinessNumber=21.426"
+      },
+      "type": {},
+      "meaning_of_yes": {
+        "de": "Antrag der Kommission (Fristverlängerung)",
+        "fr": "Antrag der Kommission (Fristverlängerung)",
+        "it": "Antrag der Kommission (Fristverlängerung)"
+      },
+      "meaning_of_no": {
+        "de": "Antrag Rüegsegger (Ablehnung der Frist vberlängerung)",
+        "fr": "Antrag Rüegsegger (Ablehnung der Frist vberlängerung)",
+        "it": "Antrag Rüegsegger (Ablehnung der Frist vberlängerung)"
+      },
+      "affair_title": {
+        "de": "Mehr Ressourcen und Anreize für die 3R-Forschung, um Alternativen zu den Tierversuchen rascher voranzutreiben",
+        "fr": "Méthodes de substitution à l'expérimentation animale. Davantage de ressources et d'incitations pour la recherche 3R",
+        "it": "Più risorse e incentivi a favore della ricerca 3R per accelerare lo sviluppo di metodi alternativi alla sperimentazione animale"
+      }
+    }
+  ],
+  "meta": {
+    "offset": 0,
+    "limit": 500,
+    "total_records": 1,
+    "total_pages": 1,
+    "current_page": 1,
+    "has_more": false,
+    "next_page": null,
+    "prev_page": null,
+    "first_page": "https://api.openparldata.ch/v1/affairs/157733/votings?offset=0&limit=500",
+    "last_page": "https://api.openparldata.ch/v1/affairs/157733/votings?offset=0&limit=500",
+    "self": "https://api.openparldata.ch/v1/affairs/157733/votings?offset=0&limit=500"
+  }
+}

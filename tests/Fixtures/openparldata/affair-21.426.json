@@ -1,0 +1,78 @@
+{
+  "meta": {
+    "offset": 0,
+    "limit": 500,
+    "total_records": 1,
+    "total_pages": 1,
+    "current_page": 1,
+    "has_more": false,
+    "next_page": null,
+    "prev_page": null,
+    "first_page": "https://api.openparldata.ch/v1/affairs/?body_key=CHE&external_id=20210426&offset=0&limit=500",
+    "last_page": "https://api.openparldata.ch/v1/affairs/?body_key=CHE&external_id=20210426&offset=0&limit=500",
+    "self": "https://api.openparldata.ch/v1/affairs/?body_key=CHE&external_id=20210426"
+  },
+  "data": [
+    {
+      "id": 157733,
+      "url_api": "https://api.openparldata.ch/v1/affairs/157733",
+      "body_key": "CHE",
+      "external_id": "20210426",
+      "external_alternative_id": null,
+      "number": "21.426",
+      "title": {
+        "de": "Mehr Ressourcen und Anreize für die 3R-Forschung, um Alternativen zu den Tierversuchen rascher voranzutreiben ",
+        "fr": "Méthodes de substitution à l'expérimentation animale. Davantage de ressources et d'incitations pour la recherche 3R",
+        "it": "Più risorse e incentivi a favore della ricerca 3R per accelerare lo sviluppo di metodi alternativi alla sperimentazione animale"
+      },
+      "body_id": 42,
+      "type_external_id": "4",
+      "type_harmonized_id": 4,
+      "type_harmonized_wikidata_id": "Q2052859",
+      "state_external_id": "231",
+      "state_name_harmonized_id": null,
+      "begin_date": "2021-03-18T00:00:00",
+      "end_date": null,
+      "active": null,
+      "updated_external_at": null,
+      "updated_at": "2026-12-08T04:47:44",
+      "created_at": "2025-08-14T07:44:48",
+      "title_long": {},
+      "type_name": {
+        "de": "Parlamentarische Initiative",
+        "fr": "Initiative parlementaire",
+        "it": "Iniziativa parlamentare"
+      },
+      "type_harmonized": {
+        "de": "Parlamentarische Initiative",
+        "fr": "Initiative parlementaire",
+        "it": "Iniziativa parlamentare",
+        "rm": "Iniziativa parlamentara",
+        "en": "Parliamentary initiative"
+      },
+      "state_name": {
+        "de": "Beratung in Kommission des Nationalrates abgeschlossen",
+        "fr": "Fin des discussions en commission du Conseil national",
+        "it": "Fine delle discussioni della Commissione del Consiglio nazionale"
+      },
+      "state_name_harmonized": {},
+      "url_external": {
+        "de": "https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20210426",
+        "fr": "https://www.parlament.ch/fr/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20210426",
+        "it": "https://www.parlament.ch/it/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20210426"
+      },
+      "links": {
+        "contributors": "https://api.openparldata.ch/v1/affairs/157733/contributors",
+        "docs": "https://api.openparldata.ch/v1/affairs/157733/docs",
+        "events": "https://api.openparldata.ch/v1/affairs/157733/events",
+        "texts": "https://api.openparldata.ch/v1/affairs/157733/texts",
+        "speeches": "https://api.openparldata.ch/v1/affairs/157733/speeches",
+        "votings": "https://api.openparldata.ch/v1/affairs/157733/votings",
+        "agendas": "https://api.openparldata.ch/v1/affairs/157733/agendas",
+        "meetings": "https://api.openparldata.ch/v1/affairs/157733/meetings",
+        "bodies": "https://api.openparldata.ch/v1/affairs/157733/bodies",
+        "external_links": "https://api.openparldata.ch/v1/affairs/157733/external_links"
+      }
+    }
+  ]
+}

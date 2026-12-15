@@ -1,0 +1,809 @@
+{
+  "data": [
+    {
+      "id": 119690,
+      "body_id": 42,
+      "body_key": "CHE",
+      "external_id": "Council_2_8755",
+      "date": "2026-12-08T12:56:09.557000",
+      "external_alternative_id": "8755",
+      "affair_id": 280490,
+      "results_yes": 41,
+      "results_no": 0,
+      "results_abstention": 1,
+      "results_absent": 4,
+      "results_string": null,
+      "decision": "ja",
+      "meeting_id": 34065,
+      "group_id": 1664,
+      "group_external_id": "Council_2",
+      "title": {
+        "de": "Gesamtabstimmung",
+        "fr": "Gesamtabstimmung",
+        "it": "Gesamtabstimmung"
+      },
+      "url_external": {
+        "de": "https://www.parlament.ch/centers/documents/de/Abstimmungen_SR_2026WS_DE.xlsx",
+        "fr": "https://www.parlament.ch/centers/documents/fr/Abstimmungen_SR_2026WS_FR.xlsx",
+        "it": "https://www.parlament.ch/centers/documents/it/Abstimmungen_SR_2026WS_IT.xlsx"
+      },
+      "type": {},
+      "meaning_of_yes": {
+        "de": "Annahme des Bundesbeschlusses",
+        "fr": "Annahme des Bundesbeschlusses",
+        "it": "Annahme des Bundesbeschlusses"
+      },
+      "meaning_of_no": {
+        "de": "Ablehnung",
+        "fr": "Ablehnung",
+        "it": "Ablehnung"
+      },
+      "affair_title": {
+        "de": "Voranschlag 2026. Nachtrag II",
+        "fr": "Budget 2026. Supplément II",
+        "it": "Preventivo 2026. Aggiunta II"
+      }
+    },
+    {
+      "id": 119689,
+      "body_id": 42,
+      "body_key": "CHE",
+      "external_id": "Council_2_8754",
+      "date": "2026-12-08T12:55:21.519000",
+      "external_alternative_id": "8754",
+      "affair_id": 280490,
+      "results_yes": 42,
+      "results_no": 0,
+      "results_abstention": 1,
+      "results_absent": 3,
+      "results_string": null,
+      "decision": "ja",
+      "meeting_id": 34065,
+      "group_id": 1664,
+      "group_external_id": "Council_2",
+      "title": {
+        "de": "Gesamtabstimmung",
+        "fr": "Gesamtabstimmung",
+        "it": "Gesamtabstimmung"
+      },
+      "url_external": {
+        "de": "https://www.parlament.ch/centers/documents/de/Abstimmungen_SR_2026WS_DE.xlsx",
+        "fr": "https://www.parlament.ch/centers/documents/fr/Abstimmungen_SR_2026WS_FR.xlsx",
+        "it": "https://www.parlament.ch/centers/documents/it/Abstimmungen_SR_2026WS_IT.xlsx"
+      },
+      "type": {},
+      "meaning_of_yes": {
+        "de": "Annahme des Bundesbeschlusses",
+        "fr": "Annahme des Bundesbeschlusses",
+        "it": "Annahme des Bundesbeschlusses"
+      },
+      "meaning_of_no": {
+        "de": "Ablehnung",
+        "fr": "Ablehnung",
+        "it": "Ablehnung"
+      },
+      "affair_title": {
+        "de": "Voranschlag 2026. Nachtrag II",
+        "fr": "Budget 2026. Supplément II",
+        "it": "Preventivo 2026. Aggiunta II"
+      }
+    },
+    {
+      "id": 119688,
+      "body_id": 42,
+      "body_key": "CHE",
+      "external_id": "Council_2_8751",
+      "date": "2026-12-08T12:51:27.931000",
+      "external_alternative_id": "8751",
+      "affair_id": 280490,
+      "results_yes": 28,
+      "results_no": 11,
+      "results_abstention": 1,
+      "results_absent": 6,
+      "results_string": null,
+      "decision": "ja",
+      "meeting_id": 34065,
+      "group_id": 1664,
+      "group_external_id": "Council_2",
+      "title": {
+        "de": "Bundesamt für Verkehr (BAV) Position A236.0110",
+        "fr": "Bundesamt für Verkehr (BAV) Position A236.0110",
+        "it": "Bundesamt für Verkehr (BAV) Position A236.0110"
+      },
+      "url_external": {
+        "de": "https://www.parlament.ch/centers/documents/de/Abstimmungen_SR_2026WS_DE.xlsx",
+        "fr": "https://www.parlament.ch/centers/documents/fr/Abstimmungen_SR_2026WS_FR.xlsx",
+        "it": "https://www.parlament.ch/centers/documents/it/Abstimmungen_SR_2026WS_IT.xlsx"
+      },
+      "type": {},
+      "meaning_of_yes": {
+        "de": "Antrag der Mehrheit (streichen)",
+        "fr": "Antrag der Mehrheit (streichen)",
+        "it": "Antrag der Mehrheit (streichen)"
+      },
+      "meaning_of_no": {
+        "de": "Antrag der Minderheit Herzog",
+        "fr": "Antrag der Minderheit Herzog",
+        "it": "Antrag der Minderheit Herzog"
+      },
+      "affair_title": {
+        "de": "Voranschlag 2026. Nachtrag II",
+        "fr": "Budget 2026. Supplément II",
+        "it": "Preventivo 2026. Aggiunta II"
+      }
+    },
+    {
+      "id": 119687,
+      "body_id": 42,
+      "body_key": "CHE",
+      "external_id": "Council_2_8753",
+      "date": "2026-12-08T12:54:26.635000",
+      "external_alternative_id": "8753",
+      "affair_id": 280490,
+      "results_yes": 37,
+      "results_no": 0,
+      "results_abstention": 7,
+      "results_absent": 2,
+      "results_string": null,
+      "decision": "ja",
+      "meeting_id": 34065,
+      "group_id": 1664,
+      "group_external_id": "Council_2",
+      "title": {
+        "de": "Gesamtabstimmung",
+        "fr": "Gesamtabstimmung",
+        "it": "Gesamtabstimmung"
+      },
+      "url_external": {
+        "de": "https://www.parlament.ch/centers/documents/de/Abstimmungen_SR_2026WS_DE.xlsx",
+        "fr": "https://www.parlament.ch/centers/documents/fr/Abstimmungen_SR_2026WS_FR.xlsx",
+        "it": "https://www.parlament.ch/centers/documents/it/Abstimmungen_SR_2026WS_IT.xlsx"
+      },
+      "type": {},
+      "meaning_of_yes": {
+        "de": "Annahme des Bundesbeschlusses",
+        "fr": "Annahme des Bundesbeschlusses",
+        "it": "Annahme des Bundesbeschlusses"
+      },
+      "meaning_of_no": {
+        "de": "Ablehnung",
+        "fr": "Ablehnung",
+        "it": "Ablehnung"
+      },
+      "affair_title": {
+        "de": "Voranschlag 2026. Nachtrag II",
+        "fr": "Budget 2026. Supplément II",
+        "it": "Preventivo 2026. Aggiunta II"
+      }
+    },
+    {
+      "id": 119686,
+      "body_id": 42,
+      "body_key": "CHE",
+      "external_id": "Council_2_8752",
+      "date": "2026-12-08T12:53:53.448000",
+      "external_alternative_id": "8752",
+      "affair_id": 280490,
+      "results_yes": 44,
+      "results_no": 0,
+      "results_abstention": 0,
+      "results_absent": 2,
+      "results_string": null,
+      "decision": "ja",
+      "meeting_id": 34065,
+      "group_id": 1664,
+      "group_external_id": "Council_2",
+      "title": {
+        "de": "Art. 2 Abstimmunge nach der Regel der Ausgabenbremse",
+        "fr": "Art. 2 Abstimmunge nach der Regel der Ausgabenbremse",
+        "it": "Art. 2 Abstimmunge nach der Regel der Ausgabenbremse"
+      },
+      "url_external": {
+        "de": "https://www.parlament.ch/centers/documents/de/Abstimmungen_SR_2026WS_DE.xlsx",
+        "fr": "https://www.parlament.ch/centers/documents/fr/Abstimmungen_SR_2026WS_FR.xlsx",
+        "it": "https://www.parlament.ch/centers/documents/it/Abstimmungen_SR_2026WS_IT.xlsx"
+      },
+      "type": {},
+      "meaning_of_yes": {
+        "de": "Lösen der Ausgabenbremse",
+        "fr": "Lösen der Ausgabenbremse",
+        "it": "Lösen der Ausgabenbremse"
+      },
+      "meaning_of_no": {
+        "de": "Ablehung",
+        "fr": "Ablehung",
+        "it": "Ablehung"
+      },
+      "affair_title": {
+        "de": "Voranschlag 2026. Nachtrag II",
+        "fr": "Budget 2026. Supplément II",
+        "it": "Preventivo 2026. Aggiunta II"
+      }
+    },
+    {
+      "id": 119685,
+      "body_id": 42,
+      "body_key": "CHE",
+      "external_id": "Council_2_8750",
+      "date": "2026-12-08T12:48:28.487000",
+      "external_alternative_id": "8750",
+      "affair_id": 280490,
+      "results_yes": 33,
+      "results_no": 6,
+      "results_abstention": 2,
+      "results_absent": 5,
+      "results_string": null,
+      "decision": "ja",
+      "meeting_id": 34065,
+      "group_id": 1664,
+      "group_external_id": "Council_2",
+      "title": {
+        "de": "Verteidigung Position A202.0101",
+        "fr": "Verteidigung Position A202.0101",
+        "it": "Verteidigung Position A202.0101"
+      },
+      "url_external": {
+        "de": "https://www.parlament.ch/centers/documents/de/Abstimmungen_SR_2026WS_DE.xlsx",
+        "fr": "https://www.parlament.ch/centers/documents/fr/Abstimmungen_SR_2026WS_FR.xlsx",
+        "it": "https://www.parlament.ch/centers/documents/it/Abstimmungen_SR_2026WS_IT.xlsx"
+      },
+      "type": {},
+      "meaning_of_yes": {
+        "de": "Antrag der Mehrheit",
+        "fr": "Antrag der Mehrheit",
+        "it": "Antrag der Mehrheit"
+      },
+      "meaning_of_no": {
+        "de": "Antrag der Minderheit Hurni (streichen)",
+        "fr": "Antrag der Minderheit Hurni (streichen)",
+        "it": "Antrag der Minderheit Hurni (streichen)"
+      },
+      "affair_title": {
+        "de": "Voranschlag 2026. Nachtrag II",
+        "fr": "Budget 2026. Supplément II",
+        "it": "Preventivo 2026. Aggiunta II"
+      }
+    },
+    {
+      "id": 119372,
+      "body_id": 42,
+      "body_key": "CHE",
+      "external_id": "39169",
+      "date": "2026-12-03T17:25:23.958000",
+      "external_alternative_id": "33431",
+      "affair_id": 280490,
+      "results_yes": 182,
+      "results_no": 0,
+      "results_abstention": 1,
+      "results_absent": 17,
+      "results_string": null,
+      "decision": null,
+      "meeting_id": 34065,
+      "group_id": 1663,
+      "group_external_id": "Council_1",
+      "title": {
+        "de": "Gesamtabstimmung",
+        "fr": "Gesamtabstimmung",
+        "it": "Gesamtabstimmung"
+      },
+      "url_external": {
+        "de": "https://www.parlament.ch/de/ratsbetrieb/abstimmungen/abstimmungs-datenbank-nr?BusinessNumber=26.042",
+        "fr": "https://www.parlament.ch/fr/ratsbetrieb/abstimmungen/abstimmungs-datenbank-nr?BusinessNumber=26.042",
+        "it": "https://www.parlament.ch/it/ratsbetrieb/abstimmungen/abstimmungs-datenbank-nr?BusinessNumber=26.042"
+      },
+      "type": {},
+      "meaning_of_yes": {
+        "de": "Annahme der Vorlage",
+        "fr": "Annahme der Vorlage",
+        "it": "Annahme der Vorlage"
+      },
+      "meaning_of_no": {
+        "de": "Ablehnung der Vorlage",
+        "fr": "Ablehnung der Vorlage",
+        "it": "Ablehnung der Vorlage"
+      },
+      "affair_title": {
+        "de": "Voranschlag 2026. Nachtrag II",
+        "fr": "Budget 2026. Supplément II",
+        "it": "Preventivo 2026. Aggiunta II"
+      }
+    },
+    {
+      "id": 119371,
+      "body_id": 42,
+      "body_key": "CHE",
+      "external_id": "39168",
+      "date": "2026-12-03T17:24:24.772000",
+      "external_alternative_id": "33430",
+      "affair_id": 280490,
+      "results_yes": 176,
+      "results_no": 3,
+      "results_abstention": 2,
+      "results_absent": 19,
+      "results_string": null,
+      "decision": null,
+      "meeting_id": 34065,
+      "group_id": 1663,
+      "group_external_id": "Council_1",
+      "title": {
+        "de": "Gesamtabstimmung",
+        "fr": "Gesamtabstimmung",
+        "it": "Gesamtabstimmung"
+      },
+      "url_external": {
+        "de": "https://www.parlament.ch/de/ratsbetrieb/abstimmungen/abstimmungs-datenbank-nr?BusinessNumber=26.042",
+        "fr": "https://www.parlament.ch/fr/ratsbetrieb/abstimmungen/abstimmungs-datenbank-nr?BusinessNumber=26.042",
+        "it": "https://www.parlament.ch/it/ratsbetrieb/abstimmungen/abstimmungs-datenbank-nr?BusinessNumber=26.042"
+      },
+      "type": {},
+      "meaning_of_yes": {
+        "de": "Annahme der Vorlage",
+        "fr": "Annahme der Vorlage",
+        "it": "Annahme der Vorlage"
+      },
+      "meaning_of_no": {
+        "de": "Ablehnung der Vorlage",
+        "fr": "Ablehnung der Vorlage",
+        "it": "Ablehnung der Vorlage"
+      },
+      "affair_title": {
+        "de": "Voranschlag 2026. Nachtrag II",
+        "fr": "Budget 2026. Supplément II",
+        "it": "Preventivo 2026. Aggiunta II"
+      }
+    },
+    {
+      "id": 119370,
+      "body_id": 42,
+      "body_key": "CHE",
+      "external_id": "39167",
+      "date": "2026-12-03T17:23:30.419000",
+      "external_alternative_id": "33429",
+      "affair_id": 280490,
+      "results_yes": 122,
+      "results_no": 59,
+      "results_abstention": 2,
+      "results_absent": 17,
+      "results_string": null,
+      "decision": null,
+      "meeting_id": 34065,
+      "group_id": 1663,
+      "group_external_id": "Council_1",
+      "title": {
+        "de": "Gesamtabstimmung",
+        "fr": "Gesamtabstimmung",
+        "it": "Gesamtabstimmung"
+      },
+      "url_external": {
+        "de": "https://www.parlament.ch/de/ratsbetrieb/abstimmungen/abstimmungs-datenbank-nr?BusinessNumber=26.042",
+        "fr": "https://www.parlament.ch/fr/ratsbetrieb/abstimmungen/abstimmungs-datenbank-nr?BusinessNumber=26.042",
+        "it": "https://www.parlament.ch/it/ratsbetrieb/abstimmungen/abstimmungs-datenbank-nr?BusinessNumber=26.042"
+      },
+      "type": {},
+      "meaning_of_yes": {
+        "de": "Annahme der Vorlage",
+        "fr": "Annahme der Vorlage",
+        "it": "Annahme der Vorlage"
+      },
+      "meaning_of_no": {
+        "de": "Ablehnung der Vorlage",
+        "fr": "Ablehnung der Vorlage",
+        "it": "Ablehnung der Vorlage"
+      },
+      "affair_title": {
+        "de": "Voranschlag 2026. Nachtrag II",
+        "fr": "Budget 2026. Supplément II",
+        "it": "Preventivo 2026. Aggiunta II"
+      }
+    },
+    {
+      "id": 119369,
+      "body_id": 42,
+      "body_key": "CHE",
+      "external_id": "39166",
+      "date": "2026-12-03T17:22:52.706000",
+      "external_alternative_id": "33428",
+      "affair_id": 280490,
+      "results_yes": 182,
+      "results_no": 0,
+      "results_abstention": 1,
+      "results_absent": 17,
+      "results_string": null,
+      "decision": null,
+      "meeting_id": 34065,
+      "group_id": 1663,
+      "group_external_id": "Council_1",
+      "title": {
+        "de": "Art. 2 - Abstimmung über die Ausgabenbremse",
+        "fr": "Art. 2 - Abstimmung über die Ausgabenbremse",
+        "it": "Art. 2 - Abstimmung über die Ausgabenbremse"
+      },
+      "url_external": {
+        "de": "https://www.parlament.ch/de/ratsbetrieb/abstimmungen/abstimmungs-datenbank-nr?BusinessNumber=26.042",
+        "fr": "https://www.parlament.ch/fr/ratsbetrieb/abstimmungen/abstimmungs-datenbank-nr?BusinessNumber=26.042",
+        "it": "https://www.parlament.ch/it/ratsbetrieb/abstimmungen/abstimmungs-datenbank-nr?BusinessNumber=26.042"
+      },
+      "type": {},
+      "meaning_of_yes": {
+        "de": "Zustimmung zu Art. 2 nach der Regel über die Ausgabenbremse",
+        "fr": "Zustimmung zu Art. 2 nach der Regel über die Ausgabenbremse",
+        "it": "Zustimmung zu Art. 2 nach der Regel über die Ausgabenbremse"
+      },
+      "meaning_of_no": {
+        "de": "Ablehnung des Art. 2",
+        "fr": "Ablehnung des Art. 2",
+        "it": "Ablehnung des Art. 2"
+      },
+      "affair_title": {
+        "de": "Voranschlag 2026. Nachtrag II",
+        "fr": "Budget 2026. Supplément II",
+        "it": "Preventivo 2026. Aggiunta II"
+      }
+    },
+    {
+      "id": 119355,
+      "body_id": 42,
+      "body_key": "CHE",
+      "external_id": "39152",
+      "date": "2026-12-03T17:00:53.750000",
+      "external_alternative_id": "33414",
+      "affair_id": 280490,
+      "results_yes": 125,
+      "results_no": 59,
+      "results_abstention": 1,
+      "results_absent": 15,
+      "results_string": null,
+      "decision": null,
+      "meeting_id": 34065,
+      "group_id": 1663,
+      "group_external_id": "Council_1",
+      "title": {
+        "de": "Bundesamt für Polizei / Ausserordentliche Schutzaufgaben Kantone und Städte",
+        "fr": "Bundesamt für Polizei / Ausserordentliche Schutzaufgaben Kantone und Städte",
+        "it": "Bundesamt für Polizei / Ausserordentliche Schutzaufgaben Kantone und Städte"
+      },
+      "url_external": {
+        "de": "https://www.parlament.ch/de/ratsbetrieb/abstimmungen/abstimmungs-datenbank-nr?BusinessNumber=26.042",
+        "fr": "https://www.parlament.ch/fr/ratsbetrieb/abstimmungen/abstimmungs-datenbank-nr?BusinessNumber=26.042",
+        "it": "https://www.parlament.ch/it/ratsbetrieb/abstimmungen/abstimmungs-datenbank-nr?BusinessNumber=26.042"
+      },
+      "type": {},
+      "meaning_of_yes": {
+        "de": "Antrag der Mehrheit (gemäss BR)",
+        "fr": "Antrag der Mehrheit (gemäss BR)",
+        "it": "Antrag der Mehrheit (gemäss BR)"
+      },
+      "meaning_of_no": {
+        "de": "Antrag der Minderheit Sollberger",
+        "fr": "Antrag der Minderheit Sollberger",
+        "it": "Antrag der Minderheit Sollberger"
+      },
+      "affair_title": {
+        "de": "Voranschlag 2026. Nachtrag II",
+        "fr": "Budget 2026. Supplément II",
+        "it": "Preventivo 2026. Aggiunta II"
+      }
+    },
+    {
+      "id": 119350,
+      "body_id": 42,
+      "body_key": "CHE",
+      "external_id": "39147",
+      "date": "2026-12-03T15:47:15.750000",
+      "external_alternative_id": "33409",
+      "affair_id": 280490,
+      "results_yes": 112,
+      "results_no": 73,
+      "results_abstention": 2,
+      "results_absent": 13,
+      "results_string": null,
+      "decision": null,
+      "meeting_id": 34065,
+      "group_id": 1663,
+      "group_external_id": "Council_1",
+      "title": {
+        "de": "Bundesamt für Umwelt / Natur und Landschaft",
+        "fr": "Bundesamt für Umwelt / Natur und Landschaft",
+        "it": "Bundesamt für Umwelt / Natur und Landschaft"
+      },
+      "url_external": {
+        "de": "https://www.parlament.ch/de/ratsbetrieb/abstimmungen/abstimmungs-datenbank-nr?BusinessNumber=26.042",
+        "fr": "https://www.parlament.ch/fr/ratsbetrieb/abstimmungen/abstimmungs-datenbank-nr?BusinessNumber=26.042",
+        "it": "https://www.parlament.ch/it/ratsbetrieb/abstimmungen/abstimmungs-datenbank-nr?BusinessNumber=26.042"
+      },
+      "type": {},
+      "meaning_of_yes": {
+        "de": "Antrag der Mehrheit (gemäss BR)",
+        "fr": "Antrag der Mehrheit (gemäss BR)",
+        "it": "Antrag der Mehrheit (gemäss BR)"
+      },
+      "meaning_of_no": {
+        "de": "Antrag der Minderheit Gredig",
+        "fr": "Antrag der Minderheit Gredig",
+        "it": "Antrag der Minderheit Gredig"
+      },
+      "affair_title": {
+        "de": "Voranschlag 2026. Nachtrag II",
+        "fr": "Budget 2026. Supplément II",
+        "it": "Preventivo 2026. Aggiunta II"
+      }
+    },
+    {
+      "id": 119342,
+      "body_id": 42,
+      "body_key": "CHE",
+      "external_id": "39137",
+      "date": "2026-12-03T15:38:28.645000",
+      "external_alternative_id": "33399",
+      "affair_id": 280490,
+      "results_yes": 94,
+      "results_no": 88,
+      "results_abstention": 3,
+      "results_absent": 15,
+      "results_string": null,
+      "decision": null,
+      "meeting_id": 34065,
+      "group_id": 1663,
+      "group_external_id": "Council_1",
+      "title": {
+        "de": "Bundesamt für Verkehr / Einlage Bahninfrastrukturfonds",
+        "fr": "Bundesamt für Verkehr / Einlage Bahninfrastrukturfonds",
+        "it": "Bundesamt für Verkehr / Einlage Bahninfrastrukturfonds"
+      },
+      "url_external": {
+        "de": "https://www.parlament.ch/de/ratsbetrieb/abstimmungen/abstimmungs-datenbank-nr?BusinessNumber=26.042",
+        "fr": "https://www.parlament.ch/fr/ratsbetrieb/abstimmungen/abstimmungs-datenbank-nr?BusinessNumber=26.042",
+        "it": "https://www.parlament.ch/it/ratsbetrieb/abstimmungen/abstimmungs-datenbank-nr?BusinessNumber=26.042"
+      },
+      "type": {},
+      "meaning_of_yes": {
+        "de": "Antrag der Mehrheit",
+        "fr": "Antrag der Mehrheit",
+        "it": "Antrag der Mehrheit"
+      },
+      "meaning_of_no": {
+        "de": "Antrag der Minderheit Wyss",
+        "fr": "Antrag der Minderheit Wyss",
+        "it": "Antrag der Minderheit Wyss"
+      },
+      "affair_title": {
+        "de": "Voranschlag 2026. Nachtrag II",
+        "fr": "Budget 2026. Supplément II",
+        "it": "Preventivo 2026. Aggiunta II"
+      }
+    },
+    {
+      "id": 119341,
+      "body_id": 42,
+      "body_key": "CHE",
+      "external_id": "39136",
+      "date": "2026-12-03T15:37:54.877000",
+      "external_alternative_id": "33398",
+      "affair_id": 280490,
+      "results_yes": 156,
+      "results_no": 22,
+      "results_abstention": 1,
+      "results_absent": 21,
+      "results_string": null,
+      "decision": null,
+      "meeting_id": 34065,
+      "group_id": 1663,
+      "group_external_id": "Council_1",
+      "title": {
+        "de": "Bundesamt für Verkehr / Einlage Bahninfrastrukturfonds",
+        "fr": "Bundesamt für Verkehr / Einlage Bahninfrastrukturfonds",
+        "it": "Bundesamt für Verkehr / Einlage Bahninfrastrukturfonds"
+      },
+      "url_external": {
+        "de": "https://www.parlament.ch/de/ratsbetrieb/abstimmungen/abstimmungs-datenbank-nr?BusinessNumber=26.042",
+        "fr": "https://www.parlament.ch/fr/ratsbetrieb/abstimmungen/abstimmungs-datenbank-nr?BusinessNumber=26.042",
+        "it": "https://www.parlament.ch/it/ratsbetrieb/abstimmungen/abstimmungs-datenbank-nr?BusinessNumber=26.042"
+      },
+      "type": {},
+      "meaning_of_yes": {
+        "de": "Antrag der Mehrheit",
+        "fr": "Antrag der Mehrheit",
+        "it": "Antrag der Mehrheit"
+      },
+      "meaning_of_no": {
+        "de": "Antrag des Bundesrates",
+        "fr": "Antrag des Bundesrates",
+        "it": "Antrag des Bundesrates"
+      },
+      "affair_title": {
+        "de": "Voranschlag 2026. Nachtrag II",
+        "fr": "Budget 2026. Supplément II",
+        "it": "Preventivo 2026. Aggiunta II"
+      }
+    },
+    {
+      "id": 119337,
+      "body_id": 42,
+      "body_key": "CHE",
+      "external_id": "39132",
+      "date": "2026-12-03T15:33:22.955000",
+      "external_alternative_id": "33394",
+      "affair_id": 280490,
+      "results_yes": 114,
+      "results_no": 68,
+      "results_abstention": 1,
+      "results_absent": 17,
+      "results_string": null,
+      "decision": null,
+      "meeting_id": 34065,
+      "group_id": 1663,
+      "group_external_id": "Council_1",
+      "title": {
+        "de": "Bundesamt für Meteorologie und Klimatologie / Funktionsaufwand",
+        "fr": "Bundesamt für Meteorologie und Klimatologie / Funktionsaufwand",
+        "it": "Bundesamt für Meteorologie und Klimatologie / Funktionsaufwand"
+      },
+      "url_external": {
+        "de": "https://www.parlament.ch/de/ratsbetrieb/abstimmungen/abstimmungs-datenbank-nr?BusinessNumber=26.042",
+        "fr": "https://www.parlament.ch/fr/ratsbetrieb/abstimmungen/abstimmungs-datenbank-nr?BusinessNumber=26.042",
+        "it": "https://www.parlament.ch/it/ratsbetrieb/abstimmungen/abstimmungs-datenbank-nr?BusinessNumber=26.042"
+      },
+      "type": {},
+      "meaning_of_yes": {
+        "de": "Antrag der Mehrheit (gemäss BR)",
+        "fr": "Antrag der Mehrheit (gemäss BR)",
+        "it": "Antrag der Mehrheit (gemäss BR)"
+      },
+      "meaning_of_no": {
+        "de": "Antrag der Minderheit Wyss",
+        "fr": "Antrag der Minderheit Wyss",
+        "it": "Antrag der Minderheit Wyss"
+      },
+      "affair_title": {
+        "de": "Voranschlag 2026. Nachtrag II",
+        "fr": "Budget 2026. Supplément II",
+        "it": "Preventivo 2026. Aggiunta II"
+      }
+    },
+    {
+      "id": 119335,
+      "body_id": 42,
+      "body_key": "CHE",
+      "external_id": "39130",
+      "date": "2026-12-03T15:31:11.107000",
+      "external_alternative_id": "33392",
+      "affair_id": 280490,
+      "results_yes": 120,
+      "results_no": 62,
+      "results_abstention": 1,
+      "results_absent": 17,
+      "results_string": null,
+      "decision": null,
+      "meeting_id": 34065,
+      "group_id": 1663,
+      "group_external_id": "Council_1",
+      "title": {
+        "de": "Bundesamt für Energie / Einlage Netzzuschlagsfonds",
+        "fr": "Bundesamt für Energie / Einlage Netzzuschlagsfonds",
+        "it": "Bundesamt für Energie / Einlage Netzzuschlagsfonds"
+      },
+      "url_external": {
+        "de": "https://www.parlament.ch/de/ratsbetrieb/abstimmungen/abstimmungs-datenbank-nr?BusinessNumber=26.042",
+        "fr": "https://www.parlament.ch/fr/ratsbetrieb/abstimmungen/abstimmungs-datenbank-nr?BusinessNumber=26.042",
+        "it": "https://www.parlament.ch/it/ratsbetrieb/abstimmungen/abstimmungs-datenbank-nr?BusinessNumber=26.042"
+      },
+      "type": {},
+      "meaning_of_yes": {
+        "de": "Antrag der Mehrheit",
+        "fr": "Antrag der Mehrheit",
+        "it": "Antrag der Mehrheit"
+      },
+      "meaning_of_no": {
+        "de": "Antrag der Minderheit II Gysin Greta",
+        "fr": "Antrag der Minderheit II Gysin Greta",
+        "it": "Antrag der Minderheit II Gysin Greta"
+      },
+      "affair_title": {
+        "de": "Voranschlag 2026. Nachtrag II",
+        "fr": "Budget 2026. Supplément II",
+        "it": "Preventivo 2026. Aggiunta II"
+      }
+    },
+    {
+      "id": 119334,
+      "body_id": 42,
+      "body_key": "CHE",
+      "external_id": "39129",
+      "date": "2026-12-03T15:30:28.696000",
+      "external_alternative_id": "33391",
+      "affair_id": 280490,
+      "results_yes": 121,
+      "results_no": 60,
+      "results_abstention": 1,
+      "results_absent": 18,
+      "results_string": null,
+      "decision": null,
+      "meeting_id": 34065,
+      "group_id": 1663,
+      "group_external_id": "Council_1",
+      "title": {
+        "de": "Bundesamt für Energie / Einlage Netzzuschlagsfonds",
+        "fr": "Bundesamt für Energie / Einlage Netzzuschlagsfonds",
+        "it": "Bundesamt für Energie / Einlage Netzzuschlagsfonds"
+      },
+      "url_external": {
+        "de": "https://www.parlament.ch/de/ratsbetrieb/abstimmungen/abstimmungs-datenbank-nr?BusinessNumber=26.042",
+        "fr": "https://www.parlament.ch/fr/ratsbetrieb/abstimmungen/abstimmungs-datenbank-nr?BusinessNumber=26.042",
+        "it": "https://www.parlament.ch/it/ratsbetrieb/abstimmungen/abstimmungs-datenbank-nr?BusinessNumber=26.042"
+      },
+      "type": {},
+      "meaning_of_yes": {
+        "de": "Antrag der Mehrheit (gemäss BR)",
+        "fr": "Antrag der Mehrheit (gemäss BR)",
+        "it": "Antrag der Mehrheit (gemäss BR)"
+      },
+      "meaning_of_no": {
+        "de": "Antrag der Minderheit I Kälin",
+        "fr": "Antrag der Minderheit I Kälin",
+        "it": "Antrag der Minderheit I Kälin"
+      },
+      "affair_title": {
+        "de": "Voranschlag 2026. Nachtrag II",
+        "fr": "Budget 2026. Supplément II",
+        "it": "Preventivo 2026. Aggiunta II"
+      }
+    },
+    {
+      "id": 119318,
+      "body_id": 42,
+      "body_key": "CHE",
+      "external_id": "39112",
+      "date": "2026-12-03T10:14:08.230000",
+      "external_alternative_id": "33374",
+      "affair_id": 280490,
+      "results_yes": 129,
+      "results_no": 60,
+      "results_abstention": 5,
+      "results_absent": 6,
+      "results_string": null,
+      "decision": null,
+      "meeting_id": 34065,
+      "group_id": 1663,
+      "group_external_id": "Council_1",
+      "title": {
+        "de": "EDA / Humanitäre Aktionen",
+        "fr": "EDA / Humanitäre Aktionen",
+        "it": "EDA / Humanitäre Aktionen"
+      },
+      "url_external": {
+        "de": "https://www.parlament.ch/de/ratsbetrieb/abstimmungen/abstimmungs-datenbank-nr?BusinessNumber=26.042",
+        "fr": "https://www.parlament.ch/fr/ratsbetrieb/abstimmungen/abstimmungs-datenbank-nr?BusinessNumber=26.042",
+        "it": "https://www.parlament.ch/it/ratsbetrieb/abstimmungen/abstimmungs-datenbank-nr?BusinessNumber=26.042"
+      },
+      "type": {},
+      "meaning_of_yes": {
+        "de": "Antrag der Mehrheit  gemäss BR)",
+        "fr": "Antrag der Mehrheit  gemäss BR)",
+        "it": "Antrag der Mehrheit  gemäss BR)"
+      },
+      "meaning_of_no": {
+        "de": "Antrag der Minderheit Guggisberg (streichen)",
+        "fr": "Antrag der Minderheit Guggisberg (streichen)",
+        "it": "Antrag der Minderheit Guggisberg (streichen)"
+      },
+      "affair_title": {
+        "de": "Voranschlag 2026. Nachtrag II",
+        "fr": "Budget 2026. Supplément II",
+        "it": "Preventivo 2026. Aggiunta II"
+      }
+    }
+  ],
+  "meta": {
+    "offset": 0,
+    "limit": 500,
+    "total_records": 18,
+    "total_pages": 1,
+    "current_page": 1,
+    "has_more": false,
+    "next_page": null,
+    "prev_page": null,
+    "first_page": "https://api.openparldata.ch/v1/affairs/280490/votings?offset=0&limit=500",
+    "last_page": "https://api.openparldata.ch/v1/affairs/280490/votings?offset=0&limit=500",
+    "self": "https://api.openparldata.ch/v1/affairs/280490/votings?offset=0&limit=500"
+  }
+}

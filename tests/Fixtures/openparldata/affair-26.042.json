@@ -1,0 +1,78 @@
+{
+  "meta": {
+    "offset": 0,
+    "limit": 500,
+    "total_records": 1,
+    "total_pages": 1,
+    "current_page": 1,
+    "has_more": false,
+    "next_page": null,
+    "prev_page": null,
+    "first_page": "https://api.openparldata.ch/v1/affairs/?body_key=CHE&external_id=20260042&offset=0&limit=500",
+    "last_page": "https://api.openparldata.ch/v1/affairs/?body_key=CHE&external_id=20260042&offset=0&limit=500",
+    "self": "https://api.openparldata.ch/v1/affairs/?body_key=CHE&external_id=20260042"
+  },
+  "data": [
+    {
+      "id": 280490,
+      "url_api": "https://api.openparldata.ch/v1/affairs/280490",
+      "body_key": "CHE",
+      "external_id": "20260042",
+      "external_alternative_id": null,
+      "number": "26.042",
+      "title": {
+        "de": "Voranschlag 2026. Nachtrag II",
+        "fr": "Budget 2026. Supplément II",
+        "it": "Preventivo 2026. Aggiunta II"
+      },
+      "body_id": 42,
+      "type_external_id": "1",
+      "type_harmonized_id": 9,
+      "type_harmonized_wikidata_id": null,
+      "state_external_id": "222",
+      "state_name_harmonized_id": null,
+      "begin_date": "2026-09-18T00:00:00",
+      "end_date": null,
+      "active": null,
+      "updated_external_at": null,
+      "updated_at": "2026-12-12T16:55:34",
+      "created_at": "2025-11-10T04:14:22",
+      "title_long": {},
+      "type_name": {
+        "de": "Geschäft des Bundesrats",
+        "fr": "Objet du Conseil fédéral",
+        "it": "Oggetto del Consiglio federale"
+      },
+      "type_harmonized": {
+        "de": "Regierungsgeschäft",
+        "fr": "Affaires gouvernementales",
+        "it": "Affari governativi",
+        "rm": "Fatschentas da la regenza",
+        "en": "Government affairs"
+      },
+      "state_name": {
+        "de": "Mehrere Entwürfe in Beratung",
+        "fr": "Plusieurs projets en délibération",
+        "it": "Diversi progetti in deliberazione"
+      },
+      "state_name_harmonized": {},
+      "url_external": {
+        "de": "https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20260042",
+        "fr": "https://www.parlament.ch/fr/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20260042",
+        "it": "https://www.parlament.ch/it/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20260042"
+      },
+      "links": {
+        "contributors": "https://api.openparldata.ch/v1/affairs/280490/contributors",
+        "docs": "https://api.openparldata.ch/v1/affairs/280490/docs",
+        "events": "https://api.openparldata.ch/v1/affairs/280490/events",
+        "texts": "https://api.openparldata.ch/v1/affairs/280490/texts",
+        "speeches": "https://api.openparldata.ch/v1/affairs/280490/speeches",
+        "votings": "https://api.openparldata.ch/v1/affairs/280490/votings",
+        "agendas": "https://api.openparldata.ch/v1/affairs/280490/agendas",
+        "meetings": "https://api.openparldata.ch/v1/affairs/280490/meetings",
+        "bodies": "https://api.openparldata.ch/v1/affairs/280490/bodies",
+        "external_links": "https://api.openparldata.ch/v1/affairs/280490/external_links"
+      }
+    }
+  ]
+}

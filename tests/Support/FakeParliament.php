@@ -41,10 +41,24 @@ class FakeParliament
         'Bill' => 'bills',
         'RelatedBusiness' => 'related-business',
         'Rapporteur' => 'rapporteurs',
+        'Vote' => 'votes',
     ];
 
     /** Affairs with fixtures: Business.ID => short number. */
     private const AFFAIRS = [20210426 => '21.426'];
+
+    /** Votings with fixtures: OData Vote.ID => fixture name. */
+    private const VOTINGS = [33896 => 'votings-vote-33896'];
+
+    /** Members who have left the council since the fixture votes of 2024. */
+    private const FORMER_FILES = [
+        'MemberCouncilHistory' => 'former-member-council-history',
+        'Person' => 'former-persons',
+        'MemberParlGroupHistory' => 'former-member-parl-group-history',
+        'MemberPartyHistory' => 'former-member-party-history',
+    ];
+
+    private bool $former = false;
 
     /** @var array<string, Closure(array<string, mixed>): array<string, mixed>> */
     private array $transforms = [];
@@ -72,6 +86,17 @@ class FakeParliament
     public function transform(string $entity, Closure $transform): self
     {
         $this->transforms[$entity] = $transform;
+
+        return $this;
+    }
+
+    /**
+     * Also serve the members who voted on 33896 but are not in the council
+     * any more, like the real service does.
+     */
+    public function withFormerMembers(): self
+    {
+        $this->former = true;
 
         return $this;
     }
@@ -116,9 +141,45 @@ class FakeParliament
      */
     public static function rows(string $file): array
     {
-        $data = self::load($file)['d'];
+        return self::rowsOf(self::load($file));
+    }
+
+    /**
+     * @param  array<string, mixed>  $body
+     * @return list<array<string, mixed>>
+     */
+    private static function rowsOf(array $body): array
+    {
+        $data = $body['d'];
 
         return array_is_list($data) ? $data : $data['results'];
+    }
+
+    /**
+     * Affairs, votings and votes of OpenParlData; empty without a fixture.
+     *
+     * @return array<string, mixed>
+     */
+    private function openParlData(string $url): array
+    {
+        parse_str((string) parse_url($url, PHP_URL_QUERY), $query);
+        $path = (string) parse_url($url, PHP_URL_PATH);
+
+        $file = match (true) {
+            $path === '/v1/affairs/' => match ($query['external_id'] ?? null) {
+                '20260042' => 'affair-26.042',
+                '20210426' => 'affair-21.426',
+                default => null,
+            },
+            preg_match('#^/v1/affairs/(\d+)/votings$#', $path, $m) === 1 => "votings-of-affair-{$m[1]}",
+            preg_match('#^/v1/votings/(\d+)/votes$#', $path, $m) === 1 => "votes-of-voting-{$m[1]}",
+            default => throw new RuntimeException("FakeParliament: unexpected request {$url}"),
+        };
+
+        $file = base_path("tests/Fixtures/openparldata/{$file}.json");
+        $body = is_file($file) ? json_decode((string) file_get_contents($file), true, flags: JSON_THROW_ON_ERROR) : ['data' => [], 'meta' => []];
+
+        return isset($this->transforms['OpenParlData']) ? ($this->transforms['OpenParlData'])($body) : $body;
     }
 
     private function handle(Request $request): PromiseInterface
@@ -130,6 +191,10 @@ class FakeParliament
             return $this->responses['OpenParlData'] ?? Http::response(json_decode(
                 (string) file_get_contents(base_path('tests/Fixtures/openparldata/persons-active-che.json')), true,
             ));
+        }
+
+        if (str_starts_with($url, 'https://api.openparldata.ch/v1/')) {
+            return $this->responses['OpenParlData'] ?? Http::response($this->openParlData($url));
         }
 
         if (str_contains($url, '/sitecollectionimages/profil/portrait-260/')) {
@@ -156,8 +221,14 @@ class FakeParliament
 
         if (isset(self::AFFAIR_FILES[$entity])) {
             $body = $this->affairBody($entity, $filter, $language);
+        } elseif ($entity === 'Voting' && preg_match('/IdVote eq (\d+)/', $filter, $vote) === 1) {
+            $body = isset(self::VOTINGS[(int) $vote[1]]) ? self::load(self::VOTINGS[(int) $vote[1]].'-de.json') : ['d' => ['results' => []]];
         } elseif (isset(self::FILES[$entity])) {
             $body = self::load(self::FILES[$entity].'-'.$language.'.json');
+
+            if ($this->former && isset(self::FORMER_FILES[$entity])) {
+                $body = ['d' => ['results' => [...self::rowsOf($body), ...self::rows(self::FORMER_FILES[$entity].'-de.json')]]];
+            }
         } else {
             throw new RuntimeException("FakeParliament: no fixture for entity {$entity}");
         }

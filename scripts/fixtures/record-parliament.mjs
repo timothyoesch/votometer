@@ -2,7 +2,7 @@
 // Records the OData fixtures used by the Phase-2 sync tests.
 //
 // Calls the LIVE parliament API (only this script does; tests never do).
-// Run from the repo root:  node scripts/fixtures/record-parliament.mjs [roster] [affairs] [openparldata]
+// Run from the repo root:  node scripts/fixtures/record-parliament.mjs [roster] [affairs] [openparldata] [results]
 // (no argument records both). Recording "roster" moves the fixture day: the
 // tests in tests/Feature/Parliament then need FakeParliament::FIXTURE_DAY updated.
 //
@@ -12,7 +12,7 @@
 // Long free-text fields are removed to keep the files small; everything else
 // is unchanged except for the `__deferred` navigation links.
 
-import { mkdirSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 const BASE = 'https://ws.parlament.ch/odata.svc';
@@ -264,4 +264,60 @@ if (record('openparldata')) {
         ) + '\n',
     );
     console.log(`  → openparldata/persons-active-che.json (${federal.length})`);
+}
+
+// Official results (Phase 6). NR vote 33896 (21.426) itself was recorded by
+// hand in Phase 0; this adds the members who voted then but left the council
+// before the roster fixtures start, and the SR votes of 26.042.
+if (record('results')) {
+    const rowsOf = (name) => {
+        const { d } = JSON.parse(readFileSync(join(OUT, name), 'utf8'));
+        return Array.isArray(d) ? d : d.results;
+    };
+    const known = new Set(
+        rowsOf('roster-persons-de.json').map((row) => row.PersonNumber),
+    );
+    const former = rowsOf('votings-vote-33896-de.json')
+        .map((row) => row.PersonNumber)
+        .filter((number) => !known.has(number));
+    const people = former
+        .map((number) => `PersonNumber eq ${number}`)
+        .join(' or ');
+
+    for (const [entity, name, extra] of [
+        ['Person', 'former-persons', ''],
+        [
+            'MemberCouncilHistory',
+            'former-member-council-history',
+            ' and (Council eq 1 or Council eq 2)',
+        ],
+        ['MemberParlGroupHistory', 'former-member-parl-group-history', ''],
+        ['MemberPartyHistory', 'former-member-party-history', ''],
+    ]) {
+        save(
+            `${name}-de.json`,
+            await fetchAll(entity, `${de} and (${people})${extra}`),
+        );
+    }
+
+    const api = 'https://api.openparldata.ch/v1';
+    for (const [path, name] of [
+        ['affairs/?body_key=CHE&external_id=20260042', 'affair-26.042'],
+        ['affairs/?body_key=CHE&external_id=20210426', 'affair-21.426'],
+        ['affairs/280490/votings?limit=500', 'votings-of-affair-280490'],
+        ['affairs/157733/votings?limit=500', 'votings-of-affair-157733'],
+        // Contested: 28 yes, 11 no, 6 absent, 1 president.
+        ['votings/119688/votes?limit=500', 'votes-of-voting-119688'],
+    ]) {
+        const response = await fetch(`${api}/${path}`, {
+            headers: { 'User-Agent': USER_AGENT },
+        });
+        if (!response.ok) throw new Error(`${response.status} for ${path}`);
+        const body = await response.json();
+        writeFileSync(
+            `tests/Fixtures/openparldata/${name}.json`,
+            JSON.stringify(body, null, 2) + '\n',
+        );
+        console.log(`  → openparldata/${name}.json (${body.data.length})`);
+    }
 }

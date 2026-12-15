@@ -1,0 +1,1213 @@
+{
+  "data": [
+    {
+      "id": 82893571,
+      "body_id": 42,
+      "body_key": "CHE",
+      "external_id": "Council_2_8751_4055",
+      "voting_id": 119688,
+      "voting_external_id": "Council_2_8751",
+      "person_id": 21524,
+      "vote": "no",
+      "person_fullname": "Stefan Engler",
+      "vote_display": {
+        "de": "Nein",
+        "fr": "Non",
+        "it": "No"
+      },
+      "person_party": {
+        "de": "M-E",
+        "fr": "M-E",
+        "it": "M-E"
+      },
+      "person_parliamentary_group_name": {
+        "de": "Fraktion M-E",
+        "fr": "Groupe M-E",
+        "it": "Gruppo M-E"
+      }
+    },
+    {
+      "id": 82893570,
+      "body_id": 42,
+      "body_key": "CHE",
+      "external_id": "Council_2_8751_4240",
+      "voting_id": 119688,
+      "voting_external_id": "Council_2_8751",
+      "person_id": 21703,
+      "vote": "no",
+      "person_fullname": "Charles Juillard",
+      "vote_display": {
+        "de": "Nein",
+        "fr": "Non",
+        "it": "No"
+      },
+      "person_party": {
+        "de": "M-E",
+        "fr": "M-E",
+        "it": "M-E"
+      },
+      "person_parliamentary_group_name": {
+        "de": "Fraktion M-E",
+        "fr": "Groupe M-E",
+        "it": "Gruppo M-E"
+      }
+    },
+    {
+      "id": 82893569,
+      "body_id": 42,
+      "body_key": "CHE",
+      "external_id": "Council_2_8751_4189",
+      "voting_id": 119688,
+      "voting_external_id": "Council_2_8751",
+      "person_id": 21656,
+      "vote": "yes",
+      "person_fullname": "Thierry Burkart",
+      "vote_display": {
+        "de": "Ja",
+        "fr": "Oui",
+        "it": "Si"
+      },
+      "person_party": {
+        "de": "FDP-Liberale",
+        "fr": "PLR",
+        "it": "PLR"
+      },
+      "person_parliamentary_group_name": {
+        "de": "Fraktion RL",
+        "fr": "Groupe RL",
+        "it": "Gruppo RL"
+      }
+    },
+    {
+      "id": 82893568,
+      "body_id": 42,
+      "body_key": "CHE",
+      "external_id": "Council_2_8751_4332",
+      "voting_id": 119688,
+      "voting_external_id": "Council_2_8751",
+      "person_id": 21797,
+      "vote": "no",
+      "person_fullname": "Mathilde Crevoisier Crelier",
+      "vote_display": {
+        "de": "Nein",
+        "fr": "Non",
+        "it": "No"
+      },
+      "person_party": {
+        "de": "SP",
+        "fr": "PSS",
+        "it": "PSS"
+      },
+      "person_parliamentary_group_name": {
+        "de": "Fraktion S",
+        "fr": "Groupe S",
+        "it": "Gruppo S"
+      }
+    },
+    {
+      "id": 82893567,
+      "body_id": 42,
+      "body_key": "CHE",
+      "external_id": "Council_2_8751_4172",
+      "voting_id": 119688,
+      "voting_external_id": "Council_2_8751",
+      "person_id": 21638,
+      "vote": "abstention_president",
+      "person_fullname": "Werner Salzmann",
+      "vote_display": {
+        "de": "Die Präsidentin/der Präsident stimmt nicht",
+        "fr": "La présidente/le président ne prend pas part aux votes",
+        "it": "Il Presidente non partecipa al voto"
+      },
+      "person_party": {
+        "de": "SVP",
+        "fr": "UDC",
+        "it": "UDC"
+      },
+      "person_parliamentary_group_name": {
+        "de": "Fraktion V",
+        "fr": "Groupe V",
+        "it": "Gruppo V"
+      }
+    },
+    {
+      "id": 82893566,
+      "body_id": 42,
+      "body_key": "CHE",
+      "external_id": "Council_2_8751_15601",
+      "voting_id": 119688,
+      "voting_external_id": "Council_2_8751",
+      "person_id": 19117,
+      "vote": "yes",
+      "person_fullname": "Severin Brüngger",
+      "vote_display": {
+        "de": "Ja",
+        "fr": "Oui",
+        "it": "Si"
+      },
+      "person_party": {
+        "de": "FDP-Liberale",
+        "fr": "PLR",
+        "it": "PLR"
+      },
+      "person_parliamentary_group_name": {
+        "de": "Fraktion RL",
+        "fr": "Groupe RL",
+        "it": "Gruppo RL"
+      }
+    },
+    {
+      "id": 82893565,
+      "body_id": 42,
+      "body_key": "CHE",
+      "external_id": "Council_2_8751_4260",
+      "voting_id": 119688,
+      "voting_external_id": "Council_2_8751",
+      "person_id": 16973,
+      "vote": "no",
+      "person_fullname": "Fabien Fivaz",
+      "vote_display": {
+        "de": "Nein",
+        "fr": "Non",
+        "it": "No"
+      },
+      "person_party": {
+        "de": "GRÜNE",
+        "fr": "VERT-E-S",
+        "it": "VERDI"
+      },
+      "person_parliamentary_group_name": {
+        "de": "Fraktion G",
+        "fr": "Groupe G",
+        "it": "Gruppo G"
+      }
+    },
+    {
+      "id": 82893564,
+      "body_id": 42,
+      "body_key": "CHE",
+      "external_id": "Council_2_8751_4224",
+      "voting_id": 119688,
+      "voting_external_id": "Council_2_8751",
+      "person_id": 21692,
+      "vote": "no",
+      "person_fullname": "Flavia Wasserfallen",
+      "vote_display": {
+        "de": "Nein",
+        "fr": "Non",
+        "it": "No"
+      },
+      "person_party": {
+        "de": "SP",
+        "fr": "PSS",
+        "it": "PSS"
+      },
+      "person_parliamentary_group_name": {
+        "de": "Fraktion S",
+        "fr": "Groupe S",
+        "it": "Gruppo S"
+      }
+    },
+    {
+      "id": 82893563,
+      "body_id": 42,
+      "body_key": "CHE",
+      "external_id": "Council_2_8751_1159",
+      "voting_id": 119688,
+      "voting_external_id": "Council_2_8751",
+      "person_id": 18765,
+      "vote": "yes",
+      "person_fullname": "Pirmin Schwander",
+      "vote_display": {
+        "de": "Ja",
+        "fr": "Oui",
+        "it": "Si"
+      },
+      "person_party": {
+        "de": "SVP",
+        "fr": "UDC",
+        "it": "UDC"
+      },
+      "person_parliamentary_group_name": {
+        "de": "Fraktion V",
+        "fr": "Groupe V",
+        "it": "Gruppo V"
+      }
+    },
+    {
+      "id": 82893562,
+      "body_id": 42,
+      "body_key": "CHE",
+      "external_id": "Council_2_8751_4283",
+      "voting_id": 119688,
+      "voting_external_id": "Council_2_8751",
+      "person_id": 21747,
+      "vote": "absent",
+      "person_fullname": "Franziska Roth",
+      "vote_display": {
+        "de": "Hat nicht teilgenommen",
+        "fr": "N a pas participé au vote",
+        "it": "Non ha partecipato al voto"
+      },
+      "person_party": {
+        "de": "SP",
+        "fr": "PSS",
+        "it": "PSS"
+      },
+      "person_parliamentary_group_name": {
+        "de": "Fraktion S",
+        "fr": "Groupe S",
+        "it": "Gruppo S"
+      }
+    },
+    {
+      "id": 82893561,
+      "body_id": 42,
+      "body_key": "CHE",
+      "external_id": "Council_2_8751_4072",
+      "voting_id": 119688,
+      "voting_external_id": "Council_2_8751",
+      "person_id": 21542,
+      "vote": "yes",
+      "person_fullname": "Fabio Regazzi",
+      "vote_display": {
+        "de": "Ja",
+        "fr": "Oui",
+        "it": "Si"
+      },
+      "person_party": {
+        "de": "M-E",
+        "fr": "M-E",
+        "it": "M-E"
+      },
+      "person_parliamentary_group_name": {
+        "de": "Fraktion M-E",
+        "fr": "Groupe M-E",
+        "it": "Gruppo M-E"
+      }
+    },
+    {
+      "id": 82893560,
+      "body_id": 42,
+      "body_key": "CHE",
+      "external_id": "Council_2_8751_3897",
+      "voting_id": 119688,
+      "voting_external_id": "Council_2_8751",
+      "person_id": 21453,
+      "vote": "yes",
+      "person_fullname": "Tiana Angelina Moser",
+      "vote_display": {
+        "de": "Ja",
+        "fr": "Oui",
+        "it": "Si"
+      },
+      "person_party": {
+        "de": "glp",
+        "fr": "pvl",
+        "it": "pvl"
+      },
+      "person_parliamentary_group_name": {
+        "de": "Fraktion GL",
+        "fr": "Groupe GL",
+        "it": "Gruppo GL"
+      }
+    },
+    {
+      "id": 82893559,
+      "body_id": 42,
+      "body_key": "CHE",
+      "external_id": "Council_2_8751_491",
+      "voting_id": 119688,
+      "voting_external_id": "Council_2_8751",
+      "person_id": 21850,
+      "vote": "no",
+      "person_fullname": "Pierre-Yves Maillard",
+      "vote_display": {
+        "de": "Nein",
+        "fr": "Non",
+        "it": "No"
+      },
+      "person_party": {
+        "de": "SP",
+        "fr": "PSS",
+        "it": "PSS"
+      },
+      "person_parliamentary_group_name": {
+        "de": "Fraktion S",
+        "fr": "Groupe S",
+        "it": "Gruppo S"
+      }
+    },
+    {
+      "id": 82893558,
+      "body_id": 42,
+      "body_key": "CHE",
+      "external_id": "Council_2_8751_4270",
+      "voting_id": 119688,
+      "voting_external_id": "Council_2_8751",
+      "person_id": 21733,
+      "vote": "no",
+      "person_fullname": "Baptiste Hurni",
+      "vote_display": {
+        "de": "Nein",
+        "fr": "Non",
+        "it": "No"
+      },
+      "person_party": {
+        "de": "SP",
+        "fr": "PSS",
+        "it": "PSS"
+      },
+      "person_parliamentary_group_name": {
+        "de": "Fraktion S",
+        "fr": "Groupe S",
+        "it": "Gruppo S"
+      }
+    },
+    {
+      "id": 82893557,
+      "body_id": 42,
+      "body_key": "CHE",
+      "external_id": "Council_2_8751_4116",
+      "voting_id": 119688,
+      "voting_external_id": "Council_2_8751",
+      "person_id": 21584,
+      "vote": "yes",
+      "person_fullname": "Petra Gössi",
+      "vote_display": {
+        "de": "Ja",
+        "fr": "Oui",
+        "it": "Si"
+      },
+      "person_party": {
+        "de": "FDP-Liberale",
+        "fr": "PLR",
+        "it": "PLR"
+      },
+      "person_parliamentary_group_name": {
+        "de": "Fraktion RL",
+        "fr": "Groupe RL",
+        "it": "Gruppo RL"
+      }
+    },
+    {
+      "id": 82893556,
+      "body_id": 42,
+      "body_key": "CHE",
+      "external_id": "Council_2_8751_4249",
+      "voting_id": 119688,
+      "voting_external_id": "Council_2_8751",
+      "person_id": 21712,
+      "vote": "yes",
+      "person_fullname": "Marianne Binder-Keller",
+      "vote_display": {
+        "de": "Ja",
+        "fr": "Oui",
+        "it": "Si"
+      },
+      "person_party": {
+        "de": "M-E",
+        "fr": "M-E",
+        "it": "M-E"
+      },
+      "person_parliamentary_group_name": {
+        "de": "Fraktion M-E",
+        "fr": "Groupe M-E",
+        "it": "Gruppo M-E"
+      }
+    },
+    {
+      "id": 82893555,
+      "body_id": 42,
+      "body_key": "CHE",
+      "external_id": "Council_2_8751_10805",
+      "voting_id": 119688,
+      "voting_external_id": "Council_2_8751",
+      "person_id": 18682,
+      "vote": "yes",
+      "person_fullname": "Pascal Broulis",
+      "vote_display": {
+        "de": "Ja",
+        "fr": "Oui",
+        "it": "Si"
+      },
+      "person_party": {
+        "de": "FDP-Liberale",
+        "fr": "PLR",
+        "it": "PLR"
+      },
+      "person_parliamentary_group_name": {
+        "de": "Fraktion RL",
+        "fr": "Groupe RL",
+        "it": "Gruppo RL"
+      }
+    },
+    {
+      "id": 82893554,
+      "body_id": 42,
+      "body_key": "CHE",
+      "external_id": "Council_2_8751_10839",
+      "voting_id": 119688,
+      "voting_external_id": "Council_2_8751",
+      "person_id": 16952,
+      "vote": "yes",
+      "person_fullname": "Mauro Poggia",
+      "vote_display": {
+        "de": "Ja",
+        "fr": "Oui",
+        "it": "Si"
+      },
+      "person_party": {
+        "de": "MCG",
+        "fr": "MCG",
+        "it": "MCG"
+      },
+      "person_parliamentary_group_name": {
+        "de": "Fraktion V",
+        "fr": "Groupe V",
+        "it": "Gruppo V"
+      }
+    },
+    {
+      "id": 82893553,
+      "body_id": 42,
+      "body_key": "CHE",
+      "external_id": "Council_2_8751_10802",
+      "voting_id": 119688,
+      "voting_external_id": "Council_2_8751",
+      "person_id": 18578,
+      "vote": "yes",
+      "person_fullname": "Benjamin Mühlemann",
+      "vote_display": {
+        "de": "Ja",
+        "fr": "Oui",
+        "it": "Si"
+      },
+      "person_party": {
+        "de": "FDP-Liberale",
+        "fr": "PLR",
+        "it": "PLR"
+      },
+      "person_parliamentary_group_name": {
+        "de": "Fraktion RL",
+        "fr": "Groupe RL",
+        "it": "Gruppo RL"
+      }
+    },
+    {
+      "id": 82893552,
+      "body_id": 42,
+      "body_key": "CHE",
+      "external_id": "Council_2_8751_4261",
+      "voting_id": 119688,
+      "voting_external_id": "Council_2_8751",
+      "person_id": 21724,
+      "vote": "absent",
+      "person_fullname": "Esther Friedli",
+      "vote_display": {
+        "de": "Hat nicht teilgenommen",
+        "fr": "N a pas participé au vote",
+        "it": "Non ha partecipato al voto"
+      },
+      "person_party": {
+        "de": "SVP",
+        "fr": "UDC",
+        "it": "UDC"
+      },
+      "person_parliamentary_group_name": {
+        "de": "Fraktion V",
+        "fr": "Groupe V",
+        "it": "Gruppo V"
+      }
+    },
+    {
+      "id": 82893551,
+      "body_id": 42,
+      "body_key": "CHE",
+      "external_id": "Council_2_8751_4325",
+      "voting_id": 119688,
+      "voting_external_id": "Council_2_8751",
+      "person_id": 21790,
+      "vote": "yes",
+      "person_fullname": "Isabelle Chassot",
+      "vote_display": {
+        "de": "Ja",
+        "fr": "Oui",
+        "it": "Si"
+      },
+      "person_party": {
+        "de": "M-E",
+        "fr": "M-E",
+        "it": "M-E"
+      },
+      "person_parliamentary_group_name": {
+        "de": "Fraktion M-E",
+        "fr": "Groupe M-E",
+        "it": "Gruppo M-E"
+      }
+    },
+    {
+      "id": 82893550,
+      "body_id": 42,
+      "body_key": "CHE",
+      "external_id": "Council_2_8751_806",
+      "voting_id": 119688,
+      "voting_external_id": "Council_2_8751",
+      "person_id": 9527,
+      "vote": "no",
+      "person_fullname": "Maya Graf",
+      "vote_display": {
+        "de": "Nein",
+        "fr": "Non",
+        "it": "No"
+      },
+      "person_party": {
+        "de": "GRÜNE",
+        "fr": "VERT-E-S",
+        "it": "VERDI"
+      },
+      "person_parliamentary_group_name": {
+        "de": "Fraktion G",
+        "fr": "Groupe G",
+        "it": "Gruppo G"
+      }
+    },
+    {
+      "id": 82893549,
+      "body_id": 42,
+      "body_key": "CHE",
+      "external_id": "Council_2_8751_1120",
+      "voting_id": 119688,
+      "voting_external_id": "Council_2_8751",
+      "person_id": 18594,
+      "vote": "no",
+      "person_fullname": "Carlo Sommaruga",
+      "vote_display": {
+        "de": "Nein",
+        "fr": "Non",
+        "it": "No"
+      },
+      "person_party": {
+        "de": "SP",
+        "fr": "PSS",
+        "it": "PSS"
+      },
+      "person_parliamentary_group_name": {
+        "de": "Fraktion S",
+        "fr": "Groupe S",
+        "it": "Gruppo S"
+      }
+    },
+    {
+      "id": 82893548,
+      "body_id": 42,
+      "body_key": "CHE",
+      "external_id": "Council_2_8751_4181",
+      "voting_id": 119688,
+      "voting_external_id": "Council_2_8751",
+      "person_id": 21649,
+      "vote": "yes",
+      "person_fullname": "Andrea Gmür-Schönenberger",
+      "vote_display": {
+        "de": "Ja",
+        "fr": "Oui",
+        "it": "Si"
+      },
+      "person_party": {
+        "de": "M-E",
+        "fr": "M-E",
+        "it": "M-E"
+      },
+      "person_parliamentary_group_name": {
+        "de": "Fraktion M-E",
+        "fr": "Groupe M-E",
+        "it": "Gruppo M-E"
+      }
+    },
+    {
+      "id": 82893547,
+      "body_id": 42,
+      "body_key": "CHE",
+      "external_id": "Council_2_8751_4159",
+      "voting_id": 119688,
+      "voting_external_id": "Council_2_8751",
+      "person_id": 21626,
+      "vote": "yes",
+      "person_fullname": "Marco Chiesa",
+      "vote_display": {
+        "de": "Ja",
+        "fr": "Oui",
+        "it": "Si"
+      },
+      "person_party": {
+        "de": "SVP",
+        "fr": "UDC",
+        "it": "UDC"
+      },
+      "person_parliamentary_group_name": {
+        "de": "Fraktion V",
+        "fr": "Groupe V",
+        "it": "Gruppo V"
+      }
+    },
+    {
+      "id": 82893546,
+      "body_id": 42,
+      "body_key": "CHE",
+      "external_id": "Council_2_8751_4309",
+      "voting_id": 119688,
+      "voting_external_id": "Council_2_8751",
+      "person_id": 21774,
+      "vote": "yes",
+      "person_fullname": "Matthias Michel",
+      "vote_display": {
+        "de": "Ja",
+        "fr": "Oui",
+        "it": "Si"
+      },
+      "person_party": {
+        "de": "FDP-Liberale",
+        "fr": "PLR",
+        "it": "PLR"
+      },
+      "person_parliamentary_group_name": {
+        "de": "Fraktion RL",
+        "fr": "Groupe RL",
+        "it": "Gruppo RL"
+      }
+    },
+    {
+      "id": 82893545,
+      "body_id": 42,
+      "body_key": "CHE",
+      "external_id": "Council_2_8751_4306",
+      "voting_id": 119688,
+      "voting_external_id": "Council_2_8751",
+      "person_id": 21771,
+      "vote": "absent",
+      "person_fullname": "Johanna Gapany",
+      "vote_display": {
+        "de": "Hat nicht teilgenommen",
+        "fr": "N a pas participé au vote",
+        "it": "Non ha partecipato al voto"
+      },
+      "person_party": {
+        "de": "FDP-Liberale",
+        "fr": "PLR",
+        "it": "PLR"
+      },
+      "person_parliamentary_group_name": {
+        "de": "Fraktion RL",
+        "fr": "Groupe RL",
+        "it": "Gruppo RL"
+      }
+    },
+    {
+      "id": 82893544,
+      "body_id": 42,
+      "body_key": "CHE",
+      "external_id": "Council_2_8751_4239",
+      "voting_id": 119688,
+      "voting_external_id": "Council_2_8751",
+      "person_id": 16279,
+      "vote": "no",
+      "person_fullname": "Eva Herzog",
+      "vote_display": {
+        "de": "Nein",
+        "fr": "Non",
+        "it": "No"
+      },
+      "person_party": {
+        "de": "SP",
+        "fr": "PSS",
+        "it": "PSS"
+      },
+      "person_parliamentary_group_name": {
+        "de": "Fraktion S",
+        "fr": "Groupe S",
+        "it": "Gruppo S"
+      }
+    },
+    {
+      "id": 82893543,
+      "body_id": 42,
+      "body_key": "CHE",
+      "external_id": "Council_2_8751_4303",
+      "voting_id": 119688,
+      "voting_external_id": "Council_2_8751",
+      "person_id": 21768,
+      "vote": "no",
+      "person_fullname": "Marianne Maret",
+      "vote_display": {
+        "de": "Nein",
+        "fr": "Non",
+        "it": "No"
+      },
+      "person_party": {
+        "de": "M-E",
+        "fr": "M-E",
+        "it": "M-E"
+      },
+      "person_parliamentary_group_name": {
+        "de": "Fraktion M-E",
+        "fr": "Groupe M-E",
+        "it": "Gruppo M-E"
+      }
+    },
+    {
+      "id": 82893542,
+      "body_id": 42,
+      "body_key": "CHE",
+      "external_id": "Council_2_8751_4244",
+      "voting_id": 119688,
+      "voting_external_id": "Council_2_8751",
+      "person_id": 21707,
+      "vote": "absent",
+      "person_fullname": "Mathias Zopfi",
+      "vote_display": {
+        "de": "Hat nicht teilgenommen",
+        "fr": "N a pas participé au vote",
+        "it": "Non ha partecipato al voto"
+      },
+      "person_party": {
+        "de": "GRÜNE",
+        "fr": "VERT-E-S",
+        "it": "VERDI"
+      },
+      "person_parliamentary_group_name": {
+        "de": "Fraktion G",
+        "fr": "Groupe G",
+        "it": "Gruppo G"
+      }
+    },
+    {
+      "id": 82893541,
+      "body_id": 42,
+      "body_key": "CHE",
+      "external_id": "Council_2_8751_4243",
+      "voting_id": 119688,
+      "voting_external_id": "Council_2_8751",
+      "person_id": 21706,
+      "vote": "yes",
+      "person_fullname": "Heidi Z'graggen",
+      "vote_display": {
+        "de": "Ja",
+        "fr": "Oui",
+        "it": "Si"
+      },
+      "person_party": {
+        "de": "M-E",
+        "fr": "M-E",
+        "it": "M-E"
+      },
+      "person_parliamentary_group_name": {
+        "de": "Fraktion M-E",
+        "fr": "Groupe M-E",
+        "it": "Gruppo M-E"
+      }
+    },
+    {
+      "id": 82893540,
+      "body_id": 42,
+      "body_key": "CHE",
+      "external_id": "Council_2_8751_4241",
+      "voting_id": 119688,
+      "voting_external_id": "Council_2_8751",
+      "person_id": 21704,
+      "vote": "yes",
+      "person_fullname": "Jakob Stark",
+      "vote_display": {
+        "de": "Ja",
+        "fr": "Oui",
+        "it": "Si"
+      },
+      "person_party": {
+        "de": "SVP",
+        "fr": "UDC",
+        "it": "UDC"
+      },
+      "person_parliamentary_group_name": {
+        "de": "Fraktion V",
+        "fr": "Groupe V",
+        "it": "Gruppo V"
+      }
+    },
+    {
+      "id": 82893539,
+      "body_id": 42,
+      "body_key": "CHE",
+      "external_id": "Council_2_8751_4056",
+      "voting_id": 119688,
+      "voting_external_id": "Council_2_8751",
+      "person_id": 21525,
+      "vote": "yes",
+      "person_fullname": "Daniel Fässler",
+      "vote_display": {
+        "de": "Ja",
+        "fr": "Oui",
+        "it": "Si"
+      },
+      "person_party": {
+        "de": "M-E",
+        "fr": "M-E",
+        "it": "M-E"
+      },
+      "person_parliamentary_group_name": {
+        "de": "Fraktion M-E",
+        "fr": "Groupe M-E",
+        "it": "Gruppo M-E"
+      }
+    },
+    {
+      "id": 82893538,
+      "body_id": 42,
+      "body_key": "CHE",
+      "external_id": "Council_2_8751_4237",
+      "voting_id": 119688,
+      "voting_external_id": "Council_2_8751",
+      "person_id": 16277,
+      "vote": "yes",
+      "person_fullname": "Benedikt Würth",
+      "vote_display": {
+        "de": "Ja",
+        "fr": "Oui",
+        "it": "Si"
+      },
+      "person_party": {
+        "de": "M-E",
+        "fr": "M-E",
+        "it": "M-E"
+      },
+      "person_parliamentary_group_name": {
+        "de": "Fraktion M-E",
+        "fr": "Groupe M-E",
+        "it": "Gruppo M-E"
+      }
+    },
+    {
+      "id": 82893537,
+      "body_id": 42,
+      "body_key": "CHE",
+      "external_id": "Council_2_8751_3891",
+      "voting_id": 119688,
+      "voting_external_id": "Council_2_8751",
+      "person_id": 21446,
+      "vote": "absent",
+      "person_fullname": "Daniel Jositsch",
+      "vote_display": {
+        "de": "Hat nicht teilgenommen",
+        "fr": "N a pas participé au vote",
+        "it": "Non ha partecipato al voto"
+      },
+      "person_party": {
+        "de": "-",
+        "fr": "-",
+        "it": "-"
+      },
+      "person_parliamentary_group_name": {
+        "de": "Fraktionslos",
+        "fr": "Non inscrit",
+        "it": "Non iscritto"
+      }
+    },
+    {
+      "id": 82893536,
+      "body_id": 42,
+      "body_key": "CHE",
+      "external_id": "Council_2_8751_4075",
+      "voting_id": 119688,
+      "voting_external_id": "Council_2_8751",
+      "person_id": 21544,
+      "vote": "yes",
+      "person_fullname": "Andrea Caroni",
+      "vote_display": {
+        "de": "Ja",
+        "fr": "Oui",
+        "it": "Si"
+      },
+      "person_party": {
+        "de": "FDP-Liberale",
+        "fr": "PLR",
+        "it": "PLR"
+      },
+      "person_parliamentary_group_name": {
+        "de": "Fraktion RL",
+        "fr": "Groupe RL",
+        "it": "Gruppo RL"
+      }
+    },
+    {
+      "id": 82893535,
+      "body_id": 42,
+      "body_key": "CHE",
+      "external_id": "Council_2_8751_4207",
+      "voting_id": 119688,
+      "voting_external_id": "Council_2_8751",
+      "person_id": 21674,
+      "vote": "yes",
+      "person_fullname": "Damian Müller",
+      "vote_display": {
+        "de": "Ja",
+        "fr": "Oui",
+        "it": "Si"
+      },
+      "person_party": {
+        "de": "FDP-Liberale",
+        "fr": "PLR",
+        "it": "PLR"
+      },
+      "person_parliamentary_group_name": {
+        "de": "Fraktion RL",
+        "fr": "Groupe RL",
+        "it": "Gruppo RL"
+      }
+    },
+    {
+      "id": 82893534,
+      "body_id": 42,
+      "body_key": "CHE",
+      "external_id": "Council_2_8751_4206",
+      "voting_id": 119688,
+      "voting_external_id": "Council_2_8751",
+      "person_id": 21673,
+      "vote": "yes",
+      "person_fullname": "Erich Ettlin",
+      "vote_display": {
+        "de": "Ja",
+        "fr": "Oui",
+        "it": "Si"
+      },
+      "person_party": {
+        "de": "M-E",
+        "fr": "M-E",
+        "it": "M-E"
+      },
+      "person_parliamentary_group_name": {
+        "de": "Fraktion M-E",
+        "fr": "Groupe M-E",
+        "it": "Gruppo M-E"
+      }
+    },
+    {
+      "id": 82893533,
+      "body_id": 42,
+      "body_key": "CHE",
+      "external_id": "Council_2_8751_4204",
+      "voting_id": 119688,
+      "voting_external_id": "Council_2_8751",
+      "person_id": 16948,
+      "vote": "yes",
+      "person_fullname": "Beat Rieder",
+      "vote_display": {
+        "de": "Ja",
+        "fr": "Oui",
+        "it": "Si"
+      },
+      "person_party": {
+        "de": "M-E",
+        "fr": "M-E",
+        "it": "M-E"
+      },
+      "person_parliamentary_group_name": {
+        "de": "Fraktion M-E",
+        "fr": "Groupe M-E",
+        "it": "Gruppo M-E"
+      }
+    },
+    {
+      "id": 82893532,
+      "body_id": 42,
+      "body_key": "CHE",
+      "external_id": "Council_2_8751_4152",
+      "voting_id": 119688,
+      "voting_external_id": "Council_2_8751",
+      "person_id": 21619,
+      "vote": "yes",
+      "person_fullname": "Hans Wicki",
+      "vote_display": {
+        "de": "Ja",
+        "fr": "Oui",
+        "it": "Si"
+      },
+      "person_party": {
+        "de": "FDP-Liberale",
+        "fr": "PLR",
+        "it": "PLR"
+      },
+      "person_parliamentary_group_name": {
+        "de": "Fraktion RL",
+        "fr": "Groupe RL",
+        "it": "Gruppo RL"
+      }
+    },
+    {
+      "id": 82893531,
+      "body_id": 42,
+      "body_key": "CHE",
+      "external_id": "Council_2_8751_4153",
+      "voting_id": 119688,
+      "voting_external_id": "Council_2_8751",
+      "person_id": 21620,
+      "vote": "yes",
+      "person_fullname": "Peter Hegglin",
+      "vote_display": {
+        "de": "Ja",
+        "fr": "Oui",
+        "it": "Si"
+      },
+      "person_party": {
+        "de": "M-E",
+        "fr": "M-E",
+        "it": "M-E"
+      },
+      "person_parliamentary_group_name": {
+        "de": "Fraktion M-E",
+        "fr": "Groupe M-E",
+        "it": "Gruppo M-E"
+      }
+    },
+    {
+      "id": 82893530,
+      "body_id": 42,
+      "body_key": "CHE",
+      "external_id": "Council_2_8751_4151",
+      "voting_id": 119688,
+      "voting_external_id": "Council_2_8751",
+      "person_id": 21618,
+      "vote": "yes",
+      "person_fullname": "Josef Dittli",
+      "vote_display": {
+        "de": "Ja",
+        "fr": "Oui",
+        "it": "Si"
+      },
+      "person_party": {
+        "de": "FDP-Liberale",
+        "fr": "PLR",
+        "it": "PLR"
+      },
+      "person_parliamentary_group_name": {
+        "de": "Fraktion RL",
+        "fr": "Groupe RL",
+        "it": "Gruppo RL"
+      }
+    },
+    {
+      "id": 82893529,
+      "body_id": 42,
+      "body_key": "CHE",
+      "external_id": "Council_2_8751_4078",
+      "voting_id": 119688,
+      "voting_external_id": "Council_2_8751",
+      "person_id": 21547,
+      "vote": "yes",
+      "person_fullname": "Martin Schmid",
+      "vote_display": {
+        "de": "Ja",
+        "fr": "Oui",
+        "it": "Si"
+      },
+      "person_party": {
+        "de": "FDP-Liberale",
+        "fr": "PLR",
+        "it": "PLR"
+      },
+      "person_parliamentary_group_name": {
+        "de": "Fraktion RL",
+        "fr": "Groupe RL",
+        "it": "Gruppo RL"
+      }
+    },
+    {
+      "id": 82893528,
+      "body_id": 42,
+      "body_key": "CHE",
+      "external_id": "Council_2_8751_1106",
+      "voting_id": 119688,
+      "voting_external_id": "Council_2_8751",
+      "person_id": 18737,
+      "vote": "yes",
+      "person_fullname": "Brigitte Häberli-Koller",
+      "vote_display": {
+        "de": "Ja",
+        "fr": "Oui",
+        "it": "Si"
+      },
+      "person_party": {
+        "de": "M-E",
+        "fr": "M-E",
+        "it": "M-E"
+      },
+      "person_parliamentary_group_name": {
+        "de": "Fraktion M-E",
+        "fr": "Groupe M-E",
+        "it": "Gruppo M-E"
+      }
+    },
+    {
+      "id": 82893527,
+      "body_id": 42,
+      "body_key": "CHE",
+      "external_id": "Council_2_8751_825",
+      "voting_id": 119688,
+      "voting_external_id": "Council_2_8751",
+      "person_id": 22176,
+      "vote": "yes",
+      "person_fullname": "Hannes Germann",
+      "vote_display": {
+        "de": "Ja",
+        "fr": "Oui",
+        "it": "Si"
+      },
+      "person_party": {
+        "de": "SVP",
+        "fr": "UDC",
+        "it": "UDC"
+      },
+      "person_parliamentary_group_name": {
+        "de": "Fraktion V",
+        "fr": "Groupe V",
+        "it": "Gruppo V"
+      }
+    },
+    {
+      "id": 82893526,
+      "body_id": 42,
+      "body_key": "CHE",
+      "external_id": "Council_2_8751_3871",
+      "voting_id": 119688,
+      "voting_external_id": "Council_2_8751",
+      "person_id": 21426,
+      "vote": "absent",
+      "person_fullname": "Pirmin Bischof",
+      "vote_display": {
+        "de": "Hat nicht teilgenommen",
+        "fr": "N a pas participé au vote",
+        "it": "Non ha partecipato al voto"
+      },
+      "person_party": {
+        "de": "M-E",
+        "fr": "M-E",
+        "it": "M-E"
+      },
+      "person_parliamentary_group_name": {
+        "de": "Fraktion M-E",
+        "fr": "Groupe M-E",
+        "it": "Gruppo M-E"
+      }
+    }
+  ],
+  "meta": {
+    "offset": 0,
+    "limit": 500,
+    "total_records": 46,
+    "total_pages": 1,
+    "current_page": 1,
+    "has_more": false,
+    "next_page": null,
+    "prev_page": null,
+    "first_page": "https://api.openparldata.ch/v1/votings/119688/votes?offset=0&limit=500",
+    "last_page": "https://api.openparldata.ch/v1/votings/119688/votes?offset=0&limit=500",
+    "self": "https://api.openparldata.ch/v1/votings/119688/votes?offset=0&limit=500"
+  }
+}
