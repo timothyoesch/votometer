@@ -672,7 +672,6 @@
         "compare": "Vergleichen",
         "actions": "Aktionen zum Szenario",
         "new": "Neues Szenario",
-        "rename": "Umbenennen",
         "setMain": "Als Hauptszenario festlegen",
         "verify": "Verifizieren",
         "lock": "Sperren",
@@ -723,11 +722,25 @@
         "verifyComment": "Kommentar (optional)",
         "deleteTitle": "Szenario «{name}» löschen?",
         "deleteDescription": "Das Szenario und seine Einschätzungen werden aus der Abstimmung entfernt.",
-        "compareTitle": "Szenarien vergleichen",
-        "compareHelp": "Ratsmitglieder mit unterschiedlicher Haltung.",
-        "compareWith": "Vergleichen mit",
         "noDifferences": "Keine Unterschiede.",
-        "comment": "Kommentieren"
+        "comment": "Kommentieren",
+        "all": "Alle Szenarien ({count})",
+        "edit": "Szenario bearbeiten",
+        "description": "Beschreibung",
+        "descriptionPlaceholder": "z. B. Annahme: Die Mitte gibt die Stimme frei",
+        "useAsStart": "Als Ausgangspunkt verwenden",
+        "list": {
+            "title": "Szenarien",
+            "help": "Wählen Sie 2 bis {max} Szenarien aus, um sie zu vergleichen.",
+            "expected": "Erwartet",
+            "open": "Offen",
+            "changed": "Letzte Änderung",
+            "changedBy": "{date} von {name}",
+            "created": "Erstellt {date}",
+            "select": "«{name}» vergleichen",
+            "comparison": "Unterschiede",
+            "differences": "{count} Ratsmitglied ist unterschiedlich eingeschätzt. | {count} Ratsmitglieder sind unterschiedlich eingeschätzt."
+        }
     },
     "comments": {
         "heading": "Kommentare und Kontakte",

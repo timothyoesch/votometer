@@ -18,7 +18,7 @@ use Illuminate\Validation\ValidationException;
 
 /**
  * Scenario management (PLAN.md §6.4): create (empty, from parl-group lines,
- * branch), rename, set main, lock/unlock, verify, compare, delete.
+ * branch), edit, set main, lock/unlock, verify, delete.
  * Assessments themselves are only changed through AssessmentService.
  */
 class ScenarioService
@@ -32,15 +32,15 @@ class ScenarioService
      * @param  array<int|string, string>  $groupLines  parl group id => stance, for «aus Fraktionslinien»
      * @param  ScenarioSource|null  $source  stances from another vote
      */
-    public function create(Vote $vote, string $name, Actor $by, ?Scenario $branchFrom = null, array $groupLines = [], ?ScenarioSource $source = null): Scenario
+    public function create(Vote $vote, string $name, Actor $by, ?Scenario $branchFrom = null, array $groupLines = [], ?ScenarioSource $source = null, ?string $description = null): Scenario
     {
-        return DB::transaction(function () use ($vote, $name, $by, $branchFrom, $groupLines, $source) {
+        return DB::transaction(function () use ($vote, $name, $by, $branchFrom, $groupLines, $source, $description) {
             // Linking the official result freezes the vote (OfficialResultService).
             if (Vote::query()->whereKey($vote->id)->lockForUpdate()->firstOrFail()->official_vote_id !== null) {
                 throw ValidationException::withMessages(['name' => __('results.frozen')]);
             }
 
-            $scenario = new Scenario(['name' => trim($name), 'is_main' => false]);
+            $scenario = new Scenario(['name' => trim($name), 'description' => $this->text($description), 'is_main' => false]);
             $scenario->workspace_id = $vote->workspace_id;
             $scenario->vote_id = $vote->id;
             $scenario->created_by = $by instanceof User ? $by->id : null;
@@ -108,11 +108,21 @@ class ScenarioService
         $this->assessments->apply($scenario, $changes, $by);
     }
 
-    public function rename(Scenario $scenario, string $name, Actor $by): void
+    /**
+     * Name and description.
+     */
+    public function update(Scenario $scenario, string $name, ?string $description, Actor $by): void
     {
-        $old = $scenario->name;
-        $scenario->update(['name' => trim($name)]);
-        Audit::log('scenario.renamed', $scenario, ['old' => $old, 'new' => $scenario->name], $this->model($by));
+        $scenario->fill(['name' => trim($name), 'description' => $this->text($description)]);
+        $old = array_intersect_key($scenario->getOriginal(), $scenario->getDirty());
+
+        if ($old === []) {
+            return;
+        }
+
+        $new = $scenario->getDirty();
+        $scenario->save();
+        Audit::log(isset($new['name']) ? 'scenario.renamed' : 'scenario.described', $scenario, ['old' => $old, 'new' => $new], $this->model($by));
     }
 
     public function setMain(Scenario $scenario, Actor $by): void
@@ -157,7 +167,7 @@ class ScenarioService
     {
         $verification = new ScenarioVerification([
             'scenario_id' => $scenario->id,
-            'comment' => $comment === null || trim($comment) === '' ? null : trim($comment),
+            'comment' => $this->text($comment),
             'state_hash' => $this->stateHash($scenario),
             'verified_at' => now(),
         ]);
@@ -211,25 +221,9 @@ class ScenarioService
         ];
     }
 
-    /**
-     * Members whose stance differs between two scenarios of the same vote.
-     *
-     * @return list<array{person_id: int, a: string, b: string}>
-     */
-    public function compare(Scenario $a, Scenario $b): array
+    private function text(?string $text): ?string
     {
-        $stancesB = Assessment::query()->where('scenario_id', $b->id)->pluck('stance', 'person_id');
-
-        $diff = [];
-        foreach (Assessment::query()->where('scenario_id', $a->id)->orderBy('person_id')->get(['person_id', 'stance']) as $row) {
-            $other = $stancesB[$row->person_id] ?? null;
-
-            if ($other !== null && $other !== $row->stance) {
-                $diff[] = ['person_id' => $row->person_id, 'a' => $row->stance->value, 'b' => $other->value];
-            }
-        }
-
-        return $diff;
+        return $text === null || trim($text) === '' ? null : trim($text);
     }
 
     private function model(Actor $actor): ?Model

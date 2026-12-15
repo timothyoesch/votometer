@@ -27,6 +27,11 @@ class ScenarioController extends Controller
 
     public function __construct(private readonly ScenarioService $scenarios) {}
 
+    public function index(Request $request, Workspace $workspace, Affair $affair, Vote $vote): Response
+    {
+        return $this->scenarioListPage($request, $affair, $vote, $this->user($request));
+    }
+
     public function create(Request $request, Workspace $workspace, Affair $affair, Vote $vote): Response
     {
         return $this->createScenarioPage($request, $affair, $vote, $this->user($request));
@@ -41,7 +46,7 @@ class ScenarioController extends Controller
 
     public function update(Request $request, Workspace $workspace, Affair $affair, Vote $vote, Scenario $scenario): RedirectResponse
     {
-        $this->renameScenario($request, $scenario, $this->user($request));
+        $this->updateScenarioDetails($request, $scenario, $this->user($request));
 
         return back();
     }
@@ -91,12 +96,7 @@ class ScenarioController extends Controller
     {
         $this->deleteScenario($scenario, $this->user($request));
 
-        return to_route('workspaces.affairs.votes.show', [$workspace, $affair, $vote]);
-    }
-
-    public function compare(Request $request, Workspace $workspace, Affair $affair, Vote $vote, Scenario $scenario): JsonResponse
-    {
-        return $this->compareScenario($request, $vote, $scenario);
+        return to_route($request->boolean('list') ? 'workspaces.affairs.votes.scenarios.index' : 'workspaces.affairs.votes.show', [$workspace, $affair, $vote]);
     }
 
     public function history(Request $request, Workspace $workspace, Affair $affair, Vote $vote, Scenario $scenario): JsonResponse

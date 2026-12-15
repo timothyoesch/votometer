@@ -24,7 +24,6 @@ use App\Models\Workspace;
 use App\Parliament\Roster;
 use App\Tally\AssessmentService;
 use App\Tally\ScenarioRoster;
-use App\Tally\ScenarioService;
 use App\Tally\TallyCalculator;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
@@ -38,7 +37,7 @@ class VotePage
 {
     public function __construct(
         private readonly ScenarioRoster $scenarioRoster,
-        private readonly ScenarioService $scenarios,
+        private readonly ScenarioPresenter $scenarios,
         private readonly Roster $roster,
         private readonly TallyCalculator $calculator,
         private readonly ResultPresenter $results,
@@ -90,15 +89,7 @@ class VotePage
             ];
         })->values();
 
-        $tally = fn (Collection $stances): array => $this->calculator->forMembers(
-            $members->map(fn (CouncilMembership $m) => [
-                'stance' => $stances[$m->person_id] ?? Stance::Unknown,
-                'is_president' => $president?->person_id === $m->person_id,
-            ]),
-            $vote->council->size(),
-            $vote->majority_rule,
-            $vote->our_position,
-        );
+        $tally = fn (Collection $stances): array => $this->calculator->forRoster($vote, $members, $president?->person_id, $stances);
 
         $scenarios = $vote->scenarios()->orderByDesc('is_main')->orderBy('created_at')->get()
             ->each(fn (Scenario $s) => $s->setRelation('vote', $vote));
@@ -106,23 +97,8 @@ class VotePage
         return [
             'affair' => ['id' => $affair->id, 'title' => $affair->title, 'shortNumber' => $affair->short_number],
             'vote' => AffairPresenter::vote($vote),
-            'scenario' => [
-                'id' => $scenario->id,
-                'name' => $scenario->name,
-                'isMain' => $scenario->is_main,
-                'locked' => $scenario->isLocked(),
-                // @phpstan-ignore-next-line nullsafe.neverNull (the locking user may be deleted)
-                'lockedBy' => $scenario->locked_at !== null ? $scenario->lockedBy?->actorName() : null,
-                'lockedAt' => $scenario->locked_at?->toIso8601String(),
-                'parentName' => $scenario->parent?->name,
-                'verification' => $this->scenarios->verificationState($scenario),
-            ],
-            'scenarios' => $scenarios->map(fn (Scenario $s) => [
-                'id' => $s->id,
-                'name' => $s->name,
-                'isMain' => $s->is_main,
-                'locked' => $s->isLocked(),
-            ]),
+            'scenario' => $this->scenarios->detail($scenario),
+            'scenarios' => $scenarios->map(fn (Scenario $s) => ScenarioPresenter::summary($s)),
             'members' => $memberRows,
             'assessments' => $assessments->map(fn (Assessment $a) => AssessmentService::payload($a))->values(),
             'tally' => $tally($assessments->map(fn (Assessment $a) => $a->stance)),
@@ -162,12 +138,7 @@ class VotePage
             'can' => [
                 'assess' => $gate->allows('assess', $scenario),
                 'createScenario' => $gate->allows('create', [Scenario::class, $vote]),
-                'rename' => $gate->allows('update', $scenario),
-                'setMain' => $gate->allows('setMain', $scenario),
-                'lock' => $gate->allows('lock', $scenario),
-                'unlock' => $gate->allows('unlock', $scenario),
-                'verify' => $gate->allows('verify', $scenario),
-                'delete' => $gate->allows('delete', $scenario),
+                ...ScenarioPresenter::permissions($scenario, $actor),
                 'comment' => $gate->allows('create', [Comment::class, $affair]),
                 'linkResult' => $gate->allows('linkResult', $vote),
                 'assignOwners' => $gate->allows('update', $affair),

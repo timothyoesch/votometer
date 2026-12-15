@@ -195,25 +195,85 @@ describe('verification (Phase 7 acceptance)', function () {
     });
 });
 
-it('compares two scenarios', function () {
-    $other = app(ScenarioService::class)->create($this->vote, 'B', $this->editor, branchFrom: $this->main);
-    setStance($other, $this->people[1], Stance::No);
-    setStance($other, $this->people[2], Stance::Yes);
+describe('list of scenarios', function () {
+    it('shows every scenario with its count, last change and actions', function () {
+        $other = app(ScenarioService::class)->create($this->vote, 'B', $this->editor, branchFrom: $this->main, description: ' Annahme: alles gut ');
+        setStance($other, $this->people[1], Stance::No);
+        setStance($other, $this->people[2], Stance::LeanYes, $this->owner);
+        app(ScenarioService::class)->lock($other, $this->owner);
 
-    $this->actingAs($this->editor)
-        ->getJson(scenarioRoute('compare', $this->main).'?with='.$other->id)
-        ->assertOk()
-        ->assertJsonPath('scenario.name', 'B')
-        ->assertJsonCount(2, 'diff')
-        ->assertJsonPath('diff.0', ['person_id' => $this->people[1], 'a' => 'unknown', 'b' => 'no'])
-        ->assertJsonPath('counts.yes', 1);
+        $this->actingAs($this->editor)->get(scenarioRoute('index'))->assertOk()
+            ->assertInertia(fn ($page) => $page->component('votes/Scenarios')
+                ->has('scenarios', 2)
+                ->where('scenarios.0.isMain', true)
+                ->where('scenarios.0.changedAt', null)
+                ->where('scenarios.0.open', 4)
+                ->where('scenarios.0.can.delete', false)
+                ->where('scenarios.1.description', 'Annahme: alles gut')
+                ->where('scenarios.1.expected.yes', 1)
+                ->where('scenarios.1.expected.no', 1)
+                ->where('scenarios.1.open', 2)
+                ->where('scenarios.1.changedBy', $this->owner->name)
+                ->where('scenarios.1.locked', true)
+                ->where('scenarios.1.can.update', false)
+                // Only the person who locked it, or an owner.
+                ->where('scenarios.1.can.unlock', false)
+                ->where('canCreate', true)
+                ->has('differences', 0));
+    });
+
+    it('compares any scenarios, also without the main one', function () {
+        $service = app(ScenarioService::class);
+        [$b, $c] = [$service->create($this->vote, 'B', $this->editor), $service->create($this->vote, 'C', $this->editor)];
+        setStance($b, $this->people[1], Stance::No);
+        setStance($c, $this->people[2], Stance::Yes);
+        // Only differs from the main scenario, which is not compared.
+        setStance($b, $this->people[3], Stance::Yes);
+        setStance($c, $this->people[3], Stance::Yes);
+
+        $this->actingAs($this->editor)->get(scenarioRoute('index').'?compare[]='.$c->id.'&compare[]='.$b->id)->assertOk()
+            ->assertInertia(fn ($page) => $page
+                ->where('compare', [$b->id, $c->id])
+                ->where('differences', fn ($rows) => collect($rows)->pluck('stances', 'personId')->sortKeys()->all() === collect([
+                    $this->people[1] => ['no', 'unknown'],
+                    $this->people[2] => ['unknown', 'yes'],
+                ])->sortKeys()->all()));
+    });
+
+    it('ignores scenarios of other votes and nonsense in the URL', function () {
+        $foreign = app(ScenarioRoster::class)->mainScenario(Vote::factory()->for_($this->affair)->create());
+
+        $this->actingAs($this->editor)->get(scenarioRoute('index').'?compare[]='.$foreign->id.'&compare[]='.$this->main->id.'&compare[]=x&compare[a][]=y')
+            ->assertOk()->assertInertia(fn ($page) => $page->where('compare', [$this->main->id])->has('differences', 0));
+        $this->get(scenarioRoute('index').'?compare=x')->assertOk();
+    });
+
+    it('is open to viewers, without actions', function () {
+        $this->actingAs(memberOf($this->workspace, WorkspaceRole::Viewer))->get(scenarioRoute('index'))->assertOk()
+            ->assertInertia(fn ($page) => $page->where('canCreate', false)
+                ->where('scenarios.0.can', ['update' => false, 'setMain' => false, 'lock' => false, 'unlock' => false, 'verify' => false, 'delete' => false]));
+    });
 });
 
-it('does not compare with a scenario of another vote', function () {
-    $otherVote = Vote::factory()->for_($this->affair)->create();
-    $foreign = app(ScenarioRoster::class)->mainScenario($otherVote);
+it('changes name and description, and records it once', function () {
+    $this->actingAs($this->editor);
+    $save = fn (array $data) => $this->patch(scenarioRoute('update', $this->main), $data);
 
-    $this->actingAs($this->editor)->getJson(scenarioRoute('compare', $this->main).'?with='.$foreign->id)->assertNotFound();
+    $save(['name' => 'Basis', 'description' => 'Annahme: Stimmfreigabe'])->assertSessionHasNoErrors();
+    $save(['name' => 'Basis', 'description' => 'Annahme: Stimmfreigabe'])->assertSessionHasNoErrors();
+    $save(['name' => 'Basis', 'description' => str_repeat('x', 501)])->assertSessionHasErrors('description');
+    expect($this->main->refresh()->only('name', 'description'))->toBe(['name' => 'Basis', 'description' => 'Annahme: Stimmfreigabe'])
+        ->and(Activity::query()->where('event', 'scenario.renamed')->count())->toBe(1);
+
+    $save(['name' => 'Basis', 'description' => ''])->assertSessionHasNoErrors();
+    expect($this->main->refresh()->description)->toBeNull()
+        ->and(Activity::query()->where('event', 'scenario.described')->count())->toBe(1);
+});
+
+it('returns to the list after deleting there', function () {
+    $other = app(ScenarioService::class)->create($this->vote, 'B', $this->editor);
+
+    $this->actingAs($this->editor)->delete(scenarioRoute('destroy', $other), ['list' => true])->assertRedirect(scenarioRoute('index'));
 });
 
 it('shows the history of a member', function () {

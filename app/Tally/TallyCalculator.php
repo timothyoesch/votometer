@@ -5,6 +5,9 @@ namespace App\Tally;
 use App\Enums\MajorityRule;
 use App\Enums\OurPosition;
 use App\Enums\Stance;
+use App\Models\Parliament\CouncilMembership;
+use App\Models\Vote;
+use Illuminate\Support\Collection;
 
 /**
  * The vote count (PLAN.md §6.1, D-016). Pure and deterministic; mirrored in
@@ -35,6 +38,27 @@ class TallyCalculator
         }
 
         return $this->calculate($counts, $president, $size, $rule, $ourPosition, presidentOnRoster: $president !== null);
+    }
+
+    /**
+     * The count of a vote for the members on its roster; whoever has no
+     * stance is open.
+     *
+     * @param  Collection<int, CouncilMembership>  $members
+     * @param  Collection<int, Stance>  $stances  by person
+     * @return array<string, mixed>
+     */
+    public function forRoster(Vote $vote, Collection $members, ?int $presidentId, Collection $stances): array
+    {
+        return $this->forMembers(
+            $members->map(fn (CouncilMembership $m) => [
+                'stance' => $stances[$m->person_id] ?? Stance::Unknown,
+                'is_president' => $presidentId === $m->person_id,
+            ]),
+            $vote->council->size(),
+            $vote->majority_rule,
+            $vote->our_position,
+        );
     }
 
     /**

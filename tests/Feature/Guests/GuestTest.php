@@ -197,7 +197,7 @@ describe('what a guest can do', function () {
             ->where('inviteLinks', [])->where('mentionable', [])->where('workspaces', [])->where('currentWorkspace', null));
         $this->get(route('guest.votes.show', [$this->affair, $this->vote]))->assertOk()->assertInertia(fn ($page) => $page
             ->component('votes/Show')->where('assessments.0.note', 'Am Telefon unsicher')
-            ->where('can.assess', true)->where('can.createScenario', true)->where('can.lock', false)->where('can.rename', false)->where('can.verify', false)->where('can.assignOwners', false));
+            ->where('can.assess', true)->where('can.createScenario', true)->where('can.lock', false)->where('can.update', false)->where('can.verify', false)->where('can.assignOwners', false));
     });
 
     it('attributes changes to the guest', function () {
@@ -270,9 +270,10 @@ describe('scenarios', function () {
         $this->get(route('guest.scenarios.show', [$this->affair, $this->vote, $this->other]))->assertOk()->assertInertia(fn ($page) => $page
             ->component('votes/Show')->where('scenario.name', 'Pessimistisch')->where('can.assess', true)
             // Someone else's scenario, and decisions for members.
-            ->where('can.rename', false)->where('can.delete', false)->where('can.setMain', false)->where('can.lock', false)->where('can.verify', false));
-        $this->getJson(route('guest.scenarios.compare', [$this->affair, $this->vote, $this->scenario, 'with' => $this->other->id]))
-            ->assertOk()->assertJsonPath('scenario.name', 'Pessimistisch');
+            ->where('can.update', false)->where('can.delete', false)->where('can.setMain', false)->where('can.lock', false)->where('can.verify', false));
+        $this->get(route('guest.scenarios.index', [$this->affair, $this->vote, 'compare' => [$this->scenario->id, $this->other->id]]))->assertOk()->assertInertia(fn ($page) => $page
+            ->component('votes/Scenarios')->where('compare', [$this->scenario->id, $this->other->id])
+            ->where('scenarios.1.can', ['update' => false, 'setMain' => false, 'lock' => false, 'unlock' => false, 'verify' => false, 'delete' => false]));
         guestComment(['subject_type' => 'scenario', 'subject_id' => $this->other->id])->assertSessionHasNoErrors();
         guestAssess('no', $this->other)->assertOk();
         expect($this->other->assessments()->sole()->stance)->toBe(Stance::No)
@@ -316,7 +317,7 @@ describe('scenarios', function () {
         asGuest();
 
         $this->get(route('guest.scenarios.show', [$this->affair, $this->vote, $this->other]))->assertOk();
-        $this->getJson(route('guest.scenarios.compare', [$this->affair, $this->vote, $this->scenario, 'with' => $this->other->id]))->assertOk();
+        $this->get(route('guest.scenarios.index', [$this->affair, $this->vote]))->assertOk()->assertInertia(fn ($page) => $page->where('canCreate', false));
         $this->post(route('guest.scenarios.store', [$this->affair, $this->vote]), ['name' => 'X'])->assertForbidden();
         guestAssess('yes', $this->other)->assertForbidden();
     });
@@ -326,7 +327,7 @@ describe('scenarios', function () {
         asGuest();
 
         $this->post(route('guest.scenarios.store', [$this->affair, $this->vote]), ['name' => 'X', 'branch_from' => $foreign->id])->assertSessionHasErrors('branch_from');
-        $this->getJson(route('guest.scenarios.compare', [$this->affair, $this->vote, $this->scenario, 'with' => $foreign->id]))->assertNotFound();
+        $this->get(route('guest.scenarios.index', [$this->affair, $this->vote, 'compare' => [$this->scenario->id, $foreign->id]]))->assertInertia(fn ($page) => $page->where('compare', [$this->scenario->id]));
     });
 
     it('moves a guest\'s scenarios to their account when claimed', function () {

@@ -1,43 +1,21 @@
 <script setup lang="ts">
-import { router } from '@inertiajs/vue3';
+import { Link, router } from '@inertiajs/vue3';
 import {
     BadgeCheck,
     GitBranch,
+    List,
     Lock,
-    LockOpen,
-    MessageSquare,
-    MoreHorizontal,
-    Pencil,
     Scale,
     Snowflake,
     Star,
-    Trash2,
 } from '@lucide/vue';
-import { computed, ref } from 'vue';
-import ConfirmDialog from '@/components/ConfirmDialog.vue';
+import { computed } from 'vue';
 import NativeSelect from '@/components/NativeSelect.vue';
-import TextArea from '@/components/TextArea.vue';
+import ScenarioMenu from '@/components/tally/ScenarioMenu.vue';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
-import {
-    Dialog,
-    DialogContent,
-    DialogFooter,
-    DialogHeader,
-    DialogTitle,
-} from '@/components/ui/dialog';
-import {
-    DropdownMenu,
-    DropdownMenuContent,
-    DropdownMenuItem,
-    DropdownMenuSeparator,
-    DropdownMenuTrigger,
-} from '@/components/ui/dropdown-menu';
-import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
 import { useAffairRoutes } from '@/composables/useAffairRoutes';
 import { formatDateTime } from '@/composables/useFormat';
-import * as scenarioRoutes from '@/routes/workspaces/affairs/votes/scenarios';
 import type {
     ScenarioDetail,
     ScenarioPermissions,
@@ -52,16 +30,8 @@ const props = defineProps<{
     /** The vote has its official result: nothing can be changed any more. */
     frozen: boolean;
 }>();
-// Setting the main scenario, locking and verifying is for members only and
-// uses their routes directly.
 const routes = useAffairRoutes();
-const emit = defineEmits<{ compare: []; comment: [] }>();
-
-const at = computed(() => ({ ...props.params, scenario: props.scenario.id }));
-const options = { preserveScroll: true };
-// Visits that land on another scenario must rebuild the page: Inertia keeps
-// the component (and its state) for POST/DELETE visits by default.
-const fresh = { preserveState: false };
+const emit = defineEmits<{ comment: [] }>();
 
 const switchTo = (id: string | undefined) => {
     if (!id || id === props.scenario.id) return;
@@ -70,42 +40,20 @@ const switchTo = (id: string | undefined) => {
         target?.isMain
             ? routes.vote(props.params)
             : routes.scenario({ ...props.params, scenario: id }),
-        fresh,
+        { preserveState: false },
     );
 };
 
-const renameOpen = ref(false);
-const newName = ref(props.scenario.name);
-const rename = () =>
-    router.patch(
-        routes.updateScenario(at.value),
-        { name: newName.value },
-        { ...options, onSuccess: () => (renameOpen.value = false) },
+// Compare with the main scenario, or the main one with the newest.
+const compareUrl = computed(() => {
+    const other = props.scenario.isMain
+        ? props.scenarios.at(-1)
+        : props.scenarios.find((s) => s.isMain);
+    return routes.scenarioList(
+        props.params,
+        other ? [props.scenario.id, other.id] : [],
     );
-
-const verifyOpen = ref(false);
-const verifyComment = ref('');
-const verify = () =>
-    router.post(
-        scenarioRoutes.verify(at.value).url,
-        { comment: verifyComment.value },
-        {
-            ...options,
-            onSuccess: () => (
-                (verifyOpen.value = false),
-                (verifyComment.value = '')
-            ),
-        },
-    );
-
-const deleteOpen = ref(false);
-const post = (url: string) => router.post(url, {}, options);
-
-// Delete: close the dialog at once, then load the main scenario afresh.
-const remove = () => {
-    deleteOpen.value = false;
-    router.delete(routes.destroyScenario(at.value), fresh);
-};
+});
 </script>
 
 <template>
@@ -177,158 +125,41 @@ const remove = () => {
         </Badge>
 
         <div class="ml-auto flex items-center gap-1">
+            <Button variant="outline" size="sm" as-child>
+                <Link
+                    :href="routes.scenarioList(params)"
+                    data-test="all-scenarios"
+                    ><List class="size-4" />{{
+                        $t('scenarios.all', { count: scenarios.length })
+                    }}</Link
+                >
+            </Button>
             <Button
+                v-if="scenarios.length > 1"
                 variant="outline"
                 size="sm"
-                :disabled="scenarios.length < 2"
-                data-test="compare"
-                @click="emit('compare')"
+                as-child
             >
-                <Scale class="size-4" />{{ $t('scenarios.compare') }}
+                <Link :href="compareUrl" data-test="compare"
+                    ><Scale class="size-4" />{{ $t('scenarios.compare') }}</Link
+                >
             </Button>
-            <DropdownMenu>
-                <DropdownMenuTrigger as-child>
-                    <Button
-                        variant="outline"
-                        size="icon"
-                        :aria-label="$t('scenarios.actions')"
-                        data-test="scenario-actions"
-                        ><MoreHorizontal class="size-4"
-                    /></Button>
-                </DropdownMenuTrigger>
-                <DropdownMenuContent align="end">
-                    <DropdownMenuItem
-                        v-if="can.comment"
-                        data-test="comment-scenario"
-                        @click="emit('comment')"
-                    >
-                        <MessageSquare class="size-4" />{{
-                            $t('scenarios.comment')
-                        }}
-                    </DropdownMenuItem>
-                    <DropdownMenuItem
-                        v-if="can.createScenario"
-                        data-test="new-scenario"
-                        @click="
-                            router.visit(
-                                routes.createScenario(params, scenario.id),
-                            )
-                        "
-                        ><GitBranch class="size-4" />{{
-                            $t('scenarios.new')
-                        }}</DropdownMenuItem
-                    >
-                    <DropdownMenuItem
-                        v-if="can.rename"
-                        @click="
-                            ((newName = scenario.name), (renameOpen = true))
-                        "
-                        ><Pencil class="size-4" />{{
-                            $t('scenarios.rename')
-                        }}</DropdownMenuItem
-                    >
-                    <DropdownMenuItem
-                        v-if="can.setMain"
-                        @click="post(scenarioRoutes.main(at).url)"
-                        ><Star class="size-4" />{{
-                            $t('scenarios.setMain')
-                        }}</DropdownMenuItem
-                    >
-                    <DropdownMenuItem
-                        v-if="can.verify"
-                        @click="verifyOpen = true"
-                        ><BadgeCheck class="size-4" />{{
-                            $t('scenarios.verify')
-                        }}</DropdownMenuItem
-                    >
-                    <DropdownMenuItem
-                        v-if="can.lock"
-                        @click="post(scenarioRoutes.lock(at).url)"
-                        ><Lock class="size-4" />{{
-                            $t('scenarios.lock')
-                        }}</DropdownMenuItem
-                    >
-                    <DropdownMenuItem
-                        v-if="can.unlock"
-                        @click="post(scenarioRoutes.unlock(at).url)"
-                        ><LockOpen class="size-4" />{{
-                            $t('scenarios.unlock')
-                        }}</DropdownMenuItem
-                    >
-                    <template v-if="can.delete">
-                        <DropdownMenuSeparator />
-                        <DropdownMenuItem
-                            class="text-destructive"
-                            @click="deleteOpen = true"
-                            ><Trash2 class="size-4" />{{
-                                $t('scenarios.delete')
-                            }}</DropdownMenuItem
-                        >
-                    </template>
-                </DropdownMenuContent>
-            </DropdownMenu>
+            <ScenarioMenu
+                :params="params"
+                :scenario="scenario"
+                :can="can"
+                :can-create="can.createScenario"
+                :can-comment="can.comment"
+                @comment="emit('comment')"
+            />
         </div>
     </div>
 
-    <Dialog v-model:open="renameOpen">
-        <DialogContent>
-            <DialogHeader
-                ><DialogTitle>{{
-                    $t('scenarios.rename')
-                }}</DialogTitle></DialogHeader
-            >
-            <form class="space-y-4" @submit.prevent="rename">
-                <Input
-                    v-model="newName"
-                    required
-                    maxlength="100"
-                    :aria-label="$t('scenarios.name')"
-                />
-                <DialogFooter
-                    ><Button type="submit">{{
-                        $t('common.save')
-                    }}</Button></DialogFooter
-                >
-            </form>
-        </DialogContent>
-    </Dialog>
-
-    <Dialog v-model:open="verifyOpen">
-        <DialogContent>
-            <DialogHeader
-                ><DialogTitle>{{
-                    $t('scenarios.verify')
-                }}</DialogTitle></DialogHeader
-            >
-            <form class="space-y-4" @submit.prevent="verify">
-                <p class="text-sm text-muted-foreground">
-                    {{ $t('scenarios.verifyHelp') }}
-                </p>
-                <div class="grid gap-1">
-                    <Label for="verify-comment">{{
-                        $t('scenarios.verifyComment')
-                    }}</Label>
-                    <TextArea
-                        id="verify-comment"
-                        v-model="verifyComment"
-                        rows="3"
-                        maxlength="1000"
-                    />
-                </div>
-                <DialogFooter
-                    ><Button type="submit" data-test="confirm-verify">{{
-                        $t('scenarios.verify')
-                    }}</Button></DialogFooter
-                >
-            </form>
-        </DialogContent>
-    </Dialog>
-
-    <ConfirmDialog
-        v-model:open="deleteOpen"
-        :title="$t('scenarios.deleteTitle', { name: scenario.name })"
-        :description="$t('scenarios.deleteDescription')"
-        :confirm-label="$t('scenarios.delete')"
-        @confirm="remove"
-    />
+    <p
+        v-if="scenario.description"
+        class="-mt-2 px-1 text-sm text-muted-foreground"
+        data-test="scenario-description"
+    >
+        {{ scenario.description }}
+    </p>
 </template>

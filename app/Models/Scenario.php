@@ -21,6 +21,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  * @property string $vote_id
  * @property string|null $parent_scenario_id
  * @property string $name
+ * @property string|null $description
  * @property bool $is_main
  * @property int|null $created_by
  * @property string|null $created_by_guest_id
@@ -35,7 +36,7 @@ class Scenario extends Model
 {
     use BelongsToWorkspace, HasActors, HasUuids, SoftDeletes;
 
-    protected $fillable = ['name', 'is_main'];
+    protected $fillable = ['name', 'description', 'is_main'];
 
     protected function casts(): array
     {

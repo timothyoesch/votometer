@@ -78,6 +78,16 @@ export function useAffairRoutes() {
             guest
                 ? guestScenarios.show(withoutWorkspace(p)).url
                 : scenarios.show(p).url,
+        /** compare: scenarios to compare below the list */
+        scenarioList: (p: VoteParams, compare: string[] = []) => {
+            const options = compare.length ? { query: { compare } } : undefined;
+            return guest
+                ? guestScenarios.index(
+                      { affair: p.affair, vote: p.vote },
+                      options,
+                  ).url
+                : scenarios.index(p, options).url;
+        },
         /** from: the scenario to preselect as a starting point */
         createScenario: (p: VoteParams, from?: string) => {
             const options = from ? { query: { from } } : undefined;
@@ -100,10 +110,6 @@ export function useAffairRoutes() {
             guest
                 ? guestScenarios.destroy(withoutWorkspace(p)).url
                 : scenarios.destroy(p).url,
-        compare: (p: ScenarioParams) =>
-            guest
-                ? guestScenarios.compare(withoutWorkspace(p)).url
-                : scenarios.compare(p).url,
     };
 }
 

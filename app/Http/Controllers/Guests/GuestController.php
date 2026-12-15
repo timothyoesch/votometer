@@ -53,6 +53,11 @@ class GuestController extends Controller
         return Inertia::render('votes/Show', $page->props($affair->workspace, $affair, $vote, $this->guest($request), $scenario));
     }
 
+    public function scenarios(Request $request, Affair $affair, Vote $vote): Response
+    {
+        return $this->scenarioListPage($request, $affair, $vote, $this->guest($request));
+    }
+
     public function newScenario(Request $request, Affair $affair, Vote $vote): Response
     {
         return $this->createScenarioPage($request, $affair, $vote, $this->guest($request));
@@ -67,7 +72,7 @@ class GuestController extends Controller
 
     public function updateScenario(Request $request, Affair $affair, Vote $vote, Scenario $scenario): RedirectResponse
     {
-        $this->renameScenario($request, $scenario, $this->guest($request));
+        $this->updateScenarioDetails($request, $scenario, $this->guest($request));
 
         return back();
     }
@@ -76,12 +81,7 @@ class GuestController extends Controller
     {
         $this->deleteScenario($scenario, $this->guest($request));
 
-        return to_route('guest.votes.show', [$affair, $vote]);
-    }
-
-    public function compare(Request $request, Affair $affair, Vote $vote, Scenario $scenario): JsonResponse
-    {
-        return $this->compareScenario($request, $vote, $scenario);
+        return to_route($request->boolean('list') ? 'guest.scenarios.index' : 'guest.votes.show', [$affair, $vote]);
     }
 
     public function assess(Request $request, Affair $affair, Vote $vote, Scenario $scenario): JsonResponse

@@ -1,4 +1,4 @@
-import type { Stance, Tally } from '@/lib/tally';
+import type { Outcome, Stance, Tally } from '@/lib/tally';
 
 export type { Stance, Tally };
 
@@ -69,6 +69,8 @@ export type ScenarioSummary = {
 };
 
 export type ScenarioDetail = ScenarioSummary & {
+    /** The assumption behind it, in a sentence. */
+    description: string | null;
     lockedBy: string | null;
     lockedAt: string | null;
     parentName: string | null;
@@ -80,15 +82,28 @@ export type ScenarioDetail = ScenarioSummary & {
     } | null;
 };
 
-export type ScenarioPermissions = {
-    assess: boolean;
-    createScenario: boolean;
-    rename: boolean;
+export type ScenarioActions = {
+    update: boolean;
     setMain: boolean;
     lock: boolean;
     unlock: boolean;
     verify: boolean;
     delete: boolean;
+};
+
+/** A scenario in the list of scenarios (ScenarioListPage.php). */
+export type ScenarioRow = ScenarioDetail & {
+    expected: Outcome;
+    open: number;
+    createdAt: string | null;
+    changedAt: string | null;
+    changedBy: string | null;
+    can: ScenarioActions;
+};
+
+export type ScenarioPermissions = ScenarioActions & {
+    assess: boolean;
+    createScenario: boolean;
     comment: boolean;
     assignOwners: boolean;
     linkResult: boolean;

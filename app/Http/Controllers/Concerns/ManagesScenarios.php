@@ -5,13 +5,13 @@ namespace App\Http\Controllers\Concerns;
 use App\Contracts\Actor;
 use App\Enums\Stance;
 use App\Http\Presenters\CreateScenarioPage;
+use App\Http\Presenters\ScenarioListPage;
 use App\Models\Affair;
 use App\Models\Parliament\ParlGroup;
 use App\Models\Scenario;
 use App\Models\Vote;
 use App\Tally\ScenarioService;
 use App\Tally\ScenarioSource;
-use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Validation\Rule;
@@ -20,8 +20,8 @@ use Inertia\Inertia;
 use Inertia\Response;
 
 /**
- * What members and guests can both do with scenarios: create, rename, delete
- * and compare. ScenarioPolicy decides who may.
+ * What members and guests can both do with scenarios: list, compare, create,
+ * edit and delete. ScenarioPolicy decides who may.
  */
 trait ManagesScenarios
 {
@@ -31,6 +31,7 @@ trait ManagesScenarios
 
         $validated = $request->validate([
             'name' => ['required', 'string', 'max:100'],
+            'description' => ['nullable', 'string', 'max:500'],
             'branch_from' => ['nullable', 'uuid', Rule::exists(Scenario::class, 'id')->where('vote_id', $vote->id)->whereNull('deleted_at')],
             'from_scenario' => ['nullable', 'uuid', 'prohibits:branch_from,from_result'],
             'from_result' => ['nullable', 'uuid', 'prohibits:branch_from,from_scenario'],
@@ -49,6 +50,7 @@ trait ManagesScenarios
             isset($validated['branch_from']) ? Scenario::query()->whereKey($validated['branch_from'])->firstOrFail() : null,
             array_intersect_key($groupLines, array_flip($validGroups)),
             $this->scenarioSource($validated, $vote),
+            $validated['description'] ?? null,
         );
 
         Inertia::flash('toast', ['type' => 'success', 'message' => __('scenarios.created')]);
@@ -98,12 +100,24 @@ trait ManagesScenarios
         return Inertia::render('votes/CreateScenario', app(CreateScenarioPage::class)->props($affair, $vote, $actor, is_string($from) ? $from : null));
     }
 
-    protected function renameScenario(Request $request, Scenario $scenario, Actor $actor): void
+    protected function scenarioListPage(Request $request, Affair $affair, Vote $vote, Actor $actor): Response
+    {
+        Gate::authorize('view', $vote);
+
+        $compare = array_values(array_filter((array) $request->query('compare', []), is_string(...)));
+
+        return Inertia::render('votes/Scenarios', app(ScenarioListPage::class)->props($affair, $vote, $actor, $compare));
+    }
+
+    protected function updateScenarioDetails(Request $request, Scenario $scenario, Actor $actor): void
     {
         Gate::authorize('update', $scenario);
 
-        $name = $request->validate(['name' => ['required', 'string', 'max:100']])['name'];
-        app(ScenarioService::class)->rename($scenario, $name, $actor);
+        $validated = $request->validate([
+            'name' => ['required', 'string', 'max:100'],
+            'description' => ['nullable', 'string', 'max:500'],
+        ]);
+        app(ScenarioService::class)->update($scenario, $validated['name'], $validated['description'] ?? null, $actor);
     }
 
     protected function deleteScenario(Scenario $scenario, Actor $actor): void
@@ -112,26 +126,5 @@ trait ManagesScenarios
 
         app(ScenarioService::class)->delete($scenario, $actor);
         Inertia::flash('toast', ['type' => 'success', 'message' => __('scenarios.deleted')]);
-    }
-
-    /**
-     * Members whose stance differs from another scenario of the same vote,
-     * and that scenario's count.
-     */
-    protected function compareScenario(Request $request, Vote $vote, Scenario $scenario): JsonResponse
-    {
-        Gate::authorize('view', $scenario);
-
-        $otherId = $request->validate(['with' => ['required', 'uuid']])['with'];
-        $other = $vote->scenarios()->whereKey($otherId)->firstOrFail();
-
-        $counts = $other->assessments()->where('off_roster', false)->get()
-            ->countBy(fn ($a) => $a->stance->value)->all();
-
-        return response()->json([
-            'scenario' => ['id' => $other->id, 'name' => $other->name],
-            'diff' => app(ScenarioService::class)->compare($scenario, $other),
-            'counts' => $counts,
-        ]);
     }
 }

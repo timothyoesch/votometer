@@ -9,7 +9,6 @@ import HemicycleView from '@/components/tally/HemicycleView.vue';
 import ListView from '@/components/tally/ListView.vue';
 import MemberDialog from '@/components/tally/MemberDialog.vue';
 import CommentSection from '@/components/comments/CommentSection.vue';
-import CompareDialog from '@/components/tally/CompareDialog.vue';
 import ScenarioBar from '@/components/tally/ScenarioBar.vue';
 import ResultPanel from '@/components/tally/ResultPanel.vue';
 import ResultView from '@/components/tally/ResultView.vue';
@@ -282,9 +281,6 @@ const applyLine = async () => {
     }
 };
 
-// --- Scenarios (Phase 7) -------------------------------------------------------
-const compareOpen = ref(false);
-
 // --- Comments on the vote or on the scenario shown --------------------------
 const commentSubject = ref<'vote' | 'scenario'>('vote');
 const commentFilter = ref<'all' | 'vote' | 'scenario' | 'person'>('all');
@@ -504,7 +500,6 @@ const cantonColumns = computed<Group[]>(() =>
             :scenarios="scenarios"
             :can="can"
             :frozen="result !== null"
-            @compare="compareOpen = true"
             @comment="commentOn('scenario')"
         />
 
@@ -914,17 +909,6 @@ const cantonColumns = computed<Group[]>(() =>
             </div>
         </SheetContent>
     </Sheet>
-
-    <CompareDialog
-        v-model:open="compareOpen"
-        :params="{ ...params, scenario: props.scenario.id }"
-        :scenario-name="props.scenario.name"
-        :scenarios="scenarios"
-        :members="members"
-        :tally="scenario.tally.value"
-        :rule="vote.majorityRule"
-        :our-position="vote.ourPosition"
-    />
 
     <MemberDialog
         :context="{

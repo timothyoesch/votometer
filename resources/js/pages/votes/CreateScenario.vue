@@ -4,6 +4,7 @@ import { computed, ref, watch } from 'vue';
 import Heading from '@/components/Heading.vue';
 import InputError from '@/components/InputError.vue';
 import NativeSelect from '@/components/NativeSelect.vue';
+import TextArea from '@/components/TextArea.vue';
 import StanceBadge from '@/components/tally/StanceBadge.vue';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -48,6 +49,7 @@ setLayoutProps({
             title: `${props.vote.council} – ${props.vote.title}`,
             href: routes.vote(params),
         },
+        { title: t('scenarios.list.title'), href: routes.scenarioList(params) },
         { title: t('scenarios.new'), href: routes.createScenario(params) },
     ],
 });
@@ -120,7 +122,7 @@ const covered = computed(
 
 // --- Save ------------------------------------------------------------------------
 const lines = ref<Record<string, string>>({});
-const form = useForm({ name: '' });
+const form = useForm({ name: '', description: '' });
 const errors = computed(() => form.errors as Record<string, string>);
 const submit = () => {
     const source = mode.value === 'copy' ? chosen.value : undefined;
@@ -157,6 +159,23 @@ const stanceOptions = computed(() => ({ '': '–', ...props.stances }));
                     :placeholder="$t('scenarios.namePlaceholder')"
                 />
                 <InputError :message="form.errors.name" />
+            </div>
+
+            <div class="grid gap-2">
+                <Label for="sc-description"
+                    >{{ $t('scenarios.description') }} ({{
+                        $t('common.optional')
+                    }})</Label
+                >
+                <TextArea
+                    id="sc-description"
+                    v-model="form.description"
+                    rows="2"
+                    class="min-h-16"
+                    maxlength="500"
+                    :placeholder="$t('scenarios.descriptionPlaceholder')"
+                />
+                <InputError :message="form.errors.description" />
             </div>
 
             <fieldset>

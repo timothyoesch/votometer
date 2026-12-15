@@ -47,12 +47,12 @@ Route::prefix('guest/{affair}')
     ->group(function () {
         Route::get('/', [GuestController::class, 'affair'])->name('affair');
         Route::get('votes/{vote}', [GuestController::class, 'vote'])->name('votes.show');
+        Route::get('votes/{vote}/scenarios', [GuestController::class, 'scenarios'])->name('scenarios.index');
         Route::get('votes/{vote}/scenarios/create', [GuestController::class, 'newScenario'])->name('scenarios.create');
         Route::post('votes/{vote}/scenarios', [GuestController::class, 'storeScenario'])->middleware('throttle:10,1')->name('scenarios.store');
         Route::get('votes/{vote}/scenarios/{scenario}', [GuestController::class, 'vote'])->name('scenarios.show');
         Route::patch('votes/{vote}/scenarios/{scenario}', [GuestController::class, 'updateScenario'])->name('scenarios.update');
         Route::delete('votes/{vote}/scenarios/{scenario}', [GuestController::class, 'destroyScenario'])->name('scenarios.destroy');
-        Route::get('votes/{vote}/scenarios/{scenario}/compare', [GuestController::class, 'compare'])->name('scenarios.compare');
         Route::post('votes/{vote}/scenarios/{scenario}/assessments', [GuestController::class, 'assess'])
             ->middleware('throttle:assessments')->name('assessments.update');
         Route::post('votes/{vote}/scenarios/{scenario}/assessments/undo', [GuestController::class, 'undo'])
@@ -109,6 +109,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
                 // Scenarios of a vote (Phase 7) and their assessments (Phase 4).
                 Route::prefix('affairs/{affair}/votes/{vote}/scenarios')->name('affairs.votes.scenarios.')->group(function () {
+                    Route::get('/', [ScenarioController::class, 'index'])->name('index');
                     Route::get('create', [ScenarioController::class, 'create'])->name('create');
                     Route::post('/', [ScenarioController::class, 'store'])->name('store');
                     Route::get('{scenario}', [VoteTallyController::class, 'show'])->name('show');
@@ -118,7 +119,6 @@ Route::middleware(['auth', 'verified'])->group(function () {
                     Route::post('{scenario}/lock', [ScenarioController::class, 'lock'])->name('lock');
                     Route::post('{scenario}/unlock', [ScenarioController::class, 'unlock'])->name('unlock');
                     Route::post('{scenario}/verify', [ScenarioController::class, 'verify'])->name('verify');
-                    Route::get('{scenario}/compare', [ScenarioController::class, 'compare'])->name('compare');
                     Route::get('{scenario}/history', [ScenarioController::class, 'history'])->name('history');
                     Route::post('{scenario}/assessments', [AssessmentController::class, 'update'])
                         ->middleware('throttle:assessments')->name('assessments.update');
