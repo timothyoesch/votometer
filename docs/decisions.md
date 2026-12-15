@@ -477,7 +477,7 @@ The rules are in `docs/tally.md`. Leanings count like firm votes. The opposite v
 - **Direction:** Ja and Nein can be swapped. The page suggests it when our position differs between the two votes.
 - **Origin:** the history shows the changes as one batch, and the audit log records where they came from. `parent_scenario_id` stays empty, because it means a copy within the vote.
 
-### D-080 A page for all scenarios of a vote (Proposed)
+### D-080 A page for all scenarios of a vote (Accepted)
 
 Every vote has a page «Szenarien». The bar above the count stays for switching quickly.
 
