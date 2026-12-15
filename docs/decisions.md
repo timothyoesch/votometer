@@ -466,3 +466,13 @@ The rules are in `docs/tally.md`. Leanings count like firm votes. The opposite v
 - **Importing:** the plan had a job with status columns. Like the affair import, it runs in the request instead: it needs one to three calls that normally take under a second each, and errors appear in the dialog at once.
 - **Strict:** an unknown decision code, an unknown person or a result without individual votes stops the import, and nothing is saved. The message says what to do.
 - **Not updated later:** linking the same result again takes over corrections.
+
+### D-079 New scenarios can start from another vote (Accepted)
+
+«Neues Szenario» is a page of its own instead of a dialog. A scenario can start from any scenario of the vote, from a scenario of another vote, from the official result of another linked vote, from parl-group lines, or empty.
+
+- **Which votes:** the same council, in the same workspace. Guests only get votes of their affair (D-071). Searching any past vote in Curia Vista is a possible second step.
+- **From another scenario:** only the stances are taken over. Notes, confidence and source belong to the other affair, and guests could otherwise read them. Expected absences become «Offen». A copy within the same vote still takes everything.
+- **From a result:** a real vote is a clue, not a commitment, so Ja becomes «eher Ja» and Nein «eher Nein», with the source «Bisheriges Abstimmungsverhalten». Abstentions stay; absent members and the president become «Offen».
+- **Direction:** Ja and Nein can be swapped. The page suggests it when our position differs between the two votes.
+- **Origin:** the history shows the changes as one batch, and the audit log records where they came from. `parent_scenario_id` stays empty, because it means a copy within the vote.

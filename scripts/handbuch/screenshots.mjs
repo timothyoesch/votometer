@@ -288,6 +288,16 @@ const shots = {
             clip: { x: 256, y: 160, width: 1024, height: 420 },
         });
         await page.keyboard.press('Escape');
+        await page.locator('[data-test=scenario-actions]').click();
+        await page.locator('[data-test=new-scenario]').click();
+        await page.waitForURL(/scenarios\/create/);
+        await page.fill('#sc-name', 'Wie beim Eintreten');
+        await page
+            .locator('[data-test=sources] label', { hasText: 'Resultat' })
+            .click();
+        await settle();
+        await shot('szenario-neu', { fullPage: true });
+        await open(vote);
         await page.locator('[data-test=compare]').click();
         await page.getByRole('dialog').waitFor();
         await settle();

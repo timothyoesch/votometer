@@ -16,9 +16,22 @@ Das Szenario wählen Sie in der Leiste über der Zählung. Das Hauptszenario ist
 
 Geben Sie einen Namen ein, z. B. «Pessimistisch», und wählen Sie, womit es beginnt:
 
-- **Kopie** des aktuellen Szenarios – der häufigste Fall: Sie ändern dann nur, was anders sein soll.
-- **Leer** – alle Ratsmitglieder sind offen.
+- **Vorhandene Haltungen** – Sie übernehmen sie aus einem anderen Szenario oder aus einem offiziellen Resultat. Vorgewählt ist das Szenario, das Sie gerade angeschaut haben: Sie ändern dann nur, was anders sein soll.
 - **Fraktionslinien** – Sie geben pro Fraktion eine Haltung vor.
+- **Leer** – alle Ratsmitglieder sind offen.
+
+![Ein neues Szenario aus einer anderen Abstimmung](./bilder/szenario-neu.png)
+
+### Haltungen aus einer anderen Abstimmung
+
+Hat der Rat schon über etwas Ähnliches abgestimmt, müssen Sie nicht bei null beginnen. Zur Auswahl stehen alle Abstimmungen desselben Rates in Ihrem Arbeitsbereich:
+
+- **Szenarien:** Übernommen werden nur die Haltungen. Notizen, Sicherheit und Quelle bleiben beim anderen Szenario, und erwartete Abwesenheiten werden zu «Offen».
+- **Offizielles Resultat:** So haben die Ratsmitglieder wirklich gestimmt. Aus Ja wird «eher Ja», aus Nein «eher Nein», denn ein früheres Ja ist ein Hinweis, aber keine Zusage. Wer nicht gestimmt hat, bleibt «Offen». Das Resultat muss mit der anderen Abstimmung [verknüpft](./resultate.md) sein.
+
+Manchmal bedeutet ein Ja dort ein Nein hier, zum Beispiel bei einem Minderheitsantrag. Wählen Sie dann «Ja und Nein vertauschen». Votometer schlägt das vor, wenn Ihre Position in den beiden Abstimmungen verschieden ist.
+
+Vor dem Erstellen sehen Sie, für wie viele Ratsmitglieder Haltungen vorhanden sind. Wer damals noch nicht im Rat war, bleibt «Offen».
 
 Änderungen in einem Szenario wirken sich nur dort aus. Das Hauptszenario bleibt unberührt.
 

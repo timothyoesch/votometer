@@ -41,6 +41,10 @@ Unter dem Resultat steht für jedes Szenario, wie gut es war. Ein Klick auf eine
 
 Steht bei einem Szenario «nach der Abstimmung erstellt oder geändert», war es keine echte Vorhersage.
 
+## Für die nächste Abstimmung nutzen
+
+Ein verknüpftes Resultat kann der Ausgangspunkt für eine neue Zählung sein: Legen Sie bei der nächsten Abstimmung ein [neues Szenario](./szenarien.md#haltungen-aus-einer-anderen-abstimmung) an und übernehmen Sie daraus das Abstimmungsverhalten.
+
 ## Auf der Seite eines Ratsmitglieds
 
 Auf der [Personenseite](./ratsmitglieder.md#die-personenseite) sehen Sie unter «Haltungen», wie die Person bei Ihren verknüpften Abstimmungen gestimmt hat und wie oft Ihre Einschätzung zutraf. Auch die Hinweise auf ähnliche Geschäfte im Detailfenster zeigen das.

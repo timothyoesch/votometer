@@ -256,7 +256,7 @@ notification_subscriptions  id, user_id, subscribable_type, subscribable_id (wor
 
 ### 6.4 Scenarios / versions
 
-- Create scenario (empty, from Fraktion lines, or **branch** from an existing one).
+- Create scenario (empty, from Fraktion lines, or **branch** from an existing one; from another vote's scenario or official result, see D-079).
 - Rename, set as main, lock/unlock, delete (not if main).
 - **Verify:** stores user, timestamp, comment and a `state_hash` of all assessments. If the scenario changes afterwards, show "verifiziert (veraltet)".
 - **Compare:** diff between two scenarios (list of members whose stance differs).
