@@ -32,7 +32,7 @@ You need Docker (25 or newer) with Compose and Caddy on the server, a domain poi
 **1. Check that the server can pull the image.**
 
 ```sh
-docker pull ghcr.io/timothyoesch/votometer:0.1.1
+docker pull ghcr.io/timothyoesch/votometer:0.1.2
 ```
 
 If this says `denied` or `unauthorized`, the package is still private: make it public (see «Releasing a version»), or log in with a GitHub token (classic) that has only the `read:packages` scope: `echo <token> | docker login ghcr.io -u timothyoesch --password-stdin`.
@@ -172,4 +172,23 @@ If the server itself is gone, use a copied backup file. It can be decrypted on a
 | No e-mails                                     | `docker compose logs horizon web`, Mailgun → Logs                                                                                               |
 | Login loops or «419 Page expired»              | `APP_URL` must be `https://<domain>`, and `SESSION_SECURE_COOKIE=true` only works over HTTPS                                                    |
 | Parliament data missing                        | `/horizon` (failed jobs), `docker compose logs scheduler`                                                                                       |
+| `collation version mismatch` in the logs       | The Postgres image moved to a newer Debian: see below                                                                                           |
 | Changed `.env` has no effect                   | `docker compose up -d` (recreates the containers; `restart` does not reread `.env`)                                                             |
+
+### «collation version mismatch»
+
+A new Debian version in the Postgres image sorts text slightly differently. The data is intact, but the text indexes still follow the old order and should be rebuilt. This happened to servers from before 0.1.2, when `docker-compose.yml` said `postgres:17` without a Debian version. It now says `postgres:17-trixie`. It will be necessary again whenever that name is changed on purpose.
+
+```sh
+cd /opt/votometer
+docker compose exec scheduler php artisan votometer:backup
+docker compose stop web horizon scheduler reverb
+docker compose exec postgres sh -c 'psql -v ON_ERROR_STOP=1 -U "$POSTGRES_USER" -d "$POSTGRES_DB" \
+  -c "REINDEX DATABASE \"$POSTGRES_DB\"" \
+  -c "ALTER DATABASE \"$POSTGRES_DB\" REFRESH COLLATION VERSION" \
+  -c "ALTER DATABASE postgres REFRESH COLLATION VERSION" \
+  -c "ALTER DATABASE template1 REFRESH COLLATION VERSION"'
+docker compose up -d
+```
+
+The warning appears one last time while the command runs. If `REINDEX` fails, find the cause first: `REFRESH` alone only hides the warning.

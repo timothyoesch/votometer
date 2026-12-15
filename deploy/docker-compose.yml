@@ -95,7 +95,9 @@ services:
             retries: 3
 
     postgres:
-        image: postgres:17
+        # With the Debian version: a new one sorts text differently, and the
+        # indexes then have to be rebuilt (docs/deploy.md, «Troubleshooting»).
+        image: postgres:17-trixie
         restart: unless-stopped
         environment:
             POSTGRES_DB: ${DB_DATABASE}
