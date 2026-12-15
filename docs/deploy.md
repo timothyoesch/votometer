@@ -139,11 +139,18 @@ docker compose run --rm --no-deps scheduler sh -c '
   set -e; cd "$(mktemp -d)"
   printf %s "$BACKUP_PASSPHRASE" | GNUPGHOME="$PWD" gpg --batch --quiet --pinentry-mode=loopback --passphrase-fd 0 \
     --decrypt /backups/votometer-2026-12-15_013000.tar.gz.gpg | tar -xz
-  PGPASSWORD="$DB_PASSWORD" pg_restore --clean --if-exists --no-owner --no-privileges \
+  export PGPASSWORD="$DB_PASSWORD"
+  psql --quiet --host="$DB_HOST" --username="$DB_USERNAME" --dbname="$DB_DATABASE" \
+    --command="DROP SCHEMA public CASCADE; CREATE SCHEMA public;"
+  pg_restore --clean --if-exists --no-owner --no-privileges \
     --host="$DB_HOST" --username="$DB_USERNAME" --dbname="$DB_DATABASE" database.dump
   cp -a app/. /var/www/html/storage/app/'
 docker compose up -d
 ```
+
+The database is emptied before the restore, but only after the backup was decrypted. Otherwise, tables from a newer version would block it. `VOTOMETER_VERSION` must be the version that made the backup or a newer one, which then migrates the restored database on start.
+
+**With version 0.1.0,** the app is in `/app` instead of `/var/www/html`: end the command with `cp -a app/. /app/storage/app/`.
 
 If the server itself is gone, use a copied backup file. It can be decrypted on any machine with GnuPG, using the passphrase from the password manager: `gpg --decrypt votometer-….tar.gz.gpg > backup.tar.gz`. The archive contains `database.dump` (for `pg_restore`) and `app/` (for `storage/app`). Install the server as above (steps 1–4), copy the file into the `backups` volume with `docker compose cp <file> scheduler:/backups/`, and restore as shown.
 
