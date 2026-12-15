@@ -21,6 +21,12 @@ export default defineConfig({
     },
     themeConfig: {
         logo: '/logo.svg',
+        socialLinks: [
+            {
+                icon: "github",
+                link: "https://github.com/timothyoesch/votometer"
+            }
+        ],
         siteTitle: 'Handbuch',
         sidebar: [
             {
