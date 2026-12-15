@@ -110,6 +110,9 @@ const onKey = (event: KeyboardEvent) => {
                             ] as SortKey[]"
                             :key="col"
                             class="p-2"
+                            :class="{
+                                'hidden sm:table-cell': col === 'canton',
+                            }"
                         >
                             <button
                                 type="button"
@@ -177,7 +180,9 @@ const onKey = (event: KeyboardEvent) => {
                             </button>
                         </td>
                         <td class="p-2">
-                            <span class="inline-flex items-center gap-1.5">
+                            <span
+                                class="inline-flex flex-wrap items-center gap-x-1.5 sm:flex-nowrap"
+                            >
                                 <span
                                     class="size-2 rounded-full"
                                     :style="{
@@ -190,12 +195,19 @@ const onKey = (event: KeyboardEvent) => {
                                 {{ member.parlGroup?.abbreviation ?? '–' }}
                                 <span
                                     v-if="member.party"
-                                    class="text-xs text-muted-foreground"
+                                    class="hidden text-xs text-muted-foreground sm:inline"
                                     >{{ member.party }}</span
+                                >
+                                <!-- On phones instead of its own column, so that the stance fits. -->
+                                <span
+                                    class="text-xs text-muted-foreground sm:hidden"
+                                    >{{ member.canton }}</span
                                 >
                             </span>
                         </td>
-                        <td class="p-2">{{ member.canton }}</td>
+                        <td class="hidden p-2 sm:table-cell">
+                            {{ member.canton }}
+                        </td>
                         <td class="p-2">
                             <button
                                 type="button"
