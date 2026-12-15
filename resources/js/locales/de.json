@@ -80,6 +80,50 @@
                 "against": "Dagegen"
             }
         },
+        "features": {
+            "title": "Ein Blick in Votometer",
+            "lead": "Von der ersten Einschätzung bis zum Vergleich mit dem Resultat: So sieht die Arbeit mit Votometer aus.",
+            "pictures": "Bilder aus Votometer",
+            "example": "Alle Bilder zeigen ein Beispiel. Die Namen der Ratsmitglieder sind erfunden, ebenso alle Einschätzungen und Resultate.",
+            "previous": "Vorheriges Bild",
+            "next": "Nächstes Bild",
+            "count": {
+                "tab": "Zählung",
+                "title": "Wissen, ob es reicht",
+                "text": "Die Zählung zeigt, welches Ergebnis Sie erwarten und wie viele Stimmen noch fehlen. Sie rechnet bei jeder Änderung neu.",
+                "alt": "Zählung einer Abstimmung: 86 Ja zu 90 Nein, es fehlen 5 Stimmen. Darunter die Liste der Ratsmitglieder mit ihrer Haltung."
+            },
+            "seats": {
+                "tab": "Sitzplan",
+                "title": "Der ganze Saal auf einen Blick",
+                "text": "Im Sitzplan sehen Sie, wer wo sitzt und wie die Person voraussichtlich stimmt. Ein Klick ändert die Haltung.",
+                "alt": "Sitzplan des Nationalrats. Jeder Sitz ist nach der erwarteten Haltung eingefärbt."
+            },
+            "contacts": {
+                "tab": "Kontakte",
+                "title": "Festhalten, wer mit wem gesprochen hat",
+                "text": "Gespräche stehen direkt beim Ratsmitglied, zusammen mit der Haltung, die daraus folgt. So fragt niemand zweimal.",
+                "alt": "Detailfenster eines Ratsmitglieds mit der zuständigen Person und dem Protokoll eines Gesprächs in der Wandelhalle."
+            },
+            "scenarios": {
+                "tab": "Szenarien",
+                "title": "Durchspielen, was wäre, wenn",
+                "text": "Legen Sie Varianten der Zählung an und vergleichen Sie bis zu vier davon. Sie sehen sofort, auf wen es ankommt.",
+                "alt": "Vergleich der Szenarien «Hauptszenario» und «Pessimistisch» mit den Ratsmitgliedern, die unterschiedlich eingeschätzt sind."
+            },
+            "result": {
+                "tab": "Resultat",
+                "title": "Sehen, wie gut Sie lagen",
+                "text": "Verknüpfen Sie nach der Abstimmung das offizielle Resultat. Votometer zeigt Ihre Trefferquote und wer überrascht hat.",
+                "alt": "Offizielles Resultat mit 101 Ja zu 79 Nein. Das Hauptszenario hat eine Trefferquote von 85 Prozent."
+            },
+            "guests": {
+                "tab": "Gäste",
+                "title": "Andere mitarbeiten lassen, ohne Konto",
+                "text": "Mit einem Einladungslink helfen Partner*innen bei einem einzelnen Geschäft mit. Sie behalten den Überblick und können den Zugang jederzeit beenden.",
+                "alt": "Bereich «Gäste» eines Geschäfts mit zwei Einladungslinks und den beigetretenen Personen."
+            }
+        },
         "compare": {
             "title": "Kommt Ihnen das bekannt vor?",
             "beforeTitle": "Bisher",

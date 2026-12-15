@@ -61,6 +61,8 @@ const seats = computed(() => {
         <circle
             v-for="(seat, i) in seats"
             :key="i"
+            class="seat"
+            :style="{ animationDelay: `${300 + i * 5}ms` }"
             :cx="seat.x.toFixed(2)"
             :cy="seat.y.toFixed(2)"
             r="3"
@@ -73,3 +75,21 @@ const seats = computed(() => {
         <circle cx="110" cy="104" r="3.2" class="fill-current" />
     </svg>
 </template>
+
+<style scoped>
+/* The seats fill up from left to right, once. */
+@media (prefers-reduced-motion: no-preference) {
+    .seat {
+        animation: seat 0.4s ease-out backwards;
+        transform-box: fill-box;
+        transform-origin: center;
+    }
+}
+
+@keyframes seat {
+    from {
+        opacity: 0;
+        transform: scale(0);
+    }
+}
+</style>

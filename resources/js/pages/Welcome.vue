@@ -10,7 +10,9 @@ import {
 } from '@lucide/vue';
 import AppLogoIcon from '@/components/AppLogoIcon.vue';
 import { Button } from '@/components/ui/button';
+import FeatureCarousel from '@/components/welcome/FeatureCarousel.vue';
 import SampleHemicycle from '@/components/welcome/SampleHemicycle.vue';
+import { vReveal } from '@/lib/reveal';
 import { login } from '@/routes';
 
 // Public landing page (Phase 8b, D-013). Shows no data from the database;
@@ -37,9 +39,16 @@ const legend = [
 <template>
     <Head :title="$t('welcome.pageTitle')" />
 
-    <div class="min-h-svh bg-background text-foreground">
+    <div
+        class="relative min-h-svh overflow-x-clip bg-background text-foreground"
+    >
+        <!-- A hint of the two sides of the chamber behind the header. -->
+        <div
+            class="pointer-events-none absolute inset-x-0 top-0 h-[36rem] bg-[radial-gradient(45rem_28rem_at_10%_0%,--alpha(var(--color-emerald-500)/14%),transparent),radial-gradient(45rem_28rem_at_95%_10%,--alpha(var(--color-rose-500)/10%),transparent)]"
+            aria-hidden="true"
+        />
         <header
-            class="mx-auto flex max-w-5xl items-center justify-between gap-4 px-6 py-5"
+            class="relative mx-auto flex max-w-5xl items-center justify-between gap-4 px-6 py-5"
         >
             <span class="flex items-center gap-2 font-semibold">
                 <AppLogoIcon class="size-7" />
@@ -57,11 +66,13 @@ const legend = [
             </nav>
         </header>
 
-        <main>
+        <main class="relative">
             <section
                 class="mx-auto grid max-w-5xl items-center gap-10 px-6 pt-10 pb-16 md:grid-cols-[1.1fr_1fr] md:pt-16"
             >
-                <div class="space-y-5">
+                <div
+                    class="animate-in space-y-5 duration-700 fill-mode-both fade-in slide-in-from-bottom-4 motion-reduce:animate-none"
+                >
                     <h1
                         class="text-3xl leading-tight font-semibold tracking-tight text-balance sm:text-4xl"
                     >
@@ -85,7 +96,7 @@ const legend = [
                 </div>
 
                 <figure
-                    class="rounded-xl border bg-card p-5 shadow-sm"
+                    class="animate-in rounded-xl border bg-card p-5 shadow-lg delay-150 duration-700 fill-mode-both fade-in slide-in-from-bottom-4 motion-reduce:animate-none"
                     :aria-label="$t('welcome.hero.exampleLabel')"
                 >
                     <figcaption
@@ -120,13 +131,31 @@ const legend = [
                 </figure>
             </section>
 
-            <section class="border-y bg-muted/40">
+            <section class="border-y bg-muted/40" data-test="features">
+                <div v-reveal class="mx-auto max-w-5xl px-6 py-16">
+                    <h2 class="text-2xl font-semibold tracking-tight">
+                        {{ $t('welcome.features.title') }}
+                    </h2>
+                    <p class="mt-3 mb-8 max-w-2xl text-muted-foreground">
+                        {{ $t('welcome.features.lead') }}
+                    </p>
+                    <FeatureCarousel />
+                    <p class="mt-6 text-center text-xs text-muted-foreground">
+                        {{ $t('welcome.features.example') }}
+                    </p>
+                </div>
+            </section>
+
+            <section>
                 <div class="mx-auto max-w-5xl px-6 py-16">
                     <h2 class="text-2xl font-semibold tracking-tight">
                         {{ $t('welcome.compare.title') }}
                     </h2>
                     <div class="mt-8 grid gap-6 md:grid-cols-2">
-                        <div class="rounded-xl border bg-background p-6">
+                        <div
+                            v-reveal
+                            class="rounded-xl border bg-background p-6"
+                        >
                             <h3 class="font-medium text-muted-foreground">
                                 {{ $t('welcome.compare.beforeTitle') }}
                             </h3>
@@ -147,6 +176,7 @@ const legend = [
                             </ul>
                         </div>
                         <div
+                            v-reveal="150"
                             class="rounded-xl border border-emerald-600/40 bg-background p-6"
                         >
                             <h3 class="font-medium">
@@ -172,42 +202,45 @@ const legend = [
                 </div>
             </section>
 
-            <section class="mx-auto max-w-5xl px-6 py-16">
-                <h2 class="text-2xl font-semibold tracking-tight">
-                    {{ $t('welcome.steps.title') }}
-                </h2>
-                <ol class="mt-8 grid gap-8 md:grid-cols-3">
-                    <li
-                        v-for="(step, index) in steps"
-                        :key="step.key"
-                        class="space-y-3"
-                    >
-                        <div class="flex items-center gap-3">
-                            <span
-                                class="flex size-9 items-center justify-center rounded-full bg-primary text-sm font-semibold text-primary-foreground"
-                            >
-                                {{ index + 1 }}
-                            </span>
-                            <component
-                                :is="step.icon"
-                                class="size-5 text-muted-foreground"
-                                aria-hidden="true"
-                            />
-                        </div>
-                        <h3 class="font-medium">
-                            {{ $t(`welcome.steps.${step.key}.title`) }}
-                        </h3>
-                        <p class="text-muted-foreground">
-                            {{ $t(`welcome.steps.${step.key}.text`) }}
-                        </p>
-                    </li>
-                </ol>
-                <p class="mt-10 text-muted-foreground">
-                    {{ $t('welcome.steps.views') }}
-                </p>
+            <section class="border-y bg-muted/40">
+                <div class="mx-auto max-w-5xl px-6 py-16">
+                    <h2 class="text-2xl font-semibold tracking-tight">
+                        {{ $t('welcome.steps.title') }}
+                    </h2>
+                    <ol class="mt-8 grid gap-8 md:grid-cols-3">
+                        <li
+                            v-for="(step, index) in steps"
+                            :key="step.key"
+                            v-reveal="index * 150"
+                            class="space-y-3"
+                        >
+                            <div class="flex items-center gap-3">
+                                <span
+                                    class="flex size-9 items-center justify-center rounded-full bg-primary text-sm font-semibold text-primary-foreground"
+                                >
+                                    {{ index + 1 }}
+                                </span>
+                                <component
+                                    :is="step.icon"
+                                    class="size-5 text-muted-foreground"
+                                    aria-hidden="true"
+                                />
+                            </div>
+                            <h3 class="font-medium">
+                                {{ $t(`welcome.steps.${step.key}.title`) }}
+                            </h3>
+                            <p class="text-muted-foreground">
+                                {{ $t(`welcome.steps.${step.key}.text`) }}
+                            </p>
+                        </li>
+                    </ol>
+                    <p class="mt-10 text-muted-foreground">
+                        {{ $t('welcome.steps.views') }}
+                    </p>
+                </div>
             </section>
 
-            <section class="border-t bg-muted/40">
+            <section>
                 <div
                     class="mx-auto grid max-w-5xl gap-8 px-6 py-16 md:grid-cols-[1fr_1.4fr]"
                 >
@@ -225,9 +258,10 @@ const legend = [
                     </div>
                     <ul class="grid gap-4 sm:grid-cols-2">
                         <li
-                            v-for="key in privacy"
+                            v-for="(key, index) in privacy"
                             :key="key"
-                            class="rounded-xl border bg-background p-5"
+                            v-reveal="index * 100"
+                            class="rounded-xl border bg-background p-5 transition hover:-translate-y-0.5 hover:shadow-md motion-reduce:transform-none"
                         >
                             <h3 class="font-medium">
                                 {{ $t(`welcome.privacy.${key}.title`) }}
@@ -240,25 +274,31 @@ const legend = [
                 </div>
             </section>
 
-            <section class="mx-auto max-w-5xl px-6 py-16 text-center">
-                <h2 class="text-2xl font-semibold tracking-tight">
-                    {{ $t('welcome.access.title') }}
-                </h2>
-                <p class="mx-auto mt-3 max-w-2xl text-muted-foreground">
-                    {{ $t('welcome.access.text') }}
-                </p>
-                <div class="mt-6 flex flex-wrap justify-center gap-3">
-                    <Button size="lg" as-child>
-                        <Link :href="login()">{{ $t('common.logIn') }}</Link>
-                    </Button>
-                    <Button size="lg" variant="outline" as-child>
-                        <a :href="handbook">{{ $t('welcome.readHandbook') }}</a>
-                    </Button>
+            <section class="border-t bg-muted/40">
+                <div v-reveal class="mx-auto max-w-5xl px-6 py-16 text-center">
+                    <h2 class="text-2xl font-semibold tracking-tight">
+                        {{ $t('welcome.access.title') }}
+                    </h2>
+                    <p class="mx-auto mt-3 max-w-2xl text-muted-foreground">
+                        {{ $t('welcome.access.text') }}
+                    </p>
+                    <div class="mt-6 flex flex-wrap justify-center gap-3">
+                        <Button size="lg" as-child>
+                            <Link :href="login()">{{
+                                $t('common.logIn')
+                            }}</Link>
+                        </Button>
+                        <Button size="lg" variant="outline" as-child>
+                            <a :href="handbook">{{
+                                $t('welcome.readHandbook')
+                            }}</a>
+                        </Button>
+                    </div>
                 </div>
             </section>
         </main>
 
-        <footer class="border-t">
+        <footer class="relative border-t">
             <div
                 class="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-3 px-6 py-6 text-sm text-muted-foreground"
             >

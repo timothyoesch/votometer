@@ -6,7 +6,8 @@
 // Env: HANDBUCH_URL (default http://127.0.0.1:8123), PLAYWRIGHT_CORE (path to
 // playwright-core's index.mjs, if it isn't installed where Node finds it).
 
-import { mkdir } from 'node:fs/promises';
+import { execFileSync } from 'node:child_process';
+import { mkdir, rm } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -19,10 +20,13 @@ const OUT = join(
     dirname(fileURLToPath(import.meta.url)),
     '../../handbuch/bilder',
 );
+// Shared by the landing page and the README: WebP, for desktop and phone.
+const WELCOME = join(OUT, '../../resources/images/welcome');
 const WS = '/w/allianz-tierversuche-beispiel';
 const only = process.argv.slice(2);
 
 await mkdir(OUT, { recursive: true });
+await mkdir(WELCOME, { recursive: true });
 
 const browser = await chromium.launch({ channel: 'chrome' });
 const context = await browser.newContext({
@@ -87,6 +91,34 @@ async function shot(name, target = {}) {
     console.log(`✓ ${name}`);
 }
 
+/** Feature pictures for the landing page and the README (needs cwebp). */
+async function welcomeShot(name) {
+    await settle();
+    const png = join(WELCOME, `${name}.png`);
+    await page.screenshot({ path: png });
+    execFileSync('cwebp', [
+        '-quiet',
+        '-q',
+        '85',
+        '-sharp_yuv',
+        png,
+        '-o',
+        join(WELCOME, `${name}.webp`),
+    ]);
+    await rm(png);
+    console.log(`✓ welcome/${name}`);
+}
+
+/** Scrolls so that the element is just below the top edge. */
+async function scrollTo(selector) {
+    await page
+        .locator(selector)
+        .first()
+        .evaluate((el) =>
+            window.scrollBy(0, el.getBoundingClientRect().top - 12),
+        );
+}
+
 async function firstAffair() {
     await open(`${WS}/affairs`);
     const href = await page
@@ -135,6 +167,8 @@ const shots = {
     async startseite() {
         await context.clearCookies();
         await open('/');
+        // The seats in the example fill up first.
+        await page.waitForTimeout(2000);
         await shot('startseite');
     },
 
@@ -354,6 +388,57 @@ const shots = {
         await page.waitForLoadState('networkidle');
         await settle();
         await shot('person');
+    },
+
+    async landingpage() {
+        const affair = await firstAffair();
+        const vote = await nrVote(affair);
+        for (const [device, width, height] of [
+            ['desktop', 1100, 688],
+            ['phone', 390, 620],
+        ]) {
+            await page.setViewportSize({ width, height });
+            // More room for the content: only the icons of the sidebar.
+            await context.addCookies([
+                { name: 'sidebar_state', value: 'false', url: BASE },
+            ]);
+
+            await open(vote);
+            await scrollTo('[data-test=tally-headline]');
+            await welcomeShot(`count-${device}`);
+
+            await page.locator('[data-test=view-hemicycle]').click();
+            await scrollTo('[data-test=view-hemicycle]');
+            await welcomeShot(`seats-${device}`);
+
+            await open(vote);
+            await openMember(EXAMPLE_MEMBER);
+            await page
+                .getByRole('dialog')
+                .evaluate((d) => (d.scrollTop = d.scrollHeight));
+            await welcomeShot(`contacts-${device}`);
+
+            await open(vote);
+            await page.locator('[data-test=compare]').click();
+            await page.locator('[data-test=comparison]').waitFor();
+            await scrollTo('[data-test=scenario-list] tbody');
+            await welcomeShot(`scenarios-${device}`);
+
+            await open(affair);
+            await page
+                .locator('[data-test=open-vote]', { hasText: 'Eintreten' })
+                .click();
+            await page.locator('[data-test=result-panel]').waitFor();
+            await scrollTo('[data-test=result-panel]');
+            await welcomeShot(`result-${device}`);
+
+            await open(affair);
+            await page.locator('[data-test=tab-guests]').click();
+            await scrollTo('[data-test=tab-guests]');
+            await welcomeShot(`guests-${device}`);
+        }
+        await context.clearCookies({ name: 'sidebar_state' });
+        await page.setViewportSize({ width: 1280, height: 800 });
     },
 };
 

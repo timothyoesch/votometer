@@ -36,4 +36,6 @@ PLAYWRIGHT_CORE=/tmp/pw/node_modules/playwright-core/index.mjs node scripts/hand
 PLAYWRIGHT_CORE=/tmp/pw/node_modules/playwright-core/index.mjs node scripts/handbuch/screenshots.mjs details  # one
 ```
 
+The step `landingpage` takes the pictures for the landing page and the README (`resources/images/welcome/`), for desktop and phone. It converts them to WebP with `cwebp` (`brew install webp`).
+
 Each step waits at most 5 seconds, so a changed selector fails fast. Run single shots after UI changes and look at the result before committing it.
