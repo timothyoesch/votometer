@@ -476,3 +476,13 @@ The rules are in `docs/tally.md`. Leanings count like firm votes. The opposite v
 - **From a result:** a real vote is a clue, not a commitment, so Ja becomes «eher Ja» and Nein «eher Nein», with the source «Bisheriges Abstimmungsverhalten». Abstentions stay; absent members and the president become «Offen».
 - **Direction:** Ja and Nein can be swapped. The page suggests it when our position differs between the two votes.
 - **Origin:** the history shows the changes as one batch, and the audit log records where they came from. `parent_scenario_id` stays empty, because it means a copy within the vote.
+
+### D-080 A page for all scenarios of a vote (Proposed)
+
+Every vote has a page «Szenarien». The bar above the count stays for switching quickly.
+
+- **List:** name, description, expected count, open members, last change and state of each scenario, with the same menu as in the bar. Nobody has to switch to a scenario first to lock or rename it.
+- **Comparing:** two to four scenarios of the list, whichever they are. It shows the members on whom they differ. The selection is in the URL, so the comparison can be shared. This replaces the compare dialog, which always compared with the scenario on screen.
+- **Description:** up to 500 characters for the assumption behind a scenario, e.g. «Die Mitte gibt die Stimme frei». It can be edited like the name, so not while the scenario is locked or frozen.
+- **Guests** see the page too, as they see all scenarios of their affair (D-071).
+- Taking over differences from one scenario into another is a possible next step.

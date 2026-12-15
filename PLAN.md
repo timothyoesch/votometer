@@ -156,7 +156,7 @@ votes                       id, affair_id, council, title, description, official
                             planned_date null, roster_date, our_position (yes|no),
                             majority_rule (simple|absolute_members), official_vote_id null,
                             position int (ordering within affair)
-scenarios                   id, vote_id, parent_scenario_id null, name, is_main bool,
+scenarios                   id, vote_id, parent_scenario_id null, name, description null, is_main bool,
                             created_by, locked_by null, locked_at null
 scenario_verifications      id, scenario_id, user_id, comment, state_hash, verified_at
 assessments                 id, scenario_id, person_id, stance, confidence (low|medium|high) null,
@@ -259,7 +259,8 @@ notification_subscriptions  id, user_id, subscribable_type, subscribable_id (wor
 - Create scenario (empty, from Fraktion lines, or **branch** from an existing one; from another vote's scenario or official result, see D-079).
 - Rename, set as main, lock/unlock, delete (not if main).
 - **Verify:** stores user, timestamp, comment and a `state_hash` of all assessments. If the scenario changes afterwards, show "verifiziert (veraltet)".
-- **Compare:** diff between two scenarios (list of members whose stance differs).
+- **Overview:** a page per vote lists all scenarios with description, expected count, open members, last change and state (D-080).
+- **Compare:** diff between two to four scenarios (list of members whose stance differs).
 
 ### 6.5 Expected vs. actual
 

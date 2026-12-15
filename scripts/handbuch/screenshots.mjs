@@ -299,9 +299,15 @@ const shots = {
         await shot('szenario-neu', { fullPage: true });
         await open(vote);
         await page.locator('[data-test=compare]').click();
-        await page.getByRole('dialog').waitFor();
+        await page.locator('[data-test=comparison]').waitFor();
         await settle();
         await shot('szenario-vergleich');
+        await page.goto(page.url().split('?')[0]);
+        await page.locator('[data-test=scenario-list]').waitFor();
+        await settle();
+        await shot('szenarien-liste', {
+            clip: { x: 256, y: 0, width: 1024, height: 420 },
+        });
     },
 
     async diskussion() {

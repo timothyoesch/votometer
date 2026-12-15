@@ -343,7 +343,13 @@ class HandbuchDemoSeeder extends Seeder
         $main = app(ScenarioRoster::class)->mainScenario($vote);
         $service = app(ScenarioService::class);
 
-        $pessimistic = $service->create($vote, 'Pessimistisch', $by, branchFrom: $main);
+        $pessimistic = $service->create(
+            $vote,
+            'Pessimistisch',
+            $by,
+            branchFrom: $main,
+            description: 'Annahme: Wer noch unentschlossen ist, stimmt am Ende eher Nein.',
+        );
         $doubtful = $main->assessments()
             ->whereIn('stance', [Stance::LeanYes->value, Stance::Unknown->value])
             ->limit(18)

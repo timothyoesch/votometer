@@ -8,13 +8,21 @@ Ein **Szenario** ist eine Variante der Zählung. Jede Abstimmung hat ein **Haupt
 
 Das Szenario wählen Sie in der Leiste über der Zählung. Das Hauptszenario ist mit einem Stern markiert.
 
+## Alle Szenarien im Überblick
+
+Klicken Sie in der Leiste auf «Alle Szenarien». Die Liste zeigt zu jedem Szenario das erwartete Ergebnis, wie viele Ratsmitglieder noch offen sind, wer es zuletzt geändert hat und ob es gesperrt oder verifiziert ist. Auf schmalen Bildschirmen fehlt die letzte Änderung.
+
+![Alle Szenarien einer Abstimmung](./bilder/szenarien-liste.png)
+
+Ein Klick auf den Namen öffnet das Szenario. Über das Menü «⋯» in jeder Zeile können Sie es direkt bearbeiten, sperren oder löschen.
+
 ## Neues Szenario
 
 Öffnen Sie das Menü «⋯» rechts in der Szenario-Leiste und wählen Sie «Neues Szenario».
 
 ![Das Menü eines Szenarios](./bilder/szenario-menue.png)
 
-Geben Sie einen Namen ein, z. B. «Pessimistisch», und wählen Sie, womit es beginnt:
+Geben Sie einen Namen ein, z. B. «Pessimistisch». In der Beschreibung können Sie festhalten, welche Annahme dahintersteckt, z. B. «Die Mitte gibt die Stimme frei». Wählen Sie dann, womit das Szenario beginnt:
 
 - **Vorhandene Haltungen** – Sie übernehmen sie aus einem anderen Szenario oder aus einem offiziellen Resultat. Vorgewählt ist das Szenario, das Sie gerade angeschaut haben: Sie ändern dann nur, was anders sein soll.
 - **Fraktionslinien** – Sie geben pro Fraktion eine Haltung vor.
@@ -37,7 +45,9 @@ Vor dem Erstellen sehen Sie, für wie viele Ratsmitglieder Haltungen vorhanden s
 
 ## Szenarien vergleichen
 
-Klicken Sie auf «Vergleichen» und wählen Sie das andere Szenario. Sie sehen beide Zählungen und alle Ratsmitglieder, die in den beiden Szenarien unterschiedlich eingeschätzt sind.
+Wählen Sie in der Liste zwei bis vier Szenarien aus. Darunter erscheinen alle Ratsmitglieder, die in diesen Szenarien unterschiedlich eingeschätzt sind.
+
+Mit «Vergleichen» in der Szenario-Leiste geht es schneller: Dann ist das Szenario, das Sie gerade anschauen, zusammen mit dem Hauptszenario schon ausgewählt. Schauen Sie das Hauptszenario an, wird es mit dem letzten Szenario der Auswahlliste verglichen.
 
 ![Hauptszenario und «Pessimistisch» im Vergleich](./bilder/szenario-vergleich.png)
 
@@ -46,7 +56,7 @@ Klicken Sie auf «Vergleichen» und wählen Sie das andere Szenario. Sie sehen b
 | Aktion                          | Wozu                                                                                                                                                        |
 | ------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **Kommentieren**                | Öffnet die Diskussion mit einem Kommentar zu diesem Szenario.                                                                                               |
-| **Umbenennen**                  | Gibt dem Szenario einen neuen Namen.                                                                                                                        |
+| **Bearbeiten**                  | Ändert Name und Beschreibung.                                                                                                                               |
 | **Als Hauptszenario festlegen** | Macht ein anderes Szenario zum Hauptszenario, z. B. wenn sich «Pessimistisch» als realistischer erweist.                                                    |
 | **Verifizieren**                | Bestätigt: «Dieses Szenario entspricht unserem aktuellen Wissensstand», auf Wunsch mit Kommentar. Ändert danach jemand eine Haltung, steht dort «veraltet». |
 | **Sperren**                     | Schützt das Szenario vor Änderungen, z. B. kurz vor der Abstimmung. Entsperren kann nur, wer gesperrt hat, oder ein\*e Inhaber\*in.                         |
