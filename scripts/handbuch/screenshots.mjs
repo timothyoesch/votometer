@@ -172,6 +172,40 @@ const shots = {
         await shot('startseite');
     },
 
+    /** The picture in link previews (Open Graph), public/og-image.png. */
+    async linkvorschau() {
+        await context.clearCookies();
+        await page.setViewportSize({ width: 1200, height: 630 });
+        await open('/');
+        await page.evaluate(() => {
+            const logo = document.querySelector('header svg').outerHTML;
+            const seats = document.querySelector('figure svg').outerHTML;
+            const glow = (at, colour) =>
+                `radial-gradient(700px 480px at ${at}, ${colour}, transparent)`;
+            document.body.innerHTML = `
+                <style>
+                    .og * { animation: none !important }
+                    .og > div > svg { width: 84px; height: 84px }
+                    .og figure svg { width: 600px; display: block }
+                </style>
+                <div class="og" style="width:1200px;height:630px;display:flex;align-items:center;gap:40px;padding:0 60px;background:${glow('0% 0%', 'rgb(16 185 129 / 22%)')},${glow('100% 0%', 'rgb(244 63 94 / 17%)')},#fff;color:#171717">
+                    <div style="flex:1">
+                        ${logo}
+                        <p style="font-size:68px;font-weight:600;letter-spacing:-0.03em;line-height:1.1;margin-top:12px">Votometer</p>
+                        <p style="font-size:34px;line-height:1.3;margin-top:20px;color:#525252">Gemeinsame Stimmenzählung für die Bundes&shy;versammlung</p>
+                    </div>
+                    <figure>${seats}</figure>
+                </div>`;
+        });
+        await settle();
+        await page.screenshot({
+            path: join(OUT, '../../public/og-image.png'),
+            scale: 'css',
+        });
+        console.log('✓ public/og-image.png');
+        await page.setViewportSize({ width: 1280, height: 800 });
+    },
+
     async uebersicht() {
         await open(WS);
         await shot('uebersicht');
@@ -442,8 +476,8 @@ const shots = {
     },
 };
 
-// Signed-in pages first; the two public pages sign out, so they come last.
-const GUEST = ['anmelden', 'startseite'];
+// Signed-in pages first; the public pages sign out, so they come last.
+const GUEST = ['anmelden', 'startseite', 'linkvorschau'];
 const order = [
     ...Object.keys(shots).filter((n) => !GUEST.includes(n)),
     ...GUEST,
