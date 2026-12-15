@@ -30,10 +30,11 @@ class ScenarioService
 
     /**
      * @param  array<int|string, string>  $groupLines  parl group id => stance, for «aus Fraktionslinien»
+     * @param  ScenarioSource|null  $source  stances from another vote
      */
-    public function create(Vote $vote, string $name, Actor $by, ?Scenario $branchFrom = null, array $groupLines = []): Scenario
+    public function create(Vote $vote, string $name, Actor $by, ?Scenario $branchFrom = null, array $groupLines = [], ?ScenarioSource $source = null): Scenario
     {
-        return DB::transaction(function () use ($vote, $name, $by, $branchFrom, $groupLines) {
+        return DB::transaction(function () use ($vote, $name, $by, $branchFrom, $groupLines, $source) {
             // Linking the official result freezes the vote (OfficialResultService).
             if (Vote::query()->whereKey($vote->id)->lockForUpdate()->firstOrFail()->official_vote_id !== null) {
                 throw ValidationException::withMessages(['name' => __('results.frozen')]);
@@ -63,10 +64,29 @@ class ScenarioService
                 $this->applyGroupLines($scenario, $vote, $groupLines, $by);
             }
 
-            Audit::log('scenario.created', $scenario, ['vote_id' => $vote->id, 'branch_of' => $branchFrom?->id, 'name' => $scenario->name], $this->model($by));
+            if ($source !== null) {
+                $this->applySource($scenario, $source, $by);
+            }
+
+            Audit::log('scenario.created', $scenario, ['vote_id' => $vote->id, 'branch_of' => $branchFrom?->id, 'name' => $scenario->name, ...($source?->auditProperties() ?? [])], $this->model($by));
 
             return $scenario;
         });
+    }
+
+    /**
+     * Only stances are taken over, for members of this vote's roster. Notes,
+     * confidence and source belong to the other vote.
+     */
+    private function applySource(Scenario $scenario, ScenarioSource $source, Actor $by): void
+    {
+        $members = $scenario->assessments()->where('off_roster', false)->pluck('person_id')->flip();
+        $from = $source->assessmentSource();
+
+        $changes = $source->stances()->intersectByKeys($members)
+            ->map(fn (Stance $stance, int $personId) => new AssessmentChange($personId, $stance, source: $from));
+
+        $this->assessments->apply($scenario, array_values($changes->all()), $by);
     }
 
     /**

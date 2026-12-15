@@ -170,3 +170,19 @@ export type OfficialResult = ResultSummary & {
         changedLater: boolean;
     })[];
 };
+
+/** Something a new scenario can start from (CreateScenarioPage.php). */
+export type ScenarioSourceItem = {
+    type: 'scenario' | 'result';
+    /** Scenario ID; for a result, the vote's ID. */
+    id: string;
+    name: string | null;
+    isMain: boolean;
+    scope: 'vote' | 'affair' | 'workspace';
+    vote: string;
+    affair: string;
+    date: string | null;
+    /** Our position differs, so Ja and Nein probably swap. */
+    swap: boolean;
+    counts: Partial<Record<Stance, number>>;
+};

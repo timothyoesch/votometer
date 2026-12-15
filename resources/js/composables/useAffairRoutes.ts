@@ -78,6 +78,16 @@ export function useAffairRoutes() {
             guest
                 ? guestScenarios.show(withoutWorkspace(p)).url
                 : scenarios.show(p).url,
+        /** from: the scenario to preselect as a starting point */
+        createScenario: (p: VoteParams, from?: string) => {
+            const options = from ? { query: { from } } : undefined;
+            return guest
+                ? guestScenarios.create(
+                      { affair: p.affair, vote: p.vote },
+                      options,
+                  ).url
+                : scenarios.create(p, options).url;
+        },
         storeScenario: (p: VoteParams) =>
             guest
                 ? guestScenarios.store({ affair: p.affair, vote: p.vote }).url

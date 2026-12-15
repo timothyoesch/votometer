@@ -53,6 +53,11 @@ class GuestController extends Controller
         return Inertia::render('votes/Show', $page->props($affair->workspace, $affair, $vote, $this->guest($request), $scenario));
     }
 
+    public function newScenario(Request $request, Affair $affair, Vote $vote): Response
+    {
+        return $this->createScenarioPage($request, $affair, $vote, $this->guest($request));
+    }
+
     public function storeScenario(Request $request, Affair $affair, Vote $vote): RedirectResponse
     {
         $scenario = $this->createScenario($request, $vote, $this->guest($request));

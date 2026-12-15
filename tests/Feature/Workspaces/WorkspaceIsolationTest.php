@@ -91,6 +91,7 @@ const WORKSPACE_ROUTES = [
     'workspaces.affairs.resync',
     'workspaces.affairs.votes.create',
     'workspaces.affairs.votes.show',
+    'workspaces.affairs.votes.scenarios.create',
     'workspaces.affairs.votes.scenarios.store',
     'workspaces.affairs.votes.scenarios.show',
     'workspaces.affairs.votes.scenarios.update',

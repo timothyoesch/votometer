@@ -284,21 +284,6 @@ const applyLine = async () => {
 
 // --- Scenarios (Phase 7) -------------------------------------------------------
 const compareOpen = ref(false);
-// One entry per parl group. Every member has its own copy of the group
-// object, so deduplicate by ID (a Set of objects would keep them all).
-const parlGroupList = computed(() => {
-    const groups = new Map<number, { id: number; abbreviation: string }>();
-    for (const member of props.members) {
-        if (member.parlGroup)
-            groups.set(member.parlGroup.id, {
-                id: member.parlGroup.id,
-                abbreviation: member.parlGroup.abbreviation,
-            });
-    }
-    return [...groups.values()].sort((a, b) =>
-        a.abbreviation.localeCompare(b.abbreviation, 'de-CH'),
-    );
-});
 
 // --- Comments on the vote or on the scenario shown --------------------------
 const commentSubject = ref<'vote' | 'scenario'>('vote');
@@ -518,8 +503,6 @@ const cantonColumns = computed<Group[]>(() =>
             :scenario="props.scenario"
             :scenarios="scenarios"
             :can="can"
-            :parl-groups="parlGroupList"
-            :stances="options.stances"
             :frozen="result !== null"
             @compare="compareOpen = true"
             @comment="commentOn('scenario')"

@@ -16,6 +16,7 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
 use Inertia\Inertia;
+use Inertia\Response;
 
 /**
  * Scenario management on the vote page (PLAN.md §6.4).
@@ -25,6 +26,11 @@ class ScenarioController extends Controller
     use ManagesScenarios, ShowsMemberHistory;
 
     public function __construct(private readonly ScenarioService $scenarios) {}
+
+    public function create(Request $request, Workspace $workspace, Affair $affair, Vote $vote): Response
+    {
+        return $this->createScenarioPage($request, $affair, $vote, $this->user($request));
+    }
 
     public function store(Request $request, Workspace $workspace, Affair $affair, Vote $vote): RedirectResponse
     {

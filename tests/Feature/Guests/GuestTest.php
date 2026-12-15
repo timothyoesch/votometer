@@ -362,7 +362,7 @@ describe('what a guest never sees', function () {
 
         $children = ['vote' => $vote->id, 'scenario' => $scenario->id, 'comment' => $comment->id, 'document' => $document->id, 'person' => $this->person->id];
         $routes = collect(Route::getRoutes()->getRoutes())->filter(fn ($r) => in_array('guest-of-affair', $r->gatherMiddleware(), true));
-        expect($routes)->toHaveCount(15);
+        expect($routes)->toHaveCount(16);
 
         foreach ($routes as $route) {
             $method = strtolower(collect($route->methods())->first());

@@ -13,9 +13,8 @@ import {
     Star,
     Trash2,
 } from '@lucide/vue';
-import { computed, reactive, ref } from 'vue';
+import { computed, ref } from 'vue';
 import ConfirmDialog from '@/components/ConfirmDialog.vue';
-import InputError from '@/components/InputError.vue';
 import NativeSelect from '@/components/NativeSelect.vue';
 import TextArea from '@/components/TextArea.vue';
 import { Badge } from '@/components/ui/badge';
@@ -43,7 +42,6 @@ import type {
     ScenarioDetail,
     ScenarioPermissions,
     ScenarioSummary,
-    Stance,
 } from '@/types';
 
 const props = defineProps<{
@@ -51,8 +49,6 @@ const props = defineProps<{
     scenario: ScenarioDetail;
     scenarios: ScenarioSummary[];
     can: ScenarioPermissions;
-    parlGroups: { id: number; abbreviation: string }[];
-    stances: Record<Stance, string>;
     /** The vote has its official result: nothing can be changed any more. */
     frozen: boolean;
 }>();
@@ -75,38 +71,6 @@ const switchTo = (id: string | undefined) => {
             ? routes.vote(props.params)
             : routes.scenario({ ...props.params, scenario: id }),
         fresh,
-    );
-};
-
-// New scenario: empty, copy of this one, or from parl-group lines.
-const createOpen = ref(false);
-const create = reactive({
-    name: '',
-    mode: 'branch' as 'empty' | 'branch' | 'lines',
-    lines: {} as Record<string, string>,
-    errors: {} as Record<string, string>,
-    processing: false,
-});
-const submitCreate = () => {
-    router.post(
-        routes.storeScenario(props.params),
-        {
-            name: create.name,
-            branch_from: create.mode === 'branch' ? props.scenario.id : null,
-            group_lines: create.mode === 'lines' ? create.lines : {},
-        },
-        {
-            // On validation errors the dialog stays open with its input.
-            preserveState: (page) =>
-                Object.keys(page.props.errors ?? {}).length > 0,
-            onStart: () => (create.processing = true),
-            onFinish: () => (create.processing = false),
-            onError: (errors) => (create.errors = errors),
-            onSuccess: () => {
-                createOpen.value = false;
-                create.name = '';
-            },
-        },
     );
 };
 
@@ -142,7 +106,6 @@ const remove = () => {
     deleteOpen.value = false;
     router.delete(routes.destroyScenario(at.value), fresh);
 };
-const stanceOptions = computed(() => ({ '': '–', ...props.stances }));
 </script>
 
 <template>
@@ -246,7 +209,11 @@ const stanceOptions = computed(() => ({ '': '–', ...props.stances }));
                     <DropdownMenuItem
                         v-if="can.createScenario"
                         data-test="new-scenario"
-                        @click="createOpen = true"
+                        @click="
+                            router.visit(
+                                routes.createScenario(params, scenario.id),
+                            )
+                        "
                         ><GitBranch class="size-4" />{{
                             $t('scenarios.new')
                         }}</DropdownMenuItem
@@ -302,89 +269,6 @@ const stanceOptions = computed(() => ({ '': '–', ...props.stances }));
             </DropdownMenu>
         </div>
     </div>
-
-    <Dialog v-model:open="createOpen">
-        <DialogContent>
-            <DialogHeader
-                ><DialogTitle>{{
-                    $t('scenarios.new')
-                }}</DialogTitle></DialogHeader
-            >
-            <form class="space-y-4" @submit.prevent="submitCreate">
-                <div class="grid gap-1">
-                    <Label for="sc-name">{{ $t('scenarios.name') }}</Label>
-                    <Input
-                        id="sc-name"
-                        v-model="create.name"
-                        required
-                        maxlength="100"
-                        :placeholder="$t('scenarios.namePlaceholder')"
-                    />
-                    <InputError :message="create.errors.name" />
-                </div>
-                <fieldset class="grid gap-2 text-sm">
-                    <legend class="mb-1 font-medium">
-                        {{ $t('scenarios.startWith') }}
-                    </legend>
-                    <label class="flex items-center gap-2"
-                        ><input
-                            v-model="create.mode"
-                            type="radio"
-                            value="branch"
-                        />
-                        {{
-                            $t('scenarios.modes.branch', {
-                                name: scenario.name,
-                            })
-                        }}</label
-                    >
-                    <label class="flex items-center gap-2"
-                        ><input
-                            v-model="create.mode"
-                            type="radio"
-                            value="empty"
-                        />
-                        {{ $t('scenarios.modes.empty') }}</label
-                    >
-                    <label class="flex items-center gap-2"
-                        ><input
-                            v-model="create.mode"
-                            type="radio"
-                            value="lines"
-                        />
-                        {{ $t('scenarios.modes.lines') }}</label
-                    >
-                </fieldset>
-                <div
-                    v-if="create.mode === 'lines'"
-                    class="grid gap-2 sm:grid-cols-2"
-                >
-                    <div
-                        v-for="group in parlGroups"
-                        :key="group.id"
-                        class="grid gap-1"
-                    >
-                        <Label :for="`line-${group.id}`">{{
-                            group.abbreviation
-                        }}</Label>
-                        <NativeSelect
-                            :id="`line-${group.id}`"
-                            v-model="create.lines[group.id]"
-                            :options="stanceOptions"
-                        />
-                    </div>
-                </div>
-                <DialogFooter
-                    ><Button
-                        type="submit"
-                        :disabled="create.processing"
-                        data-test="create-scenario"
-                        >{{ $t('scenarios.create') }}</Button
-                    ></DialogFooter
-                >
-            </form>
-        </DialogContent>
-    </Dialog>
 
     <Dialog v-model:open="renameOpen">
         <DialogContent>

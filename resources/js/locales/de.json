@@ -681,11 +681,43 @@
         "name": "Name",
         "namePlaceholder": "z. B. Optimistisch",
         "startWith": "Beginnen mit",
-        "create": "Szenario erstellen",
-        "modes": {
-            "branch": "Kopie von «{name}»",
-            "empty": "Leer (alle offen)",
-            "lines": "Fraktionslinien"
+        "create": {
+            "submit": "Szenario erstellen",
+            "modes": {
+                "copy": {
+                    "title": "Vorhandene Haltungen",
+                    "help": "Aus einem Szenario oder einem offiziellen Resultat"
+                },
+                "lines": {
+                    "title": "Fraktionslinien",
+                    "help": "Eine Haltung pro Fraktion"
+                },
+                "empty": {
+                    "title": "Leer",
+                    "help": "Alle Ratsmitglieder sind offen"
+                }
+            },
+            "source": "Haltungen übernehmen aus",
+            "search": "Szenario, Abstimmung oder Geschäft suchen",
+            "result": "Offizielles Resultat",
+            "scopes": {
+                "vote": "Diese Abstimmung",
+                "affair": "Andere Abstimmungen in diesem Geschäft",
+                "workspace": "Andere Geschäfte"
+            },
+            "direction": {
+                "label": "Bedeutet ein Ja dort auch hier ein Ja?",
+                "same": "Ja, Haltungen unverändert übernehmen",
+                "swap": "Nein, Ja und Nein vertauschen",
+                "positionsMatch": "Vorschlag: unverändert, weil Ihre Position in beiden Abstimmungen gleich ist.",
+                "positionsDiffer": "Vorschlag: vertauschen, weil Ihre Position in den beiden Abstimmungen verschieden ist."
+            },
+            "covered": "Haltungen für {covered} von {total} Ratsmitgliedern:",
+            "copies": {
+                "vote": "Auch Sicherheit, Quelle und Notizen werden kopiert.",
+                "scenario": "Sicherheit, Quelle und Notizen bleiben beim anderen Szenario. Erwartete Abwesenheiten werden zu «Offen».",
+                "result": "Ein Ja wird zu «eher Ja», ein Nein zu «eher Nein». Wer nicht gestimmt hat, bleibt «Offen». Als Quelle steht «Bisheriges Abstimmungsverhalten»."
+            }
         },
         "verifyHelp": "Bestätigt, dass dieses Szenario dem aktuellen Wissensstand entspricht. Jede spätere Änderung einer Haltung macht die Verifizierung «veraltet».",
         "verifyComment": "Kommentar (optional)",
