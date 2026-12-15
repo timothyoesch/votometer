@@ -31,6 +31,8 @@ const params = computed(() => ({
     workspace: slug.value,
     affair: props.affair.id,
 }));
+// With an official result, the scenarios are frozen with council and roster.
+const frozen = computed(() => props.vote?.result != null);
 const title = computed(() =>
     props.vote ? t('votes.form.editTitle') : t('votes.form.createTitle'),
 );
@@ -104,6 +106,7 @@ const submit = () => {
                     <NativeSelect
                         id="council"
                         v-model="form.council"
+                        :disabled="frozen"
                         :options="options.councils"
                     />
                     <InputError :message="form.errors.council" />
@@ -174,11 +177,16 @@ const submit = () => {
                         id="roster_date"
                         v-model="form.roster_date"
                         type="date"
+                        :disabled="frozen"
                     />
                     <InputError :message="form.errors.roster_date" />
                 </div>
                 <p class="text-xs text-muted-foreground sm:col-span-2">
-                    {{ $t('votes.form.rosterDateHelp') }}
+                    {{
+                        frozen
+                            ? $t('votes.form.frozenHelp')
+                            : $t('votes.form.rosterDateHelp')
+                    }}
                 </p>
             </div>
 

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Head, Link, setLayoutProps, usePage } from '@inertiajs/vue3';
+import { Head, Link, router, setLayoutProps, usePage } from '@inertiajs/vue3';
 import { MessageSquare, Pencil, Undo2, Users } from '@lucide/vue';
 import { computed, nextTick, onMounted, reactive, ref, watch } from 'vue';
 import NativeSelect from '@/components/NativeSelect.vue';
@@ -11,6 +11,8 @@ import MemberDialog from '@/components/tally/MemberDialog.vue';
 import CommentSection from '@/components/comments/CommentSection.vue';
 import CompareDialog from '@/components/tally/CompareDialog.vue';
 import ScenarioBar from '@/components/tally/ScenarioBar.vue';
+import ResultPanel from '@/components/tally/ResultPanel.vue';
+import ResultView from '@/components/tally/ResultView.vue';
 import TallyHeadline from '@/components/tally/TallyHeadline.vue';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -50,6 +52,7 @@ import type {
     CommentItem,
     Member,
     Mentionable,
+    OfficialResult,
     ScenarioDetail,
     ScenarioPermissions,
     ScenarioSummary,
@@ -66,6 +69,8 @@ const props = defineProps<{
     members: Member[];
     assessments: AssessmentState[];
     tally: Tally;
+    /** The official result, once linked: the scenarios are frozen then. */
+    result: OfficialResult | null;
     seatMap: SeatMap | null;
     committees: { id: number; name: string; title: string }[];
     options: TallyOptions;
@@ -129,8 +134,11 @@ const assessmentOf = (id: number) => scenario.assessments.get(id);
 const canAssess = computed(() => props.can.assess && !props.scenario.locked);
 
 // --- Views (remembered per browser) ---------------------------------------
-type View = 'list' | 'groups' | 'stance' | 'cantons' | 'hemicycle';
+type View = 'result' | 'list' | 'groups' | 'stance' | 'cantons' | 'hemicycle';
 const VIEWS: View[] = ['list', 'groups', 'stance', 'cantons', 'hemicycle'];
+const views = computed<View[]>(() =>
+    props.result ? ['result', ...VIEWS] : VIEWS,
+);
 const storedView = (() => {
     try {
         return localStorage.getItem('votometer.tallyView') as View | null;
@@ -138,10 +146,25 @@ const storedView = (() => {
         return null;
     }
 })();
-const view = ref<View>(
-    storedView && VIEWS.includes(storedView) ? storedView : 'list',
+const usualView: View =
+    storedView && VIEWS.includes(storedView) ? storedView : 'list';
+// With a result, the comparison comes first; it is not remembered.
+const view = ref<View>(props.result ? 'result' : usualView);
+watch(
+    () => props.result !== null,
+    (hasResult) => (view.value = hasResult ? 'result' : usualView),
 );
+const showScenario = (id: string) => {
+    const at = { ...params.value, scenario: id };
+    router.visit(
+        props.scenarios.find((s) => s.id === id)?.isMain
+            ? routes.vote(params.value)
+            : routes.scenario(at),
+        { preserveState: false },
+    );
+};
 watch(view, (v) => {
+    if (v === 'result') return;
     try {
         localStorage.setItem('votometer.tallyView', v);
     } catch {
@@ -497,8 +520,18 @@ const cantonColumns = computed<Group[]>(() =>
             :can="can"
             :parl-groups="parlGroupList"
             :stances="options.stances"
+            :frozen="result !== null"
             @compare="compareOpen = true"
             @comment="commentOn('scenario')"
+        />
+
+        <ResultPanel
+            :params="params"
+            :vote="vote"
+            :result="result"
+            :scenario-id="props.scenario.id"
+            :can-link="can.linkResult"
+            @scenario="showScenario"
         />
 
         <TallyHeadline :tally="scenario.tally.value" />
@@ -509,7 +542,7 @@ const cantonColumns = computed<Group[]>(() =>
             :aria-label="$t('tally.views.label')"
         >
             <button
-                v-for="v in VIEWS"
+                v-for="v in views"
                 :key="v"
                 type="button"
                 class="rounded-md px-3 py-1.5 text-sm"
@@ -527,7 +560,11 @@ const cantonColumns = computed<Group[]>(() =>
         </nav>
 
         <!-- Filters -->
-        <details class="rounded-lg border p-3" :open="filterActive">
+        <details
+            v-if="view !== 'result'"
+            class="rounded-lg border p-3"
+            :open="filterActive"
+        >
             <summary class="cursor-pointer text-sm font-medium">
                 {{ $t('tally.filters.heading') }}
                 <span
@@ -667,7 +704,7 @@ const cantonColumns = computed<Group[]>(() =>
 
         <!-- Selection bar -->
         <div
-            v-if="selected.size > 0"
+            v-if="selected.size > 0 && view !== 'result'"
             class="sticky top-2 z-10 flex flex-wrap items-center gap-2 rounded-lg border bg-background p-2 shadow-md"
             data-test="selection-bar"
         >
@@ -696,8 +733,13 @@ const cantonColumns = computed<Group[]>(() =>
         </div>
 
         <!-- Views -->
+        <ResultView
+            v-if="view === 'result' && result"
+            :rows="result.rows"
+            :our-position="vote.ourPosition"
+        />
         <ListView
-            v-if="view === 'list'"
+            v-else-if="view === 'list'"
             :members="filtered"
             :stance-of="scenario.stanceOf"
             :assessment-of="assessmentOf"
@@ -772,7 +814,9 @@ const cantonColumns = computed<Group[]>(() =>
             @select="select"
         />
 
-        <p class="text-xs text-muted-foreground">{{ $t('tally.help') }}</p>
+        <p v-if="canAssess" class="text-xs text-muted-foreground">
+            {{ $t('tally.help') }}
+        </p>
     </div>
 
     <!-- Discussion: comments on the vote, its scenarios and on members of this

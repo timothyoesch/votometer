@@ -39,7 +39,7 @@ class AssessmentService
             $locked = Scenario::query()->whereKey($scenario->id)->lockForUpdate()->firstOrFail();
 
             if ($locked->isLocked()) {
-                throw new ScenarioLockedException(__('tally.locked'));
+                throw new ScenarioLockedException(__($locked->isFrozen() ? 'results.frozen' : 'tally.locked'));
             }
 
             $byPerson = [];

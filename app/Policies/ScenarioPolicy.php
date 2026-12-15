@@ -8,6 +8,7 @@ use App\Models\Guest;
 use App\Models\Scenario;
 use App\Models\Vote;
 use App\Policies\Concerns\ChecksWorkspaceRole;
+use Illuminate\Auth\Access\Response;
 
 /**
  * Members see scenarios; owners and editors work on them. A locked scenario
@@ -15,6 +16,7 @@ use App\Policies\Concerns\ChecksWorkspaceRole;
  * unlock it (PLAN.md §6.2). Guests see the scenarios of their affair; with an
  * editor link they also assess, create scenarios, and rename or delete their
  * own. The main scenario, locks and verifications stay with members (D-071).
+ * Once the vote has its official result, nothing changes any more (D-076).
  */
 class ScenarioPolicy
 {
@@ -28,13 +30,18 @@ class ScenarioPolicy
 
     public function create(Actor $actor, Vote $vote): bool
     {
-        return $this->canEdit($actor, $vote->workspace_id) || $this->guestCanEdit($actor, $vote->affair_id);
+        return $vote->official_vote_id === null
+            && ($this->canEdit($actor, $vote->workspace_id) || $this->guestCanEdit($actor, $vote->affair_id));
     }
 
-    public function assess(Actor $actor, Scenario $scenario): bool
+    public function assess(Actor $actor, Scenario $scenario): bool|Response
     {
-        return ! $scenario->isLocked() && ($this->canEdit($actor, $scenario->workspace_id)
-            || $this->guestCanEdit($actor, $scenario->vote->affair_id));
+        if (! $this->canEdit($actor, $scenario->workspace_id) && ! $this->guestCanEdit($actor, $scenario->vote->affair_id)) {
+            return false;
+        }
+
+        // A page that was open when somebody linked the result needs to know why.
+        return $scenario->isFrozen() ? Response::deny(__('results.frozen')) : ! $scenario->isLocked();
     }
 
     public function update(Actor $actor, Scenario $scenario): bool
@@ -44,7 +51,7 @@ class ScenarioPolicy
 
     public function setMain(Actor $actor, Scenario $scenario): bool
     {
-        return ! $scenario->is_main && $this->canEdit($actor, $scenario->workspace_id);
+        return ! $scenario->is_main && ! $scenario->isFrozen() && $this->canEdit($actor, $scenario->workspace_id);
     }
 
     public function lock(Actor $actor, Scenario $scenario): bool
@@ -54,7 +61,7 @@ class ScenarioPolicy
 
     public function unlock(Actor $actor, Scenario $scenario): bool
     {
-        if (! $scenario->isLocked()) {
+        if (! $scenario->isLocked() || $scenario->isFrozen()) {
             return false;
         }
 
@@ -64,7 +71,7 @@ class ScenarioPolicy
 
     public function verify(Actor $actor, Scenario $scenario): bool
     {
-        return $this->canEdit($actor, $scenario->workspace_id);
+        return ! $scenario->isFrozen() && $this->canEdit($actor, $scenario->workspace_id);
     }
 
     public function delete(Actor $actor, Scenario $scenario): bool

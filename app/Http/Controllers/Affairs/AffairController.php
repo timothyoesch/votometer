@@ -6,6 +6,7 @@ use App\Actions\Affairs\AffairAlreadyTrackedException;
 use App\Actions\Affairs\ImportAffair;
 use App\Actions\Affairs\RefreshOfficialAffair;
 use App\Enums\Council;
+use App\Http\Controllers\Concerns\AllowsSlowSource;
 use App\Http\Controllers\Controller;
 use App\Http\Presenters\AffairPage;
 use App\Http\Presenters\AffairPresenter;
@@ -34,6 +35,8 @@ use RuntimeException;
 
 class AffairController extends Controller
 {
+    use AllowsSlowSource;
+
     private const PER_PAGE = 25;
 
     public function index(Request $request, Workspace $workspace): Response
@@ -114,6 +117,8 @@ class AffairController extends Controller
 
         /** @var User $user */
         $user = $request->user();
+
+        $this->allowSlowSource();
 
         try {
             $affair = $import->handle($workspace, $user, $validated['short_number']);
@@ -246,6 +251,8 @@ class AffairController extends Controller
 
             return back();
         }
+
+        $this->allowSlowSource();
 
         try {
             /** @var OfficialAffair $official */

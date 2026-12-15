@@ -15,6 +15,7 @@ use App\Http\Controllers\Guests\JoinController;
 use App\Http\Controllers\InvitationController;
 use App\Http\Controllers\PortraitController;
 use App\Http\Controllers\Tally\AssessmentController;
+use App\Http\Controllers\Tally\OfficialResultController;
 use App\Http\Controllers\Tally\ScenarioController;
 use App\Http\Controllers\Tally\VoteTallyController;
 use App\Http\Controllers\WelcomeController;
@@ -122,6 +123,10 @@ Route::middleware(['auth', 'verified'])->group(function () {
                     Route::post('{scenario}/assessments/undo', [AssessmentController::class, 'undo'])
                         ->middleware('throttle:assessments')->name('assessments.undo');
                 });
+                // Official result (Phase 6): asks the parliament services.
+                Route::get('affairs/{affair}/votes/{vote}/results', [OfficialResultController::class, 'index'])->middleware('throttle:20,1')->name('affairs.votes.results.index');
+                Route::put('affairs/{affair}/votes/{vote}/result', [OfficialResultController::class, 'update'])->middleware('throttle:10,1')->name('affairs.votes.result.update');
+                Route::delete('affairs/{affair}/votes/{vote}/result', [OfficialResultController::class, 'destroy'])->name('affairs.votes.result.destroy');
                 Route::post('affairs/{affair}/votes', [VoteController::class, 'store'])->name('affairs.votes.store');
                 Route::get('affairs/{affair}/votes/{vote}/edit', [VoteController::class, 'edit'])->name('affairs.votes.edit');
                 Route::patch('affairs/{affair}/votes/{vote}', [VoteController::class, 'update'])->name('affairs.votes.update');

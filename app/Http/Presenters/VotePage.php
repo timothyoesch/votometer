@@ -26,6 +26,7 @@ use App\Tally\AssessmentService;
 use App\Tally\ScenarioRoster;
 use App\Tally\ScenarioService;
 use App\Tally\TallyCalculator;
+use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Gate;
 
@@ -40,6 +41,7 @@ class VotePage
         private readonly ScenarioService $scenarios,
         private readonly Roster $roster,
         private readonly TallyCalculator $calculator,
+        private readonly ResultPresenter $results,
     ) {}
 
     /**
@@ -88,7 +90,18 @@ class VotePage
             ];
         })->values();
 
-        $onRoster = $assessments->only($members->pluck('person_id')->all());
+        $tally = fn (Collection $stances): array => $this->calculator->forMembers(
+            $members->map(fn (CouncilMembership $m) => [
+                'stance' => $stances[$m->person_id] ?? Stance::Unknown,
+                'is_president' => $president?->person_id === $m->person_id,
+            ]),
+            $vote->council->size(),
+            $vote->majority_rule,
+            $vote->our_position,
+        );
+
+        $scenarios = $vote->scenarios()->orderByDesc('is_main')->orderBy('created_at')->get()
+            ->each(fn (Scenario $s) => $s->setRelation('vote', $vote));
 
         return [
             'affair' => ['id' => $affair->id, 'title' => $affair->title, 'shortNumber' => $affair->short_number],
@@ -99,12 +112,12 @@ class VotePage
                 'isMain' => $scenario->is_main,
                 'locked' => $scenario->isLocked(),
                 // @phpstan-ignore-next-line nullsafe.neverNull (the locking user may be deleted)
-                'lockedBy' => $scenario->isLocked() ? $scenario->lockedBy?->actorName() : null,
+                'lockedBy' => $scenario->locked_at !== null ? $scenario->lockedBy?->actorName() : null,
                 'lockedAt' => $scenario->locked_at?->toIso8601String(),
                 'parentName' => $scenario->parent?->name,
                 'verification' => $this->scenarios->verificationState($scenario),
             ],
-            'scenarios' => $vote->scenarios()->orderByDesc('is_main')->orderBy('created_at')->get()->map(fn (Scenario $s) => [
+            'scenarios' => $scenarios->map(fn (Scenario $s) => [
                 'id' => $s->id,
                 'name' => $s->name,
                 'isMain' => $s->is_main,
@@ -112,14 +125,10 @@ class VotePage
             ]),
             'members' => $memberRows,
             'assessments' => $assessments->map(fn (Assessment $a) => AssessmentService::payload($a))->values(),
-            'tally' => $this->calculator->forMembers(
-                $members->map(fn (CouncilMembership $m) => [
-                    'stance' => $onRoster[$m->person_id]->stance ?? Stance::Unknown,
-                    'is_president' => $president?->person_id === $m->person_id,
-                ]),
-                $vote->council->size(),
-                $vote->majority_rule,
-                $vote->our_position,
+            'tally' => $tally($assessments->map(fn (Assessment $a) => $a->stance)),
+            // The official result compared with every scenario (Phase 6).
+            'result' => $vote->officialVote === null ? null : $this->results->props(
+                $vote, $vote->officialVote, $scenario, $scenarios, $tally, array_values($members->pluck('person_id')->all()),
             ),
             'seatMap' => $this->seatMap($vote->council),
             // Phase 8: comments on the vote, its scenarios and on persons in this affair.
@@ -160,6 +169,7 @@ class VotePage
                 'verify' => $gate->allows('verify', $scenario),
                 'delete' => $gate->allows('delete', $scenario),
                 'comment' => $gate->allows('create', [Comment::class, $affair]),
+                'linkResult' => $gate->allows('linkResult', $vote),
                 'assignOwners' => $gate->allows('update', $affair),
             ],
         ];

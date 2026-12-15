@@ -41,6 +41,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  * @property CarbonImmutable|null $updated_at
  * @property-read Affair $affair
  * @property-read OfficialBill|null $officialBill
+ * @property-read OfficialVote|null $officialVote
  */
 class Vote extends Model
 {

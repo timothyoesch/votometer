@@ -14,11 +14,13 @@ use App\Models\User;
 use App\Models\Vote;
 use App\Models\Workspace;
 use App\Support\Audit;
+use Carbon\CarbonImmutable;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Validation\Rule;
+use Illuminate\Validation\ValidationException;
 use Inertia\Inertia;
 use Inertia\Response;
 
@@ -68,7 +70,21 @@ class VoteController extends Controller
     {
         Gate::authorize('update', $vote);
 
-        $vote->update($this->validated($request, $affair));
+        $validated = $this->validated($request, $affair);
+
+        // The scenarios are frozen with this council and roster (D-076).
+        if ($vote->official_vote_id !== null) {
+            $errors = array_filter([
+                'council' => $validated['council'] !== $vote->council->value,
+                'roster_date' => CarbonImmutable::parse($validated['roster_date'])->toDateString() !== $vote->roster_date->toDateString(),
+            ]);
+
+            if ($errors !== []) {
+                throw ValidationException::withMessages(array_map(fn () => __('results.vote_fixed'), $errors));
+            }
+        }
+
+        $vote->update($validated);
         $affair->touch();
 
         /** @var User $user */

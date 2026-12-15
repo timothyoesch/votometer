@@ -9,6 +9,7 @@ import {
     MoreHorizontal,
     Pencil,
     Scale,
+    Snowflake,
     Star,
     Trash2,
 } from '@lucide/vue';
@@ -52,6 +53,8 @@ const props = defineProps<{
     can: ScenarioPermissions;
     parlGroups: { id: number; abbreviation: string }[];
     stances: Record<Stance, string>;
+    /** The vote has its official result: nothing can be changed any more. */
+    frozen: boolean;
 }>();
 // Setting the main scenario, locking and verifying is for members only and
 // uses their routes directly.
@@ -158,7 +161,7 @@ const stanceOptions = computed(() => ({ '': '–', ...props.stances }));
                 Object.fromEntries(
                     scenarios.map((s) => [
                         s.id,
-                        `${s.name}${s.isMain ? ' ★' : ''}${s.locked ? ' 🔒' : ''}`,
+                        `${s.name}${s.isMain ? ' ★' : ''}${s.locked && !frozen ? ' 🔒' : ''}`,
                     ]),
                 )
             "
@@ -173,7 +176,14 @@ const stanceOptions = computed(() => ({ '': '–', ...props.stances }));
             }}</Badge
         >
         <Badge
-            v-if="scenario.locked"
+            v-if="frozen"
+            variant="outline"
+            :title="$t('results.frozenHelp')"
+            data-test="frozen"
+            ><Snowflake class="size-3" />{{ $t('results.frozen') }}</Badge
+        >
+        <Badge
+            v-else-if="scenario.locked"
             variant="outline"
             :title="scenario.lockedAt ? formatDateTime(scenario.lockedAt) : ''"
         >

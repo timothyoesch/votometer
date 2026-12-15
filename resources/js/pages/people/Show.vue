@@ -12,7 +12,14 @@ import { t } from '@/i18n';
 import { show as showAffair } from '@/routes/workspaces/affairs';
 import { show as showVote } from '@/routes/workspaces/affairs/votes';
 import { show } from '@/routes/workspaces/people';
-import type { CommentItem, Mentionable, Stance } from '@/types';
+import type {
+    CommentItem,
+    MatchSummary,
+    Mentionable,
+    OfficialDecision,
+    ResultMatch,
+    Stance,
+} from '@/types';
 
 type Hint = {
     affair: { id: string; title: string; shortNumber: string | null };
@@ -25,6 +32,9 @@ type Hint = {
     stance: Stance;
     forUs: boolean | null;
     shared: string[];
+    /** How the member really voted, with an official result. */
+    decision: OfficialDecision | null;
+    match: ResultMatch | null;
 };
 
 const props = defineProps<{
@@ -57,6 +67,7 @@ const props = defineProps<{
         } | null;
     }[];
     assessments: Hint[];
+    accuracy: MatchSummary;
     owners: { affairId: string; affair: string; name: string }[];
     affairs: { id: string; label: string }[];
     mentionable: Mentionable[];
@@ -228,6 +239,29 @@ const channels = computed(() => ({
                     {{ $t('people.assessmentsHelp') }}
                 </p>
                 <p
+                    v-if="accuracy.accuracy !== null"
+                    class="text-sm"
+                    data-test="person-accuracy"
+                >
+                    <strong
+                        >{{ $t('results.accuracy') }}:
+                        {{ accuracy.accuracy }} %</strong
+                    >
+                    {{
+                        $t('results.person', {
+                            hits: accuracy.hits,
+                            rated: accuracy.rated,
+                        })
+                    }}
+                    <template v-if="accuracy.surprises > 0">{{
+                        $t(
+                            'results.surpriseCount',
+                            { count: accuracy.surprises },
+                            accuracy.surprises,
+                        )
+                    }}</template>
+                </p>
+                <p
                     v-if="assessments.length === 0"
                     class="text-sm text-muted-foreground"
                 >
@@ -285,6 +319,20 @@ const channels = computed(() => ({
                                 }}</template
                             >
                         </span>
+                        <span
+                            v-if="hint.decision"
+                            class="rounded-full border px-2 py-0.5 text-xs"
+                            :class="{
+                                'border-rose-400 font-medium text-rose-700 dark:text-rose-400':
+                                    hint.match === 'surprise',
+                            }"
+                            data-test="decision"
+                            >{{ $t('results.voted') }}:
+                            {{ $t(`results.decisions.${hint.decision}`)
+                            }}<template v-if="hint.match === 'surprise'">
+                                · {{ $t('results.match.surprise') }}</template
+                            ></span
+                        >
                     </li>
                 </ul>
             </TabsContent>

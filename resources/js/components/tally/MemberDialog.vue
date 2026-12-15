@@ -23,6 +23,7 @@ import type {
     AssessmentPatch,
     AssessmentState,
     CommentItem,
+    OfficialDecision,
     HistoryEvent,
     Member,
     Mentionable,
@@ -111,6 +112,7 @@ type Hint = {
     stance: Stance;
     forUs: boolean | null;
     shared: string[];
+    decision: OfficialDecision | null;
 };
 const hints = ref<Hint[] | null>(null);
 watch(
@@ -420,6 +422,12 @@ const save = () => {
                             · {{ hint.affair.shortNumber ?? '' }}
                             {{ hint.affair.title }}, {{ hint.vote.council }} –
                             {{ hint.vote.title }}
+                            <strong v-if="hint.decision" class="font-medium"
+                                >· {{ $t('results.voted') }}:
+                                {{
+                                    $t(`results.decisions.${hint.decision}`)
+                                }}</strong
+                            >
                             <span class="text-muted-foreground"
                                 >({{ hint.shared.join(', ') }})</span
                             >

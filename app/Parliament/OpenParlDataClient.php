@@ -11,7 +11,7 @@ use RuntimeException;
 /**
  * Read-only client for https://api.openparldata.ch (licence CC BY 4.0,
  * «Quelle: OpenParlData.ch»). Used for what the parliament OData lacks:
- * members' languages (D-048) and, from Phase 6, Council of States votes.
+ * members' languages (D-048) and Council of States votes (D-014).
  */
 class OpenParlDataClient
 {
@@ -29,6 +29,36 @@ class OpenParlDataClient
             ->filter(fn (array $person) => ctype_digit((string) ($person['external_id'] ?? '')));
 
         return $persons;
+    }
+
+    /**
+     * OpenParlData's ID of a federal affair (external_id = Business.ID).
+     */
+    public function federalAffairId(int $parlBusinessId): ?int
+    {
+        $affair = $this->paginate('/affairs/', ['body_key' => 'CHE', 'external_id' => $parlBusinessId, 'limit' => 1])->first();
+
+        return isset($affair['id']) ? (int) $affair['id'] : null;
+    }
+
+    /**
+     * Votes of both councils on an affair (group_external_id Council_1, Council_2).
+     *
+     * @return LazyCollection<int, array<string, mixed>>
+     */
+    public function votingsOfAffair(int $affairId): LazyCollection
+    {
+        return $this->paginate("/affairs/{$affairId}/votings", ['limit' => 500]);
+    }
+
+    /**
+     * One row per member.
+     *
+     * @return LazyCollection<int, array<string, mixed>>
+     */
+    public function votesOfVoting(int $votingId): LazyCollection
+    {
+        return $this->paginate("/votings/{$votingId}/votes", ['limit' => 500]);
     }
 
     /**

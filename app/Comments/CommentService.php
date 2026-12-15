@@ -149,7 +149,7 @@ class CommentService
         $scenario = $this->scenarios->mainScenario($vote);
 
         if (! Gate::forUser($author)->allows('assess', $scenario)) {
-            throw ValidationException::withMessages(['resulting_stance' => __('comments.cannot_assess')]);
+            throw ValidationException::withMessages(['resulting_stance' => __($scenario->isFrozen() ? 'results.frozen' : 'comments.cannot_assess')]);
         }
 
         $result = $this->assessments->apply($scenario, [new AssessmentChange($personId, $stance, source: 'direct_contact')], $author);

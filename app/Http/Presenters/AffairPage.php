@@ -34,7 +34,7 @@ class AffairPage
         $gate = Gate::forUser($actor);
 
         $affair->load([
-            'businessType', 'labels', 'topics', 'documents.media', 'votes.officialBill',
+            'businessType', 'labels', 'topics', 'documents.media', 'votes.officialBill', 'votes.officialVote',
             'officialAffair.bills', 'officialAffair.rapporteurs.person', 'officialAffair.rapporteurs.bill',
             'officialAffair.relations',
         ]);

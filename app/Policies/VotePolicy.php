@@ -37,6 +37,14 @@ class VotePolicy
         return $this->canEdit($actor, $vote->workspace_id);
     }
 
+    /**
+     * Link or remove the official result; only affairs from Curia Vista have one.
+     */
+    public function linkResult(Actor $actor, Vote $vote): bool
+    {
+        return $vote->affair->official_affair_id !== null && $this->canEdit($actor, $vote->workspace_id);
+    }
+
     public function delete(Actor $actor, Vote $vote): bool
     {
         return $this->canEdit($actor, $vote->workspace_id);

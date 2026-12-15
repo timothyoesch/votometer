@@ -42,9 +42,20 @@ class Scenario extends Model
         return ['is_main' => 'boolean', 'locked_at' => 'immutable_datetime'];
     }
 
+    /**
+     * Read-only: locked by someone, or frozen.
+     */
     public function isLocked(): bool
     {
-        return $this->locked_at !== null;
+        return $this->locked_at !== null || $this->isFrozen();
+    }
+
+    /**
+     * The vote has its official result: expectations stay as they were (D-076).
+     */
+    public function isFrozen(): bool
+    {
+        return $this->vote->official_vote_id !== null;
     }
 
     /**

@@ -30,4 +30,17 @@ enum OfficialDecision: string
             default => throw new \UnexpectedValueException("Unknown OData decision code {$code}."),
         };
     }
+
+    public static function fromOpenParlData(string $vote): self
+    {
+        return match ($vote) {
+            'yes' => self::Yes,
+            'no' => self::No,
+            'abstention' => self::Abstain,
+            'absent' => self::Absent,
+            'absent_excused' => self::Excused,
+            'abstention_president' => self::President,
+            default => throw new \UnexpectedValueException("Unknown OpenParlData vote \"{$vote}\"."),
+        };
+    }
 }

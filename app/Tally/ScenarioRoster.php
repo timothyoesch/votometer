@@ -49,6 +49,12 @@ class ScenarioRoster
     public function sync(Scenario $scenario, ?Vote $vote = null): array
     {
         $vote ??= $scenario->vote;
+
+        // Frozen with the official result (D-076); only a new scenario is still filled.
+        if ($vote->official_vote_id !== null && $scenario->assessments()->exists()) {
+            return ['added' => 0, 'off_roster' => 0, 'back_on_roster' => 0];
+        }
+
         $members = $this->roster->members($vote->council, $vote->roster_date)->pluck('person_id')->all();
         $memberSet = array_flip($members);
 

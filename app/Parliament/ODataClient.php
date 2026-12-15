@@ -85,6 +85,18 @@ class ODataClient
     }
 
     /**
+     * Point in time of an OData date value (UTC), in the app's time zone.
+     */
+    public static function dateTime(mixed $value): ?CarbonImmutable
+    {
+        if (! is_string($value) || preg_match('/\/Date\((-?\d+)/', $value, $match) !== 1) {
+            return null;
+        }
+
+        return CarbonImmutable::createFromTimestampMs((int) $match[1], (string) config('app.timezone'));
+    }
+
+    /**
      * Trimmed string, or null for null/empty values.
      */
     public static function text(mixed $value): ?string

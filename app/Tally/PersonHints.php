@@ -11,7 +11,8 @@ use App\Models\Scenario;
 /**
  * How a member was assessed on the workspace's other affairs (PLAN.md §7.1),
  * from the main scenarios. With an affair: only affairs sharing a label or
- * an official topic with it. Shown as a hint, never applied automatically.
+ * an official topic with it. Votes with an official result also say how the
+ * member really voted (D-057, D-077). Shown as a hint, never applied automatically.
  */
 class PersonHints
 {
@@ -31,9 +32,15 @@ class PersonHints
             ->where('assessments.workspace_id', $workspaceId)
             ->where('person_id', $person->id)
             ->where('off_roster', false)
-            ->where('stance', '!=', Stance::Unknown->value)
+            // Open ones only if the official result says how they voted.
+            ->where(fn ($q) => $q->where('stance', '!=', Stance::Unknown->value)
+                ->orWhereHas('scenario.vote', fn ($q) => $q->whereNotNull('official_vote_id')))
             ->whereHas('scenario', fn ($q) => $q->where('is_main', true))
-            ->with(['scenario.vote.affair.labels', 'scenario.vote.affair.topics'])
+            ->whereHas('scenario.vote.affair')
+            ->with([
+                'scenario.vote.affair.labels', 'scenario.vote.affair.topics',
+                'scenario.vote.officialVote.votings' => fn ($q) => $q->where('person_id', $person->id),
+            ])
             ->get();
 
         $hints = [];
@@ -64,12 +71,20 @@ class PersonHints
                 default => null,
             };
 
+            $decision = $vote->officialVote?->votings->first()?->decision;
+
+            if ($assessment->stance === Stance::Unknown && $decision === null) {
+                continue;
+            }
+
             $hints[] = [
                 'affair' => ['id' => $other->id, 'title' => $other->title, 'shortNumber' => $other->short_number],
                 'vote' => ['id' => $vote->id, 'title' => $vote->title, 'council' => $vote->council->value, 'plannedDate' => $vote->planned_date?->toDateString()],
                 'stance' => $assessment->stance->value,
                 'forUs' => $forUs,
                 'shared' => $shared,
+                'decision' => $decision?->value,
+                'match' => $decision === null ? null : ResultComparison::match($assessment->stance, $decision),
             ];
         }
 

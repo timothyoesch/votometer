@@ -3,13 +3,14 @@
 namespace App\Models\Parliament;
 
 use App\Enums\Council;
+use App\Enums\MajorityRule;
 use Carbon\CarbonImmutable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
 /**
- * An official vote. NR from OData, SR from OpenParlData (D-014). Imported in Phase 6.
+ * An official vote. NR from OData, SR from OpenParlData (D-014).
  *
  * @property int $id
  * @property Council $council
@@ -41,6 +42,23 @@ class OfficialVote extends Model
             'voted_at' => 'immutable_datetime',
             'raw' => 'array',
         ];
+    }
+
+    /**
+     * accepted | rejected | tie. A tie doesn't normally appear: the president's
+     * casting vote is recorded as a regular Ja or Nein.
+     */
+    public function outcome(MajorityRule $rule): string
+    {
+        if ($rule === MajorityRule::AbsoluteMembers) {
+            return $this->yes_count >= intdiv($this->council->size(), 2) + 1 ? 'accepted' : 'rejected';
+        }
+
+        return match ($this->yes_count <=> $this->no_count) {
+            1 => 'accepted',
+            -1 => 'rejected',
+            0 => 'tie',
+        };
     }
 
     /**

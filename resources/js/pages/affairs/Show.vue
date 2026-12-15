@@ -507,6 +507,28 @@ const hasDetails = computed(
                                         }}</span></template
                                     >
                                 </p>
+                                <p
+                                    v-if="vote.result"
+                                    class="text-xs font-medium"
+                                    :class="
+                                        vote.result.forUs === null
+                                            ? ''
+                                            : vote.result.forUs
+                                              ? 'text-emerald-700 dark:text-emerald-400'
+                                              : 'text-rose-700 dark:text-rose-400'
+                                    "
+                                    data-test="vote-result"
+                                >
+                                    {{
+                                        $t('results.inList', {
+                                            yes: vote.result.yes,
+                                            no: vote.result.no,
+                                            outcome: $t(
+                                                `results.outcomes.${vote.result.outcome}`,
+                                            ),
+                                        })
+                                    }}
+                                </p>
                             </div>
                             <span
                                 class="shrink-0 rounded-full px-2 py-0.5 text-xs font-medium"

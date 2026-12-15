@@ -59,7 +59,8 @@
         "admin": "Administration",
         "affairs": "Geschäfte",
         "labels": "Labels",
-        "people": "Ratsmitglieder"
+        "people": "Ratsmitglieder",
+        "help": "Handbuch"
     },
     "welcome": {
         "pageTitle": "Stimmenzählung für Allianzen",
@@ -497,7 +498,8 @@
             "majorityRule": "Mehr",
             "majorityRuleHelp": "Bei der Ausgabenbremse braucht es die Mehrheit aller Mitglieder (Nationalrat 101, Ständerat 24).",
             "submitCreate": "Abstimmung erfassen",
-            "submitEdit": "Speichern"
+            "submitEdit": "Speichern",
+            "frozenHelp": "Rat und Ratszusammensetzung stehen fest, solange ein offizielles Resultat verknüpft ist."
         }
     },
     "labels": {
@@ -580,6 +582,7 @@
         },
         "views": {
             "label": "Ansicht",
+            "result": "Resultat",
             "list": "Liste",
             "groups": "Fraktionen",
             "stance": "Haltung",
@@ -857,5 +860,83 @@
             "title": "Ihr Zugang ist beendet",
             "description": "Sie haben keinen Zugang mehr zu diesem Geschäft. Wenden Sie sich bei Fragen an die Person, die Sie eingeladen hat."
         }
+    },
+    "results": {
+        "heading": "Offizielles Resultat",
+        "offer": "Hat der Rat schon abgestimmt? Vergleichen Sie Ihre Erwartungen mit dem offiziellen Resultat.",
+        "rest": "{abstain} Enthaltungen, {absent} nicht teilgenommen",
+        "outcomes": {
+            "accepted": "angenommen",
+            "rejected": "abgelehnt",
+            "tie": "Gleichstand"
+        },
+        "forUs": "in unserem Sinn",
+        "againstUs": "gegen unsere Position",
+        "inList": "Resultat: {yes} Ja : {no} Nein, {outcome}",
+        "subject": "Gegenstand",
+        "bill": "Vorlage {number}",
+        "change": "Anderes Resultat",
+        "overview": "Trefferquote der Szenarien",
+        "expected": "Erwartet",
+        "voted": "Gestimmt",
+        "comparison": "Vergleich",
+        "accuracy": "Trefferquote",
+        "explain": "Tendenzen zählen wie feste Stimmen. «Überraschungen» haben genau umgekehrt gestimmt, «Abweichungen» sind alle anderen Unterschiede, zum Beispiel Ja erwartet, aber abwesend. Offene Einschätzungen und das Präsidium zählen nicht zur Trefferquote.",
+        "notInCouncil": "{count} Mitglied der gewählten Ratszusammensetzung war bei dieser Abstimmung nicht im Rat. | {count} Mitglieder der gewählten Ratszusammensetzung waren bei dieser Abstimmung nicht im Rat.",
+        "changedLater": "nach der Abstimmung erstellt oder geändert",
+        "frozen": "Eingefroren",
+        "frozenHelp": "Ein offizielles Resultat ist verknüpft. Die Szenarien lassen sich nicht mehr ändern.",
+        "search": "Name, Kanton oder Fraktion",
+        "noRows": "Keine Ratsmitglieder gefunden.",
+        "matches": {
+            "hit": "Treffer",
+            "surprise": "Überraschungen",
+            "deviation": "Abweichungen",
+            "open": "Offen",
+            "not_rated": "Nicht bewertet"
+        },
+        "match": {
+            "hit": "Treffer",
+            "surprise": "Überraschung",
+            "deviation": "Abweichung",
+            "open": "Offen",
+            "not_rated": "Nicht bewertet"
+        },
+        "decisions": {
+            "yes": "Ja",
+            "no": "Nein",
+            "abstain": "Enthaltung",
+            "present": "Anwesend, nicht gestimmt",
+            "absent": "Nicht teilgenommen",
+            "excused": "Entschuldigt",
+            "president": "Präsidium",
+            "resigned": "Zurückgetreten"
+        },
+        "sources": {
+            "odata": "Quelle: Parlamentsdienste (ws.parlament.ch)",
+            "openparldata": "Quelle: OpenParlData.ch"
+        },
+        "person": "({hits} von {rated} Einschätzungen trafen zu)",
+        "surpriseCount": "· {count} Überraschung | · {count} Überraschungen",
+        "link": {
+            "open": "Offizielles Resultat verknüpfen",
+            "title": "Offizielles Resultat verknüpfen",
+            "help": "Wählen Sie die Abstimmung des Rates, die zu dieser Abstimmung gehört.",
+            "loading": "Abstimmungen werden geladen …",
+            "none": "Zu diesem Geschäft sind für diesen Rat noch keine Abstimmungen veröffentlicht.",
+            "srDelay": "Resultate des Ständerates erscheinen meist erst am Morgen nach der Abstimmung.",
+            "search": "Suchen, z. B. Gesamtabstimmung",
+            "noMatch": "Keine passende Abstimmung.",
+            "noSubject": "Ohne Bezeichnung",
+            "freezes": "Danach lassen sich die Szenarien dieser Abstimmung nicht mehr ändern. Sie können die Verknüpfung jederzeit wieder entfernen.",
+            "submit": "Verknüpfen"
+        },
+        "unlink": {
+            "open": "Verknüpfung entfernen",
+            "title": "Verknüpfung entfernen?",
+            "description": "Der Vergleich verschwindet, und alle Szenarien lassen sich wieder bearbeiten. Ihre Einschätzungen bleiben erhalten.",
+            "confirm": "Entfernen"
+        },
+        "compact": "Überraschungen: {surprises}, Abweichungen: {deviations}, offen: {open}"
     }
 }

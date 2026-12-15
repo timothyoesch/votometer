@@ -34,6 +34,11 @@ class ScenarioService
     public function create(Vote $vote, string $name, Actor $by, ?Scenario $branchFrom = null, array $groupLines = []): Scenario
     {
         return DB::transaction(function () use ($vote, $name, $by, $branchFrom, $groupLines) {
+            // Linking the official result freezes the vote (OfficialResultService).
+            if (Vote::query()->whereKey($vote->id)->lockForUpdate()->firstOrFail()->official_vote_id !== null) {
+                throw ValidationException::withMessages(['name' => __('results.frozen')]);
+            }
+
             $scenario = new Scenario(['name' => trim($name), 'is_main' => false]);
             $scenario->workspace_id = $vote->workspace_id;
             $scenario->vote_id = $vote->id;

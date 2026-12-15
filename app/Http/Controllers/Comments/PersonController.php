@@ -17,6 +17,7 @@ use App\Models\User;
 use App\Models\Workspace;
 use App\Parliament\Roster;
 use App\Tally\PersonHints;
+use App\Tally\ResultComparison;
 use Carbon\CarbonImmutable;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -93,6 +94,7 @@ class PersonController extends Controller
         $today = CarbonImmutable::today();
         $person->load(['currentCouncilMembership.canton', 'currentParlGroupMembership.parlGroup', 'currentPartyMembership.party', 'committeeMemberships.committee']);
 
+        $assessments = $hints->for($person, $workspace->id);
         $comments = CommentFeed::forPerson($person, $workspace->id)->get();
 
         $events = AssessmentEvent::query()
@@ -139,7 +141,9 @@ class PersonController extends Controller
                     'affair' => $scenario === null ? null : ['id' => $scenario->vote->affair->id, 'title' => $scenario->vote->affair->title, 'shortNumber' => $scenario->vote->affair->short_number],
                 ];
             }),
-            'assessments' => $hints->for($person, $workspace->id),
+            'assessments' => $assessments,
+            // How often the main scenarios were right about this member.
+            'accuracy' => ResultComparison::summary(array_filter(array_column($assessments, 'match'))),
             'owners' => DB::table('affair_member_owners')
                 ->join('users', 'users.id', '=', 'affair_member_owners.user_id')
                 ->join('affairs', 'affairs.id', '=', 'affair_member_owners.affair_id')

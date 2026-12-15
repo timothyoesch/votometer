@@ -91,6 +91,7 @@ export type ScenarioPermissions = {
     delete: boolean;
     comment: boolean;
     assignOwners: boolean;
+    linkResult: boolean;
 };
 
 export type HistoryEvent = {
@@ -103,4 +104,69 @@ export type HistoryEvent = {
     source: string | null;
     note: string | null;
     undo: boolean;
+};
+
+/** Comparison with the official result (docs/tally.md). */
+export type ResultMatch =
+    | 'hit'
+    | 'surprise'
+    | 'deviation'
+    | 'open'
+    | 'not_rated';
+
+export type OfficialDecision =
+    | 'yes'
+    | 'no'
+    | 'abstain'
+    | 'present'
+    | 'absent'
+    | 'excused'
+    | 'president'
+    | 'resigned';
+
+export type MatchSummary = {
+    hits: number;
+    surprises: number;
+    deviations: number;
+    open: number;
+    notRated: number;
+    rated: number;
+    /** percent; null if nothing could be rated */
+    accuracy: number | null;
+};
+
+export type ResultRow = {
+    personId: number;
+    name: string;
+    canton: string | null;
+    parlGroup: { abbreviation: string; color: string } | null;
+    stance: Stance;
+    decision: OfficialDecision;
+    match: ResultMatch;
+};
+
+export type ResultSummary = {
+    yes: number;
+    no: number;
+    outcome: 'accepted' | 'rejected' | 'tie';
+    forUs: boolean | null;
+};
+
+export type OfficialResult = ResultSummary & {
+    votedAt: string | null;
+    subject: string | null;
+    meaningYes: string | null;
+    meaningNo: string | null;
+    source: 'odata' | 'openparldata';
+    abstain: number;
+    absent: number;
+    rows: ResultRow[];
+    notInCouncil: number;
+    scenarios: (MatchSummary & {
+        id: string;
+        name: string;
+        isMain: boolean;
+        expected: { yes: number; no: number; result: string };
+        changedLater: boolean;
+    })[];
 };

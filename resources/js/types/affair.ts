@@ -1,3 +1,5 @@
+import type { ResultSummary } from './tally';
+
 export type LabelChip = { id: string; name: string; color: string };
 export type TopicChip = { id: number; name: string };
 
@@ -34,6 +36,8 @@ export type VoteItem = {
     majorityRule: 'simple' | 'absolute_members';
     majorityRuleLabel: string;
     position: number;
+    /** Official result, once linked. */
+    result: ResultSummary | null;
 };
 
 export type DocumentItem = {

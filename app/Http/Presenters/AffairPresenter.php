@@ -121,6 +121,7 @@ class AffairPresenter
             'majorityRule' => $vote->majority_rule->value,
             'majorityRuleLabel' => $vote->majority_rule->label(),
             'position' => $vote->position,
+            'result' => $vote->officialVote === null ? null : ResultPresenter::summary($vote, $vote->officialVote),
         ];
     }
 
