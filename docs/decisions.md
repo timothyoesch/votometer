@@ -1,6 +1,6 @@
 # Decisions
 
-Short decision records. **Accepted** = follows PLAN.md or was agreed with the maintainer. **Proposed** = needs the maintainer's OK before the phase that depends on it. **Open** = a question we can't answer yet.
+Short decision records. **Accepted** = follows PLAN.md or was agreed with the maintainer. **Accepted** = needs the maintainer's OK before the phase that depends on it. **Open** = a question we can't answer yet.
 
 Decisions D-002 and D-014 to D-023 were reviewed by the maintainer on 11.12.2026.
 
@@ -419,7 +419,7 @@ At the user's request, Phase 6 (official results and the expected-vs-actual comp
 
 PLAN.md §8 asks for data export and deletion per workspace, for owners. Neither exists yet, and `v0.1.0` ships without them. Until then, the operator can delete a workspace on request.
 
-### D-071 Guests see everything in their one affair (Proposed)
+### D-071 Guests see everything in their one affair (Accepted)
 
 Phase 5 (moved to the backlog in D-060) is built for the release after `v0.1.0`. At the user's decision, guests see the whole affair they were invited to, including contact logs and assessment notes. Not visible to them: other affairs and hints from them, general notes about members (D-058), and person pages. At the user's request after the review, guests see all scenarios of the votes, not only the main one as PLAN.md §10 says.
 
@@ -427,20 +427,20 @@ Phase 5 (moved to the backlog in D-060) is built for the release after `v0.1.0`.
 - **Own routes:** guests only reach `/guest/{affair}/…`. The routes under `/w/{workspace}` stay closed to them, so a new page is closed to guests unless someone opens it on purpose. Both sets share the presenters `AffairPage` and `VotePage`.
 - **Identity:** one random token per browser in the encrypted, httpOnly cookie `votometer_guest`; the database stores its hash. One browser can be a guest in several affairs. `ResolveGuest` checks token, affair, ban and revocation on every request and answers 404.
 
-### D-072 Revoking a link ends its guests' access (Proposed)
+### D-072 Revoking a link ends its guests' access (Accepted)
 
 At the user's decision, revoking a link also ends access for everyone who joined through it. Their contributions stay. A revoked link can't be reopened. An expiry date or a maximum only stops new guests.
 
 The maximum counts guests, not page views, and is taken with one conditional `UPDATE`, so simultaneous joins can't exceed it. Coming back with the same browser is not another use. If that browser joins through another link of the same affair, the guest moves to the new link and takes the name entered there. A banned guest can't rejoin with the same browser, but can with another one; the ban dialog says so.
 
-### D-073 Claiming a guest at login (Proposed)
+### D-073 Claiming a guest at login (Accepted)
 
 When someone logs in, or accepts an invitation, in a browser that holds a guest, the guest's assessments, history entries, comments and scenarios move to their account. This happens only if they are a member of that workspace, so claiming never gives access. Banned and revoked guests can't be claimed. The claim is audited.
 
-### D-074 Guests get live updates on their own channel (Proposed)
+### D-074 Guests get live updates on their own channel (Accepted)
 
 Reverb checks a subscription only when it starts, so a banned guest with an open page would keep receiving updates on a shared channel. Each guest therefore has a private channel `guest.{id}`, and `AssessmentsChanged` picks the guests with access at the moment of sending. A ban or revocation also sends `access.ended`, which makes open guest pages reload and show that the access is over. The list of people viewing a scenario includes guests. It stays a shared presence channel, so a manipulated guest page could keep seeing who is viewing until its connection ends, but no assessments.
 
-### D-075 Sessions only ever store users (Proposed)
+### D-075 Sessions only ever store users (Accepted)
 
 `sessions.user_id` refers to `users`. Laravel fills it with the ID of the default guard, which on guest pages is the guest's UUID, so saving the session failed with the `database` driver. `UserSessionHandler` always takes the ID from the `web` guard: guests have `user_id = null`, and a signed-in user who is also a guest keeps their own ID, so ending a user's sessions in the admin panel still finds all of them. Guests need no ID there, because `ResolveGuest` checks their own cookie on every request.
