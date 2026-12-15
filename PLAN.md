@@ -387,9 +387,9 @@ Expected stances of MPs and notes on private conversations are **politically sen
 - Editors see a list of guests per link with last activity, can ban/unban and revoke links.
 - ✅ Max-use, expiry, revoke, ban and claim flows tested; a guest gets 404 for every other affair, workspace and Reverb channel (tests); every guest change is attributed to the guest in the history.
 
-### Phase 6 – Official results & comparison
+### Phase 6 – Official results & comparison (after `v0.1.0`) ✔
 
-- Find and link official vote, import votings, expected-vs-actual view, surprise list.
+- Find and link official vote, import votings, expected-vs-actual view, surprise list. Linking freezes all scenarios of the vote, and each one is compared (D-076 to D-078).
 - ✅ Fixture test with a real past vote produces correct per-member comparison.
 
 ### Phase 7 – Scenario management ✔

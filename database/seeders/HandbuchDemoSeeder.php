@@ -11,6 +11,7 @@ use App\Enums\Confidence;
 use App\Enums\ContactChannel;
 use App\Enums\Council;
 use App\Enums\MajorityRule;
+use App\Enums\OfficialDecision;
 use App\Enums\OurPosition;
 use App\Enums\Stance;
 use App\Enums\VoteKind;
@@ -24,7 +25,9 @@ use App\Models\InviteLink;
 use App\Models\Label;
 use App\Models\Parliament\CouncilMembership;
 use App\Models\Parliament\OfficialAffair;
+use App\Models\Parliament\OfficialVote;
 use App\Models\Parliament\Person;
+use App\Models\Scenario;
 use App\Models\User;
 use App\Models\Vote;
 use App\Models\Workspace;
@@ -104,6 +107,8 @@ class HandbuchDemoSeeder extends Seeder
         $this->guests($affair, $lea);
 
         $this->manualAffairs($workspace, $lea, $labels);
+        // Last: it uses random numbers, and the names and stances above should stay the same.
+        $this->voteWithResult($workspace, $affair, $lea);
 
         app(CurrentWorkspace::class)->forget();
     }
@@ -182,12 +187,12 @@ class HandbuchDemoSeeder extends Seeder
         return $ids;
     }
 
-    private function vote(Workspace $workspace, Affair $affair, User $by, Council $council, string $title, string $date, int $position): Vote
+    private function vote(Workspace $workspace, Affair $affair, User $by, Council $council, string $title, string $date, int $position, VoteKind $kind = VoteKind::Gesamt): Vote
     {
         $vote = new Vote([
             'council' => $council,
             'title' => $title,
-            'kind' => VoteKind::Gesamt,
+            'kind' => $kind,
             'planned_date' => $date,
             'roster_date' => FakeParliament::FIXTURE_DAY,
             'our_position' => OurPosition::Yes,
@@ -234,6 +239,53 @@ class HandbuchDemoSeeder extends Seeder
     }
 
     /**
+     * A past vote with an invented official result: most members as expected,
+     * some not (Phase 6).
+     */
+    private function voteWithResult(Workspace $workspace, Affair $affair, User $by): void
+    {
+        $votedAt = CarbonImmutable::parse('2026-12-10 10:42');
+        $vote = $this->vote($workspace, $affair, $by, Council::NR, 'Eintreten', '2026-12-10', 3, VoteKind::Eintreten);
+        $this->assessNationalrat($vote, $by);
+        $this->scenarios($vote, $by);
+
+        $main = app(ScenarioRoster::class)->mainScenario($vote);
+        $president = app(Roster::class)->president(Council::NR, $vote->roster_date)?->person_id;
+
+        $official = OfficialVote::query()->create([
+            'council' => Council::NR, 'source' => 'odata', 'source_id' => 'handbuch', 'voted_at' => $votedAt,
+            'official_affair_id' => $affair->official_affair_id, 'subject' => 'Eintreten',
+            'meaning_yes' => 'Antrag der Mehrheit (Eintreten)', 'meaning_no' => 'Antrag der Minderheit (Nichteintreten)',
+        ]);
+
+        foreach ($main->assessments()->orderBy('person_id')->get() as $assessment) {
+            $likely = match ($assessment->stance) {
+                Stance::Yes => ['yes' => 94, 'excused' => 4, 'no' => 2],
+                Stance::LeanYes => ['yes' => 78, 'no' => 10, 'abstain' => 8, 'absent' => 4],
+                Stance::LeanNo => ['no' => 72, 'yes' => 18, 'abstain' => 6, 'absent' => 4],
+                Stance::No => ['no' => 95, 'excused' => 3, 'yes' => 2],
+                default => ['yes' => 52, 'no' => 40, 'abstain' => 5, 'absent' => 3],
+            };
+            $official->votings()->create([
+                'person_id' => $assessment->person_id,
+                'decision' => $assessment->person_id === $president ? OfficialDecision::President : OfficialDecision::from($this->weighted($likely)),
+            ]);
+        }
+
+        $counts = $official->votings()->toBase()->selectRaw('decision, count(*) as n')->groupBy('decision')->pluck('n', 'decision');
+        $official->update([
+            'yes_count' => $counts['yes'] ?? 0, 'no_count' => $counts['no'] ?? 0, 'abstain_count' => $counts['abstain'] ?? 0,
+            'absent_count' => ($counts['absent'] ?? 0) + ($counts['excused'] ?? 0),
+        ]);
+
+        // The expectations are older than the vote.
+        $scenarios = $vote->scenarios()->pluck('id');
+        Scenario::query()->whereIn('id', $scenarios)->update(['created_at' => $votedAt->subDays(9)]);
+        DB::table('assessment_events')->whereIn('scenario_id', $scenarios)->update(['created_at' => $votedAt->subDays(3)]);
+        Vote::query()->whereKey($vote->id)->update(['official_vote_id' => $official->id]);
+    }
+
+    /**
      * @param  array<string, array<string, int>>  $lines  parl group => stance => weight
      */
     private function assess(Vote $vote, User $by, array $lines): void
@@ -266,16 +318,24 @@ class HandbuchDemoSeeder extends Seeder
      */
     private function pick(array $weights): Stance
     {
+        return Stance::from($this->weighted($weights));
+    }
+
+    /**
+     * @param  array<string, int>  $weights
+     */
+    private function weighted(array $weights): string
+    {
         $roll = mt_rand(1, array_sum($weights));
 
         foreach ($weights as $stance => $weight) {
             $roll -= $weight;
             if ($roll <= 0) {
-                return Stance::from($stance);
+                return $stance;
             }
         }
 
-        return Stance::Unknown;
+        return (string) array_key_last($weights);
     }
 
     private function scenarios(Vote $vote, User $by): void

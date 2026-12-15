@@ -39,6 +39,8 @@ Klicken Sie auf «Vergleichen» und wählen Sie das andere Szenario. Sie sehen b
 | **Sperren**                     | Schützt das Szenario vor Änderungen, z. B. kurz vor der Abstimmung. Entsperren kann nur, wer gesperrt hat, oder ein\*e Inhaber\*in.                         |
 | **Löschen**                     | Entfernt ein Szenario. Das Hauptszenario lässt sich nicht löschen.                                                                                          |
 
+Ist die Abstimmung mit einem [offiziellen Resultat](./resultate.md) verknüpft, sind alle Szenarien eingefroren. Vergleichen und kommentieren können Sie sie weiterhin.
+
 ::: tip Verifizieren im Team
 Gehen Sie das Hauptszenario vor einer Abstimmung gemeinsam durch und verifizieren Sie es danach. So wissen alle, dass dieser Stand besprochen ist – und sehen sofort, wenn sich danach etwas geändert hat.
 :::

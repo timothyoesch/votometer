@@ -90,6 +90,7 @@ Each phase ends with: acceptance criteria from PLAN §10 met, README updated, ph
 - `ImportOfficialVoteJob`: search candidates by affair/bill/date, user picks, import votings. **NR from OData `Vote`/`Voting`; SR from OpenParlData** (`/v1/votings`, `/v1/votings/{id}/votes`, person key = last part of `external_id`) (D-014). The UI tells users that SR results arrive the night after the vote.
 - Decision codes incl. `present` and `resigned` (D-015). Roster for the comparison is the one on the vote date (the 08.12.2026 SR fixture still includes Marco Chiesa).
 - Expected-vs-actual view, surprise list, per-vote accuracy, per-person surprises. Fixture tests with a real NR vote (33896) and a real SR vote (119690).
+- **Built after `v0.1.0`** (moved by D-065); the details are in D-076 to D-078. The import runs in the request, not as a job.
 
 ### Phase 7 – Scenario management
 - Branch (copy rows), compare (diff), set main, lock/unlock (policy: locker or owner), verify with `state_hash` (sha256 of sorted assessments) → «verifiziert (veraltet)», per-member history.

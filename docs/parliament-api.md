@@ -116,7 +116,12 @@ No rows with code 9 or higher. PLAN §4.1 lists only `yes|no|abstain|absent|excu
 
 - `GET /v1/votings/?body_key=CHE&sort_by=-date` lists federal votes of **both** chambers. SR votes have `external_id` `Council_2_{n}`; their source is the SR's per-session XLSX on parlament.ch (`url_external`).
 - `GET /v1/votings/{id}/votes` gives one row per member, e.g. `external_id` `Council_2_8755_4055` → the last part (`4055`) is the **PersonNumber**, so it maps onto our `people`.
-- `vote` values seen: `yes`, `absent`, `abstention_president`. Others are to be collected in Phase 6.
+- `vote` values: `yes`, `no`, `abstention`, `absent`, `absent_excused`, `abstention_president`. Anything else stops the import.
+- **Lookup:** `/affairs/?body_key=CHE&external_id={Business.ID}` gives OpenParlData's affair ID, then `/affairs/{id}/votings`. The list contains both councils; `group_external_id` is `Council_1` (NR) or `Council_2` (SR).
+- **Person:** the last part of a vote's `external_id` (`Council_2_8755_4055`) is the `PersonNumber`.
+- **Times have no zone.** NR times are UTC (like OData `VoteEnd`), but SR times are Swiss local time: the earliest of 1'500 SR votes is 08:19, in summer and winter.
+- `results_abstention` includes the president, so we count the rows ourselves.
+- SR results appear the next morning.
 - Rows appear the night after the vote (`created_at` 02:59 the next day), so SR results are not available "~90 min after the vote" like NR results.
 - Example vote 119690 (Gesamtabstimmung, Voranschlag 2026 Nachtrag II, 08.12.2026): 41 Ja, 0 Nein, 1 Enthaltung, 4 abwesend = **46** rows, while OData lists 45 active SR members on 11.12.2026. Explained: the extra row is **Marco Chiesa** (4159, «Ja»), who was still a member on 08.12.2026. This is exactly why rosters must be built per date (`roster_date`), not from today's active list.
 - Pagination: `offset`/`limit`, `meta.has_more`, `meta.next_page`.
@@ -182,3 +187,5 @@ Recorded with `node scripts/fixtures/record-parliament.mjs` (calls the live API;
 - From the Phase-0 spike (recorded by hand, 11.12.2026): `votes-21.426-de.json`, `votings-vote-33896-de.json`, `member-council-active-de.json` (253 rows incl. BR and Bundeskanzler), `parl-groups-active-{de,fr}.json`, `member-council-history-4172-de.json`, `member-parl-group-history-4172-de.json`, `member-party-history-4172-de.json`, `person-page-1-de.json` (3 rows of a 1’000-row page, with `__count` and `__next`).
 
 `tests/Fixtures/openparldata/`: `voting-119690.json`, `votes-of-voting-119690.json` (SR Gesamtabstimmung, 46 rows), `persons-active-che.json` (active federal members, trimmed to the fields we use; recorder section `openparldata`).
+
+Recorder section `results` (Phase 6): the affairs 26.042 and 21.426 with their votings, the contested SR vote 119688 (28 Ja, 11 Nein), and `parlament/former-*-de.json`: the five NR members who voted on 33896 but left the council before the roster fixtures begin.

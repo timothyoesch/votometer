@@ -24,6 +24,10 @@ Weil Ihre Position bei dieser Abstimmung «Nein» ist. Grün heisst immer «für
 
 «eher Ja» ist die Haltung: Die Person neigt zu Ja. Die Sicherheit sagt, wie gut Ihre Einschätzung belegt ist. Ein «Ja» mit «Unsicher» heisst also: Wir glauben, sie stimmt Ja, wissen es aber nicht genau. Für die Zählung zählt nur die Haltung.
 
+## Warum kann ich keine Haltung mehr ändern?
+
+Entweder hat jemand das Szenario gesperrt, oder die Abstimmung ist mit dem [offiziellen Resultat](./resultate.md) verknüpft. Dann steht in der Szenario-Leiste «Gesperrt von …» oder «Eingefroren».
+
 ## Kann ich etwas kaputt machen?
 
 Kaum. Jede Änderung einer Haltung ist im Verlauf festgehalten und lässt sich zurücksetzen. Wollen Sie etwas ausprobieren, legen Sie ein [neues Szenario](./szenarien.md#neues-szenario) als Kopie an – das Hauptszenario bleibt dann unberührt. Wichtige Szenarien können Sie zudem sperren.

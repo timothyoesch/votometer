@@ -15,7 +15,7 @@ Wenn Sie bisher mit einer Excel-Liste gearbeitet haben, ist Votometer diese List
 ![Eine Abstimmung im Nationalrat mit der laufenden Zählung](./bilder/abstimmung.png)
 
 ::: info Beispieldaten
-Alle Bilder in diesem Handbuch zeigen einen Beispiel-Arbeitsbereich. Die Namen der Ratsmitglieder sind erfunden, ebenso alle Einschätzungen.
+Alle Bilder in diesem Handbuch zeigen einen Beispiel-Arbeitsbereich. Die Namen der Ratsmitglieder sind erfunden, ebenso alle Einschätzungen und Resultate.
 :::
 
 ## Die wichtigsten Begriffe
@@ -39,7 +39,4 @@ Alle Bilder in diesem Handbuch zeigen einen Beispiel-Arbeitsbereich. Die Namen d
 4. [Erfassen Sie die Einschätzungen](./einschaetzen.md) – Fraktion für Fraktion oder Person für Person.
 5. [Halten Sie Gespräche fest](./kommentare.md) und verteilen Sie, wer sich um wen kümmert.
 6. [Laden Sie Gäste ein](./gaeste.md), die nur bei diesem einen Geschäft mithelfen.
-
-## Was Votometer (noch) nicht kann
-
-- **Offizielle Resultate:** Nach einer Abstimmung die erwartete Zählung mit dem tatsächlichen Resultat vergleichen – auch das kommt später.
+7. [Vergleichen Sie Ihre Zählung](./resultate.md) nach der Abstimmung mit dem offiziellen Resultat.

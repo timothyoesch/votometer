@@ -31,3 +31,20 @@ Shown as: «Erwartet: 98 Ja : 92 Nein (5 Enthaltungen, 6 offen, 4 abwesend) → 
     - absolute, our position Ja: lead = Ja − threshold + 1; missing = threshold − Ja.
     - absolute, our position Nein: lead = threshold − Ja; missing = Ja − threshold + 1.
 - **knapp** (narrow): |margin| ≤ max(2, round(2.5 % of the council)) – NR 5, SR 2.
+
+## Comparison with the official result (Phase 6, D-077)
+
+`app/Tally/ResultComparison.php` compares one stance with one official decision. It is pure and tested in `tests/Unit/ResultComparisonTest.php`.
+
+| Expected          | Ja        | Nein      | Enthaltung | absent, excused, present without voting |
+| ----------------- | --------- | --------- | ---------- | --------------------------------------- |
+| Ja, eher Ja       | hit       | surprise  | deviation  | deviation                               |
+| Nein, eher Nein   | surprise  | hit       | deviation  | deviation                               |
+| Enthaltung        | deviation | deviation | hit        | deviation                               |
+| Abwesend          | deviation | deviation | deviation  | hit                                     |
+| Offen, not listed | open      | open      | open       | open                                    |
+
+- **Accuracy** («Trefferquote») = hits ÷ (hits + surprises + deviations), in whole percent. Without a rated member there is none.
+- Open members are not rated; their number is shown. The president who doesn't vote and resigned members are not rated either. A president who votes counts like everyone else.
+- **Who took part** comes from the official votings, not from the vote's roster. Members of the roster who are not in the result are counted separately.
+- **Outcome:** simple = Ja > Nein. Absolute majority = Ja ≥ threshold. A tie doesn't normally appear, because the president's casting vote is recorded as a regular Ja or Nein.

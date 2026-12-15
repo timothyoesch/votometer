@@ -4,7 +4,7 @@ Votometer gives a coalition of lobbyists, NGOs and members of parliament a share
 
 The product plan is in [PLAN.md](PLAN.md); the build order is in [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md).
 
-> Status: `v0.1.0` (MVP) is released; see [docs/deploy.md](docs/deploy.md). For the next release, guests and invite links (Phase 5, D-071 to D-075) are built, and official results (Phase 6) follow. Workspace export and deletion are in the backlog (D-070).
+> Status: `v0.1.0` (MVP) is released; see [docs/deploy.md](docs/deploy.md). For the next release, guests and invite links (Phase 5, D-071 to D-075) and official results (Phase 6, D-076 to D-078) are built. Workspace export and deletion are in the backlog (D-070).
 
 ## Stack
 

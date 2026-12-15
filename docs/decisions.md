@@ -444,3 +444,25 @@ Reverb checks a subscription only when it starts, so a banned guest with an open
 ### D-075 Sessions only ever store users (Accepted)
 
 `sessions.user_id` refers to `users`. Laravel fills it with the ID of the default guard, which on guest pages is the guest's UUID, so saving the session failed with the `database` driver. `UserSessionHandler` always takes the ID from the `web` guard: guests have `user_id = null`, and a signed-in user who is also a guest keeps their own ID, so ending a user's sessions in the admin panel still finds all of them. Guests need no ID there, because `ResolveGuest` checks their own cookie on every request.
+
+### D-076 Linking an official result freezes all scenarios (Accepted)
+
+At the user's decision, linking a vote to its official result freezes every scenario of that vote, so the comparison shows what was expected before. While the result is linked:
+
+- no assessment changes, and no scenario is created, renamed, deleted, locked, unlocked, verified or made the main one, by members or guests;
+- the vote's council and roster day stay fixed. Title, position and majority rule can still be changed, and comments stay open.
+
+Removing the link (owners and editors) lifts the freeze; a lock set before the result stays. Linking and removing are audited. The state is `votes.official_vote_id`, not a flag per scenario. Linking locks the vote and its scenarios in the database, so a change in progress finishes first.
+
+A past vote can still be assessed first and linked afterwards. The overview then says that the scenario was created or changed after the vote.
+
+### D-077 How expectations are compared with the result (Accepted)
+
+The rules are in `docs/tally.md`. Leanings count like firm votes. The opposite vote is a «Überraschung»; every other difference, such as an expected Ja who was absent, is an «Abweichung». Both lower the accuracy, but they are listed separately. All scenarios are compared, for guests too (D-071). The person page shows the accuracy over the main scenarios of the workspace, and the hints in the member dialog show how the member really voted (completes D-057).
+
+### D-078 Official votes are imported on request, in the web request (Accepted)
+
+- **Choosing:** the link dialog lists the council's votes on the affair: NR from OData, SR from OpenParlData (D-014). Same bill first, then closest to the planned date. Nothing is linked automatically, because one affair can have over 100 votes. Only affairs from Curia Vista can have a result.
+- **Importing:** the plan had a job with status columns. Like the affair import, it runs in the request instead: it needs one to three calls that normally take under a second each, and errors appear in the dialog at once.
+- **Strict:** an unknown decision code, an unknown person or a result without individual votes stops the import, and nothing is saved. The message says what to do.
+- **Not updated later:** linking the same result again takes over corrections.

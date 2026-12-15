@@ -315,6 +315,16 @@ const shots = {
         await shot('kontaktprotokoll');
     },
 
+    async resultat() {
+        await open(await firstAffair());
+        await page
+            .locator('[data-test=open-vote]', { hasText: 'Eintreten' })
+            .click();
+        await page.locator('[data-test=result-panel]').waitFor();
+        await settle();
+        await shot('resultat');
+    },
+
     async ratsmitglieder() {
         await open(`${WS}/people`);
         await shot('ratsmitglieder');

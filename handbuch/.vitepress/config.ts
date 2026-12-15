@@ -48,6 +48,7 @@ export default defineConfig({
                     { text: 'Einschätzungen erfassen', link: '/einschaetzen' },
                     { text: 'Ansichten', link: '/ansichten' },
                     { text: 'Szenarien', link: '/szenarien' },
+                    { text: 'Offizielle Resultate', link: '/resultate' },
                 ],
             },
             {
