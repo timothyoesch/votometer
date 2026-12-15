@@ -8,12 +8,17 @@ use App\Http\Presenters\CreateScenarioPage;
 use App\Http\Presenters\ScenarioListPage;
 use App\Models\Affair;
 use App\Models\Parliament\ParlGroup;
+use App\Models\Result;
 use App\Models\Scenario;
 use App\Models\Vote;
+use App\Parliament\Roster;
 use App\Tally\ScenarioService;
 use App\Tally\ScenarioSource;
+use App\Tally\ScenarioSourceSearch;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
+use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\ValidationException;
 use Inertia\Inertia;
@@ -59,8 +64,8 @@ trait ManagesScenarios
     }
 
     /**
-     * A scenario or official result of another vote in the same council that
-     * the actor may see; guests only see votes of their affair.
+     * A scenario of another vote or an official result, of the same council,
+     * that the actor may see; guests only see their affair.
      *
      * @param  array<string, mixed>  $validated
      */
@@ -79,13 +84,13 @@ trait ManagesScenarios
         }
 
         if (isset($validated['from_result'])) {
-            $other = Vote::query()->whereKey($validated['from_result'])->whereHas('affair')->whereNotNull('official_vote_id')->first();
+            $result = Result::query()->whereKey($validated['from_result'])->whereHas('affair')->with('officialVote')->first();
 
-            if ($other === null || $other->council !== $vote->council || Gate::denies('view', $other)) {
+            if ($result === null || $result->officialVote->council !== $vote->council || Gate::denies('view', $result)) {
                 throw ValidationException::withMessages(['from_result' => __('scenarios.source_unavailable')]);
             }
 
-            return ScenarioSource::result($other, $swap);
+            return ScenarioSource::result($result, $swap);
         }
 
         return null;
@@ -97,7 +102,17 @@ trait ManagesScenarios
 
         $from = $request->query('from');
 
-        return Inertia::render('votes/CreateScenario', app(CreateScenarioPage::class)->props($affair, $vote, $actor, is_string($from) ? $from : null));
+        return Inertia::render('votes/CreateScenario', app(CreateScenarioPage::class)->props($affair, $vote, $actor, is_string($from) && Str::isUuid($from) ? $from : null));
+    }
+
+    protected function scenarioSourcesFor(Request $request, Vote $vote, Actor $actor): JsonResponse
+    {
+        Gate::authorize('create', [Scenario::class, $vote]);
+
+        $search = (string) ($request->validate(['q' => ['nullable', 'string', 'max:100']])['q'] ?? '');
+        $members = app(Roster::class)->members($vote->council, $vote->roster_date)->pluck('person_id')->all();
+
+        return response()->json(app(ScenarioSourceSearch::class)->search($vote, $actor, array_values($members), $search));
     }
 
     protected function scenarioListPage(Request $request, Affair $affair, Vote $vote, Actor $actor): Response

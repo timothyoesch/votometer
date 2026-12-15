@@ -13,4 +13,15 @@ trait AllowsSlowSource
     {
         set_time_limit(240);
     }
+
+    /**
+     * For lookups that somebody waits for: one attempt with a limit, instead
+     * of the sync's three attempts of a minute each. A first answer can take
+     * 16 s, so it can't be much shorter.
+     */
+    private function allowOnlyBriefWait(): void
+    {
+        $this->allowSlowSource();
+        config(['votometer.parliament.timeout' => 25, 'votometer.parliament.retries' => 1]);
+    }
 }

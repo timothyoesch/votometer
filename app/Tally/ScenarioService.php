@@ -36,7 +36,7 @@ class ScenarioService
     {
         return DB::transaction(function () use ($vote, $name, $by, $branchFrom, $groupLines, $source, $description) {
             // Linking the official result freezes the vote (OfficialResultService).
-            if (Vote::query()->whereKey($vote->id)->lockForUpdate()->firstOrFail()->official_vote_id !== null) {
+            if (Vote::query()->whereKey($vote->id)->lockForUpdate()->firstOrFail()->hasResult()) {
                 throw ValidationException::withMessages(['name' => __('results.frozen')]);
             }
 

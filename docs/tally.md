@@ -47,4 +47,5 @@ Shown as: «Erwartet: 98 Ja : 92 Nein (5 Enthaltungen, 6 offen, 4 abwesend) → 
 - **Accuracy** («Trefferquote») = hits ÷ (hits + surprises + deviations), in whole percent. Without a rated member there is none.
 - Open members are not rated; their number is shown. The president who doesn't vote and resigned members are not rated either. A president who votes counts like everyone else.
 - **Who took part** comes from the official votings, not from the vote's roster. Members of the roster who are not in the result are counted separately.
+- **Which majority:** in a comparison the vote's `majority_rule`, on the page of a result its own (D-082).
 - **Outcome:** simple = Ja > Nein. Absolute majority = Ja ≥ threshold. A tie doesn't normally appear, because the president's casting vote is recorded as a regular Ja or Nein.

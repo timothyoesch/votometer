@@ -30,7 +30,7 @@ class ScenarioPolicy
 
     public function create(Actor $actor, Vote $vote): bool
     {
-        return $vote->official_vote_id === null
+        return ! $vote->hasResult()
             && ($this->canEdit($actor, $vote->workspace_id) || $this->guestCanEdit($actor, $vote->affair_id));
     }
 

@@ -56,7 +56,7 @@ class Scenario extends Model
      */
     public function isFrozen(): bool
     {
-        return $this->vote->official_vote_id !== null;
+        return $this->vote->hasResult();
     }
 
     /**

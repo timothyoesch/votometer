@@ -73,7 +73,10 @@ final readonly class OfficialVoteCandidate
     public function toArray(): array
     {
         return [
+            'source' => $this->source,
             'sourceId' => $this->sourceId,
+            'council' => $this->council->value,
+            'number' => $this->registrationNumber,
             'votedAt' => $this->votedAt?->toIso8601String(),
             'billNumber' => $this->billNumber,
             'subject' => $this->subject,

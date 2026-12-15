@@ -60,6 +60,8 @@ Filter on `Council eq 1 or Council eq 2`. `Active eq true` alone returns 253 row
 - `Bill.BusinessNumber` = `Business.ID`. (`Bill.IdBusiness` is a GUID that does **not** match `Business.ID`; don't use it.)
 - `Voting.IdVote` = `Vote.ID`. One `Voting` row per member, 200 per NR vote.
 - `Vote` has **no council field**. It doesn't need one: **OData contains only Nationalrat votes.** Proof: Werner Salzmann's newest `Voting` row is from 27.09.2019, his last NR session; nothing since he moved to the SR.
+- `RegistrationNumber` is the number in the Amtliches Bulletin («25.059/31147») and in the address of its PDF (`…/Abstimmung/52/out/vote_52_31147.pdf`). It is **not** `ID` and is only unique together with the affair: 886 numbers occur more than once (D-083).
+- `Subject` and `MeaningYes` can contain line breaks, and French text in rows with `Language eq 'DE'`. The majority that was needed is not a field.
 - Useful `Vote` fields: `ID`, `RegistrationNumber`, `IdSession`, `SessionName`, `Subject`, `MeaningYes`, `MeaningNo`, `VoteEnd`. 24’742 NR votes in total. Votes from today's session (Wintersession 2026) are already present.
 
 ### 4.4 `Voting.Decision` codes
@@ -119,6 +121,7 @@ No rows with code 9 or higher. PLAN §4.1 lists only `yes|no|abstain|absent|excu
 - `vote` values: `yes`, `no`, `abstention`, `absent`, `absent_excused`, `abstention_president`. Anything else stops the import.
 - **Lookup:** `/affairs/?body_key=CHE&external_id={Business.ID}` gives OpenParlData's affair ID, then `/affairs/{id}/votings`. The list contains both councils; `group_external_id` is `Council_1` (NR) or `Council_2` (SR).
 - **Person:** the last part of a vote's `external_id` (`Council_2_8755_4055`) is the `PersonNumber`.
+- **Number in the Bulletin:** `external_alternative_id`, e.g. `8620` for «25.059/8620». The PDF address is `…/AbstimmungSR/52/out/Abstimmung_52_8620.pdf`.
 - **Times have no zone.** NR times are UTC (like OData `VoteEnd`), but SR times are Swiss local time: the earliest of 1'500 SR votes is 08:19, in summer and winter.
 - `results_abstention` includes the president, so we count the rows ourselves.
 - SR results appear the next morning.

@@ -51,7 +51,7 @@ class ScenarioRoster
         $vote ??= $scenario->vote;
 
         // Frozen with the official result (D-076); only a new scenario is still filled.
-        if ($vote->official_vote_id !== null && $scenario->assessments()->exists()) {
+        if ($vote->hasResult() && $scenario->assessments()->exists()) {
             return ['added' => 0, 'off_roster' => 0, 'back_on_roster' => 0];
         }
 

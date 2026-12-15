@@ -98,11 +98,13 @@ docker compose up -d
 
 **From 0.1.0 to 0.1.1:** replace `docker-compose.yml` with the new `deploy/docker-compose.yml` before `docker compose up -d`. The image starts its roles differently, so the old file does not work with it. `.env` and the volumes stay as they are.
 
+**From 0.1.2:** the update moves official results into a table of their own. Linked results, frozen scenarios and their accuracy stay as they are. If the migration finds a vote that would lose its result, it stops and changes nothing.
+
 One-off commands run in the existing containers, with `docker compose exec`. A new container from `docker compose run web …` would migrate first.
 
 ## Rolling back
 
-Set the previous `VOTOMETER_VERSION` in `.env` and run `docker compose up -d`. To go back to 0.1.0, also restore its `docker-compose.yml`, because the roles were started differently. If the newer version ran migrations that the old one does not understand, restore the backup taken before the update.
+Set the previous `VOTOMETER_VERSION` in `.env` and run `docker compose up -d`. To go back to 0.1.0, also restore its `docker-compose.yml`, because the roles were started differently. If the newer version ran migrations that the old one does not understand, restore the backup taken before the update. This applies to going back to 0.1.2 or older: those versions don't know the table `results`.
 
 ## Backups
 

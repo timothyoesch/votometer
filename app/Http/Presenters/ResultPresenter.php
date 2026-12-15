@@ -2,16 +2,20 @@
 
 namespace App\Http\Presenters;
 
+use App\Enums\Council;
 use App\Enums\Stance;
+use App\Models\Affair;
 use App\Models\Assessment;
 use App\Models\AssessmentEvent;
 use App\Models\Parliament\CouncilMembership;
 use App\Models\Parliament\OfficialVote;
 use App\Models\Parliament\OfficialVoting;
+use App\Models\Result;
 use App\Models\Scenario;
 use App\Models\Vote;
 use App\Parliament\Roster;
 use App\Tally\ResultComparison;
+use Carbon\CarbonInterface;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Collection;
 
@@ -40,8 +44,6 @@ class ResultPresenter
             $v->person_id => ResultComparison::match($stances[$s->id][$v->person_id] ?? Stance::Unknown, $v->decision),
         ]);
 
-        // Who took part comes from the result itself; parl group and canton from that day.
-        $members = $this->roster->members($vote->council, $official->voted_at ?? $vote->roster_date)->keyBy('person_id');
         $changedLater = AssessmentEvent::query()
             ->whereIn('scenario_id', $scenarios->pluck('id'))->where('created_at', '>', $official->voted_at ?? now())
             ->distinct()->pluck('scenario_id')->flip();
@@ -51,6 +53,7 @@ class ResultPresenter
 
         return [
             ...self::summary($vote, $official),
+            'id' => $vote->result_id,
             'votedAt' => $official->voted_at?->toIso8601String(),
             'subject' => $official->subject,
             'meaningYes' => $official->meaning_yes,
@@ -58,21 +61,11 @@ class ResultPresenter
             'source' => $official->source,
             'abstain' => $official->abstain_count,
             'absent' => $official->absent_count,
-            'rows' => $votings->map(function (OfficialVoting $v) use ($members, $stances, $current, $currentMatches) {
-                /** @var CouncilMembership|null $membership */
-                $membership = $members[$v->person_id] ?? null;
-                $group = $membership?->person->parlGroupMemberships->first()?->parlGroup;
-
-                return [
-                    'personId' => $v->person_id,
-                    'name' => trim($v->person->last_name.' '.$v->person->first_name),
-                    'canton' => $membership?->canton?->abbreviation,
-                    'parlGroup' => $group === null ? null : ['abbreviation' => $group->abbreviation, 'color' => $group->color],
-                    'stance' => ($stances[$current->id][$v->person_id] ?? Stance::Unknown)->value,
-                    'decision' => $v->decision->value,
-                    'match' => $currentMatches[$v->person_id],
-                ];
-            })->sortBy('name', SORT_LOCALE_STRING)->values(),
+            'rows' => $this->rows($votings, $vote->council, $official->voted_at ?? $vote->roster_date)->map(fn (array $row) => [
+                ...$row,
+                'stance' => ($stances[$current->id][$row['personId']] ?? Stance::Unknown)->value,
+                'match' => $currentMatches[$row['personId']],
+            ]),
             // On the roster day, but not (or no longer) in the council when the vote took place.
             'notInCouncil' => count(array_diff($rosterIds, $votings->pluck('person_id')->all())),
             'scenarios' => $scenarios->map(fn (Scenario $s) => [
@@ -84,6 +77,56 @@ class ResultPresenter
                 // Entered or copied after the vote: no real forecast.
                 'changedLater' => $changedLater->has($s->id) || ($official->voted_at !== null && $s->created_at?->greaterThan($official->voted_at)),
             ])->values(),
+        ];
+    }
+
+    /**
+     * How every member voted, by name. Who took part comes from the result
+     * itself; parl group and canton from that day.
+     *
+     * @param  Collection<int, OfficialVoting>  $votings  with person
+     * @return Collection<int, array{personId: int, name: string, canton: string|null, parlGroup: array{abbreviation: string, color: string}|null, decision: string}>
+     */
+    public function rows(Collection $votings, Council $council, CarbonInterface $day): Collection
+    {
+        $members = $this->roster->members($council, $day)->keyBy('person_id');
+
+        return $votings->toBase()->map(function (OfficialVoting $v) use ($members) {
+            /** @var CouncilMembership|null $membership */
+            $membership = $members[$v->person_id] ?? null;
+            $group = $membership?->person->parlGroupMemberships->first()?->parlGroup;
+
+            return [
+                'personId' => $v->person_id,
+                'name' => trim($v->person->last_name.' '.$v->person->first_name),
+                'canton' => $membership?->canton?->abbreviation,
+                'parlGroup' => $group === null ? null : ['abbreviation' => $group->abbreviation, 'color' => $group->color],
+                'decision' => $v->decision->value,
+            ];
+        })->sortBy('name', SORT_LOCALE_STRING)->values();
+    }
+
+    /**
+     * A result on its own, for lists.
+     *
+     * @return array<string, mixed>
+     */
+    public static function item(Result $result, Affair $affair): array
+    {
+        $official = $result->officialVote;
+
+        return [
+            'id' => $result->id,
+            'title' => $result->title,
+            'council' => $official->council->value,
+            // As in the Amtliches Bulletin.
+            'reference' => $official->registration_number === null ? null : "{$affair->short_number}/{$official->registration_number}",
+            'votedAt' => $official->voted_at?->toIso8601String(),
+            'yes' => (int) $official->yes_count,
+            'no' => (int) $official->no_count,
+            'outcome' => $official->outcome($result->majority_rule),
+            'majorityRule' => $result->majority_rule->value,
+            'majorityRuleLabel' => $result->majority_rule->label(),
         ];
     }
 

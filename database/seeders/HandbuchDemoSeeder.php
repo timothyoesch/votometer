@@ -27,6 +27,7 @@ use App\Models\Parliament\CouncilMembership;
 use App\Models\Parliament\OfficialAffair;
 use App\Models\Parliament\OfficialVote;
 use App\Models\Parliament\Person;
+use App\Models\Result;
 use App\Models\Scenario;
 use App\Models\User;
 use App\Models\Vote;
@@ -282,7 +283,13 @@ class HandbuchDemoSeeder extends Seeder
         $scenarios = $vote->scenarios()->pluck('id');
         Scenario::query()->whereIn('id', $scenarios)->update(['created_at' => $votedAt->subDays(9)]);
         DB::table('assessment_events')->whereIn('scenario_id', $scenarios)->update(['created_at' => $votedAt->subDays(3)]);
-        Vote::query()->whereKey($vote->id)->update(['official_vote_id' => $official->id]);
+        $result = new Result(['title' => 'Eintreten', 'majority_rule' => $vote->majority_rule]);
+        $result->workspace_id = $workspace->id;
+        $result->affair_id = $affair->id;
+        $result->official_vote_id = $official->id;
+        $result->created_by = $by->id;
+        $result->save();
+        Vote::query()->whereKey($vote->id)->update(['result_id' => $result->id]);
     }
 
     /**

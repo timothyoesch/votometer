@@ -8,6 +8,7 @@ use App\Models\Label;
 use App\Models\Parliament\OfficialAffairRelation;
 use App\Models\Parliament\Rapporteur;
 use App\Models\Parliament\Topic;
+use App\Models\Result;
 use App\Models\Vote;
 use Illuminate\Support\Collection;
 
@@ -81,6 +82,9 @@ class AffairPresenter
             ],
             'documents' => $affair->documents->map(self::document(...))->values()->all(),
             'votes' => $affair->votes->map(self::vote(...))->values()->all(),
+            // The newest first.
+            'results' => $affair->results->sortByDesc(fn (Result $r) => $r->officialVote->voted_at)
+                ->map(fn (Result $r) => ResultPresenter::item($r, $affair))->values()->all(),
         ];
     }
 
@@ -121,7 +125,7 @@ class AffairPresenter
             'majorityRule' => $vote->majority_rule->value,
             'majorityRuleLabel' => $vote->majority_rule->label(),
             'position' => $vote->position,
-            'result' => $vote->officialVote === null ? null : ResultPresenter::summary($vote, $vote->officialVote),
+            'result' => $vote->result === null ? null : ResultPresenter::summary($vote, $vote->result->officialVote),
         ];
     }
 

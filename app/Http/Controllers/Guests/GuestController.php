@@ -11,12 +11,14 @@ use App\Http\Controllers\Concerns\StoresAffairComments;
 use App\Http\Controllers\Controller;
 use App\Http\Controllers\PortraitController;
 use App\Http\Presenters\AffairPage;
+use App\Http\Presenters\ResultPage;
 use App\Http\Presenters\VotePage;
 use App\Models\Affair;
 use App\Models\AffairDocument;
 use App\Models\Comment;
 use App\Models\Guest;
 use App\Models\Parliament\Person;
+use App\Models\Result;
 use App\Models\Scenario;
 use App\Models\Vote;
 use Illuminate\Http\JsonResponse;
@@ -51,6 +53,18 @@ class GuestController extends Controller
         }
 
         return Inertia::render('votes/Show', $page->props($affair->workspace, $affair, $vote, $this->guest($request), $scenario));
+    }
+
+    public function result(Request $request, Affair $affair, Result $result, ResultPage $page): Response
+    {
+        Gate::authorize('view', $result);
+
+        return Inertia::render('results/Show', $page->props($affair, $result, $this->guest($request)));
+    }
+
+    public function scenarioSources(Request $request, Affair $affair, Vote $vote): JsonResponse
+    {
+        return $this->scenarioSourcesFor($request, $vote, $this->guest($request));
     }
 
     public function scenarios(Request $request, Affair $affair, Vote $vote): Response

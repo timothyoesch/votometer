@@ -17,6 +17,7 @@ use App\Models\Guest;
 use App\Models\Parliament\CommitteeMembership;
 use App\Models\Parliament\CouncilMembership;
 use App\Models\Parliament\Person;
+use App\Models\Result;
 use App\Models\Scenario;
 use App\Models\User;
 use App\Models\Vote;
@@ -103,9 +104,11 @@ class VotePage
             'assessments' => $assessments->map(fn (Assessment $a) => AssessmentService::payload($a))->values(),
             'tally' => $tally($assessments->map(fn (Assessment $a) => $a->stance)),
             // The official result compared with every scenario (Phase 6).
-            'result' => $vote->officialVote === null ? null : $this->results->props(
-                $vote, $vote->officialVote, $scenario, $scenarios, $tally, array_values($members->pluck('person_id')->all()),
+            'result' => $vote->result === null ? null : $this->results->props(
+                $vote, $vote->result->officialVote, $scenario, $scenarios, $tally, array_values($members->pluck('person_id')->all()),
             ),
+            // To choose from when linking one.
+            'results' => $gate->allows('linkResult', $vote) ? $this->availableResults($affair, $vote->council) : [],
             'seatMap' => $this->seatMap($vote->council),
             // Phase 8: comments on the vote, its scenarios and on persons in this affair.
             'comments' => CommentPresenter::threads(CommentFeed::forVote($vote)->get(), $actor, $role),
@@ -144,6 +147,19 @@ class VotePage
                 'assignOwners' => $gate->allows('update', $affair),
             ],
         ];
+    }
+
+    /**
+     * The affair's results in this council, the newest first.
+     *
+     * @return list<array<string, mixed>>
+     */
+    private function availableResults(Affair $affair, Council $council): array
+    {
+        return array_values($affair->results()->with('officialVote')->get()
+            ->filter(fn (Result $r) => $r->officialVote->council === $council)
+            ->sortByDesc(fn (Result $r) => $r->officialVote->voted_at)
+            ->map(fn (Result $r) => ResultPresenter::item($r, $affair))->all());
     }
 
     private function portrait(Person $person, Affair $affair, bool $guest): ?string

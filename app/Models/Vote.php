@@ -8,7 +8,6 @@ use App\Enums\OurPosition;
 use App\Enums\VoteKind;
 use App\Models\Concerns\BelongsToWorkspace;
 use App\Models\Parliament\OfficialBill;
-use App\Models\Parliament\OfficialVote;
 use Carbon\CarbonImmutable;
 use Database\Factories\VoteFactory;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
@@ -34,14 +33,14 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  * @property CarbonImmutable $roster_date Members on this day make up the roster (PLAN.md §3.2).
  * @property OurPosition $our_position
  * @property MajorityRule $majority_rule
- * @property int|null $official_vote_id
+ * @property string|null $result_id
  * @property int $position
  * @property int|null $created_by
  * @property CarbonImmutable|null $created_at
  * @property CarbonImmutable|null $updated_at
  * @property-read Affair $affair
  * @property-read OfficialBill|null $officialBill
- * @property-read OfficialVote|null $officialVote
+ * @property-read Result|null $result
  */
 class Vote extends Model
 {
@@ -106,10 +105,20 @@ class Vote extends Model
     }
 
     /**
-     * @return BelongsTo<OfficialVote, $this>
+     * The official result this vote is compared with.
+     *
+     * @return BelongsTo<Result, $this>
      */
-    public function officialVote(): BelongsTo
+    public function result(): BelongsTo
     {
-        return $this->belongsTo(OfficialVote::class);
+        return $this->belongsTo(Result::class);
+    }
+
+    /**
+     * With a result, the vote and its scenarios are frozen (D-076).
+     */
+    public function hasResult(): bool
+    {
+        return $this->result_id !== null;
     }
 }

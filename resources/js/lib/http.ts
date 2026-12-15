@@ -1,5 +1,17 @@
 import { echo, echoIsConfigured } from '@laravel/echo-vue';
 
+/** A refused request: the message for people, and what else the server said. */
+export class HttpError extends Error {
+    constructor(
+        readonly status: number,
+        readonly data: Record<string, unknown>,
+    ) {
+        super(
+            typeof data.message === 'string' ? data.message : `HTTP ${status}`,
+        );
+    }
+}
+
 /**
  * JSON POST for fast interactions that aren't page visits (assessment
  * clicks). Sends the CSRF token and the socket ID, so that the sender's own
@@ -27,11 +39,7 @@ export async function postJson<T>(url: string, body: unknown): Promise<T> {
     });
     const data = await response.json().catch(() => ({}));
 
-    if (!response.ok) {
-        const message =
-            (data as { message?: string }).message ?? `HTTP ${response.status}`;
-        throw new Error(message);
-    }
+    if (!response.ok) throw new HttpError(response.status, data);
 
     return data as T;
 }
@@ -46,11 +54,7 @@ export async function getJson<T>(url: string): Promise<T> {
     });
     const data = await response.json().catch(() => ({}));
 
-    if (!response.ok) {
-        throw new Error(
-            (data as { message?: string }).message ?? `HTTP ${response.status}`,
-        );
-    }
+    if (!response.ok) throw new HttpError(response.status, data);
 
     return data as T;
 }

@@ -407,6 +407,13 @@ const shots = {
         await page.locator('[data-test=result-panel]').waitFor();
         await settle();
         await shot('resultat');
+        await open(await firstAffair());
+        await page.locator('[data-test=new-result]').click();
+        await page.locator('[data-test=reference]').waitFor();
+        await settle();
+        await shot('resultat-hinzufuegen', {
+            clip: { x: 256, y: 72, width: 1012, height: 370 },
+        });
     },
 
     async ratsmitglieder() {

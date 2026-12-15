@@ -154,8 +154,10 @@ affair_member_owners        affair_id, person_id, user_id   -- "Pat*in": who tal
 votes                       id, affair_id, council, title, description, official_bill_id null,
                             kind (eintreten|detail|minderheit|gesamt|schluss|other),
                             planned_date null, roster_date, our_position (yes|no),
-                            majority_rule (simple|absolute_members), official_vote_id null,
+                            majority_rule (simple|absolute_members), result_id null,
                             position int (ordering within affair)
+results                     id, affair_id, official_vote_id, title, majority_rule, created_by null
+                            -- official results, with or without a vote (D-082)
 scenarios                   id, vote_id, parent_scenario_id null, name, description null, is_main bool,
                             created_by, locked_by null, locked_at null
 scenario_verifications      id, scenario_id, user_id, comment, state_hash, verified_at

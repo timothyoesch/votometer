@@ -34,12 +34,12 @@ class PersonHints
             ->where('off_roster', false)
             // Open ones only if the official result says how they voted.
             ->where(fn ($q) => $q->where('stance', '!=', Stance::Unknown->value)
-                ->orWhereHas('scenario.vote', fn ($q) => $q->whereNotNull('official_vote_id')))
+                ->orWhereHas('scenario.vote', fn ($q) => $q->whereNotNull('result_id')))
             ->whereHas('scenario', fn ($q) => $q->where('is_main', true))
             ->whereHas('scenario.vote.affair')
             ->with([
                 'scenario.vote.affair.labels', 'scenario.vote.affair.topics',
-                'scenario.vote.officialVote.votings' => fn ($q) => $q->where('person_id', $person->id),
+                'scenario.vote.result.officialVote.votings' => fn ($q) => $q->where('person_id', $person->id),
             ])
             ->get();
 
@@ -71,7 +71,7 @@ class PersonHints
                 default => null,
             };
 
-            $decision = $vote->officialVote?->votings->first()?->decision;
+            $decision = $vote->result?->officialVote->votings->first()?->decision;
 
             if ($assessment->stance === Stance::Unknown && $decision === null) {
                 continue;

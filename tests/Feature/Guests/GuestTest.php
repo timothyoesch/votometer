@@ -16,6 +16,8 @@ use App\Models\Guest;
 use App\Models\InviteLink;
 use App\Models\Parliament\Canton;
 use App\Models\Parliament\CouncilMembership;
+use App\Models\Parliament\OfficialVote;
+use App\Models\Result;
 use App\Models\Scenario;
 use App\Models\User;
 use App\Models\Vote;
@@ -359,11 +361,14 @@ describe('what a guest never sees', function () {
         $document->workspace_id = $this->workspace->id;
         $document->affair_id = $foreign->id;
         $document->save();
+        $official = OfficialVote::query()->create(['council' => 'NR', 'source' => 'odata', 'source_id' => '1', 'voted_at' => '2026-06-01 10:00', 'yes_count' => 2, 'no_count' => 1]);
+        $result = new Result(['title' => 'Eintreten', 'majority_rule' => 'simple']);
+        $result->forceFill(['workspace_id' => $this->workspace->id, 'affair_id' => $foreign->id, 'official_vote_id' => $official->id])->save();
         asGuest();
 
-        $children = ['vote' => $vote->id, 'scenario' => $scenario->id, 'comment' => $comment->id, 'document' => $document->id, 'person' => $this->person->id];
+        $children = ['vote' => $vote->id, 'scenario' => $scenario->id, 'comment' => $comment->id, 'document' => $document->id, 'person' => $this->person->id, 'result' => $result->id];
         $routes = collect(Route::getRoutes()->getRoutes())->filter(fn ($r) => in_array('guest-of-affair', $r->gatherMiddleware(), true));
-        expect($routes)->toHaveCount(16);
+        expect($routes)->toHaveCount(18);
 
         foreach ($routes as $route) {
             $method = strtolower(collect($route->methods())->first());

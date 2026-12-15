@@ -15,6 +15,7 @@ use App\Models\Parliament\OfficialAffair;
 use App\Models\Parliament\OfficialVote;
 use App\Models\Parliament\OfficialVoting;
 use App\Models\Parliament\Person;
+use App\Models\Result;
 use App\Models\Scenario;
 use App\Models\User;
 use App\Models\Vote;
@@ -60,9 +61,18 @@ function resultUrl(string $name, Vote $vote, array $extra = []): string
     return route($name, [test()->workspace, $vote->affair_id, $vote, ...$extra]);
 }
 
+/** Adds the result to the affair and links it to the vote, in one step. */
 function linkResult(Vote $vote, string $sourceId, ?User $as = null): TestResponse
 {
-    return test()->actingAs($as ?? test()->editor)->put(resultUrl('workspaces.affairs.votes.result.update', $vote), ['source_id' => $sourceId]);
+    return test()->actingAs($as ?? test()->editor)->post(route('workspaces.affairs.results.store', [test()->workspace, $vote->affair_id]), [
+        'council' => $vote->council->value, 'source_id' => $sourceId, 'title' => 'Resultat', 'majority_rule' => 'simple', 'vote_id' => $vote->id,
+    ]);
+}
+
+function candidatesFor(Vote $vote, ?User $as = null): TestResponse
+{
+    return test()->actingAs($as ?? test()->editor)
+        ->getJson(route('workspaces.affairs.results.candidates', [test()->workspace, $vote->affair_id, 'council' => $vote->council->value, 'vote' => $vote->id]));
 }
 
 function personId(int $number): int
@@ -73,7 +83,7 @@ function personId(int $number): int
 /** A person who voted like this in the result. */
 function voterWith(Vote $vote, OfficialDecision $decision, int $skip = 0): int
 {
-    return OfficialVoting::query()->where('official_vote_id', $vote->refresh()->official_vote_id)
+    return OfficialVoting::query()->where('official_vote_id', $vote->refresh()->result->official_vote_id)
         ->where('decision', $decision)->orderBy('person_id')->skip($skip)->value('person_id');
 }
 
@@ -105,7 +115,7 @@ function resultProp(Vote $vote, ?Scenario $scenario = null): array
 
 describe('finding results', function () {
     it('lists the National Council votes of the affair', function () {
-        $this->actingAs($this->editor)->getJson(resultUrl('workspaces.affairs.votes.results.index', $this->nr))
+        candidatesFor($this->nr)
             ->assertOk()
             ->assertJsonCount(1, 'candidates')
             ->assertJsonPath('candidates.0.sourceId', '33896')
@@ -115,7 +125,7 @@ describe('finding results', function () {
     });
 
     it('lists only the Council of States votes for a Council of States vote, in local time', function () {
-        $response = $this->actingAs($this->editor)->getJson(resultUrl('workspaces.affairs.votes.results.index', $this->sr))->assertOk()
+        $response = candidatesFor($this->sr)->assertOk()
             ->assertJsonCount(6, 'candidates');
 
         expect($response->json('candidates.0'))->toMatchArray(['sourceId' => 'Council_2_8755', 'subject' => 'Gesamtabstimmung', 'votedAt' => '2026-12-08T12:56:09+01:00']);
@@ -126,21 +136,21 @@ describe('finding results', function () {
         $row = fn (int $id, string $utc, ?int $bill = null) => ['ID' => $id, 'VoteEnd' => '/Date('.CarbonImmutable::parse($utc)->getTimestampMs().')/', 'BillNumber' => $bill, 'Subject' => "Nr. {$id}"];
         $this->parliament->transform('Vote', fn () => ['d' => ['results' => [$row(1, '2026-12-10 10:00'), $row(2, '2026-12-03 09:00'), $row(3, '2026-12-03 11:00'), $row(4, '2026-12-01 10:00')]]]);
 
-        $ids = $this->actingAs($this->editor)->getJson(resultUrl('workspaces.affairs.votes.results.index', $vote))->json('candidates.*.sourceId');
+        $ids = candidatesFor($vote)->json('candidates.*.sourceId');
         expect($ids)->toBe(['3', '2', '4', '1']);
     });
 
     it('says when the source is down', function () {
         $this->parliament->respond('Vote', Http::response('', 400));
 
-        $this->actingAs($this->editor)->getJson(resultUrl('workspaces.affairs.votes.results.index', $this->nr))
+        candidatesFor($this->nr)
             ->assertStatus(503)->assertJsonPath('message', __('results.errors.unavailable'));
         linkResult($this->nr, '33896')->assertSessionHasErrors(['source_id' => __('results.errors.unavailable')]);
     });
 
     it('is for editors, and for affairs from Curia Vista only', function () {
         $viewer = memberOf($this->workspace, WorkspaceRole::Viewer);
-        $this->actingAs($viewer)->getJson(resultUrl('workspaces.affairs.votes.results.index', $this->nr))->assertForbidden();
+        candidatesFor($this->nr, $viewer)->assertForbidden();
         linkResult($this->nr, '33896', $viewer)->assertForbidden();
         $this->delete(resultUrl('workspaces.affairs.votes.result.destroy', $this->nr))->assertForbidden();
 
@@ -154,7 +164,7 @@ describe('importing', function () {
         linkResult($this->nr, '33896')->assertSessionHasNoErrors();
 
         $official = OfficialVote::query()->sole();
-        expect($this->nr->refresh()->official_vote_id)->toBe($official->id)
+        expect($this->nr->refresh()->result->official_vote_id)->toBe($official->id)
             ->and([$official->yes_count, $official->no_count, $official->abstain_count, $official->absent_count])->toBe([123, 63, 1, 12])
             ->and($official->votings()->count())->toBe(200)
             ->and($official->registration_number)->toBe('30156');
@@ -202,7 +212,8 @@ describe('importing', function () {
 
         expect(session('errors')->first('source_id'))->toBe(__("results.errors.{$error}", ['numbers' => 999999]))
             ->and(OfficialVote::query()->count())->toBe(0)
-            ->and($this->nr->refresh()->official_vote_id)->toBeNull();
+            ->and(Result::query()->count())->toBe(0)
+            ->and($this->nr->refresh()->result_id)->toBeNull();
     })->with([
         'unknown code' => [fn (array $rows) => [[...$rows[0], 'Decision' => 99], ...array_slice($rows, 1)], 'unknown_code'],
         'unknown person' => [fn (array $rows) => [[...$rows[0], 'PersonNumber' => 999999], ...array_slice($rows, 1)], 'unknown_people'],
@@ -350,14 +361,23 @@ describe('freezing', function () {
         $contact(['resulting_stance' => 'yes', 'resulting_vote_id' => $this->sr->id])->assertSessionHasErrors(['resulting_stance' => __('results.frozen')]);
     });
 
-    it('keeps council and roster day, but allows other changes to the vote', function () {
-        $payload = ['council' => 'SR', 'title' => 'Neuer Titel', 'kind' => 'gesamt', 'our_position' => 'no', 'majority_rule' => 'simple', 'roster_date' => '2026-12-08'];
+    it('fixes everything about the vote except its text', function () {
+        $payload = [
+            'council' => 'SR', 'title' => 'Neuer Titel', 'description' => 'Neu', 'kind' => 'gesamt', 'our_position' => 'yes',
+            'majority_rule' => 'simple', 'planned_date' => '2026-12-08', 'roster_date' => '2026-12-08', 'official_bill_id' => null,
+        ];
         $url = resultUrl('workspaces.affairs.votes.update', $this->sr);
+        $changes = ['council' => 'NR', 'kind' => 'eintreten', 'our_position' => 'no', 'majority_rule' => 'absolute_members', 'planned_date' => '2026-12-09', 'roster_date' => '2026-12-01'];
 
-        $this->patch($url, [...$payload, 'council' => 'NR', 'roster_date' => '2026-12-01'])->assertSessionHasErrors(['council', 'roster_date']);
+        $this->patch($url, [...$payload, ...$changes])->assertSessionHasErrors(array_fill_keys(array_keys($changes), __('results.vote_fixed')));
+        expect($this->sr->refresh()->title)->not->toBe('Neuer Titel');
+
         $this->patch($url, $payload)->assertSessionHasNoErrors();
+        expect($this->sr->refresh()->only(['title', 'description']))->toBe(['title' => 'Neuer Titel', 'description' => 'Neu']);
 
-        expect($this->sr->refresh()->title)->toBe('Neuer Titel')->and(resultProp($this->sr)['forUs'])->toBeFalse();
+        // Without the result, everything can be changed again.
+        $this->delete(resultUrl('workspaces.affairs.votes.result.destroy', $this->sr));
+        $this->patch($url, [...$payload, 'our_position' => 'no'])->assertSessionHasNoErrors();
     });
 
     it('lifts the freeze when the link is removed, and records both', function () {

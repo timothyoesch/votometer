@@ -1,4 +1,4 @@
-import type { ResultSummary } from './tally';
+import type { ResultItem, ResultSummary } from './tally';
 
 export type LabelChip = { id: string; name: string; color: string };
 export type TopicChip = { id: number; name: string };
@@ -79,6 +79,7 @@ export type AffairDetail = AffairListItem & {
     } | null;
     documents: DocumentItem[];
     votes: VoteItem[];
+    results: ResultItem[];
 };
 
 export type AffairFormOptions = {

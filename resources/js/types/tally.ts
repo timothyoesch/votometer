@@ -1,4 +1,4 @@
-import type { Outcome, Stance, Tally } from '@/lib/tally';
+import type { MajorityRule, Outcome, Stance, Tally } from '@/lib/tally';
 
 export type { Stance, Tally };
 
@@ -150,13 +150,17 @@ export type MatchSummary = {
     accuracy: number | null;
 };
 
-export type ResultRow = {
+/** How one member voted. */
+export type DecisionRow = {
     personId: number;
     name: string;
     canton: string | null;
     parlGroup: { abbreviation: string; color: string } | null;
-    stance: Stance;
     decision: OfficialDecision;
+};
+
+export type ResultRow = DecisionRow & {
+    stance: Stance;
     match: ResultMatch;
 };
 
@@ -168,6 +172,7 @@ export type ResultSummary = {
 };
 
 export type OfficialResult = ResultSummary & {
+    id: string;
     votedAt: string | null;
     subject: string | null;
     meaningYes: string | null;
@@ -186,18 +191,68 @@ export type OfficialResult = ResultSummary & {
     })[];
 };
 
+/** An official result of an affair (ResultPresenter::item). */
+export type ResultItem = {
+    id: string;
+    title: string;
+    council: 'NR' | 'SR';
+    /** As in the Amtliches Bulletin: «25.059/31147». */
+    reference: string | null;
+    votedAt: string | null;
+    yes: number;
+    no: number;
+    outcome: ResultSummary['outcome'];
+    majorityRule: MajorityRule;
+    majorityRuleLabel: string;
+};
+
+export type ResultDetail = ResultItem & {
+    subject: string | null;
+    meaningYes: string | null;
+    meaningNo: string | null;
+    source: 'odata' | 'openparldata';
+    abstain: number;
+    absent: number;
+    rows: DecisionRow[];
+};
+
+/** A vote of the council that can be added as a result (ResultController). */
+export type ResultCandidate = {
+    source: string;
+    sourceId: string;
+    council: 'NR' | 'SR';
+    reference: string | null;
+    votedAt: string | null;
+    billNumber: number | null;
+    subject: string | null;
+    meaningYes: string | null;
+    meaningNo: string | null;
+    title: string;
+    majorityRule: MajorityRule;
+    /** Already added to the affair. */
+    resultId: string | null;
+};
+
 /** Something a new scenario can start from (CreateScenarioPage.php). */
 export type ScenarioSourceItem = {
     type: 'scenario' | 'result';
-    /** Scenario ID; for a result, the vote's ID. */
+    /** ID of the scenario or of the result. */
     id: string;
     name: string | null;
     isMain: boolean;
     scope: 'vote' | 'affair' | 'workspace';
-    vote: string;
+    /** null: an official result, which needs no vote. */
+    vote: string | null;
     affair: string;
     date: string | null;
-    /** Our position differs, so Ja and Nein probably swap. */
-    swap: boolean;
+    /** In the Amtliches Bulletin, only for results. */
+    reference: string | null;
+    meaningYes: string | null;
+    meaningNo: string | null;
+    /**
+     * Our position differs, so Ja and Nein probably swap. null: nobody said
+     * what our position was, so people have to decide.
+     */
+    swap: boolean | null;
     counts: Partial<Record<Stance, number>>;
 };
