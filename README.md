@@ -2,9 +2,17 @@
 
 Votometer gives a coalition of lobbyists, NGOs and members of parliament a shared, live estimate of how each upcoming vote in the Swiss Federal Assembly will go, and of who still needs to be worked on.
 
-The product plan is in [PLAN.md](PLAN.md); the build order is in [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md).
+> Status: `v0.1.1` adds guests, official results and scenario management; see [docs/deploy.md](docs/deploy.md) for installing and updating. Workspace export and deletion are in the backlog (D-070).
 
-> Status: `v0.1.0` (MVP) is released; see [docs/deploy.md](docs/deploy.md). For the next release, guests and invite links (Phase 5, D-071 to D-075) and official results (Phase 6, D-076 to D-078) are built. Workspace export and deletion are in the backlog (D-070).
+## Screenshots
+
+The interface is in German. All pictures show example data: the names of the members are invented, and so are all stances and results.
+
+|                                                                                                                                                                |                                                                                                                                                            |
+| -------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| ![Vote count](resources/images/welcome/count-desktop.webp)<br>**Vote count** – The expected result, the votes still missing, and every member’s stance.        | ![Seating plan](resources/images/welcome/seats-desktop.webp)<br>**Seating plan** – The whole chamber, coloured by expected vote. A click changes a stance. |
+| ![Contact log](resources/images/welcome/contacts-desktop.webp)<br>**Contact log** – Who talked to whom, and what came out of it.                               | ![Scenarios](resources/images/welcome/scenarios-desktop.webp)<br>**Scenarios** – Play through variants and compare up to four of them.                     |
+| ![Official results](resources/images/welcome/result-desktop.webp)<br>**Official results** – After the vote: how accurate the count was, and who surprised you. | ![Guests](resources/images/welcome/guests-desktop.webp)<br>**Guests** – Invite people to a single affair with a link, without an account.                  |
 
 ## Stack
 
