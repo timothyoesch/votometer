@@ -61,9 +61,18 @@ function resultUrl(string $name, Vote $vote, array $extra = []): string
     return route($name, [test()->workspace, $vote->affair_id, $vote, ...$extra]);
 }
 
+/** Adds the result to the affair and links it to the vote, in one step. */
 function linkResult(Vote $vote, string $sourceId, ?User $as = null): TestResponse
 {
-    return test()->actingAs($as ?? test()->editor)->put(resultUrl('workspaces.affairs.votes.result.update', $vote), ['source_id' => $sourceId]);
+    return test()->actingAs($as ?? test()->editor)->post(route('workspaces.affairs.results.store', [test()->workspace, $vote->affair_id]), [
+        'council' => $vote->council->value, 'source_id' => $sourceId, 'title' => 'Resultat', 'majority_rule' => 'simple', 'vote_id' => $vote->id,
+    ]);
+}
+
+function candidatesFor(Vote $vote, ?User $as = null): TestResponse
+{
+    return test()->actingAs($as ?? test()->editor)
+        ->getJson(route('workspaces.affairs.results.candidates', [test()->workspace, $vote->affair_id, 'council' => $vote->council->value, 'vote' => $vote->id]));
 }
 
 function personId(int $number): int
@@ -106,7 +115,7 @@ function resultProp(Vote $vote, ?Scenario $scenario = null): array
 
 describe('finding results', function () {
     it('lists the National Council votes of the affair', function () {
-        $this->actingAs($this->editor)->getJson(resultUrl('workspaces.affairs.votes.results.index', $this->nr))
+        candidatesFor($this->nr)
             ->assertOk()
             ->assertJsonCount(1, 'candidates')
             ->assertJsonPath('candidates.0.sourceId', '33896')
@@ -116,7 +125,7 @@ describe('finding results', function () {
     });
 
     it('lists only the Council of States votes for a Council of States vote, in local time', function () {
-        $response = $this->actingAs($this->editor)->getJson(resultUrl('workspaces.affairs.votes.results.index', $this->sr))->assertOk()
+        $response = candidatesFor($this->sr)->assertOk()
             ->assertJsonCount(6, 'candidates');
 
         expect($response->json('candidates.0'))->toMatchArray(['sourceId' => 'Council_2_8755', 'subject' => 'Gesamtabstimmung', 'votedAt' => '2026-12-08T12:56:09+01:00']);
@@ -127,21 +136,21 @@ describe('finding results', function () {
         $row = fn (int $id, string $utc, ?int $bill = null) => ['ID' => $id, 'VoteEnd' => '/Date('.CarbonImmutable::parse($utc)->getTimestampMs().')/', 'BillNumber' => $bill, 'Subject' => "Nr. {$id}"];
         $this->parliament->transform('Vote', fn () => ['d' => ['results' => [$row(1, '2026-12-10 10:00'), $row(2, '2026-12-03 09:00'), $row(3, '2026-12-03 11:00'), $row(4, '2026-12-01 10:00')]]]);
 
-        $ids = $this->actingAs($this->editor)->getJson(resultUrl('workspaces.affairs.votes.results.index', $vote))->json('candidates.*.sourceId');
+        $ids = candidatesFor($vote)->json('candidates.*.sourceId');
         expect($ids)->toBe(['3', '2', '4', '1']);
     });
 
     it('says when the source is down', function () {
         $this->parliament->respond('Vote', Http::response('', 400));
 
-        $this->actingAs($this->editor)->getJson(resultUrl('workspaces.affairs.votes.results.index', $this->nr))
+        candidatesFor($this->nr)
             ->assertStatus(503)->assertJsonPath('message', __('results.errors.unavailable'));
         linkResult($this->nr, '33896')->assertSessionHasErrors(['source_id' => __('results.errors.unavailable')]);
     });
 
     it('is for editors, and for affairs from Curia Vista only', function () {
         $viewer = memberOf($this->workspace, WorkspaceRole::Viewer);
-        $this->actingAs($viewer)->getJson(resultUrl('workspaces.affairs.votes.results.index', $this->nr))->assertForbidden();
+        candidatesFor($this->nr, $viewer)->assertForbidden();
         linkResult($this->nr, '33896', $viewer)->assertForbidden();
         $this->delete(resultUrl('workspaces.affairs.votes.result.destroy', $this->nr))->assertForbidden();
 

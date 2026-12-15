@@ -21,6 +21,7 @@ use App\Tally\AssessmentService;
 use App\Tally\ScenarioRoster;
 use App\Tally\ScenarioSource;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Str;
 use Illuminate\Testing\TestResponse;
 
 uses(RefreshDatabase::class);
@@ -166,4 +167,72 @@ it('gives guests only the votes of their affair', function () {
     $store(['from_scenario' => $this->source->id])->assertSessionHasErrors('from_scenario');
     $store(['from_result' => $result->id])->assertSessionHasErrors('from_result');
     $store(['from_scenario' => $sibling->id])->assertSessionHasNoErrors();
+});
+
+describe('searching for a source', function () {
+    beforeEach(function () {
+        $this->otherAffair->forceFill(['title' => 'Importverbot für Pelz', 'short_number' => '25.059'])->save();
+        $this->result = linkInventedResult($this->other);
+        $this->result->officialVote->update(['registration_number' => '31147', 'meaning_yes' => 'Antrag der Mehrheit']);
+        $this->find = fn (string $q) => $this->actingAs($this->editor)
+            ->getJson(route('workspaces.affairs.votes.scenarios.sources', [$this->workspace, $this->affair, $this->vote, 'q' => $q]))->assertOk();
+    });
+
+    it('finds results and scenarios alike', function (string $q, array $types) {
+        expect(($this->find)($q)->json('sources.*.type'))->toBe($types);
+    })->with([
+        'affair' => ['pelz', ['result', 'scenario']],
+        'several words, any case' => ['IMPORTVERBOT 25.059', ['result', 'scenario']],
+        'number in the Bulletin' => ['25.059/31147', ['result']],
+        'title of the result' => ['eintreten', ['result']],
+        'kind' => ['resultat pelz', ['result']],
+        'scenario' => ['hauptszenario pelz', ['scenario']],
+        'wildcards are text' => ['%', []],
+        'nothing' => ['gibtesnicht', []],
+    ]);
+
+    it('offers a result once, and those without a vote', function () {
+        Vote::factory()->for_($this->otherAffair)->create(['council' => Council::NR, 'result_id' => $this->result->id, 'our_position' => OurPosition::No]);
+        expect(($this->find)('eintreten')->json('sources.*.id'))->toBe([$this->result->id])
+            ->and(($this->find)('eintreten')->json('sources.0.swap'))->toBeTrue();
+
+        Vote::query()->where('result_id', $this->result->id)->update(['result_id' => null]);
+        ($this->find)('eintreten')->assertJsonPath('sources.0.id', $this->result->id)
+            // No vote, no position: nothing to suggest.
+            ->assertJsonPath('sources.0.swap', null)->assertJsonPath('sources.0.meaningYes', 'Antrag der Mehrheit');
+        createFrom(['from_result' => $this->result->id])->assertSessionHasNoErrors();
+        expect(newStances())->toBe(['lean_yes', 'lean_no', 'abstain', 'unknown', 'unknown']);
+    });
+
+    it('does not suggest a direction when the votes disagree', function () {
+        Vote::factory()->for_($this->otherAffair)->create(['council' => Council::NR, 'result_id' => $this->result->id, 'our_position' => OurPosition::Yes]);
+        ($this->find)('eintreten')->assertJsonPath('sources.0.swap', null);
+    });
+
+    it('returns a page at most, and always the scenario one came from', function () {
+        Scenario::query()->insert(array_map(fn (int $i) => [
+            'id' => (string) Str::uuid(), 'workspace_id' => $this->workspace->id, 'vote_id' => $this->vote->id, 'name' => "Variante {$i}", 'is_main' => false, 'created_at' => now(), 'updated_at' => now(),
+        ], range(1, 30)));
+
+        ($this->find)('variante')->assertJsonCount(20, 'sources')->assertJsonPath('more', true);
+        ($this->find)('variante 30')->assertJsonCount(1, 'sources')->assertJsonPath('more', false);
+        $this->get(route('workspaces.affairs.votes.scenarios.create', [$this->workspace, $this->affair, $this->vote, 'from' => $this->source->id]))
+            ->assertInertia(fn ($page) => $page->has('sources', 21)->where('sources.0.id', $this->source->id)->where('more', true));
+    });
+
+    it('keeps to the council, the workspace, and for guests the affair', function () {
+        $sr = Vote::factory()->for_($this->affair)->create(['council' => Council::SR]);
+        app(ScenarioRoster::class)->mainScenario($sr);
+        $foreign = Affair::factory()->create(['workspace_id' => Workspace::factory()->create()->id, 'title' => 'Pelz anderswo']);
+        app(ScenarioRoster::class)->mainScenario(Vote::factory()->for_($foreign)->create(['council' => Council::NR]));
+
+        expect(($this->find)('')->json('sources.*.affair'))->each->not->toContain('anderswo')
+            ->and(($this->find)('')->json('sources'))->toHaveCount(2);
+
+        auth()->logout();
+        $link = InviteLink::factory()->forAffair($this->affair)->create(['created_by' => $this->editor->id, 'role' => WorkspaceRole::Editor]);
+        Guest::factory()->through($link)->withSession(str_repeat('b', 48))->create();
+        $this->withCookie(GuestSession::COOKIE, str_repeat('b', 48))->withCredentials()
+            ->getJson(route('guest.scenarios.sources', [$this->affair, $this->vote, 'q' => 'pelz']))->assertOk()->assertJsonCount(0, 'sources');
+    });
 });

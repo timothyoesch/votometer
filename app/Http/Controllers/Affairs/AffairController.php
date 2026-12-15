@@ -27,6 +27,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Gate;
+use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\ValidationException;
 use Inertia\Inertia;
@@ -95,11 +96,17 @@ class AffairController extends Controller
         ]);
     }
 
-    public function create(Workspace $workspace): Response
+    public function create(Request $request, Workspace $workspace): Response
     {
         Gate::authorize('create', Affair::class);
 
+        $number = $request->query('number');
+        $reference = $request->query('reference');
+
         return Inertia::render('affairs/Create', [
+            // From «Resultat hinzufügen», when the pasted result is of an affair nobody tracks yet.
+            'number' => is_string($number) ? Str::limit($number, 10, '') : null,
+            'reference' => is_string($reference) ? Str::limit($reference, 50, '') : null,
             'options' => $this->formOptions($workspace),
         ]);
     }
@@ -113,6 +120,7 @@ class AffairController extends Controller
 
         $validated = $request->validate([
             'short_number' => ['required', 'string', 'regex:'.OfficialAffairImporter::SHORT_NUMBER_PATTERN],
+            'reference' => ['nullable', 'string', 'max:50'],
         ], ['short_number.regex' => __('affairs.import.invalid_number')]);
 
         /** @var User $user */
@@ -125,7 +133,7 @@ class AffairController extends Controller
         } catch (AffairAlreadyTrackedException $e) {
             Inertia::flash('toast', ['type' => 'info', 'message' => __('affairs.import.already_tracked')]);
 
-            return to_route('workspaces.affairs.show', [$workspace, $e->affair]);
+            return $this->afterImport($workspace, $e->affair, $validated['reference'] ?? null);
         } catch (AffairNotFoundException) {
             throw ValidationException::withMessages(['short_number' => __('affairs.import.not_found', ['number' => $validated['short_number']])]);
         } catch (RuntimeException $e) {
@@ -136,7 +144,17 @@ class AffairController extends Controller
 
         Inertia::flash('toast', ['type' => 'success', 'message' => __('affairs.import.done')]);
 
-        return to_route('workspaces.affairs.show', [$workspace, $affair]);
+        return $this->afterImport($workspace, $affair, $validated['reference'] ?? null);
+    }
+
+    /**
+     * With a reference, go on with the result it was imported for.
+     */
+    private function afterImport(Workspace $workspace, Affair $affair, ?string $reference): RedirectResponse
+    {
+        return $reference !== null && $affair->isImported()
+            ? to_route('workspaces.affairs.results.create', [$workspace, $affair, 'reference' => $reference])
+            : to_route('workspaces.affairs.show', [$workspace, $affair]);
     }
 
     /**

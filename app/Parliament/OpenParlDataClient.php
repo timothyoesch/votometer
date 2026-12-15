@@ -79,7 +79,7 @@ class OpenParlDataClient
                         ->withUserAgent((string) config('votometer.parliament.user_agent'))
                         ->acceptJson()
                         ->timeout((int) config('votometer.parliament.timeout'))
-                        ->retry(2, 2000, throw: true)
+                        ->retry(min(2, (int) config('votometer.parliament.retries')), 2000, throw: true)
                         ->get($next)
                         ->throw()
                         ->json();

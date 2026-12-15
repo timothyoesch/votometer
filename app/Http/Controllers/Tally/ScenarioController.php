@@ -37,6 +37,11 @@ class ScenarioController extends Controller
         return $this->createScenarioPage($request, $affair, $vote, $this->user($request));
     }
 
+    public function sources(Request $request, Workspace $workspace, Affair $affair, Vote $vote): JsonResponse
+    {
+        return $this->scenarioSourcesFor($request, $vote, $this->user($request));
+    }
+
     public function store(Request $request, Workspace $workspace, Affair $affair, Vote $vote): RedirectResponse
     {
         $scenario = $this->createScenario($request, $vote, $this->user($request));

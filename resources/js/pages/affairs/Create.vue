@@ -17,7 +17,12 @@ import {
 } from '@/routes/workspaces/affairs';
 import type { AffairFormOptions } from '@/types';
 
-defineProps<{ options: AffairFormOptions }>();
+const props = defineProps<{
+    options: AffairFormOptions;
+    /** From «Resultat hinzufügen»: the affair that the pasted result belongs to. */
+    number: string | null;
+    reference: string | null;
+}>();
 
 const page = usePage();
 const slug = computed(() => page.props.currentWorkspace?.slug ?? '');
@@ -29,7 +34,10 @@ setLayoutProps({
     ],
 });
 
-const importForm = useForm({ short_number: '' });
+const importForm = useForm({
+    short_number: props.number ?? '',
+    reference: props.reference,
+});
 const submitImport = () =>
     importForm.post(importMethod(slug.value).url, { preserveScroll: true });
 </script>

@@ -54,16 +54,6 @@ class OfficialVoteFinder
     }
 
     /**
-     * @return list<OfficialVoteCandidate>
-     */
-    public function forVote(Vote $vote): array
-    {
-        $affair = $vote->affair->officialAffair;
-
-        return $affair === null ? [] : $this->forAffair($affair, $vote->council, $vote);
-    }
-
-    /**
      * Votes of the affair with this number. The councils count separately, so
      * there can be one in each (D-083).
      *

@@ -543,7 +543,7 @@
             "majorityRuleHelp": "Bei der Ausgabenbremse braucht es die Mehrheit aller Mitglieder (Nationalrat 101, Ständerat 24).",
             "submitCreate": "Abstimmung erfassen",
             "submitEdit": "Speichern",
-            "frozenHelp": "Rat und Ratszusammensetzung stehen fest, solange ein offizielles Resultat verknüpft ist."
+            "frozenHelp": "Ein offizielles Resultat ist verknüpft. Deshalb lassen sich nur noch Titel und Beschreibung ändern. Für alles andere entfernen Sie zuerst die Verknüpfung auf der Seite der Abstimmung."
         }
     },
     "labels": {
@@ -741,11 +741,11 @@
                 }
             },
             "source": "Haltungen übernehmen aus",
-            "search": "Szenario, Abstimmung oder Geschäft suchen",
+            "search": "Suchen, z. B. Titel, Geschäft oder 25.059/31147",
             "result": "Offizielles Resultat",
             "scopes": {
                 "vote": "Diese Abstimmung",
-                "affair": "Andere Abstimmungen in diesem Geschäft",
+                "affair": "Dieses Geschäft",
                 "workspace": "Andere Geschäfte"
             },
             "direction": {
@@ -753,14 +753,19 @@
                 "same": "Ja, Haltungen unverändert übernehmen",
                 "swap": "Nein, Ja und Nein vertauschen",
                 "positionsMatch": "Vorschlag: unverändert, weil Ihre Position in beiden Abstimmungen gleich ist.",
-                "positionsDiffer": "Vorschlag: vertauschen, weil Ihre Position in den beiden Abstimmungen verschieden ist."
+                "positionsDiffer": "Vorschlag: vertauschen, weil Ihre Position in den beiden Abstimmungen verschieden ist.",
+                "undecided": "Zu diesem Resultat ist keine eindeutige Position von Ihnen bekannt. Vergleichen Sie, was ein Ja bedeutete, und wählen Sie."
             },
             "covered": "Haltungen für {covered} von {total} Ratsmitgliedern:",
             "copies": {
                 "vote": "Auch Sicherheit, Quelle und Notizen werden kopiert.",
                 "scenario": "Sicherheit, Quelle und Notizen bleiben beim anderen Szenario. Erwartete Abwesenheiten werden zu «Offen».",
                 "result": "Ein Ja wird zu «eher Ja», ein Nein zu «eher Nein». Wer nicht gestimmt hat, bleibt «Offen». Als Quelle steht «Bisheriges Abstimmungsverhalten»."
-            }
+            },
+            "searching": "Wird gesucht …",
+            "noMatch": "Nichts gefunden.",
+            "failed": "Die Suche hat nicht geklappt. Versuchen Sie es noch einmal.",
+            "more": "Es gibt noch mehr. Suchen Sie, um die Liste einzugrenzen."
         },
         "verifyHelp": "Bestätigt, dass dieses Szenario dem aktuellen Wissensstand entspricht. Jede spätere Änderung einer Haltung macht die Verifizierung «veraltet».",
         "verifyComment": "Kommentar (optional)",
@@ -962,7 +967,6 @@
         "forUs": "in unserem Sinn",
         "againstUs": "gegen unsere Position",
         "inList": "Resultat: {yes} Ja : {no} Nein, {outcome}",
-        "subject": "Gegenstand",
         "bill": "Vorlage {number}",
         "change": "Anderes Resultat",
         "overview": "Trefferquote der Szenarien",
@@ -974,7 +978,7 @@
         "notInCouncil": "{count} Mitglied der gewählten Ratszusammensetzung war bei dieser Abstimmung nicht im Rat. | {count} Mitglieder der gewählten Ratszusammensetzung waren bei dieser Abstimmung nicht im Rat.",
         "changedLater": "nach der Abstimmung erstellt oder geändert",
         "frozen": "Eingefroren",
-        "frozenHelp": "Ein offizielles Resultat ist verknüpft. Die Szenarien lassen sich nicht mehr ändern.",
+        "frozenHelp": "Ein offizielles Resultat ist verknüpft. Die Abstimmung und ihre Szenarien lassen sich nicht mehr ändern.",
         "search": "Name, Kanton oder Fraktion",
         "noRows": "Keine Ratsmitglieder gefunden.",
         "matches": {
@@ -1007,25 +1011,79 @@
         },
         "person": "({hits} von {rated} Einschätzungen trafen zu)",
         "surpriseCount": "· {count} Überraschung | · {count} Überraschungen",
-        "link": {
-            "open": "Offizielles Resultat verknüpfen",
-            "title": "Offizielles Resultat verknüpfen",
-            "help": "Wählen Sie die Abstimmung des Rates, die zu dieser Abstimmung gehört.",
-            "loading": "Abstimmungen werden geladen …",
-            "none": "Zu diesem Geschäft sind für diesen Rat noch keine Abstimmungen veröffentlicht.",
-            "srDelay": "Resultate des Ständerates erscheinen meist erst am Morgen nach der Abstimmung.",
-            "search": "Suchen, z. B. Gesamtabstimmung",
-            "noMatch": "Keine passende Abstimmung.",
-            "noSubject": "Ohne Bezeichnung",
-            "freezes": "Danach lassen sich die Szenarien dieser Abstimmung nicht mehr ändern. Sie können die Verknüpfung jederzeit wieder entfernen.",
-            "submit": "Verknüpfen"
-        },
         "unlink": {
             "open": "Verknüpfung entfernen",
             "title": "Verknüpfung entfernen?",
             "description": "Der Vergleich verschwindet, und alle Szenarien lassen sich wieder bearbeiten. Ihre Einschätzungen bleiben erhalten.",
             "confirm": "Entfernen"
         },
-        "compact": "Überraschungen: {surprises}, Abweichungen: {deviations}, offen: {open}"
+        "compact": "Überraschungen: {surprises}, Abweichungen: {deviations}, offen: {open}",
+        "subject": "Gegenstand",
+        "noSubject": "Ohne Bezeichnung",
+        "open": "Resultat ansehen",
+        "section": {
+            "heading": "Resultate",
+            "new": "Resultat hinzufügen",
+            "empty": "Noch keine Resultate. Fügen Sie das Resultat einer Abstimmung aus dem Amtlichen Bulletin hinzu. Sie brauchen dafür keine eigene Abstimmung zu erfassen."
+        },
+        "create": {
+            "title": "Resultat hinzufügen",
+            "forVote": "Für den Vergleich mit: {vote}",
+            "reference": "Verweis aus dem Amtlichen Bulletin",
+            "referenceHelp": "Kopieren Sie im Amtlichen Bulletin den Text oder den Link, der mit «namentlich» beginnt, und fügen Sie ihn hier ein.",
+            "placeholder": "z. B. namentlich - nominatif: 25.059/31147",
+            "searching": "Abstimmung wird gesucht …",
+            "found": "Gefunden",
+            "several": "Diese Nummer gibt es in beiden Räten. Welche Abstimmung meinen Sie?",
+            "goTo": "Im Geschäft {number} hinzufügen",
+            "import": "Geschäft {number} erfassen",
+            "noReference": "Keinen Verweis zur Hand? Aus der Liste wählen",
+            "council": "Rat",
+            "load": "Abstimmungen laden",
+            "loading": "Abstimmungen werden geladen …",
+            "none": "Zu diesem Geschäft sind für diesen Rat noch keine Abstimmungen veröffentlicht.",
+            "srDelay": "Resultate des Ständerates erscheinen meist erst am Morgen nach der Abstimmung.",
+            "search": "Suchen, z. B. Gesamtabstimmung",
+            "noMatch": "Keine passende Abstimmung.",
+            "added": "Bereits hinzugefügt",
+            "addedLink": "Dieses Resultat ist schon in diesem Geschäft.",
+            "wrongCouncil": "Diese Abstimmung fand im {found} statt, Ihre Abstimmung ist aber im {expected}. Verknüpfen lässt sie sich nur mit einer Abstimmung im selben Rat.",
+            "name": "Titel",
+            "majorityRule": "Nötiges Mehr",
+            "majorityRuleHelp": "Davon hängt ab, ob die Vorlage als angenommen gilt. Die Quellen nennen das Mehr nicht.",
+            "suggested": "Vorschlag: Mehrheit aller Mitglieder, weil es laut Bezeichnung um die Ausgabenbremse oder die Dringlichkeit geht.",
+            "submit": "Hinzufügen",
+            "submitLink": "Hinzufügen und verknüpfen",
+            "submitting": "Resultat wird übernommen …",
+            "unavailable": "Die Resultate sind im Moment nicht erreichbar. Versuchen Sie es später noch einmal.",
+            "tooMany": "Das waren zu viele Anfragen. Warten Sie eine Minute und versuchen Sie es noch einmal.",
+            "slow": "Die Quelle antwortet langsam. Das kann bis zu einer Minute dauern."
+        },
+        "show": {
+            "votes": "Damit verglichene Abstimmungen",
+            "noVotes": "Mit diesem Resultat wird noch keine Abstimmung verglichen.",
+            "groups": "Nach Fraktion",
+            "members": "Ratsmitglieder",
+            "group": "Fraktion",
+            "noGroup": "Ohne Fraktion",
+            "others": "Nicht gestimmt",
+            "editTitle": "Resultat bearbeiten",
+            "deleteTitle": "Resultat löschen?",
+            "deleteDescription": "Das Resultat verschwindet aus dem Geschäft. Szenarien, die davon ausgehen, bleiben erhalten. Sie können das Resultat jederzeit wieder hinzufügen.",
+            "inUse": "Löschen geht erst, wenn keine Abstimmung mehr damit verglichen wird. Entfernen Sie dort zuerst die Verknüpfung."
+        },
+        "assign": {
+            "open": "Offizielles Resultat verknüpfen",
+            "title": "Offizielles Resultat verknüpfen",
+            "help": "Wählen Sie das Resultat, das zu dieser Abstimmung gehört.",
+            "new": "Neues Resultat hinzufügen",
+            "freezes": "Danach lassen sich an der Abstimmung nur noch Titel und Beschreibung ändern, an ihren Szenarien nichts mehr. Sie können die Verknüpfung jederzeit wieder entfernen.",
+            "rule": "Im Vergleich gilt das Mehr, das bei Ihrer Abstimmung steht: {rule}.",
+            "submit": "Verknüpfen"
+        },
+        "councils": {
+            "NR": "Nationalrat",
+            "SR": "Ständerat"
+        }
     }
 }

@@ -15,6 +15,7 @@ use App\Models\Comment;
 use App\Models\Guest;
 use App\Models\InviteLink;
 use App\Models\Label;
+use App\Models\Result;
 use App\Models\User;
 use App\Models\Workspace;
 use Illuminate\Support\Facades\Gate;
@@ -34,7 +35,7 @@ class AffairPage
         $gate = Gate::forUser($actor);
 
         $affair->load([
-            'businessType', 'labels', 'topics', 'documents.media', 'votes.officialBill', 'votes.result.officialVote',
+            'businessType', 'labels', 'topics', 'documents.media', 'votes.officialBill', 'votes.result.officialVote', 'results.officialVote',
             'officialAffair.bills', 'officialAffair.rapporteurs.person', 'officialAffair.rapporteurs.bill',
             'officialAffair.relations',
         ]);
@@ -75,6 +76,7 @@ class AffairPage
                 'createLabels' => $gate->allows('create', Label::class),
                 'delete' => $gate->allows('delete', $affair),
                 'createVotes' => $canEdit,
+                'addResults' => $gate->allows('create', [Result::class, $affair]),
                 'manageDocuments' => $canEdit,
                 'manageGuests' => $canManageGuests,
                 'comment' => $gate->allows('create', [Comment::class, $affair]),

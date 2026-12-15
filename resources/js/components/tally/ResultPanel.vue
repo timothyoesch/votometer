@@ -1,24 +1,29 @@
 <script setup lang="ts">
-import { router } from '@inertiajs/vue3';
+import { Link, router } from '@inertiajs/vue3';
 import { Landmark } from '@lucide/vue';
 import { computed, ref } from 'vue';
 import ConfirmDialog from '@/components/ConfirmDialog.vue';
-import LinkResultDialog from '@/components/tally/LinkResultDialog.vue';
+import AssignResultDialog from '@/components/results/AssignResultDialog.vue';
 import { Button } from '@/components/ui/button';
+import { useAffairRoutes } from '@/composables/useAffairRoutes';
 import { formatDateTime } from '@/composables/useFormat';
 import { destroy as destroyResult } from '@/routes/workspaces/affairs/votes/result';
-import type { OfficialResult, VoteItem } from '@/types';
+import { create as createResult } from '@/routes/workspaces/affairs/results';
+import type { OfficialResult, ResultItem, VoteItem } from '@/types';
 
 /** The official result and how close each scenario came; or the offer to link it. */
 const props = defineProps<{
     params: { workspace: string; affair: string; vote: string };
     vote: VoteItem;
     result: OfficialResult | null;
+    /** Results of the affair in this council, to link one. */
+    results: ResultItem[];
     scenarioId: string;
     canLink: boolean;
 }>();
 const emit = defineEmits<{ scenario: [id: string] }>();
 
+const routes = useAffairRoutes();
 const linkOpen = ref(false);
 const unlinkOpen = ref(false);
 
@@ -42,6 +47,16 @@ const tone = computed(() =>
           : 'border-rose-500',
 );
 
+// Nothing to choose from yet: straight to adding one.
+const link = () => {
+    if (props.results.length > 0) {
+        linkOpen.value = true;
+        return;
+    }
+    const { vote, ...affair } = props.params;
+    router.visit(createResult(affair, { query: { vote } }).url);
+};
+
 const unlink = () => {
     unlinkOpen.value = false;
     router.delete(destroyResult(props.params).url, { preserveScroll: true });
@@ -58,9 +73,9 @@ const unlink = () => {
             variant="outline"
             size="sm"
             data-test="link-result"
-            @click="linkOpen = true"
+            @click="link"
         >
-            <Landmark class="size-4" />{{ $t('results.link.open') }}
+            <Landmark class="size-4" />{{ $t('results.assign.open') }}
         </Button>
     </div>
 
@@ -72,7 +87,7 @@ const unlink = () => {
         :aria-label="$t('results.heading')"
     >
         <div class="flex flex-wrap items-start justify-between gap-2">
-            <div>
+            <div class="min-w-64 flex-1">
                 <p class="text-sm text-muted-foreground">
                     {{ $t('results.heading')
                     }}<template v-if="result.votedAt">
@@ -114,21 +129,30 @@ const unlink = () => {
                     >
                 </p>
             </div>
-            <div v-if="canLink" class="flex gap-1">
-                <Button
-                    variant="ghost"
-                    size="sm"
-                    data-test="change-result"
-                    @click="linkOpen = true"
-                    >{{ $t('results.change') }}</Button
+            <div class="flex flex-wrap gap-1">
+                <Button variant="ghost" size="sm" as-child
+                    ><Link
+                        :href="routes.result({ ...params, result: result.id })"
+                        data-test="open-result"
+                        >{{ $t('results.open') }}</Link
+                    ></Button
                 >
-                <Button
-                    variant="ghost"
-                    size="sm"
-                    data-test="unlink-result"
-                    @click="unlinkOpen = true"
-                    >{{ $t('results.unlink.open') }}</Button
-                >
+                <template v-if="canLink">
+                    <Button
+                        variant="ghost"
+                        size="sm"
+                        data-test="change-result"
+                        @click="link"
+                        >{{ $t('results.change') }}</Button
+                    >
+                    <Button
+                        variant="ghost"
+                        size="sm"
+                        data-test="unlink-result"
+                        @click="unlinkOpen = true"
+                        >{{ $t('results.unlink.open') }}</Button
+                    >
+                </template>
             </div>
         </div>
 
@@ -269,11 +293,13 @@ const unlink = () => {
         </p>
     </section>
 
-    <LinkResultDialog
+    <AssignResultDialog
         v-if="canLink"
         v-model:open="linkOpen"
         :params="params"
-        :council="vote.council"
+        :vote="vote"
+        :results="results"
+        :current="result?.id ?? null"
     />
     <ConfirmDialog
         v-model:open="unlinkOpen"

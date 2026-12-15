@@ -47,9 +47,11 @@ Route::prefix('guest/{affair}')
     ->name('guest.')
     ->group(function () {
         Route::get('/', [GuestController::class, 'affair'])->name('affair');
+        Route::get('results/{result}', [GuestController::class, 'result'])->name('results.show');
         Route::get('votes/{vote}', [GuestController::class, 'vote'])->name('votes.show');
         Route::get('votes/{vote}/scenarios', [GuestController::class, 'scenarios'])->name('scenarios.index');
         Route::get('votes/{vote}/scenarios/create', [GuestController::class, 'newScenario'])->name('scenarios.create');
+        Route::get('votes/{vote}/scenarios/sources', [GuestController::class, 'scenarioSources'])->middleware('throttle:120,1')->name('scenarios.sources');
         Route::post('votes/{vote}/scenarios', [GuestController::class, 'storeScenario'])->middleware('throttle:10,1')->name('scenarios.store');
         Route::get('votes/{vote}/scenarios/{scenario}', [GuestController::class, 'vote'])->name('scenarios.show');
         Route::patch('votes/{vote}/scenarios/{scenario}', [GuestController::class, 'updateScenario'])->name('scenarios.update');
@@ -113,6 +115,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
                     Route::get('/', [ScenarioController::class, 'index'])->name('index');
                     Route::get('create', [ScenarioController::class, 'create'])->name('create');
                     Route::post('/', [ScenarioController::class, 'store'])->name('store');
+                    Route::get('sources', [ScenarioController::class, 'sources'])->middleware('throttle:120,1')->name('sources');
                     Route::get('{scenario}', [VoteTallyController::class, 'show'])->name('show');
                     Route::patch('{scenario}', [ScenarioController::class, 'update'])->name('update');
                     Route::delete('{scenario}', [ScenarioController::class, 'destroy'])->name('destroy');
@@ -126,14 +129,16 @@ Route::middleware(['auth', 'verified'])->group(function () {
                     Route::post('{scenario}/assessments/undo', [AssessmentController::class, 'undo'])
                         ->middleware('throttle:assessments')->name('assessments.undo');
                 });
-                // Official results of the affair (D-082). "candidates" asks the parliament services.
+                // Official results of the affair (D-082). "candidates", "lookup" and "store" ask the parliament services.
+                Route::get('affairs/{affair}/results/create', [ResultController::class, 'create'])->name('affairs.results.create');
+                Route::post('affairs/{affair}/results/lookup', [ResultController::class, 'lookup'])->middleware('throttle:30,1')->name('affairs.results.lookup');
                 Route::get('affairs/{affair}/results/candidates', [ResultController::class, 'candidates'])->middleware('throttle:30,1')->name('affairs.results.candidates');
                 Route::post('affairs/{affair}/results', [ResultController::class, 'store'])->middleware('throttle:10,1')->name('affairs.results.store');
+                Route::get('affairs/{affair}/results/{result}', [ResultController::class, 'show'])->name('affairs.results.show');
                 Route::patch('affairs/{affair}/results/{result}', [ResultController::class, 'update'])->name('affairs.results.update');
                 Route::delete('affairs/{affair}/results/{result}', [ResultController::class, 'destroy'])->name('affairs.results.destroy');
                 // The result a vote is compared with.
-                Route::get('affairs/{affair}/votes/{vote}/results', [OfficialResultController::class, 'index'])->middleware('throttle:20,1')->name('affairs.votes.results.index');
-                Route::put('affairs/{affair}/votes/{vote}/result', [OfficialResultController::class, 'update'])->middleware('throttle:10,1')->name('affairs.votes.result.update');
+                Route::put('affairs/{affair}/votes/{vote}/result', [OfficialResultController::class, 'update'])->name('affairs.votes.result.update');
                 Route::delete('affairs/{affair}/votes/{vote}/result', [OfficialResultController::class, 'destroy'])->name('affairs.votes.result.destroy');
                 Route::post('affairs/{affair}/votes', [VoteController::class, 'store'])->name('affairs.votes.store');
                 Route::get('affairs/{affair}/votes/{vote}/edit', [VoteController::class, 'edit'])->name('affairs.votes.edit');

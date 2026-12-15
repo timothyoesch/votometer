@@ -31,7 +31,7 @@ const params = computed(() => ({
     workspace: slug.value,
     affair: props.affair.id,
 }));
-// With an official result, the scenarios are frozen with council and roster.
+// With an official result, only title and description can change.
 const frozen = computed(() => props.vote?.result != null);
 const title = computed(() =>
     props.vote ? t('votes.form.editTitle') : t('votes.form.createTitle'),
@@ -99,6 +99,14 @@ const submit = () => {
             "
         />
 
+        <p
+            v-if="frozen"
+            class="rounded-lg border bg-muted/50 p-3 text-sm"
+            data-test="vote-frozen"
+        >
+            {{ $t('votes.form.frozenHelp') }}
+        </p>
+
         <form class="space-y-6" @submit.prevent="submit">
             <div class="grid gap-4 sm:grid-cols-2">
                 <div class="grid gap-2">
@@ -116,6 +124,7 @@ const submit = () => {
                     <NativeSelect
                         id="kind"
                         v-model="form.kind"
+                        :disabled="frozen"
                         :options="options.kinds"
                     />
                     <InputError :message="form.errors.kind" />
@@ -152,6 +161,7 @@ const submit = () => {
                 <NativeSelect
                     id="bill"
                     v-model="form.official_bill_id"
+                    :disabled="frozen"
                     :options="billOptions"
                 />
                 <InputError :message="form.errors.official_bill_id" />
@@ -166,6 +176,7 @@ const submit = () => {
                         id="planned_date"
                         v-model="form.planned_date"
                         type="date"
+                        :disabled="frozen"
                     />
                     <InputError :message="form.errors.planned_date" />
                 </div>
@@ -182,15 +193,11 @@ const submit = () => {
                     <InputError :message="form.errors.roster_date" />
                 </div>
                 <p class="text-xs text-muted-foreground sm:col-span-2">
-                    {{
-                        frozen
-                            ? $t('votes.form.frozenHelp')
-                            : $t('votes.form.rosterDateHelp')
-                    }}
+                    {{ $t('votes.form.rosterDateHelp') }}
                 </p>
             </div>
 
-            <fieldset class="grid gap-2">
+            <fieldset class="grid gap-2" :disabled="frozen">
                 <legend class="mb-1 text-sm font-medium">
                     {{ $t('votes.form.ourPosition') }}
                 </legend>
@@ -203,6 +210,7 @@ const submit = () => {
                         <input
                             v-model="form.our_position"
                             type="radio"
+                            class="disabled:opacity-50"
                             :value="value"
                         />
                         {{ label }}
@@ -221,6 +229,7 @@ const submit = () => {
                 <NativeSelect
                     id="majority_rule"
                     v-model="form.majority_rule"
+                    :disabled="frozen"
                     :options="options.majorityRules"
                 />
                 <p class="text-xs text-muted-foreground">

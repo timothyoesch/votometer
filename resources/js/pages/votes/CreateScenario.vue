@@ -5,12 +5,12 @@ import Heading from '@/components/Heading.vue';
 import InputError from '@/components/InputError.vue';
 import NativeSelect from '@/components/NativeSelect.vue';
 import TextArea from '@/components/TextArea.vue';
+import ScenarioSourcePicker from '@/components/tally/ScenarioSourcePicker.vue';
 import StanceBadge from '@/components/tally/StanceBadge.vue';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { useAffairRoutes } from '@/composables/useAffairRoutes';
-import { formatDate } from '@/composables/useFormat';
 import { STANCE_KEYS } from '@/composables/useStanceStyle';
 import { t } from '@/i18n';
 import { index as affairsIndex } from '@/routes/workspaces/affairs';
@@ -20,6 +20,8 @@ const props = defineProps<{
     affair: { id: string; title: string; shortNumber: string | null };
     vote: VoteItem;
     sources: ScenarioSourceItem[];
+    /** There are more than these: people have to search. */
+    more: boolean;
     /** Scenario to start with, from the page the person came from. */
     from: string | null;
     memberCount: number;
@@ -58,46 +60,27 @@ setLayoutProps({
 type Mode = 'copy' | 'lines' | 'empty';
 const MODES: Mode[] = ['copy', 'lines', 'empty'];
 const mode = ref<Mode>('copy');
-const keyOf = (s: ScenarioSourceItem) => `${s.type}:${s.id}`;
-const initial =
+const chosen = ref<ScenarioSourceItem | null>(
     props.sources.find((s) => s.type === 'scenario' && s.id === props.from) ??
-    props.sources[0];
-const chosenKey = ref(initial ? keyOf(initial) : '');
-const chosen = computed(() =>
-    props.sources.find((s) => keyOf(s) === chosenKey.value),
+        props.sources[0] ??
+        null,
 );
-const labelOf = (s: ScenarioSourceItem) =>
-    s.type === 'result' ? t('scenarios.create.result') : (s.name ?? '');
-
-const search = ref('');
-const groups = computed(() => {
-    const words = search.value.toLowerCase().split(/\s+/).filter(Boolean);
-    const found = props.sources.filter((s) => {
-        const text = `${labelOf(s)} ${s.vote} ${s.affair}`.toLowerCase();
-        // The chosen one stays visible, whatever the search.
-        return (
-            keyOf(s) === chosenKey.value || words.every((w) => text.includes(w))
-        );
-    });
-    return (['vote', 'affair', 'workspace'] as const)
-        .map((scope) => ({
-            scope,
-            sources: found.filter((s) => s.scope === scope),
-        }))
-        .filter((group) => group.sources.length > 0);
-});
 
 // --- Direction, only for another vote ------------------------------------------
 const fromOtherVote = computed(
-    () => chosen.value !== undefined && chosen.value.scope !== 'vote',
+    () => chosen.value !== null && chosen.value.scope !== 'vote',
 );
-const swap = ref(false);
+// null: nothing suggests a direction, so people have to choose one.
+const swap = ref<boolean | null>(false);
 watch(
     chosen,
     (source) =>
         (swap.value =
-            source !== undefined && fromOtherVote.value ? source.swap : false),
+            source !== null && fromOtherVote.value ? source.swap : false),
     { immediate: true },
+);
+const undecided = computed(
+    () => mode.value === 'copy' && fromOtherVote.value && swap.value === null,
 );
 
 // --- Preview -------------------------------------------------------------------
@@ -125,14 +108,14 @@ const lines = ref<Record<string, string>>({});
 const form = useForm({ name: '', description: '' });
 const errors = computed(() => form.errors as Record<string, string>);
 const submit = () => {
-    const source = mode.value === 'copy' ? chosen.value : undefined;
-    const other = source !== undefined && source.scope !== 'vote';
+    const source = mode.value === 'copy' ? chosen.value : null;
+    const other = source !== null && source.scope !== 'vote';
     form.transform((data) => ({
         ...data,
         branch_from: source && !other ? source.id : null,
         from_scenario: other && source.type === 'scenario' ? source.id : null,
         from_result: other && source.type === 'result' ? source.id : null,
-        swap: swap.value,
+        swap: swap.value ?? false,
         group_lines: mode.value === 'lines' ? lines.value : {},
     })).post(routes.storeScenario(params));
 };
@@ -213,59 +196,12 @@ const stanceOptions = computed(() => ({ '': '–', ...props.stances }));
                     <legend class="mb-2 text-sm font-medium">
                         {{ $t('scenarios.create.source') }}
                     </legend>
-                    <Input
-                        v-if="sources.length > 6"
-                        v-model="search"
-                        type="search"
-                        :placeholder="$t('scenarios.create.search')"
-                        :aria-label="$t('scenarios.create.search')"
+                    <ScenarioSourcePicker
+                        v-model="chosen"
+                        :sources="sources"
+                        :more="more"
+                        :search-url="(q) => routes.scenarioSources(params, q)"
                     />
-                    <div
-                        class="max-h-96 overflow-y-auto rounded-lg border text-sm"
-                        data-test="sources"
-                    >
-                        <section v-for="group in groups" :key="group.scope">
-                            <h2
-                                class="sticky top-0 border-b bg-muted px-3 py-1.5 text-xs font-medium text-muted-foreground"
-                            >
-                                {{
-                                    $t(`scenarios.create.scopes.${group.scope}`)
-                                }}
-                            </h2>
-                            <label
-                                v-for="s in group.sources"
-                                :key="keyOf(s)"
-                                class="flex cursor-pointer items-start gap-3 border-b p-3 last:border-b-0 hover:bg-muted/50"
-                            >
-                                <input
-                                    v-model="chosenKey"
-                                    type="radio"
-                                    name="source"
-                                    class="mt-1"
-                                    :value="keyOf(s)"
-                                />
-                                <span class="min-w-0">
-                                    <span class="block font-medium"
-                                        >{{ labelOf(s)
-                                        }}{{ s.isMain ? ' ★' : '' }}</span
-                                    >
-                                    <span
-                                        v-if="s.scope !== 'vote'"
-                                        class="block text-xs text-muted-foreground"
-                                    >
-                                        {{ s.vote
-                                        }}<template v-if="s.date"
-                                            >,
-                                            {{ formatDate(s.date) }}</template
-                                        >
-                                        <template v-if="s.scope === 'workspace'"
-                                            >· {{ s.affair }}</template
-                                        >
-                                    </span>
-                                </span>
-                            </label>
-                        </section>
-                    </div>
                     <InputError
                         :message="
                             errors.branch_from ??
@@ -279,6 +215,26 @@ const stanceOptions = computed(() => ({ '': '–', ...props.stances }));
                     <legend class="mb-2 text-sm font-medium">
                         {{ $t('scenarios.create.direction.label') }}
                     </legend>
+                    <dl
+                        v-if="chosen?.meaningYes || chosen?.meaningNo"
+                        class="mb-3 text-sm text-muted-foreground"
+                        data-test="source-meaning"
+                    >
+                        <div v-if="chosen.meaningYes">
+                            <dt class="inline">
+                                {{ $t('tally.stances.yes') }}:
+                            </dt>
+                            {{ ' ' }}
+                            <dd class="inline">{{ chosen.meaningYes }}</dd>
+                        </div>
+                        <div v-if="chosen.meaningNo">
+                            <dt class="inline">
+                                {{ $t('tally.stances.no') }}:
+                            </dt>
+                            {{ ' ' }}
+                            <dd class="inline">{{ chosen.meaningNo }}</dd>
+                        </div>
+                    </dl>
                     <div class="space-y-2 text-sm">
                         <label class="flex items-center gap-2"
                             ><input
@@ -302,16 +258,18 @@ const stanceOptions = computed(() => ({ '': '–', ...props.stances }));
                     <p class="mt-2 text-xs text-muted-foreground">
                         {{
                             $t(
-                                chosen?.swap
-                                    ? 'scenarios.create.direction.positionsDiffer'
-                                    : 'scenarios.create.direction.positionsMatch',
+                                chosen?.swap == null
+                                    ? 'scenarios.create.direction.undecided'
+                                    : chosen.swap
+                                      ? 'scenarios.create.direction.positionsDiffer'
+                                      : 'scenarios.create.direction.positionsMatch',
                             )
                         }}
                     </p>
                 </fieldset>
 
                 <section
-                    v-if="chosen"
+                    v-if="chosen && !undecided"
                     class="space-y-2 rounded-lg bg-muted/50 p-3 text-sm"
                     data-test="source-preview"
                     aria-live="polite"
@@ -370,7 +328,11 @@ const stanceOptions = computed(() => ({ '': '–', ...props.stances }));
             <div class="flex gap-2">
                 <Button
                     type="submit"
-                    :disabled="form.processing || (mode === 'copy' && !chosen)"
+                    :disabled="
+                        form.processing ||
+                        (mode === 'copy' && !chosen) ||
+                        undecided
+                    "
                     data-test="create-scenario"
                     >{{ $t('scenarios.create.submit') }}</Button
                 >

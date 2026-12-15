@@ -15,6 +15,7 @@ use App\Parliament\Import\OfficialVoteImporter;
 use App\Parliament\Import\OfficialVoteImportException;
 use App\Support\Audit;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
 
 /**
@@ -79,7 +80,23 @@ class OfficialResultService
      */
     public static function defaultTitle(OfficialVoteCandidate $candidate): string
     {
-        return mb_substr($candidate->subject ?? $candidate->meaningYes ?? __('results.untitled', ['number' => $candidate->registrationNumber ?? $candidate->sourceId]), 0, 255);
+        $title = $candidate->subject ?? $candidate->meaningYes ?? __('results.untitled', ['number' => $candidate->registrationNumber ?? $candidate->sourceId]);
+
+        return mb_substr(Str::squish($title), 0, 255);
+    }
+
+    /**
+     * The sources don't say which majority was needed, but name the cases that
+     * need the majority of all members (Art. 159 Abs. 3 BV): the spending
+     * brake and urgency. Subjects come in German or French. Only a suggestion.
+     */
+    public static function suggestedRule(OfficialVoteCandidate $candidate): MajorityRule
+    {
+        $text = "{$candidate->subject} {$candidate->meaningYes}";
+
+        return preg_match('/Ausgabenbremse|frein aux d[ée]penses|Dringlichkeitsklausel|clause d.urgence|absolutes Mehr/iu', $text) === 1
+            ? MajorityRule::AbsoluteMembers
+            : MajorityRule::Simple;
     }
 
     public function update(Result $result, string $title, MajorityRule $rule, User $by): void

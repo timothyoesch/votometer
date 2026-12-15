@@ -59,6 +59,7 @@ import {
     resync,
     show,
 } from '@/routes/workspaces/affairs';
+import { create as createResult } from '@/routes/workspaces/affairs/results';
 import {
     destroy as destroyDocument,
     store as storeDocument,
@@ -99,6 +100,7 @@ const props = defineProps<{
         update: boolean;
         delete: boolean;
         createVotes: boolean;
+        addResults: boolean;
         manageDocuments: boolean;
         manageGuests: boolean;
         comment: boolean;
@@ -602,6 +604,87 @@ const hasDetails = computed(
                                     </DropdownMenuItem>
                                 </DropdownMenuContent>
                             </DropdownMenu>
+                        </li>
+                    </ul>
+                </section>
+
+                <!-- Official results, with or without a vote (D-082) -->
+                <section
+                    v-if="affair.results.length || can.addResults"
+                    class="space-y-3"
+                >
+                    <div class="flex items-center justify-between gap-4">
+                        <h2 class="font-medium">
+                            {{ $t('results.section.heading') }}
+                        </h2>
+                        <Button
+                            v-if="can.addResults"
+                            size="sm"
+                            variant="outline"
+                            as-child
+                        >
+                            <Link
+                                :href="createResult(params)"
+                                data-test="new-result"
+                                ><Plus class="size-4" />{{
+                                    $t('results.section.new')
+                                }}</Link
+                            >
+                        </Button>
+                    </div>
+                    <p
+                        v-if="affair.results.length === 0"
+                        class="rounded-lg border border-dashed p-4 text-sm text-muted-foreground"
+                    >
+                        {{ $t('results.section.empty') }}
+                    </p>
+                    <ul
+                        v-else
+                        class="divide-y rounded-lg border"
+                        data-test="result-list"
+                    >
+                        <li
+                            v-for="result in affair.results"
+                            :key="result.id"
+                            class="relative flex items-center gap-3 p-3 transition-colors hover:bg-muted/50"
+                        >
+                            <Badge variant="secondary" class="shrink-0">{{
+                                result.council
+                            }}</Badge>
+                            <div class="min-w-0 flex-1">
+                                <Link
+                                    :href="
+                                        routes.result({
+                                            ...params,
+                                            result: result.id,
+                                        })
+                                    "
+                                    class="font-medium after:absolute after:inset-0"
+                                    data-test="open-result"
+                                    >{{ result.title }}</Link
+                                >
+                                <p class="text-xs text-muted-foreground">
+                                    {{
+                                        [
+                                            result.votedAt
+                                                ? formatDate(result.votedAt)
+                                                : '',
+                                            result.reference,
+                                        ]
+                                            .filter(Boolean)
+                                            .join(' · ')
+                                    }}
+                                </p>
+                            </div>
+                            <p class="shrink-0 text-right text-sm tabular-nums">
+                                {{ result.yes }} : {{ result.no }}
+                                <span
+                                    class="block text-xs text-muted-foreground"
+                                    >{{
+                                        $t(`results.outcomes.${result.outcome}`)
+                                    }}</span
+                                >
+                            </p>
                         </li>
                     </ul>
                 </section>

@@ -52,6 +52,7 @@ import type {
     Member,
     Mentionable,
     OfficialResult,
+    ResultItem,
     ScenarioDetail,
     ScenarioPermissions,
     ScenarioSummary,
@@ -70,6 +71,8 @@ const props = defineProps<{
     tally: Tally;
     /** The official result, once linked: the scenarios are frozen then. */
     result: OfficialResult | null;
+    /** Results of the affair in this council, to link one. */
+    results: ResultItem[];
     seatMap: SeatMap | null;
     committees: { id: number; name: string; title: string }[];
     options: TallyOptions;
@@ -507,6 +510,7 @@ const cantonColumns = computed<Group[]>(() =>
             :params="params"
             :vote="vote"
             :result="result"
+            :results="results"
             :scenario-id="props.scenario.id"
             :can-link="can.linkResult"
             @scenario="showScenario"

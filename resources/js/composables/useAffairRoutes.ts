@@ -3,11 +3,13 @@ import * as guestRoutes from '@/routes/guest';
 import * as guestAssessments from '@/routes/guest/assessments';
 import * as guestComments from '@/routes/guest/comments';
 import * as guestDocuments from '@/routes/guest/documents';
+import * as guestResults from '@/routes/guest/results';
 import * as guestScenarios from '@/routes/guest/scenarios';
 import * as guestVotes from '@/routes/guest/votes';
 import { show as showAffair } from '@/routes/workspaces/affairs';
 import { store as storeComment } from '@/routes/workspaces/affairs/comments';
 import { show as showDocument } from '@/routes/workspaces/affairs/documents';
+import { show as showResult } from '@/routes/workspaces/affairs/results';
 import { show as showVote } from '@/routes/workspaces/affairs/votes';
 import * as scenarios from '@/routes/workspaces/affairs/votes/scenarios';
 import {
@@ -39,6 +41,10 @@ export function useAffairRoutes() {
             guest
                 ? guestVotes.show({ affair: p.affair, vote: p.vote }).url
                 : showVote(p).url,
+        result: (p: AffairParams & { result: string }) =>
+            guest
+                ? guestResults.show({ affair: p.affair, result: p.result }).url
+                : showResult(p).url,
         document: (p: AffairParams & { document: string }) =>
             guest
                 ? guestDocuments.show({
@@ -98,6 +104,14 @@ export function useAffairRoutes() {
                   ).url
                 : scenarios.create(p, options).url;
         },
+        /** q: what people search for */
+        scenarioSources: (p: VoteParams, q: string) =>
+            guest
+                ? guestScenarios.sources(
+                      { affair: p.affair, vote: p.vote },
+                      { query: { q } },
+                  ).url
+                : scenarios.sources(p, { query: { q } }).url,
         storeScenario: (p: VoteParams) =>
             guest
                 ? guestScenarios.store({ affair: p.affair, vote: p.vote }).url
