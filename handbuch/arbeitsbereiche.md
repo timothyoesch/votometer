@@ -6,7 +6,7 @@ title: Arbeitsbereiche und Rollen
 
 ## Der Arbeitsbereich
 
-Ein Arbeitsbereich ist der gemeinsame Raum Ihrer Allianz. Alles, was Sie in Votometer erfassen – Geschäfte, Einschätzungen, Kommentare, Dokumente – gehört zu genau einem Arbeitsbereich. Wer nicht Mitglied ist, sieht nichts davon, auch nicht die Betreiber\*innen des Servers.
+Ein Arbeitsbereich ist der gemeinsame Raum Ihrer Allianz. Alles, was Sie in Votometer erfassen – Geschäfte, Einschätzungen, Kommentare, Dokumente – gehört zu genau einem Arbeitsbereich. Wer nicht Mitglied ist, sieht in Votometer nichts davon. Mehr dazu unter [Datenschutz](./datenschutz.md).
 
 Nach der Anmeldung sehen Sie die **Übersicht** Ihres Arbeitsbereichs: die nächsten Abstimmungen und die zuletzt geänderten Geschäfte.
 

@@ -8,7 +8,7 @@ Einschätzungen darüber, wie Ratsmitglieder abstimmen, und Notizen zu vertrauli
 
 ## Was Votometer dafür tut
 
-- **Getrennte Arbeitsbereiche.** Inhalte sind nur für Mitglieder des eigenen Arbeitsbereichs sichtbar. Auch wer den Server betreut, sieht ohne Einladung nichts davon.
+- **Getrennte Arbeitsbereiche.** Inhalte sind in Votometer nur für Mitglieder des eigenen Arbeitsbereichs sichtbar. Auch Administrator\*innen sehen sie nicht automatisch. Wer den Server betreibt, hat aber technisch Zugriff auf die gespeicherten Daten. Dieser Zugriff wird nur genutzt, wenn es für Betrieb, Wartung oder Support nötig ist.
 - **Zugang nur per Einladung.** Es gibt keine öffentliche Registrierung.
 - **Zwei-Faktor-Anmeldung** ist für Inhaber\*innen Pflicht und für alle anderen möglich.
 - **Keine Inhalte in E-Mails.** Einladungen und Erwähnungen enthalten nur einen Link, keinen Text und keine Haltung.
