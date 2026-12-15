@@ -18,6 +18,7 @@ use App\Support\RichText\TiptapRenderer;
 use App\Tally\AssessmentChange;
 use App\Tally\AssessmentService;
 use App\Tally\ScenarioRoster;
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Validation\ValidationException;
@@ -49,7 +50,7 @@ class CommentService
         ?Comment $parent = null,
         array $contact = [],
     ): Comment {
-        $rendered = $this->render($workspace->id, $body);
+        $rendered = $this->render($workspace->id, $body, $author);
 
         return DB::transaction(function () use ($workspace, $affair, $subjectType, $subjectId, $body, $kind, $author, $parent, $contact, $rendered) {
             $comment = new Comment([
@@ -90,7 +91,7 @@ class CommentService
      */
     public function update(Comment $comment, array $body, Actor $author): Comment
     {
-        $rendered = $this->render($comment->workspace_id, $body);
+        $rendered = $this->render($comment->workspace_id, $body, $author);
 
         DB::transaction(function () use ($comment, $body, $rendered, $author) {
             $comment->fill([
@@ -110,7 +111,7 @@ class CommentService
     {
         $comment->delete();
 
-        Audit::log('comment.deleted', $comment, ['affair_id' => $comment->affair_id, 'kind' => $comment->kind->value], $by instanceof User ? $by : null);
+        Audit::log('comment.deleted', $comment, ['affair_id' => $comment->affair_id, 'kind' => $comment->kind->value], $by instanceof Model ? $by : null);
     }
 
     /**
@@ -129,13 +130,15 @@ class CommentService
     }
 
     /**
+     * Guests can't mention people (D-071): their mentions stay plain text.
+     *
      * @param  array<string, mixed>  $body
      * @return array{html: string, text: string, mentions: list<int>}
      */
-    private function render(string $workspaceId, array $body): array
+    private function render(string $workspaceId, array $body, Actor $author): array
     {
         try {
-            return (new TiptapRenderer(self::mentionable($workspaceId)))->render($body);
+            return (new TiptapRenderer($author instanceof User ? self::mentionable($workspaceId) : []))->render($body);
         } catch (InvalidRichTextException $e) {
             throw ValidationException::withMessages(['body' => __('comments.invalid_body')]);
         }

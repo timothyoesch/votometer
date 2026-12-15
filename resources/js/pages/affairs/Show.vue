@@ -20,6 +20,7 @@ import {
     Trash2,
 } from '@lucide/vue';
 import { computed, nextTick, onMounted, ref } from 'vue';
+import InviteLinksSection from '@/components/guests/InviteLinksSection.vue';
 import CommentSection from '@/components/comments/CommentSection.vue';
 import ConfirmDialog from '@/components/ConfirmDialog.vue';
 import InputError from '@/components/InputError.vue';
@@ -46,6 +47,7 @@ import {
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { useAffairRoutes } from '@/composables/useAffairRoutes';
 import { formatDate, formatDateTime } from '@/composables/useFormat';
 import { useTabQuery } from '@/composables/useTabQuery';
 import { t } from '@/i18n';
@@ -59,7 +61,6 @@ import {
 } from '@/routes/workspaces/affairs';
 import {
     destroy as destroyDocument,
-    show as showDocument,
     store as storeDocument,
 } from '@/routes/workspaces/affairs/documents';
 import {
@@ -67,12 +68,12 @@ import {
     destroy as destroyVote,
     edit as editVote,
     move as moveVote,
-    show as showVote,
 } from '@/routes/workspaces/affairs/votes';
 import type {
     AffairDetail,
     CommentItem,
     DocumentItem,
+    InviteLinkItem,
     LabelChip,
     Mentionable,
     VoteItem,
@@ -99,26 +100,32 @@ const props = defineProps<{
         delete: boolean;
         createVotes: boolean;
         manageDocuments: boolean;
+        manageGuests: boolean;
         comment: boolean;
         createLabels: boolean;
     };
+    inviteLinks: InviteLinkItem[];
     comments: CommentItem[];
     mentionable: Mentionable[];
 }>();
 
 const page = usePage();
+const routes = useAffairRoutes();
 const slug = computed(() => page.props.currentWorkspace?.slug ?? '');
 const params = computed(() => ({
     workspace: slug.value,
     affair: props.affair.id,
 }));
 
+// Guests have no list of affairs: their trail starts at their affair.
 setLayoutProps({
     breadcrumbs: [
-        { title: t('nav.affairs'), href: index(slug.value) },
+        ...(routes.isGuest
+            ? []
+            : [{ title: t('nav.affairs'), href: index(slug.value) }]),
         {
             title: props.affair.shortNumber ?? props.affair.title,
-            href: show(params.value),
+            href: routes.affair(params.value),
         },
     ],
 });
@@ -149,11 +156,20 @@ const texts = computed(() => {
 
 // --- Tabs: state in ?tab=, a #comment-… hash opens the discussion ----------
 const tab = useTabQuery(
-    ['uebersicht', 'texte', 'diskussion', 'dokumente', 'details'] as const,
+    [
+        'uebersicht',
+        'texte',
+        'diskussion',
+        'dokumente',
+        'details',
+        'gaeste',
+    ] as const,
     () => (window.location.hash.startsWith('#comment-') ? 'diskussion' : null),
 );
 onMounted(async () => {
     if (tab.value === 'texte' && texts.value.length === 0)
+        tab.value = 'uebersicht';
+    if (tab.value === 'gaeste' && !props.can.manageGuests)
         tab.value = 'uebersicht';
     if (!window.location.hash.startsWith('#comment-')) return;
     await nextTick();
@@ -407,6 +423,12 @@ const hasDetails = computed(
                 <TabsTrigger v-if="hasDetails" value="details">{{
                     $t('affairs.tabs.details')
                 }}</TabsTrigger>
+                <TabsTrigger
+                    v-if="can.manageGuests"
+                    value="gaeste"
+                    data-test="tab-guests"
+                    >{{ $t('affairs.tabs.guests') }}</TabsTrigger
+                >
             </TabsList>
 
             <!-- Overview: our summary and the votes -->
@@ -462,7 +484,10 @@ const hasDetails = computed(
                             <div class="min-w-0 flex-1">
                                 <Link
                                     :href="
-                                        showVote({ ...params, vote: vote.id })
+                                        routes.vote({
+                                            ...params,
+                                            vote: vote.id,
+                                        })
                                     "
                                     class="font-medium after:absolute after:inset-0"
                                     data-test="open-vote"
@@ -642,10 +667,10 @@ const hasDetails = computed(
                         <a
                             :href="
                                 document.file
-                                    ? showDocument({
+                                    ? routes.document({
                                           ...params,
                                           document: document.id,
-                                      }).url
+                                      })
                                     : (document.url ?? '#')
                             "
                             target="_blank"
@@ -825,6 +850,11 @@ const hasDetails = computed(
                         })
                     }}
                 </p>
+            </TabsContent>
+
+            <!-- Invite links and guests (PLAN.md §7.4) -->
+            <TabsContent v-if="can.manageGuests" value="gaeste">
+                <InviteLinksSection :params="params" :links="inviteLinks" />
             </TabsContent>
         </Tabs>
     </div>

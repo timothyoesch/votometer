@@ -2,10 +2,14 @@
 
 namespace App\Providers;
 
+use App\Guests\GuestService;
+use App\Guests\GuestSession;
 use App\Models\Affair;
 use App\Models\AffairDocument;
 use App\Models\Assessment;
 use App\Models\Comment;
+use App\Models\Guest;
+use App\Models\InviteLink;
 use App\Models\Label;
 use App\Models\Organisation;
 use App\Models\Parliament\ParlGroup;
@@ -20,15 +24,21 @@ use App\Models\WorkspaceInvitation;
 use App\Support\CurrentActor;
 use App\Support\CurrentWorkspace;
 use App\Support\Translation\SwissOrthographyLoader;
+use App\Support\UserSessionHandler;
 use Carbon\CarbonImmutable;
+use Illuminate\Auth\Events\Login;
 use Illuminate\Cache\RateLimiting\Limit;
+use Illuminate\Contracts\Foundation\Application;
 use Illuminate\Contracts\Translation\Loader;
 use Illuminate\Database\Eloquent\Relations\Relation;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\RateLimiter;
+use Illuminate\Support\Facades\Session;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Validation\Rules\Password;
 
@@ -55,6 +65,33 @@ class AppServiceProvider extends ServiceProvider
         $this->configureMorphMap();
         $this->configureBlueprintMacros();
         $this->configureRateLimiting();
+        $this->configureGuests();
+    }
+
+    /**
+     * Invite-link guests (PLAN.md §7.4): the «guest» guard, and claiming what
+     * someone did as a guest when they sign in in the same browser.
+     */
+    protected function configureGuests(): void
+    {
+        Auth::viaRequest('guest-cookie', function (Request $request): ?Guest {
+            $guest = GuestSession::find($request, GuestSession::affairIdOf($request));
+
+            return $guest?->isActive() ? $guest : null;
+        });
+
+        // Same as Laravel's own «database» driver, except for `user_id`.
+        Session::extend('database', fn (Application $app) => new UserSessionHandler(
+            DB::connection(config('session.connection')), config('session.table'), config('session.lifetime'), $app,
+        ));
+
+        Event::listen(function (Login $event): void {
+            $token = GuestSession::token(request());
+
+            if ($token !== null && $event->user instanceof User) {
+                app(GuestService::class)->claim($event->user, $token);
+            }
+        });
     }
 
     /**
@@ -62,7 +99,12 @@ class AppServiceProvider extends ServiceProvider
      */
     protected function configureRateLimiting(): void
     {
-        RateLimiter::for('assessments', fn (Request $request) => Limit::perMinute(180)->by((string) ($request->user()?->getAuthIdentifier() ?? $request->ip())));
+        RateLimiter::for('assessments', fn (Request $request) => Limit::perMinute(180)->by(match (true) {
+            $request->user() !== null => 'user:'.$request->user()->getAuthIdentifier(),
+            // Runs before ResolveGuest; several guests may share one address.
+            GuestSession::token($request) !== null => 'guest:'.hash('sha256', (string) GuestSession::token($request)),
+            default => 'ip:'.$request->ip(),
+        }));
     }
 
     /**
@@ -86,6 +128,8 @@ class AppServiceProvider extends ServiceProvider
             'assessment' => Assessment::class,
             'scenario_verification' => ScenarioVerification::class,
             'comment' => Comment::class,
+            'invite_link' => InviteLink::class,
+            'guest' => Guest::class,
         ]);
     }
 
@@ -93,7 +137,7 @@ class AppServiceProvider extends ServiceProvider
     {
         /*
          * Actor columns `{name}_type` / `{name}_id`. String IDs, because users
-         * have integer keys and guests (Phase 5) have UUIDs.
+         * have integer keys and guests have UUIDs.
          */
         Blueprint::macro('actor', function (string $name, bool $nullable = true) {
             /** @var Blueprint $this */

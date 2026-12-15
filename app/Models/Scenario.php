@@ -23,6 +23,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  * @property string $name
  * @property bool $is_main
  * @property int|null $created_by
+ * @property string|null $created_by_guest_id
  * @property string|null $locked_by_type
  * @property string|null $locked_by_id
  * @property CarbonImmutable|null $locked_at

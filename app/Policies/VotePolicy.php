@@ -22,7 +22,7 @@ class VotePolicy
 
     public function view(Actor $actor, Vote $vote): bool
     {
-        return $this->canRead($actor, $vote->workspace_id);
+        return $this->canRead($actor, $vote->workspace_id) || $this->guestCanRead($actor, $vote->affair_id);
     }
 
     public function create(Actor $actor): bool

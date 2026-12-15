@@ -35,8 +35,8 @@ import {
 } from '@/components/ui/dropdown-menu';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
+import { useAffairRoutes } from '@/composables/useAffairRoutes';
 import { formatDateTime } from '@/composables/useFormat';
-import { show as showVote } from '@/routes/workspaces/affairs/votes';
 import * as scenarioRoutes from '@/routes/workspaces/affairs/votes/scenarios';
 import type {
     ScenarioDetail,
@@ -53,6 +53,9 @@ const props = defineProps<{
     parlGroups: { id: number; abbreviation: string }[];
     stances: Record<Stance, string>;
 }>();
+// Setting the main scenario, locking and verifying is for members only and
+// uses their routes directly.
+const routes = useAffairRoutes();
 const emit = defineEmits<{ compare: []; comment: [] }>();
 
 const at = computed(() => ({ ...props.params, scenario: props.scenario.id }));
@@ -66,8 +69,8 @@ const switchTo = (id: string | undefined) => {
     const target = props.scenarios.find((s) => s.id === id);
     router.visit(
         target?.isMain
-            ? showVote(props.params).url
-            : scenarioRoutes.show({ ...props.params, scenario: id }).url,
+            ? routes.vote(props.params)
+            : routes.scenario({ ...props.params, scenario: id }),
         fresh,
     );
 };
@@ -83,7 +86,7 @@ const create = reactive({
 });
 const submitCreate = () => {
     router.post(
-        scenarioRoutes.store(props.params).url,
+        routes.storeScenario(props.params),
         {
             name: create.name,
             branch_from: create.mode === 'branch' ? props.scenario.id : null,
@@ -108,7 +111,7 @@ const renameOpen = ref(false);
 const newName = ref(props.scenario.name);
 const rename = () =>
     router.patch(
-        scenarioRoutes.update(at.value).url,
+        routes.updateScenario(at.value),
         { name: newName.value },
         { ...options, onSuccess: () => (renameOpen.value = false) },
     );
@@ -134,7 +137,7 @@ const post = (url: string) => router.post(url, {}, options);
 // Delete: close the dialog at once, then load the main scenario afresh.
 const remove = () => {
     deleteOpen.value = false;
-    router.delete(scenarioRoutes.destroy(at.value).url, fresh);
+    router.delete(routes.destroyScenario(at.value), fresh);
 };
 const stanceOptions = computed(() => ({ '': '–', ...props.stances }));
 </script>
@@ -232,6 +235,7 @@ const stanceOptions = computed(() => ({ '': '–', ...props.stances }));
                     </DropdownMenuItem>
                     <DropdownMenuItem
                         v-if="can.createScenario"
+                        data-test="new-scenario"
                         @click="createOpen = true"
                         ><GitBranch class="size-4" />{{
                             $t('scenarios.new')

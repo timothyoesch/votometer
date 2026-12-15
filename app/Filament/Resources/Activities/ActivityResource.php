@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\Activities;
 
+use App\Contracts\Actor;
 use App\Filament\Resources\Activities\Pages\ManageActivities;
 use BackedEnum;
 use Filament\Actions\ViewAction;
@@ -127,8 +128,8 @@ class ActivityResource extends Resource
     {
         $causer = $record->causer;
 
-        if ($causer !== null && isset($causer->name)) {
-            return (string) $causer->name;
+        if ($causer instanceof Actor) {
+            return $causer->actorName();
         }
 
         return self::describe($record->causer_type, $record->causer_id);

@@ -4,6 +4,8 @@ use App\Enums\WorkspaceRole;
 use App\Models\Affair;
 use App\Models\AffairDocument;
 use App\Models\Comment;
+use App\Models\Guest;
+use App\Models\InviteLink;
 use App\Models\Label;
 use App\Models\Parliament\Person;
 use App\Models\Scenario;
@@ -109,6 +111,10 @@ const WORKSPACE_ROUTES = [
     'workspaces.affairs.documents.store',
     'workspaces.affairs.documents.show',
     'workspaces.affairs.documents.destroy',
+    'workspaces.affairs.invite-links.store',
+    'workspaces.affairs.invite-links.destroy',
+    'workspaces.affairs.guests.ban',
+    'workspaces.affairs.guests.unban',
     'workspaces.affairs.comments.store',
     'workspaces.comments.update',
     'workspaces.comments.destroy',
@@ -152,7 +158,12 @@ function childModelsOf(Workspace $workspace): array
     $comment->setActor('author', $member);
     $comment->save();
 
+    $link = InviteLink::factory()->forAffair($affair)->create();
+    $guest = Guest::factory()->through($link)->create();
+
     return [
+        'inviteLink' => $link->id,
+        'guest' => $guest->id,
         'member' => $member->id,
         'invitation' => $invitation->id,
         'affair' => $affair->id,

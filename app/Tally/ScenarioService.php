@@ -5,12 +5,14 @@ namespace App\Tally;
 use App\Contracts\Actor;
 use App\Enums\Stance;
 use App\Models\Assessment;
+use App\Models\Guest;
 use App\Models\Scenario;
 use App\Models\ScenarioVerification;
 use App\Models\User;
 use App\Models\Vote;
 use App\Parliament\Roster;
 use App\Support\Audit;
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
 
@@ -29,13 +31,14 @@ class ScenarioService
     /**
      * @param  array<int|string, string>  $groupLines  parl group id => stance, for «aus Fraktionslinien»
      */
-    public function create(Vote $vote, string $name, User $by, ?Scenario $branchFrom = null, array $groupLines = []): Scenario
+    public function create(Vote $vote, string $name, Actor $by, ?Scenario $branchFrom = null, array $groupLines = []): Scenario
     {
         return DB::transaction(function () use ($vote, $name, $by, $branchFrom, $groupLines) {
             $scenario = new Scenario(['name' => trim($name), 'is_main' => false]);
             $scenario->workspace_id = $vote->workspace_id;
             $scenario->vote_id = $vote->id;
-            $scenario->created_by = $by->id;
+            $scenario->created_by = $by instanceof User ? $by->id : null;
+            $scenario->created_by_guest_id = $by instanceof Guest ? $by->id : null;
             $scenario->parent_scenario_id = $branchFrom?->id;
             $scenario->save();
 
@@ -55,7 +58,7 @@ class ScenarioService
                 $this->applyGroupLines($scenario, $vote, $groupLines, $by);
             }
 
-            Audit::log('scenario.created', $scenario, ['vote_id' => $vote->id, 'branch_of' => $branchFrom?->id, 'name' => $scenario->name], $by);
+            Audit::log('scenario.created', $scenario, ['vote_id' => $vote->id, 'branch_of' => $branchFrom?->id, 'name' => $scenario->name], $this->model($by));
 
             return $scenario;
         });
@@ -64,7 +67,7 @@ class ScenarioService
     /**
      * @param  array<int|string, string>  $groupLines
      */
-    private function applyGroupLines(Scenario $scenario, Vote $vote, array $groupLines, User $by): void
+    private function applyGroupLines(Scenario $scenario, Vote $vote, array $groupLines, Actor $by): void
     {
         $members = app(Roster::class)->members($vote->council, $vote->roster_date);
         $changes = [];
@@ -204,8 +207,8 @@ class ScenarioService
         return $diff;
     }
 
-    private function model(Actor $actor): ?User
+    private function model(Actor $actor): ?Model
     {
-        return $actor instanceof User ? $actor : null;
+        return $actor instanceof Model ? $actor : null;
     }
 }

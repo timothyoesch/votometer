@@ -4,6 +4,7 @@ namespace App\Policies;
 
 use App\Contracts\Actor;
 use App\Enums\WorkspaceRole;
+use App\Models\Guest;
 use App\Models\Scenario;
 use App\Models\Vote;
 use App\Policies\Concerns\ChecksWorkspaceRole;
@@ -11,7 +12,9 @@ use App\Policies\Concerns\ChecksWorkspaceRole;
 /**
  * Members see scenarios; owners and editors work on them. A locked scenario
  * is read-only; only the person who locked it, or a workspace owner, can
- * unlock it (PLAN.md §6.2).
+ * unlock it (PLAN.md §6.2). Guests see the scenarios of their affair; with an
+ * editor link they also assess, create scenarios, and rename or delete their
+ * own. The main scenario, locks and verifications stay with members (D-071).
  */
 class ScenarioPolicy
 {
@@ -19,22 +22,24 @@ class ScenarioPolicy
 
     public function view(Actor $actor, Scenario $scenario): bool
     {
-        return $this->canRead($actor, $scenario->workspace_id);
+        return $this->canRead($actor, $scenario->workspace_id)
+            || $this->guestCanRead($actor, $scenario->vote->affair_id);
     }
 
     public function create(Actor $actor, Vote $vote): bool
     {
-        return $this->canEdit($actor, $vote->workspace_id);
+        return $this->canEdit($actor, $vote->workspace_id) || $this->guestCanEdit($actor, $vote->affair_id);
     }
 
     public function assess(Actor $actor, Scenario $scenario): bool
     {
-        return ! $scenario->isLocked() && $this->canEdit($actor, $scenario->workspace_id);
+        return ! $scenario->isLocked() && ($this->canEdit($actor, $scenario->workspace_id)
+            || $this->guestCanEdit($actor, $scenario->vote->affair_id));
     }
 
     public function update(Actor $actor, Scenario $scenario): bool
     {
-        return $this->assess($actor, $scenario);
+        return ! $scenario->isLocked() && ($this->canEdit($actor, $scenario->workspace_id) || $this->isGuestsOwn($actor, $scenario));
     }
 
     public function setMain(Actor $actor, Scenario $scenario): bool
@@ -64,6 +69,16 @@ class ScenarioPolicy
 
     public function delete(Actor $actor, Scenario $scenario): bool
     {
-        return ! $scenario->is_main && ! $scenario->isLocked() && $this->canEdit($actor, $scenario->workspace_id);
+        return ! $scenario->is_main && ! $scenario->isLocked()
+            && ($this->canEdit($actor, $scenario->workspace_id) || $this->isGuestsOwn($actor, $scenario));
+    }
+
+    /**
+     * Once members make it the main scenario, it is no longer the guest's.
+     */
+    private function isGuestsOwn(Actor $actor, Scenario $scenario): bool
+    {
+        return ! $scenario->is_main && $actor instanceof Guest && $scenario->created_by_guest_id === $actor->id
+            && $this->guestCanEdit($actor, $scenario->vote->affair_id);
     }
 }

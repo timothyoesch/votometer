@@ -22,7 +22,7 @@ class AffairPolicy
 
     public function view(Actor $actor, Affair $affair): bool
     {
-        return $this->canRead($actor, $affair->workspace_id);
+        return $this->canRead($actor, $affair->workspace_id) || $this->guestCanRead($actor, $affair->id);
     }
 
     public function create(Actor $actor): bool
@@ -33,6 +33,14 @@ class AffairPolicy
     }
 
     public function update(Actor $actor, Affair $affair): bool
+    {
+        return $this->canEdit($actor, $affair->workspace_id);
+    }
+
+    /**
+     * Invite links and guests of the affair (PLAN.md §7.4).
+     */
+    public function manageGuests(Actor $actor, Affair $affair): bool
     {
         return $this->canEdit($actor, $affair->workspace_id);
     }

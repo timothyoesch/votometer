@@ -3,6 +3,7 @@
 namespace App\Http\Middleware;
 
 use App\Enums\WorkspaceRole;
+use App\Models\Guest;
 use App\Models\User;
 use App\Models\Workspace;
 use App\Support\CurrentWorkspace;
@@ -48,8 +49,25 @@ class HandleInertiaRequests extends Middleware
             // Lazy: evaluated when the page renders, i.e. after ResolveWorkspace ran.
             'workspaces' => fn () => $this->workspaces($request),
             'currentWorkspace' => fn () => $this->currentWorkspace($request),
+            // Set by ResolveGuest on the pages of an invite-link guest.
+            'guest' => fn () => $this->guest($request),
             'sidebarOpen' => ! $request->hasCookie('sidebar_state') || $request->cookie('sidebar_state') === 'true',
         ];
+    }
+
+    /**
+     * @return array{id: string, name: string, affairId: string, canEdit: bool}|null
+     */
+    private function guest(Request $request): ?array
+    {
+        $guest = $request->attributes->get('guest');
+
+        return $guest instanceof Guest ? [
+            'id' => $guest->id,
+            'name' => $guest->display_name,
+            'affairId' => $guest->affair_id,
+            'canEdit' => $guest->inviteLink->role->canEditContent(),
+        ] : null;
     }
 
     /**

@@ -9,6 +9,9 @@ use App\Http\Controllers\Comments\AffairOwnerController;
 use App\Http\Controllers\Comments\CommentController;
 use App\Http\Controllers\Comments\PersonController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\Guests\GuestController;
+use App\Http\Controllers\Guests\InviteLinkController;
+use App\Http\Controllers\Guests\JoinController;
 use App\Http\Controllers\InvitationController;
 use App\Http\Controllers\PortraitController;
 use App\Http\Controllers\Tally\AssessmentController;
@@ -29,6 +32,36 @@ Route::middleware('throttle:30,1')->group(function () {
         ->middleware(['guest', 'throttle:6,1'])
         ->name('invitations.register');
 });
+
+// Invite links for guests without an account (PLAN.md §7.4).
+Route::get('join/{token}', [JoinController::class, 'show'])->middleware('throttle:30,1')->name('join.show');
+Route::post('join/{token}', [JoinController::class, 'store'])->middleware('throttle:10,1')->name('join.store');
+
+// All a guest can reach: their one affair (ResolveGuest). The routes under
+// /w/{workspace} stay closed to guests.
+Route::prefix('guest/{affair}')
+    ->middleware('guest-of-affair')
+    ->scopeBindings()
+    ->name('guest.')
+    ->group(function () {
+        Route::get('/', [GuestController::class, 'affair'])->name('affair');
+        Route::get('votes/{vote}', [GuestController::class, 'vote'])->name('votes.show');
+        Route::post('votes/{vote}/scenarios', [GuestController::class, 'storeScenario'])->middleware('throttle:10,1')->name('scenarios.store');
+        Route::get('votes/{vote}/scenarios/{scenario}', [GuestController::class, 'vote'])->name('scenarios.show');
+        Route::patch('votes/{vote}/scenarios/{scenario}', [GuestController::class, 'updateScenario'])->name('scenarios.update');
+        Route::delete('votes/{vote}/scenarios/{scenario}', [GuestController::class, 'destroyScenario'])->name('scenarios.destroy');
+        Route::get('votes/{vote}/scenarios/{scenario}/compare', [GuestController::class, 'compare'])->name('scenarios.compare');
+        Route::post('votes/{vote}/scenarios/{scenario}/assessments', [GuestController::class, 'assess'])
+            ->middleware('throttle:assessments')->name('assessments.update');
+        Route::post('votes/{vote}/scenarios/{scenario}/assessments/undo', [GuestController::class, 'undo'])
+            ->middleware('throttle:assessments')->name('assessments.undo');
+        Route::get('votes/{vote}/scenarios/{scenario}/history', [GuestController::class, 'history'])->name('history');
+        Route::post('comments', [GuestController::class, 'storeComment'])->middleware('throttle:30,1')->name('comments.store');
+        Route::patch('comments/{comment}', [GuestController::class, 'updateComment'])->name('comments.update');
+        Route::delete('comments/{comment}', [GuestController::class, 'destroyComment'])->name('comments.destroy');
+        Route::get('documents/{document}', [GuestController::class, 'document'])->name('documents.show');
+        Route::get('portraits/{person}', [GuestController::class, 'portrait'])->withoutScopedBindings()->name('portraits.show');
+    });
 
 Route::middleware(['auth', 'verified'])->group(function () {
     Route::post('invitations/{token}/accept', [InvitationController::class, 'accept'])
@@ -98,6 +131,12 @@ Route::middleware(['auth', 'verified'])->group(function () {
                 Route::post('affairs/{affair}/documents', [AffairDocumentController::class, 'store'])->name('affairs.documents.store');
                 Route::get('affairs/{affair}/documents/{document}', [AffairDocumentController::class, 'show'])->name('affairs.documents.show');
                 Route::delete('affairs/{affair}/documents/{document}', [AffairDocumentController::class, 'destroy'])->name('affairs.documents.destroy');
+
+                // Invite links and guests (Phase 5).
+                Route::post('affairs/{affair}/invite-links', [InviteLinkController::class, 'store'])->middleware('throttle:20,1')->name('affairs.invite-links.store');
+                Route::delete('affairs/{affair}/invite-links/{inviteLink}', [InviteLinkController::class, 'destroy'])->name('affairs.invite-links.destroy');
+                Route::post('affairs/{affair}/guests/{guest}/ban', [InviteLinkController::class, 'ban'])->name('affairs.guests.ban');
+                Route::post('affairs/{affair}/guests/{guest}/unban', [InviteLinkController::class, 'unban'])->name('affairs.guests.unban');
 
                 // Comments and contact logs (Phase 8).
                 Route::post('affairs/{affair}/comments', [CommentController::class, 'store'])->middleware('throttle:60,1')->name('affairs.comments.store');

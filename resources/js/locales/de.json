@@ -134,7 +134,7 @@
         },
         "access": {
             "title": "Zugang per Einladung",
-            "text": "Eine öffentliche Registrierung gibt es nicht. Sie erhalten eine Einladung per E-Mail von jemandem aus Ihrem Arbeitsbereich und legen dabei Ihr Konto an."
+            "text": "Eine öffentliche Registrierung gibt es nicht. Sie erhalten eine Einladung per E-Mail von jemandem aus Ihrem Arbeitsbereich und legen dabei Ihr Konto an. Wer nur bei einem einzelnen Geschäft mithilft, braucht kein Konto: Ein Einladungslink genügt."
         }
     },
     "auth": {
@@ -466,7 +466,8 @@
             "texts": "Texte",
             "discussion": "Diskussion",
             "documents": "Dokumente",
-            "details": "Details"
+            "details": "Details",
+            "guests": "Gäste"
         },
         "texts": {
             "submitted": "Eingereichter Text",
@@ -788,5 +789,73 @@
             "history": "Verlauf"
         },
         "addNote": "Notiz hinzufügen"
+    },
+    "guests": {
+        "badge": "Gast",
+        "badgeViewer": "Gast (nur lesen)",
+        "heading": "Gäste",
+        "description": "Über einen Einladungslink arbeiten Personen ohne Konto bei diesem einen Geschäft mit.",
+        "new": "Einladungslink erstellen",
+        "empty": "Noch keine Einladungslinks.",
+        "roles": {
+            "editor": "Bearbeiten",
+            "viewer": "Nur lesen und kommentieren"
+        },
+        "status": {
+            "open": "Offen",
+            "expired": "Abgelaufen",
+            "full": "Ausgeschöpft",
+            "revoked": "Zurückgezogen"
+        },
+        "uses": "{count} Gast beigetreten | {count} Gäste beigetreten",
+        "usesOf": "{count} von höchstens {max} Gästen beigetreten",
+        "expires": "gültig bis {date}",
+        "createdBy": "erstellt von {name}",
+        "lastSeen": "Zuletzt aktiv: {date}",
+        "claimedBy": "Jetzt Mitglied: {name}",
+        "revoke": "Zurückziehen",
+        "revokeTitle": "Link «{label}» zurückziehen?",
+        "revokeDescription": "Der Link funktioniert dann nicht mehr, und alle Gäste, die darüber beigetreten sind, verlieren sofort den Zugang. Ihre Beiträge bleiben erhalten. Das lässt sich nicht rückgängig machen.",
+        "ban": "Sperren",
+        "unban": "Sperre aufheben",
+        "banTitle": "{name} sperren?",
+        "banDescription": "Der Gast verliert sofort den Zugang. Seine Beiträge bleiben erhalten. Wer den Link noch hat, kann mit einem anderen Browser wieder beitreten – ziehen Sie dafür den Link zurück.",
+        "form": {
+            "warning": "Gäste sehen alles zu diesem Geschäft: die Einschätzungen in allen Szenarien mit Notizen, alle Kommentare und Kontaktprotokolle sowie die Dokumente. Andere Geschäfte und allgemeine Notizen zu Ratsmitgliedern sehen sie nicht.",
+            "label": "Bezeichnung",
+            "labelPlaceholder": "z. B. Büro Nationalrätin Muster",
+            "role": "Berechtigung",
+            "roleHelp": {
+                "editor": "Gäste ändern Einschätzungen, legen Szenarien an und schreiben Kommentare.",
+                "viewer": "Gäste lesen mit und schreiben Kommentare."
+            },
+            "maxUses": "Höchstzahl Gäste",
+            "unlimited": "unbegrenzt",
+            "expiresOn": "Gültig bis",
+            "limitsHelp": "Höchstzahl und Datum gelten für neue Gäste. Wer schon dabei ist, behält den Zugang.",
+            "submit": "Link erstellen"
+        },
+        "created": {
+            "title": "Ihr Einladungslink",
+            "description": "Kopieren Sie den Link jetzt. Er wird aus Sicherheitsgründen nur dieses eine Mal angezeigt.",
+            "copy": "Kopieren",
+            "copied": "Kopiert"
+        },
+        "join": {
+            "title": "Einladung",
+            "intro": "{name} lädt Sie ein, bei diesem Geschäft mitzuarbeiten:",
+            "introAnonymous": "Sie sind eingeladen, bei diesem Geschäft mitzuarbeiten:",
+            "canEdit": "Sie können Einschätzungen ändern und kommentieren.",
+            "canRead": "Sie können mitlesen und kommentieren.",
+            "name": "Ihr Name",
+            "submit": "Beitreten",
+            "confidential": "Ihr Name steht bei allem, was Sie beitragen. Behandeln Sie die Inhalte vertraulich und geben Sie den Link nicht weiter.",
+            "invalidTitle": "Dieser Link ist nicht gültig",
+            "invalidDescription": "Der Link ist abgelaufen, ausgeschöpft oder wurde zurückgezogen. Bitten Sie die Person, die Sie eingeladen hat, um einen neuen."
+        },
+        "ended": {
+            "title": "Ihr Zugang ist beendet",
+            "description": "Sie haben keinen Zugang mehr zu diesem Geschäft. Wenden Sie sich bei Fragen an die Person, die Sie eingeladen hat."
+        }
     }
 }

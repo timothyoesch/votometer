@@ -103,7 +103,7 @@ it('writes changes with history and actor', function () {
 
     Event::assertDispatched(AssessmentsChanged::class, fn (AssessmentsChanged $e) => $e->scenarioId === $this->scenario->id
         && $e->batchId === $result['batch_id']
-        && $e->broadcastOn()->name === "private-scenario.{$this->scenario->id}");
+        && collect($e->broadcastOn())->pluck('name')->all() === ["private-scenario.{$this->scenario->id}"]);
 });
 
 it('keeps fields that are not part of the change', function () {

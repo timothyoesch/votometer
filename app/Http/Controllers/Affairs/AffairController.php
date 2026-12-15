@@ -5,18 +5,11 @@ namespace App\Http\Controllers\Affairs;
 use App\Actions\Affairs\AffairAlreadyTrackedException;
 use App\Actions\Affairs\ImportAffair;
 use App\Actions\Affairs\RefreshOfficialAffair;
-use App\Comments\CommentFeed;
 use App\Enums\Council;
-use App\Enums\DocumentKind;
-use App\Enums\MajorityRule;
-use App\Enums\OurPosition;
-use App\Enums\VoteKind;
-use App\Http\Controllers\Comments\PersonController;
 use App\Http\Controllers\Controller;
+use App\Http\Presenters\AffairPage;
 use App\Http\Presenters\AffairPresenter;
-use App\Http\Presenters\CommentPresenter;
 use App\Models\Affair;
-use App\Models\Comment;
 use App\Models\Label;
 use App\Models\Parliament\BusinessType;
 use App\Models\Parliament\OfficialAffair;
@@ -171,49 +164,14 @@ class AffairController extends Controller
         return to_route('workspaces.affairs.show', [$workspace, $affair]);
     }
 
-    public function show(Request $request, Workspace $workspace, Affair $affair): Response
+    public function show(Request $request, Workspace $workspace, Affair $affair, AffairPage $page): Response
     {
         Gate::authorize('view', $affair);
-
-        $affair->load([
-            'businessType', 'labels', 'topics', 'documents.media', 'votes.officialBill',
-            'officialAffair.bills', 'officialAffair.rapporteurs.person', 'officialAffair.rapporteurs.bill',
-            'officialAffair.relations',
-        ]);
-
-        $relations = $affair->officialAffair->relations ?? collect();
-        $tracked = Affair::query()
-            ->whereIn('short_number', $relations->pluck('related_short_number'))
-            ->pluck('id', 'short_number');
-
-        $canEdit = Gate::allows('update', $affair);
 
         /** @var User $user */
         $user = $request->user();
 
-        return Inertia::render('affairs/Show', [
-            'affair' => AffairPresenter::detail($affair),
-            // Roll-up rule: all comments of the affair (PLAN.md §4.2).
-            'comments' => CommentPresenter::threads(CommentFeed::forAffair($affair)->get(), $user, $user->roleIn($workspace)),
-            'mentionable' => PersonController::mentionable($workspace),
-            'relations' => AffairPresenter::relations($relations, $tracked),
-            'options' => [
-                'documentKinds' => DocumentKind::options(),
-                'voteKinds' => VoteKind::options(),
-                'councils' => Council::options(),
-                'positions' => OurPosition::options(),
-                'majorityRules' => MajorityRule::options(),
-                'labels' => $workspace->labels->map(AffairPresenter::label(...)),
-            ],
-            'can' => [
-                'update' => $canEdit,
-                'createLabels' => Gate::allows('create', Label::class),
-                'delete' => Gate::allows('delete', $affair),
-                'createVotes' => $canEdit,
-                'manageDocuments' => $canEdit,
-                'comment' => Gate::allows('create', Comment::class),
-            ],
-        ]);
+        return Inertia::render('affairs/Show', $page->props($workspace, $affair, $user));
     }
 
     public function edit(Workspace $workspace, Affair $affair): Response

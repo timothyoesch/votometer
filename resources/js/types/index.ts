@@ -5,3 +5,4 @@ export * from './workspace';
 export * from './affair';
 export * from './tally';
 export * from './comments';
+export * from './guest';

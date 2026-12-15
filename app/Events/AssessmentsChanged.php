@@ -25,11 +25,22 @@ class AssessmentsChanged implements ShouldBroadcastNow
         public ?string $actorName,
         public ?string $actorKey,
         public bool $undo = false,
+        /** @var list<string> Guests who get the change on their own channel. */
+        private readonly array $guestIds = [],
     ) {}
 
-    public function broadcastOn(): PrivateChannel
+    /**
+     * Guests have a channel each, and the recipients are chosen per message:
+     * a banned guest gets nothing more, even on an open connection (D-074).
+     *
+     * @return list<PrivateChannel>
+     */
+    public function broadcastOn(): array
     {
-        return new PrivateChannel("scenario.{$this->scenarioId}");
+        return [
+            new PrivateChannel("scenario.{$this->scenarioId}"),
+            ...array_map(fn (string $id) => new PrivateChannel("guest.{$id}"), $this->guestIds),
+        ];
     }
 
     public function broadcastAs(): string

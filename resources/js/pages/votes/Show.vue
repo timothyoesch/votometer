@@ -30,6 +30,7 @@ import {
     SheetTitle,
 } from '@/components/ui/sheet';
 import { Label } from '@/components/ui/label';
+import { useAffairRoutes } from '@/composables/useAffairRoutes';
 import { formatDate } from '@/composables/useFormat';
 import { useMemberFilter } from '@/composables/useMemberFilter';
 import { useScenario } from '@/composables/useScenario';
@@ -39,19 +40,10 @@ import type { Stance, Tally } from '@/lib/tally';
 import {
     index as affairsIndex,
     hints as hintsRoute,
-    show as showAffair,
 } from '@/routes/workspaces/affairs';
 import { update as ownersRoute } from '@/routes/workspaces/affairs/owners';
 import { show as personRoute } from '@/routes/workspaces/people';
-import {
-    edit as editVote,
-    show as showVote,
-} from '@/routes/workspaces/affairs/votes';
-import {
-    undo as undoRoute,
-    update as updateRoute,
-} from '@/routes/workspaces/affairs/votes/scenarios/assessments';
-import { history as historyRoute } from '@/routes/workspaces/affairs/votes/scenarios';
+import { edit as editVote } from '@/routes/workspaces/affairs/votes';
 import type {
     AssessmentPatch,
     AssessmentState,
@@ -83,10 +75,12 @@ const props = defineProps<{
     mentionable: Mentionable[];
     owners: Record<string, number[]>;
     workspaceMembers: Mentionable[];
-    me: number;
+    /** null: a guest */
+    me: number | null;
 }>();
 
 const page = usePage();
+const routes = useAffairRoutes();
 const slug = computed(() => page.props.currentWorkspace?.slug ?? '');
 const params = computed(() => ({
     workspace: slug.value,
@@ -94,19 +88,22 @@ const params = computed(() => ({
     vote: props.vote.id,
 }));
 
+// Guests have no list of affairs: their trail starts at their affair.
 setLayoutProps({
     breadcrumbs: [
-        { title: t('nav.affairs'), href: affairsIndex(slug.value) },
+        ...(routes.isGuest
+            ? []
+            : [{ title: t('nav.affairs'), href: affairsIndex(slug.value) }]),
         {
             title: props.affair.shortNumber ?? props.affair.title,
-            href: showAffair({
+            href: routes.affair({
                 workspace: slug.value,
                 affair: props.affair.id,
             }),
         },
         {
             title: `${props.vote.council} – ${props.vote.title}`,
-            href: showVote(params.value),
+            href: routes.vote(params.value),
         },
     ],
 });
@@ -118,9 +115,9 @@ const scenario = useScenario({
     size: props.tally.size,
     rule: props.vote.majorityRule,
     ourPosition: props.vote.ourPosition,
-    updateUrl: updateRoute({ ...params.value, scenario: props.scenario.id })
-        .url,
-    undoUrl: undoRoute({ ...params.value, scenario: props.scenario.id }).url,
+    updateUrl: routes.assess({ ...params.value, scenario: props.scenario.id }),
+    undoUrl: routes.undo({ ...params.value, scenario: props.scenario.id }),
+    guestId: page.props.guest?.id ?? null,
 });
 // Fresh assessments from the server (any reload of this scenario) replace
 // the local state; switching to another scenario reloads the page (ScenarioBar).
@@ -161,7 +158,7 @@ const {
 } = useMemberFilter(
     () => props.members,
     scenario.stanceOf,
-    (id) => (props.owners[id] ?? []).includes(props.me),
+    (id) => props.me !== null && (props.owners[id] ?? []).includes(props.me),
 );
 const visible = computed(() => new Set(filtered.value.map((m) => m.id)));
 const selected = reactive(new Set<number>());
@@ -390,7 +387,10 @@ const cantonColumns = computed<Group[]>(() =>
                 <p class="text-sm text-muted-foreground">
                     <Link
                         :href="
-                            showAffair({ workspace: slug, affair: affair.id })
+                            routes.affair({
+                                workspace: slug,
+                                affair: affair.id,
+                            })
                         "
                         class="hover:underline"
                     >
@@ -463,6 +463,7 @@ const cantonColumns = computed<Group[]>(() =>
                     }}</span>
                 </Button>
                 <Button
+                    v-if="!routes.isGuest"
                     variant="ghost"
                     size="icon"
                     as-child
@@ -609,7 +610,10 @@ const cantonColumns = computed<Group[]>(() =>
                         :options="all(filterOptions.genders)"
                     />
                 </div>
-                <label class="flex items-end gap-2 pb-2 text-sm">
+                <label
+                    v-if="!routes.isGuest"
+                    class="flex items-end gap-2 pb-2 text-sm"
+                >
                     <input
                         v-model="filter.mine"
                         type="checkbox"
@@ -907,15 +911,19 @@ const cantonColumns = computed<Group[]>(() =>
             owners: openId !== null ? (owners[openId] ?? []) : [],
             workspaceMembers,
             canAssignOwners: can.assignOwners,
-            ownersUrl: ownersRoute({ workspace: slug, affair: affair.id }).url,
-            hintsUrl: hintsRoute({ workspace: slug, affair: affair.id }).url,
+            ownersUrl: routes.isGuest
+                ? null
+                : ownersRoute({ workspace: slug, affair: affair.id }).url,
+            hintsUrl: routes.isGuest
+                ? null
+                : hintsRoute({ workspace: slug, affair: affair.id }).url,
             personUrl:
-                openId !== null
+                openId !== null && !routes.isGuest
                     ? personRoute({ workspace: slug, person: openId }).url
-                    : '',
+                    : null,
         }"
         :history-url="
-            historyRoute({ ...params, scenario: props.scenario.id }).url
+            routes.history({ ...params, scenario: props.scenario.id })
         "
         :member="openMember"
         :assessment="openId !== null ? (assessmentOf(openId) ?? null) : null"

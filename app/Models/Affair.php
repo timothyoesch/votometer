@@ -121,6 +121,30 @@ class Affair extends Model
     }
 
     /**
+     * @return HasMany<Comment, $this>
+     */
+    public function comments(): HasMany
+    {
+        return $this->hasMany(Comment::class);
+    }
+
+    /**
+     * @return HasMany<InviteLink, $this>
+     */
+    public function inviteLinks(): HasMany
+    {
+        return $this->hasMany(InviteLink::class);
+    }
+
+    /**
+     * @return HasMany<Guest, $this>
+     */
+    public function guests(): HasMany
+    {
+        return $this->hasMany(Guest::class);
+    }
+
+    /**
      * Adds `next_vote_id`: the next planned vote (today or later). A subquery,
      * because ofMany() needs min/max on the key, which PostgreSQL lacks for UUIDs.
      *

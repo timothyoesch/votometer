@@ -1,5 +1,6 @@
 import type { Directive } from 'vue';
 import type { Auth } from '@/types/auth';
+import type { GuestIdentity } from '@/types/guest';
 import type { CurrentWorkspace, WorkspaceSummary } from '@/types/workspace';
 
 // Extend ImportMeta interface for Vite...
@@ -23,6 +24,7 @@ declare module '@inertiajs/core' {
             sidebarOpen: boolean;
             workspaces: WorkspaceSummary[];
             currentWorkspace: CurrentWorkspace | null;
+            guest: GuestIdentity | null;
             [key: string]: unknown;
         };
     }

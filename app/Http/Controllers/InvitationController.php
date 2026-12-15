@@ -6,6 +6,8 @@ use App\Actions\Workspaces\AcceptInvitation;
 use App\Actions\Workspaces\RegisterViaInvitation;
 use App\Concerns\PasswordValidationRules;
 use App\Concerns\ProfileValidationRules;
+use App\Guests\GuestService;
+use App\Guests\GuestSession;
 use App\Models\User;
 use App\Models\WorkspaceInvitation;
 use Illuminate\Http\RedirectResponse;
@@ -68,6 +70,11 @@ class InvitationController extends Controller
         /** @var User $user */
         $user = $request->user();
         $accept->handle($invitation, $user);
+
+        // Was a guest in this browser before: now a member, so it's theirs.
+        if (($session = GuestSession::token($request)) !== null) {
+            app(GuestService::class)->claim($user, $session);
+        }
 
         Inertia::flash('toast', ['type' => 'success', 'message' => __('workspaces.invitations.accepted')]);
 

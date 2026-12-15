@@ -9,6 +9,7 @@ use App\Enums\Stance;
 use App\Events\AssessmentsChanged;
 use App\Models\Assessment;
 use App\Models\AssessmentEvent;
+use App\Models\Guest;
 use App\Models\Scenario;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
@@ -174,10 +175,13 @@ class AssessmentService
      */
     private function broadcast(Scenario $scenario, string $batchId, array $changed, Actor $actor, bool $undo): void
     {
+        $guestIds = array_values(Guest::query()->active()->where('affair_id', $scenario->vote->affair_id)
+            ->where('last_seen_at', '>', now()->subDay())->pluck('id')->all());
+
         foreach (self::chunks($changed) as $chunk) {
             try {
                 broadcast(new AssessmentsChanged(
-                    $scenario->id, $batchId, $chunk, $actor->actorName(), $actor->actorType().':'.$actor->actorKey(), $undo,
+                    $scenario->id, $batchId, $chunk, $actor->actorName(), $actor->actorType().':'.$actor->actorKey(), $undo, $guestIds,
                 ))->toOthers();
             } catch (Throwable $e) {
                 report($e);

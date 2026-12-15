@@ -7,8 +7,8 @@ import RichTextEditor from '@/components/comments/RichTextEditor.vue';
 import ConfirmDialog from '@/components/ConfirmDialog.vue';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
+import { useAffairRoutes } from '@/composables/useAffairRoutes';
 import { formatDate, formatDateTime } from '@/composables/useFormat';
-import { destroy, update } from '@/routes/workspaces/comments';
 import type { CommentItem, Mentionable } from '@/types';
 
 const props = defineProps<{
@@ -23,6 +23,7 @@ const props = defineProps<{
     reloadOnly?: string[];
 }>();
 
+const routes = useAffairRoutes();
 const replyTo = ref<string | null>(null);
 const editing = ref<string | null>(null);
 const editor = ref<
@@ -39,7 +40,10 @@ const saveEdit = (comment: CommentItem) => {
     const body = instance?.json();
     if (!body || instance?.isEmpty()) return;
     router.patch(
-        update({ workspace: props.workspace, comment: comment.id }).url,
+        routes.updateComment({
+            workspace: props.workspace,
+            comment: comment.id,
+        }),
         { body },
         {
             preserveScroll: true,
@@ -54,7 +58,10 @@ const remove = () => {
     toDelete.value = null;
     if (comment)
         router.delete(
-            destroy({ workspace: props.workspace, comment: comment.id }).url,
+            routes.destroyComment({
+                workspace: props.workspace,
+                comment: comment.id,
+            }),
             { preserveScroll: true, only: props.reloadOnly },
         );
 };
@@ -150,7 +157,9 @@ const remove = () => {
                                 $t('comments.resultedIn', {
                                     stance:
                                         stances?.[comment.contact.stance] ??
-                                        comment.contact.stance,
+                                        $t(
+                                            `tally.stances.${comment.contact.stance}`,
+                                        ),
                                     vote: comment.contact.vote ?? '',
                                 })
                             }}

@@ -42,6 +42,11 @@ return [
             'driver' => 'session',
             'provider' => 'users',
         ],
+
+        // Invite-link guests, recognised by a cookie (App\Guests\GuestSession).
+        'guest' => [
+            'driver' => 'guest-cookie',
+        ],
     ],
 
     /*

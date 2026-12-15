@@ -7,7 +7,7 @@ import NativeSelect from '@/components/NativeSelect.vue';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { store } from '@/routes/workspaces/affairs/comments';
+import { useAffairRoutes } from '@/composables/useAffairRoutes';
 import { store as storeForPerson } from '@/routes/workspaces/people/comments';
 import type { Mentionable } from '@/types';
 
@@ -32,6 +32,7 @@ const props = defineProps<{
 }>();
 const emit = defineEmits<{ done: []; cancel: [] }>();
 
+const routes = useAffairRoutes();
 const editor = ref<InstanceType<typeof RichTextEditor> | null>(null);
 defineExpose({ isEmpty: () => editor.value?.isEmpty() ?? true });
 const today = new Date().toISOString().slice(0, 10);
@@ -57,7 +58,10 @@ const submit = () => {
                   workspace: props.workspace,
                   person: Number(props.subject.id),
               }).url
-            : store({ workspace: props.workspace, affair: props.affairId }).url;
+            : routes.storeComment({
+                  workspace: props.workspace,
+                  affair: props.affairId,
+              });
 
     router.post(
         url,

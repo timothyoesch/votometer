@@ -9,10 +9,10 @@ import {
     DialogHeader,
     DialogTitle,
 } from '@/components/ui/dialog';
+import { useAffairRoutes } from '@/composables/useAffairRoutes';
 import { getJson } from '@/lib/http';
 import { calculateTally } from '@/lib/tally';
 import type { MajorityRule, OurPosition } from '@/lib/tally';
-import { compare as compareRoute } from '@/routes/workspaces/affairs/votes/scenarios';
 import type { Member, ScenarioSummary, Stance, Tally } from '@/types';
 
 const props = defineProps<{
@@ -29,6 +29,7 @@ const props = defineProps<{
     rule: MajorityRule;
     ourPosition: OurPosition;
 }>();
+const routes = useAffairRoutes();
 const open = defineModel<boolean>('open', { default: false });
 
 type Result = {
@@ -53,7 +54,7 @@ watch([withId, open], async () => {
     error.value = null;
     try {
         result.value = await getJson<Result>(
-            `${compareRoute(props.params).url}?with=${withId.value}`,
+            `${routes.compare(props.params)}?with=${withId.value}`,
         );
     } catch (e) {
         error.value = (e as Error).message;

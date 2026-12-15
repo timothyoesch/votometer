@@ -49,9 +49,10 @@ const props = defineProps<{
         owners: number[];
         workspaceMembers: Mentionable[];
         canAssignOwners: boolean;
-        ownersUrl: string;
-        hintsUrl: string;
-        personUrl: string;
+        /** null for guests: these lead outside their affair. */
+        ownersUrl: string | null;
+        hintsUrl: string | null;
+        personUrl: string | null;
     };
 }>();
 const emit = defineEmits<{ save: [patch: AssessmentPatch]; close: [] }>();
@@ -95,7 +96,7 @@ watch(
     { immediate: true },
 );
 const saveOwners = () => {
-    if (!props.member) return;
+    if (!props.member || !props.context.ownersUrl) return;
     router.put(
         props.context.ownersUrl,
         { person_id: props.member.id, user_ids: owners.value },
@@ -116,7 +117,7 @@ watch(
     () => props.member?.id,
     async (id) => {
         hints.value = null;
-        if (!id) return;
+        if (!id || !props.context.hintsUrl) return;
         try {
             hints.value = (
                 await getJson<{ hints: Hint[] }>(
@@ -174,9 +175,14 @@ const save = () => {
                         class="size-12 rounded-full object-cover"
                     />
                     <span>
-                        <a :href="context.personUrl" class="hover:underline">
+                        <a
+                            v-if="context.personUrl"
+                            :href="context.personUrl"
+                            class="hover:underline"
+                        >
                             {{ member.name }}
                         </a>
+                        <template v-else>{{ member.name }}</template>
                         <span
                             class="block text-sm font-normal text-muted-foreground"
                         >
@@ -205,6 +211,7 @@ const save = () => {
                     >
                 </DialogDescription>
                 <a
+                    v-if="context.personUrl"
                     :href="context.personUrl"
                     class="text-sm underline-offset-4 hover:underline"
                     data-test="person-link"
@@ -365,7 +372,11 @@ const save = () => {
                     </p>
                 </section>
 
-                <details class="group space-y-2" data-test="hints-section">
+                <details
+                    v-if="context.hintsUrl"
+                    class="group space-y-2"
+                    data-test="hints-section"
+                >
                     <summary
                         class="cursor-pointer text-sm font-medium marker:text-muted-foreground"
                     >

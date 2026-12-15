@@ -7,7 +7,6 @@ use App\Enums\WorkspaceRole;
 use App\Models\Comment;
 use App\Models\Parliament\Person;
 use App\Models\Scenario;
-use App\Models\User;
 use App\Models\Vote;
 use Illuminate\Database\Eloquent\Collection;
 
@@ -21,7 +20,7 @@ class CommentPresenter
      * @param  Collection<int, Comment>  $comments  top-level comments and replies, any order
      * @return list<array<string, mixed>>
      */
-    public static function threads(Collection $comments, User $viewer, ?WorkspaceRole $role): array
+    public static function threads(Collection $comments, Actor $viewer, ?WorkspaceRole $role): array
     {
         $labels = self::subjectLabels($comments);
         $byParent = $comments->whereNotNull('parent_id')->groupBy('parent_id');
@@ -52,7 +51,7 @@ class CommentPresenter
      * @param  array<string, string>  $labels
      * @return array<string, mixed>
      */
-    private static function comment(Comment $comment, User $viewer, ?WorkspaceRole $role, array $labels): array
+    private static function comment(Comment $comment, Actor $viewer, ?WorkspaceRole $role, array $labels): array
     {
         $deleted = $comment->trashed();
         $own = $comment->actorIs('author', $viewer);

@@ -25,6 +25,8 @@ export function useScenario(options: {
     ourPosition: OurPosition;
     updateUrl: string;
     undoUrl: string;
+    /** Guests get changes on a channel of their own (D-074). */
+    guestId?: string | null;
 }) {
     const assessments = reactive(new Map<number, AssessmentState>());
     for (const a of options.assessments) assessments.set(a.person_id, a);
@@ -140,10 +142,18 @@ export function useScenario(options: {
     }
 
     // Changes by others (the sender doesn't get its own broadcast back).
-    useEcho<{ assessments: AssessmentState[]; actorName: string | null }>(
-        `scenario.${options.scenarioId}`,
+    useEcho<{
+        scenarioId: string;
+        assessments: AssessmentState[];
+        actorName: string | null;
+    }>(
+        options.guestId
+            ? `guest.${options.guestId}`
+            : `scenario.${options.scenarioId}`,
         '.assessments.changed',
         (event) => {
+            // A guest's channel carries all votes of the affair.
+            if (event.scenarioId !== options.scenarioId) return;
             merge(event.assessments);
             lastRemoteChange.value = {
                 by: event.actorName,

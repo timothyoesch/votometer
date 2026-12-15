@@ -22,7 +22,7 @@ class AffairDocumentPolicy
 
     public function view(Actor $actor, AffairDocument $affairDocument): bool
     {
-        return $this->canRead($actor, $affairDocument->workspace_id);
+        return $this->canRead($actor, $affairDocument->workspace_id) || $this->guestCanRead($actor, $affairDocument->affair_id);
     }
 
     public function create(Actor $actor): bool

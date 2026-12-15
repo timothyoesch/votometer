@@ -37,9 +37,9 @@ return [
 
     /*
     | Auth guards whose users count as actors (see App\Contracts\Actor).
-    | Phase 5 adds the "guest" guard for invite-link guests.
+    | «guest»: people who joined through an invite link (App\Guests).
     */
-    'actor_guards' => ['web'],
+    'actor_guards' => ['web', 'guest'],
 
     /*
     | Parliament data (PLAN.md §5, docs/parliament-api.md).
