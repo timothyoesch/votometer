@@ -189,7 +189,7 @@ export type OfficialResult = ResultSummary & {
 /** Something a new scenario can start from (CreateScenarioPage.php). */
 export type ScenarioSourceItem = {
     type: 'scenario' | 'result';
-    /** Scenario ID; for a result, the vote's ID. */
+    /** ID of the scenario or of the result. */
     id: string;
     name: string | null;
     isMain: boolean;

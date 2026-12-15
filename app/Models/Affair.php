@@ -121,6 +121,14 @@ class Affair extends Model
     }
 
     /**
+     * @return HasMany<Result, $this>
+     */
+    public function results(): HasMany
+    {
+        return $this->hasMany(Result::class);
+    }
+
+    /**
      * @return HasMany<Comment, $this>
      */
     public function comments(): HasMany

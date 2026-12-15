@@ -4,6 +4,7 @@ use App\Http\Controllers\Affairs\AffairController;
 use App\Http\Controllers\Affairs\AffairDocumentController;
 use App\Http\Controllers\Affairs\AffairLabelController;
 use App\Http\Controllers\Affairs\LabelController;
+use App\Http\Controllers\Affairs\ResultController;
 use App\Http\Controllers\Affairs\VoteController;
 use App\Http\Controllers\Comments\AffairOwnerController;
 use App\Http\Controllers\Comments\CommentController;
@@ -125,7 +126,12 @@ Route::middleware(['auth', 'verified'])->group(function () {
                     Route::post('{scenario}/assessments/undo', [AssessmentController::class, 'undo'])
                         ->middleware('throttle:assessments')->name('assessments.undo');
                 });
-                // Official result (Phase 6): asks the parliament services.
+                // Official results of the affair (D-082). "candidates" asks the parliament services.
+                Route::get('affairs/{affair}/results/candidates', [ResultController::class, 'candidates'])->middleware('throttle:30,1')->name('affairs.results.candidates');
+                Route::post('affairs/{affair}/results', [ResultController::class, 'store'])->middleware('throttle:10,1')->name('affairs.results.store');
+                Route::patch('affairs/{affair}/results/{result}', [ResultController::class, 'update'])->name('affairs.results.update');
+                Route::delete('affairs/{affair}/results/{result}', [ResultController::class, 'destroy'])->name('affairs.results.destroy');
+                // The result a vote is compared with.
                 Route::get('affairs/{affair}/votes/{vote}/results', [OfficialResultController::class, 'index'])->middleware('throttle:20,1')->name('affairs.votes.results.index');
                 Route::put('affairs/{affair}/votes/{vote}/result', [OfficialResultController::class, 'update'])->middleware('throttle:10,1')->name('affairs.votes.result.update');
                 Route::delete('affairs/{affair}/votes/{vote}/result', [OfficialResultController::class, 'destroy'])->name('affairs.votes.result.destroy');

@@ -14,6 +14,7 @@ use App\Models\Label;
 use App\Models\Organisation;
 use App\Models\Parliament\ParlGroup;
 use App\Models\Parliament\Person;
+use App\Models\Result;
 use App\Models\Scenario;
 use App\Models\ScenarioVerification;
 use App\Models\SyncRun;
@@ -124,6 +125,7 @@ class AppServiceProvider extends ServiceProvider
             'affair_document' => AffairDocument::class,
             'label' => Label::class,
             'vote' => Vote::class,
+            'result' => Result::class,
             'scenario' => Scenario::class,
             'assessment' => Assessment::class,
             'scenario_verification' => ScenarioVerification::class,

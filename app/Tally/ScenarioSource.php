@@ -6,8 +6,8 @@ use App\Enums\AssessmentSource;
 use App\Enums\OfficialDecision;
 use App\Enums\Stance;
 use App\Models\Parliament\OfficialVoting;
+use App\Models\Result;
 use App\Models\Scenario;
-use App\Models\Vote;
 use Illuminate\Support\Collection;
 
 /**
@@ -18,7 +18,7 @@ final readonly class ScenarioSource
 {
     private function __construct(
         private ?Scenario $scenario,
-        private ?Vote $result,
+        private ?Result $result,
         private bool $swap,
     ) {}
 
@@ -27,12 +27,9 @@ final readonly class ScenarioSource
         return new self($scenario, null, $swap);
     }
 
-    /**
-     * @param  Vote  $vote  a vote with its official result
-     */
-    public static function result(Vote $vote, bool $swap = false): self
+    public static function result(Result $result, bool $swap = false): self
     {
-        return new self(null, $vote, $swap);
+        return new self(null, $result, $swap);
     }
 
     /**

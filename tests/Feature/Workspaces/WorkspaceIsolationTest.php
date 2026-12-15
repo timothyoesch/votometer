@@ -7,7 +7,9 @@ use App\Models\Comment;
 use App\Models\Guest;
 use App\Models\InviteLink;
 use App\Models\Label;
+use App\Models\Parliament\OfficialVote;
 use App\Models\Parliament\Person;
+use App\Models\Result;
 use App\Models\Scenario;
 use App\Models\User;
 use App\Models\Vote;
@@ -104,6 +106,10 @@ const WORKSPACE_ROUTES = [
     'workspaces.affairs.votes.scenarios.history',
     'workspaces.affairs.votes.scenarios.assessments.update',
     'workspaces.affairs.votes.scenarios.assessments.undo',
+    'workspaces.affairs.results.candidates',
+    'workspaces.affairs.results.store',
+    'workspaces.affairs.results.update',
+    'workspaces.affairs.results.destroy',
     'workspaces.affairs.votes.results.index',
     'workspaces.affairs.votes.result.update',
     'workspaces.affairs.votes.result.destroy',
@@ -162,10 +168,17 @@ function childModelsOf(Workspace $workspace): array
     $comment->setActor('author', $member);
     $comment->save();
 
+    $result = new Result(['title' => 'Eintreten', 'majority_rule' => 'simple']);
+    $result->forceFill([
+        'workspace_id' => $workspace->id, 'affair_id' => $affair->id,
+        'official_vote_id' => OfficialVote::query()->create(['council' => 'NR', 'source' => 'odata', 'source_id' => (string) Str::uuid()])->id,
+    ])->save();
+
     $link = InviteLink::factory()->forAffair($affair)->create();
     $guest = Guest::factory()->through($link)->create();
 
     return [
+        'result' => $result->id,
         'inviteLink' => $link->id,
         'guest' => $guest->id,
         'member' => $member->id,

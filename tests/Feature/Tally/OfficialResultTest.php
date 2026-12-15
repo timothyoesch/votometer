@@ -15,6 +15,7 @@ use App\Models\Parliament\OfficialAffair;
 use App\Models\Parliament\OfficialVote;
 use App\Models\Parliament\OfficialVoting;
 use App\Models\Parliament\Person;
+use App\Models\Result;
 use App\Models\Scenario;
 use App\Models\User;
 use App\Models\Vote;
@@ -73,7 +74,7 @@ function personId(int $number): int
 /** A person who voted like this in the result. */
 function voterWith(Vote $vote, OfficialDecision $decision, int $skip = 0): int
 {
-    return OfficialVoting::query()->where('official_vote_id', $vote->refresh()->official_vote_id)
+    return OfficialVoting::query()->where('official_vote_id', $vote->refresh()->result->official_vote_id)
         ->where('decision', $decision)->orderBy('person_id')->skip($skip)->value('person_id');
 }
 
@@ -154,7 +155,7 @@ describe('importing', function () {
         linkResult($this->nr, '33896')->assertSessionHasNoErrors();
 
         $official = OfficialVote::query()->sole();
-        expect($this->nr->refresh()->official_vote_id)->toBe($official->id)
+        expect($this->nr->refresh()->result->official_vote_id)->toBe($official->id)
             ->and([$official->yes_count, $official->no_count, $official->abstain_count, $official->absent_count])->toBe([123, 63, 1, 12])
             ->and($official->votings()->count())->toBe(200)
             ->and($official->registration_number)->toBe('30156');
@@ -202,7 +203,8 @@ describe('importing', function () {
 
         expect(session('errors')->first('source_id'))->toBe(__("results.errors.{$error}", ['numbers' => 999999]))
             ->and(OfficialVote::query()->count())->toBe(0)
-            ->and($this->nr->refresh()->official_vote_id)->toBeNull();
+            ->and(Result::query()->count())->toBe(0)
+            ->and($this->nr->refresh()->result_id)->toBeNull();
     })->with([
         'unknown code' => [fn (array $rows) => [[...$rows[0], 'Decision' => 99], ...array_slice($rows, 1)], 'unknown_code'],
         'unknown person' => [fn (array $rows) => [[...$rows[0], 'PersonNumber' => 999999], ...array_slice($rows, 1)], 'unknown_people'],
@@ -350,14 +352,23 @@ describe('freezing', function () {
         $contact(['resulting_stance' => 'yes', 'resulting_vote_id' => $this->sr->id])->assertSessionHasErrors(['resulting_stance' => __('results.frozen')]);
     });
 
-    it('keeps council and roster day, but allows other changes to the vote', function () {
-        $payload = ['council' => 'SR', 'title' => 'Neuer Titel', 'kind' => 'gesamt', 'our_position' => 'no', 'majority_rule' => 'simple', 'roster_date' => '2026-12-08'];
+    it('fixes everything about the vote except its text', function () {
+        $payload = [
+            'council' => 'SR', 'title' => 'Neuer Titel', 'description' => 'Neu', 'kind' => 'gesamt', 'our_position' => 'yes',
+            'majority_rule' => 'simple', 'planned_date' => '2026-12-08', 'roster_date' => '2026-12-08', 'official_bill_id' => null,
+        ];
         $url = resultUrl('workspaces.affairs.votes.update', $this->sr);
+        $changes = ['council' => 'NR', 'kind' => 'eintreten', 'our_position' => 'no', 'majority_rule' => 'absolute_members', 'planned_date' => '2026-12-09', 'roster_date' => '2026-12-01'];
 
-        $this->patch($url, [...$payload, 'council' => 'NR', 'roster_date' => '2026-12-01'])->assertSessionHasErrors(['council', 'roster_date']);
+        $this->patch($url, [...$payload, ...$changes])->assertSessionHasErrors(array_fill_keys(array_keys($changes), __('results.vote_fixed')));
+        expect($this->sr->refresh()->title)->not->toBe('Neuer Titel');
+
         $this->patch($url, $payload)->assertSessionHasNoErrors();
+        expect($this->sr->refresh()->only(['title', 'description']))->toBe(['title' => 'Neuer Titel', 'description' => 'Neu']);
 
-        expect($this->sr->refresh()->title)->toBe('Neuer Titel')->and(resultProp($this->sr)['forUs'])->toBeFalse();
+        // Without the result, everything can be changed again.
+        $this->delete(resultUrl('workspaces.affairs.votes.result.destroy', $this->sr));
+        $this->patch($url, [...$payload, 'our_position' => 'no'])->assertSessionHasNoErrors();
     });
 
     it('lifts the freeze when the link is removed, and records both', function () {

@@ -14,7 +14,6 @@ use App\Models\User;
 use App\Models\Vote;
 use App\Models\Workspace;
 use App\Support\Audit;
-use Carbon\CarbonImmutable;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -29,6 +28,9 @@ use Inertia\Response;
  */
 class VoteController extends Controller
 {
+    /** The rest decides how the result reads, so it is fixed while there is one (D-076, D-082). */
+    private const array EDITABLE_WITH_RESULT = ['title', 'description'];
+
     public function create(Workspace $workspace, Affair $affair): Response
     {
         Gate::authorize('create', Vote::class);
@@ -72,19 +74,18 @@ class VoteController extends Controller
 
         $validated = $this->validated($request, $affair);
 
-        // The scenarios are frozen with this council and roster (D-076).
-        if ($vote->official_vote_id !== null) {
-            $errors = array_filter([
-                'council' => $validated['council'] !== $vote->council->value,
-                'roster_date' => CarbonImmutable::parse($validated['roster_date'])->toDateString() !== $vote->roster_date->toDateString(),
-            ]);
+        DB::transaction(function () use ($vote, $validated) {
+            // Wait for a result that is being linked right now.
+            $current = Vote::query()->whereKey($vote->id)->lockForUpdate()->firstOrFail();
+            $vote->setRawAttributes($current->getAttributes(), true)->fill($validated);
+            $changed = array_diff(array_keys($vote->getDirty()), self::EDITABLE_WITH_RESULT);
 
-            if ($errors !== []) {
-                throw ValidationException::withMessages(array_map(fn () => __('results.vote_fixed'), $errors));
+            if ($vote->hasResult() && $changed !== []) {
+                throw ValidationException::withMessages(array_fill_keys($changed, __('results.vote_fixed')));
             }
-        }
 
-        $vote->update($validated);
+            $vote->save();
+        });
         $affair->touch();
 
         /** @var User $user */

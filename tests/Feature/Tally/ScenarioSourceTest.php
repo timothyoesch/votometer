@@ -12,6 +12,7 @@ use App\Models\InviteLink;
 use App\Models\Parliament\Canton;
 use App\Models\Parliament\CouncilMembership;
 use App\Models\Parliament\OfficialVote;
+use App\Models\Result;
 use App\Models\Scenario;
 use App\Models\Vote;
 use App\Models\Workspace;
@@ -46,14 +47,19 @@ beforeEach(function () {
     ], $this->editor);
 });
 
-function linkInventedResult(Vote $vote): void
+function linkInventedResult(Vote $vote): Result
 {
     $official = OfficialVote::query()->create(['council' => $vote->council, 'source' => 'odata', 'source_id' => '1', 'voted_at' => '2026-06-01 10:00', 'yes_count' => 2, 'no_count' => 1]);
     foreach ([OfficialDecision::Yes, OfficialDecision::No, OfficialDecision::Abstain, OfficialDecision::Excused, OfficialDecision::President] as $i => $decision) {
         $official->votings()->create(['person_id' => test()->people[$i], 'decision' => $decision]);
     }
     $official->votings()->create(['person_id' => test()->former, 'decision' => OfficialDecision::Yes]);
-    $vote->forceFill(['official_vote_id' => $official->id])->save();
+
+    $result = new Result(['title' => 'Eintreten', 'majority_rule' => 'simple']);
+    $result->forceFill(['workspace_id' => $vote->workspace_id, 'affair_id' => $vote->affair_id, 'official_vote_id' => $official->id])->save();
+    $vote->forceFill(['result_id' => $result->id])->save();
+
+    return $result;
 }
 
 function createFrom(array $data): TestResponse
@@ -87,8 +93,8 @@ it('swaps Ja and Nein on request', function () {
 });
 
 it('takes real votes as leanings, with their source', function () {
-    linkInventedResult($this->other);
-    createFrom(['from_result' => $this->other->id])->assertSessionHasNoErrors();
+    $result = linkInventedResult($this->other);
+    createFrom(['from_result' => $result->id])->assertSessionHasNoErrors();
 
     expect(newStances())->toBe(['lean_yes', 'lean_no', 'abstain', 'unknown', 'unknown'])
         ->and(Scenario::query()->where('name', 'Neu')->sole()->assessments()->where('source', 'history')->count())->toBe(3);
@@ -131,8 +137,8 @@ it('refuses other councils, other workspaces and votes without a result', functi
     createFrom(['from_scenario' => $srScenario->id])->assertSessionHasErrors('from_scenario');
     createFrom(['from_result' => $this->other->id])->assertSessionHasErrors('from_result');
     createFrom(['from_result' => $foreign->vote_id])->assertSessionHasErrors('from_result');
-    linkInventedResult($this->other);
-    createFrom(['from_result' => $this->other->id, 'from_scenario' => $this->source->id])->assertSessionHasErrors();
+    $result = linkInventedResult($this->other);
+    createFrom(['from_result' => $result->id, 'from_scenario' => $this->source->id])->assertSessionHasErrors();
 
     expect(Scenario::query()->where('name', 'Neu')->exists())->toBeFalse();
 });
@@ -146,7 +152,7 @@ it('shows the page only to those who may create a scenario', function () {
 });
 
 it('gives guests only the votes of their affair', function () {
-    linkInventedResult($this->other);
+    $result = linkInventedResult($this->other);
     $sibling = app(ScenarioRoster::class)->mainScenario(Vote::factory()->for_($this->affair)->create(['council' => Council::NR, 'roster_date' => '2026-12-12']));
     $link = InviteLink::factory()->forAffair($this->affair)->create(['created_by' => $this->editor->id, 'role' => WorkspaceRole::Editor]);
     $browser = str_repeat('b', 48);
@@ -158,6 +164,6 @@ it('gives guests only the votes of their affair', function () {
 
     $store = fn (array $data) => $this->post(route('guest.scenarios.store', [$this->affair, $this->vote]), ['name' => 'Neu', ...$data]);
     $store(['from_scenario' => $this->source->id])->assertSessionHasErrors('from_scenario');
-    $store(['from_result' => $this->other->id])->assertSessionHasErrors('from_result');
+    $store(['from_result' => $result->id])->assertSessionHasErrors('from_result');
     $store(['from_scenario' => $sibling->id])->assertSessionHasNoErrors();
 });

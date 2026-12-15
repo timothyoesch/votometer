@@ -103,8 +103,8 @@ class VotePage
             'assessments' => $assessments->map(fn (Assessment $a) => AssessmentService::payload($a))->values(),
             'tally' => $tally($assessments->map(fn (Assessment $a) => $a->stance)),
             // The official result compared with every scenario (Phase 6).
-            'result' => $vote->officialVote === null ? null : $this->results->props(
-                $vote, $vote->officialVote, $scenario, $scenarios, $tally, array_values($members->pluck('person_id')->all()),
+            'result' => $vote->result === null ? null : $this->results->props(
+                $vote, $vote->result->officialVote, $scenario, $scenarios, $tally, array_values($members->pluck('person_id')->all()),
             ),
             'seatMap' => $this->seatMap($vote->council),
             // Phase 8: comments on the vote, its scenarios and on persons in this affair.

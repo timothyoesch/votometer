@@ -62,7 +62,7 @@ class CreateScenarioPage
             ->where('council', $vote->council)
             ->whereHas('affair')
             ->when($actor instanceof Guest, fn ($q) => $q->where('affair_id', $vote->affair_id))
-            ->with(['affair', 'officialVote', 'scenarios' => fn ($q) => $q->orderByDesc('is_main')->orderBy('created_at')])
+            ->with(['affair', 'result.officialVote', 'scenarios' => fn ($q) => $q->orderByDesc('is_main')->orderBy('created_at')])
             ->get()
             ->sortBy([
                 fn (Vote $a, Vote $b) => ($b->id === $vote->id) <=> ($a->id === $vote->id),
@@ -77,7 +77,7 @@ class CreateScenarioPage
         }
 
         $voted = [];
-        foreach (OfficialVoting::query()->whereIn('official_vote_id', $votes->pluck('official_vote_id')->filter())
+        foreach (OfficialVoting::query()->whereIn('official_vote_id', $votes->pluck('result.official_vote_id')->filter())
             ->whereIn('person_id', $memberIds)->selectRaw('official_vote_id, decision, count(*) as n')->groupBy('official_vote_id', 'decision')->toBase()->get() as $row) {
             $stance = ScenarioSource::fromDecision(OfficialDecision::from($row->decision))->value;
             $voted[$row->official_vote_id][$stance] = ($voted[$row->official_vote_id][$stance] ?? 0) + (int) $row->n;
@@ -90,13 +90,13 @@ class CreateScenarioPage
                 'scope' => $own ? 'vote' : ($other->affair_id === $vote->affair_id ? 'affair' : 'workspace'),
                 'vote' => $other->title,
                 'affair' => trim($other->affair->short_number.' '.$other->affair->title),
-                'date' => ($other->officialVote->voted_at ?? $other->planned_date)?->toIso8601String(),
+                'date' => ($other->result->officialVote->voted_at ?? $other->planned_date)?->toIso8601String(),
                 // Our position differs: a Ja there probably means a Nein here.
                 'swap' => $other->our_position !== $vote->our_position,
             ];
 
-            if ($other->officialVote !== null) {
-                $sources[] = ['type' => 'result', 'id' => $other->id, 'name' => null, 'isMain' => false, ...$about, 'counts' => $this->counts($voted[$other->official_vote_id] ?? [], $memberIds)];
+            if ($other->result !== null) {
+                $sources[] = ['type' => 'result', 'id' => $other->result->id, 'name' => null, 'isMain' => false, ...$about, 'counts' => $this->counts($voted[$other->result->official_vote_id] ?? [], $memberIds)];
             }
 
             foreach ($other->scenarios as $scenario) {
@@ -127,6 +127,6 @@ class CreateScenarioPage
 
     private static function time(Vote $vote): int
     {
-        return ($vote->officialVote->voted_at ?? $vote->planned_date ?? $vote->created_at)?->getTimestamp() ?? 0;
+        return ($vote->result->officialVote->voted_at ?? $vote->planned_date ?? $vote->created_at)?->getTimestamp() ?? 0;
     }
 }

@@ -70,7 +70,7 @@ class WorkspaceController extends Controller
         $role = $user->roleIn($workspace) ?? WorkspaceRole::Viewer;
 
         $upcoming = Vote::query()
-            ->with(['affair:id,title,short_number', 'officialVote'])
+            ->with(['affair:id,title,short_number', 'result.officialVote'])
             ->whereDate('planned_date', '>=', CarbonImmutable::today())
             ->orderBy('planned_date')
             ->limit(10)
