@@ -16,6 +16,7 @@ use Filament\Resources\RelationManagers\RelationManager;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Validation\ValidationException;
 
@@ -56,6 +57,8 @@ class MembersRelationManager extends RelationManager
                     ->label(__('admin.workspaces.members.add'))
                     ->preloadRecordSelect()
                     ->recordSelectSearchColumns(['name', 'email'])
+                    // Super admins can't add themselves: an owner has to invite them (D-027).
+                    ->recordSelectOptionsQuery(fn (Builder $query): Builder => $query->whereKeyNot(auth()->id()))
                     ->schema(fn (AttachAction $action): array => [
                         $action->getRecordSelect(),
                         Select::make('role')

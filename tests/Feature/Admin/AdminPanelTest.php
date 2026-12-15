@@ -172,6 +172,17 @@ describe('organisations and workspaces', function () {
         expect($workspace->roleOf($user))->toBe(WorkspaceRole::Editor);
     });
 
+    it('does not let admins add themselves to a workspace', function () {
+        $workspace = Workspace::factory()->create();
+        $admin = auth()->user();
+
+        Livewire::test(MembersRelationManager::class, ['ownerRecord' => $workspace, 'pageClass' => EditWorkspace::class])
+            ->callAction(TestAction::make('attach')->table(), ['recordId' => $admin->id, 'role' => 'viewer'])
+            ->assertHasFormErrors(['recordId']);
+
+        expect($admin->isMemberOf($workspace))->toBeFalse();
+    });
+
     it('keeps at least one owner in the admin panel too', function () {
         $workspace = Workspace::factory()->create();
         $owner = memberOf($workspace, WorkspaceRole::Owner);
