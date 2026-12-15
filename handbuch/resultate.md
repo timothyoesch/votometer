@@ -4,27 +4,49 @@ title: Offizielle Resultate
 
 # Offizielle Resultate
 
-Hat der Rat abgestimmt, verknüpfen Sie Ihre Abstimmung mit dem offiziellen Resultat. Votometer zeigt dann für jedes Ratsmitglied, wie Sie es eingeschätzt haben und wie es gestimmt hat.
+Hat der Rat abgestimmt, holen Sie das offizielle Resultat in Ihr Geschäft. Sie sehen, wie jedes Ratsmitglied gestimmt hat. Haben Sie vorher gezählt, vergleicht Votometer das Resultat mit Ihren Einschätzungen.
 
 ![Das offizielle Resultat und die Trefferquote der Szenarien](./bilder/resultat.png)
 
-## Resultat verknüpfen
+## Resultat hinzufügen
 
-Resultate verknüpfen können Inhaber\*innen und Bearbeiter\*innen, und nur bei Geschäften, die aus Curia Vista importiert sind.
+Ein Resultat braucht keine eigene Abstimmung in Votometer. Hinzufügen können es Inhaber\*innen und Bearbeiter\*innen, und nur bei Geschäften, die aus Curia Vista importiert sind.
 
-1. Öffnen Sie die Abstimmung und klicken Sie auf «Offizielles Resultat verknüpfen». Der Knopf erscheint ab dem geplanten Datum.
-2. Wählen Sie die passende Abstimmung des Rates. Oben stehen die, die am besten zu Vorlage und Datum passen. Bei langen Listen hilft das Suchfeld.
-3. Klicken Sie auf «Verknüpfen».
+![Die Seite «Resultat hinzufügen»](./bilder/resultat-hinzufuegen.png)
+
+1. Suchen Sie im Amtlichen Bulletin die Abstimmung. Dort steht ein Link wie «namentlich - nominatif: 25.059/31147».
+2. Kopieren Sie den Text oder den Link.
+3. Öffnen Sie in Votometer das Geschäft und klicken Sie unter «Resultate» auf «Resultat hinzufügen».
+4. Fügen Sie den Text ein. Votometer sucht sofort und zeigt, welche Abstimmung es gefunden hat.
+5. Prüfen Sie Titel und nötiges Mehr, und klicken Sie auf «Hinzufügen».
+
+Die Nummer allein (31147) genügt auch, und es macht nichts, wenn Sie etwas Text darum herum mitkopieren. Stimmt etwas nicht, sagt Votometer, was fehlt. Gehört die Nummer zu einem anderen Geschäft, führt ein Link dorthin.
+
+**Keinen Verweis zur Hand?** Klappen Sie «Aus der Liste wählen» auf, wählen Sie den Rat und klicken Sie auf «Abstimmungen laden».
+
+::: tip Das nötige Mehr
+Bei der Ausgabenbremse und bei Dringlichkeit braucht es die Mehrheit aller Mitglieder. Votometer schlägt sie vor, wenn die Bezeichnung der Abstimmung darauf hinweist. Prüfen Sie es trotzdem: Davon hängt ab, ob dort «angenommen» steht. Sie können es später ändern.
+:::
 
 ::: tip Ständerat: am nächsten Morgen
 Die Resultate des Ständerates erscheinen meist erst am Morgen nach der Abstimmung.
 :::
 
-## Die Szenarien werden eingefroren
+## Mit der eigenen Zählung vergleichen
 
-Mit dem Resultat sind alle Szenarien dieser Abstimmung **eingefroren**: Haltungen und Szenarien lassen sich nicht mehr ändern. So bleibt sichtbar, was Sie vorher erwartet haben. Kommentare und Kontakte können Sie weiterhin erfassen.
+1. Öffnen Sie die Abstimmung und klicken Sie auf «Offizielles Resultat verknüpfen». Der Knopf erscheint ab dem geplanten Datum.
+2. Wählen Sie ein Resultat dieses Geschäfts oder klicken Sie auf «Neues Resultat hinzufügen». Gibt es noch keines, kommen Sie direkt zum Hinzufügen.
+3. Klicken Sie auf «Verknüpfen».
 
-Haben Sie das falsche Resultat gewählt? Mit «Anderes Resultat» wählen Sie ein neues. «Verknüpfung entfernen» hebt den Vergleich auf, und die Szenarien lassen sich wieder bearbeiten. Ihre Einschätzungen bleiben in beiden Fällen erhalten.
+Für den Vergleich gilt das Mehr, das bei Ihrer Abstimmung steht.
+
+## Abstimmung und Szenarien werden eingefroren
+
+Mit dem Resultat sind die Abstimmung und alle ihre Szenarien **eingefroren**. Ändern lassen sich nur noch Titel und Beschreibung der Abstimmung. So bleibt sichtbar, was Sie vorher erwartet haben. Kommentare und Kontakte können Sie weiterhin erfassen.
+
+Haben Sie das falsche Resultat gewählt? Mit «Anderes Resultat» wählen Sie ein neues. «Verknüpfung entfernen» hebt den Vergleich auf, und alles lässt sich wieder bearbeiten. Das Resultat bleibt im Geschäft, und Ihre Einschätzungen bleiben in beiden Fällen erhalten.
+
+**Löschen** können Sie ein Resultat auf seiner Seite, sobald keine Abstimmung mehr damit verglichen wird.
 
 ## Den Vergleich lesen
 
@@ -43,7 +65,7 @@ Steht bei einem Szenario «nach der Abstimmung erstellt oder geändert», war es
 
 ## Für die nächste Abstimmung nutzen
 
-Ein verknüpftes Resultat kann der Ausgangspunkt für eine neue Zählung sein: Legen Sie bei der nächsten Abstimmung ein [neues Szenario](./szenarien.md#haltungen-aus-einer-anderen-abstimmung) an und übernehmen Sie daraus das Abstimmungsverhalten.
+Jedes Resultat, auch ein nicht verknüpftes, kann der Ausgangspunkt für eine neue Zählung sein: Legen Sie bei der nächsten Abstimmung ein [neues Szenario](./szenarien.md#haltungen-aus-einer-anderen-abstimmung) an und übernehmen Sie daraus das Abstimmungsverhalten.
 
 ## Auf der Seite eines Ratsmitglieds
 

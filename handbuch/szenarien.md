@@ -32,12 +32,12 @@ Geben Sie einen Namen ein, z. B. «Pessimistisch». In der Beschreibung können 
 
 ### Haltungen aus einer anderen Abstimmung
 
-Hat der Rat schon über etwas Ähnliches abgestimmt, müssen Sie nicht bei null beginnen. Zur Auswahl stehen alle Abstimmungen desselben Rates in Ihrem Arbeitsbereich:
+Hat der Rat schon über etwas Ähnliches abgestimmt, müssen Sie nicht bei null beginnen. Zur Auswahl stehen alle Szenarien und Resultate desselben Rates in Ihrem Arbeitsbereich. Zuerst sehen Sie die nächstliegenden. Die übrigen finden Sie mit dem Suchfeld, zum Beispiel über Titel, Geschäft oder die Nummer aus dem Amtlichen Bulletin («25.059/31147»):
 
 - **Szenarien:** Übernommen werden nur die Haltungen. Notizen, Sicherheit und Quelle bleiben beim anderen Szenario, und erwartete Abwesenheiten werden zu «Offen».
-- **Offizielles Resultat:** So haben die Ratsmitglieder wirklich gestimmt. Aus Ja wird «eher Ja», aus Nein «eher Nein», denn ein früheres Ja ist ein Hinweis, aber keine Zusage. Wer nicht gestimmt hat, bleibt «Offen». Das Resultat muss mit der anderen Abstimmung [verknüpft](./resultate.md) sein.
+- **Offizielles Resultat:** So haben die Ratsmitglieder wirklich gestimmt. Aus Ja wird «eher Ja», aus Nein «eher Nein», denn ein früheres Ja ist ein Hinweis, aber keine Zusage. Wer nicht gestimmt hat, bleibt «Offen». Das Resultat muss dafür [hinzugefügt](./resultate.md#resultat-hinzufugen) sein, aber nicht mit einer Abstimmung verknüpft.
 
-Manchmal bedeutet ein Ja dort ein Nein hier, zum Beispiel bei einem Minderheitsantrag. Wählen Sie dann «Ja und Nein vertauschen». Votometer schlägt das vor, wenn Ihre Position in den beiden Abstimmungen verschieden ist.
+Manchmal bedeutet ein Ja dort ein Nein hier, zum Beispiel bei einem Minderheitsantrag. Wählen Sie dann «Ja und Nein vertauschen». Votometer schlägt das vor, wenn Ihre Position in den beiden Abstimmungen verschieden ist. Bei einem Resultat ohne verknüpfte Abstimmung kennt es Ihre Position nicht: Dann steht da, was Ja und Nein bedeuteten, und Sie wählen selbst.
 
 Vor dem Erstellen sehen Sie, für wie viele Ratsmitglieder Haltungen vorhanden sind. Wer damals noch nicht im Rat war, bleibt «Offen».
 
@@ -62,7 +62,7 @@ Mit «Vergleichen» in der Szenario-Leiste geht es schneller: Dann ist das Szena
 | **Sperren**                     | Schützt das Szenario vor Änderungen, z. B. kurz vor der Abstimmung. Entsperren kann nur, wer gesperrt hat, oder ein\*e Inhaber\*in.                         |
 | **Löschen**                     | Entfernt ein Szenario. Das Hauptszenario lässt sich nicht löschen.                                                                                          |
 
-Ist die Abstimmung mit einem [offiziellen Resultat](./resultate.md) verknüpft, sind alle Szenarien eingefroren. Vergleichen und kommentieren können Sie sie weiterhin.
+Ist die Abstimmung mit einem [offiziellen Resultat](./resultate.md) verknüpft, sind die Abstimmung und alle ihre Szenarien eingefroren. Vergleichen und kommentieren können Sie sie weiterhin.
 
 ::: tip Verifizieren im Team
 Gehen Sie das Hauptszenario vor einer Abstimmung gemeinsam durch und verifizieren Sie es danach. So wissen alle, dass dieser Stand besprochen ist – und sehen sofort, wenn sich danach etwas geändert hat.

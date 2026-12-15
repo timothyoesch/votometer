@@ -447,6 +447,8 @@ Reverb checks a subscription only when it starts, so a banned guest with an open
 
 ### D-076 Linking an official result freezes all scenarios (Accepted)
 
+**Changed by D-082:** the vote is frozen too, except its title and description, and the state is `votes.result_id`.
+
 At the user's decision, linking a vote to its official result freezes every scenario of that vote, so the comparison shows what was expected before. While the result is linked:
 
 - no assessment changes, and no scenario is created, renamed, deleted, locked, unlocked, verified or made the main one, by members or guests;
@@ -462,12 +464,16 @@ The rules are in `docs/tally.md`. Leanings count like firm votes. The opposite v
 
 ### D-078 Official votes are imported on request, in the web request (Accepted)
 
+**Changed by D-082 and D-083:** results are added to the affair on a page of their own, not in a dialog of the vote. The import itself is the same.
+
 - **Choosing:** the link dialog lists the council's votes on the affair: NR from OData, SR from OpenParlData (D-014). Same bill first, then closest to the planned date. Nothing is linked automatically, because one affair can have over 100 votes. Only affairs from Curia Vista can have a result.
 - **Importing:** the plan had a job with status columns. Like the affair import, it runs in the request instead: it needs one to three calls that normally take under a second each, and errors appear in the dialog at once.
 - **Strict:** an unknown decision code, an unknown person or a result without individual votes stops the import, and nothing is saved. The message says what to do.
 - **Not updated later:** linking the same result again takes over corrections.
 
 ### D-079 New scenarios can start from another vote (Accepted)
+
+**Changed by D-084:** a result no longer needs a linked vote, and the sources are searched on the server.
 
 «Neues Szenario» is a page of its own instead of a dialog. A scenario can start from any scenario of the vote, from a scenario of another vote, from the official result of another linked vote, from parl-group lines, or empty.
 
@@ -497,3 +503,32 @@ Changes D-067: the base image is `serversideup/php` (FrankenPHP, Debian, pinned 
 - **uid 1000 stays** (`www-data` is renumbered), so volumes of 0.1.0 remain writable.
 - **OPcache** is off in the image by default and is turned on in the `Dockerfile`.
 - The release in `SERVERSIDEUP_VERSION` is raised by hand.
+
+### D-082 Official results are an entity of their own (Accepted)
+
+Before, a result existed only through a vote (`votes.official_vote_id`), so people who only wanted the result had to invent a vote. Now an affair has `results`, and a vote can be linked to one (`votes.result_id`).
+
+- **`results`** belongs to the affair and the workspace, with its own title and majority rule, and points to the shared `official_votes`. The same official vote appears once per affair. Only affairs from Curia Vista can have results, because there is nothing to look up for the others.
+- **Majority rule:** neither source delivers it. «Ausgabenbremse» and «Dringlichkeitsklausel» (or the French words) in the subject or the meaning of Ja preselect the majority of all members (Art. 159 para. 3 BV). It is visible and can be changed. In a comparison, the vote's own rule applies.
+- **Linking** freezes the vote except its title and description, at the user's decision, and its scenarios as in D-076. Several votes can use one result. Unlinking keeps the result.
+- **Deleting** a result is refused while a vote is linked to it; otherwise its scenarios would silently become editable again.
+- **Guests** see the results of their affair, but don't change them (D-071).
+- **Migration:** one result per affair and official vote, taken from the linked votes. It is plain SQL without models, so later code can't break it. It stops if a linked vote would lose its result, and PostgreSQL then undoes everything. Going back restores the old column, but results without a vote are lost.
+
+### D-083 Results are found by what people copy from the Amtliches Bulletin (Accepted)
+
+The Bulletin links each roll call as «namentlich - nominatif: 25.059/31147». People paste that text or the link; `VoteReference` reads it, and the page shows what was found before anything is added.
+
+- **The number** is OData's `Vote.RegistrationNumber` (not `Vote.ID`) and OpenParlData's `external_alternative_id`. It is not unique: 886 numbers occur more than once in the NR, and the councils overlap. Together with the affair it is. So it is only searched within the affair, and if both councils have it, people choose.
+- **Forgiving on form, strict on content:** surrounding text, line breaks, special spaces and slashes are no problem. Several different numbers, another affair or a wrong link are, and each has its own message with the next step. A number of another affair links to that affair, or to its import, and the reference is carried along.
+- **Only digits reach the sources.** The pasted text and its address are never requested or stored. The lookup is a POST, because people paste whole passages.
+- **The field handles pasting itself:** browsers drop line breaks in an input, and two numbers on two lines would become one.
+- **The list** of all roll calls is loaded only on click. Opening the page asks no source.
+- **Waiting:** lookups make one attempt of at most 25 s per source instead of the sync's three of 60 s. If one council's source is down and the other has no match, the message says «nicht erreichbar», not «gibt es nicht».
+
+### D-084 Sources of a new scenario are searched on the server (Accepted)
+
+«Neues Szenario» loaded and counted every scenario of the workspace. `ScenarioSourceSearch` now returns at most 20, scenarios and results in one list: this vote, then this affair, then the newest. It searches names, titles, affairs and Bulletin numbers, and counts stances only for what it returns.
+
+- A result appears once, whether votes are linked to it or not.
+- **Direction:** Votometer suggests swapping Ja and Nein from our position (D-079). A result without a vote, or with votes of different positions, has none. Then the page shows what Ja and Nein meant, and people have to choose. A wrong default would turn a whole count around.
