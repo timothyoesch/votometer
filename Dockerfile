@@ -1,10 +1,12 @@
 # syntax=docker/dockerfile:1
 #
-# One image, several roles (PLAN.md §9, docs/deploy.md):
-#   web | horizon | scheduler | reverb | migrate | <any command>
-# FrankenPHP serves PHP and the static files in one process (D-067).
+# One image, several roles (PLAN.md §9, docs/deploy.md). The role is the command:
+# FrankenPHP by default, `php artisan horizon` and so on for the others.
+# Based on serversideup/php (D-081): its entrypoint runs `artisan optimize`, and
+# the migrations where AUTORUN_LARAVEL_MIGRATION=true (only in "web").
 
 ARG PHP_VERSION=8.4
+ARG SERVERSIDEUP_VERSION=v5.2.6
 ARG NODE_VERSION=24
 
 FROM node:${NODE_VERSION}-bookworm-slim AS node
@@ -12,9 +14,12 @@ FROM node:${NODE_VERSION}-bookworm-slim AS node
 # ---------------------------------------------------------------------------
 # Base: PHP, its extensions and the tools the backups need.
 # ---------------------------------------------------------------------------
-FROM dunglas/frankenphp:1-php${PHP_VERSION}-bookworm AS base
+FROM serversideup/php:${PHP_VERSION}-frankenphp-trixie-${SERVERSIDEUP_VERSION} AS base
 
-RUN install-php-extensions pdo_pgsql redis intl exif zip pcntl gd bcmath
+USER root
+
+# On top of the image's own: mbstring opcache pcntl pdo_pgsql redis zip …
+RUN install-php-extensions intl exif gd bcmath
 
 # pg_dump must match the Postgres server (17), Debian ships an older one.
 RUN apt-get update \
@@ -27,17 +32,11 @@ RUN apt-get update \
     && apt-get install -y --no-install-recommends postgresql-client-17 \
     && rm -rf /var/lib/apt/lists/*
 
-RUN cp "$PHP_INI_DIR/php.ini-production" "$PHP_INI_DIR/php.ini"
-COPY docker/php.ini "$PHP_INI_DIR/conf.d/zz-votometer.ini"
-
-WORKDIR /app
-
 # ---------------------------------------------------------------------------
-# Build: Composer and Node, Vite build (incl. Wayfinder) and the Handbuch.
+# Build: Composer packages, Vite build (incl. Wayfinder) and the Handbuch.
 # ---------------------------------------------------------------------------
 FROM base AS build
 
-COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
 COPY --from=node /usr/local/bin/node /usr/local/bin/node
 COPY --from=node /usr/local/lib/node_modules /usr/local/lib/node_modules
 RUN ln -s ../lib/node_modules/npm/bin/npm-cli.js /usr/local/bin/npm
@@ -69,21 +68,23 @@ LABEL org.opencontainers.image.title="Votometer" \
 ENV APP_ENV=production \
     APP_DEBUG=false \
     LOG_CHANNEL=stderr \
-    VOTOMETER_VERSION=${VERSION}
+    VOTOMETER_VERSION=${VERSION} \
+    SHOW_WELCOME_MESSAGE=false \
+    HEALTHCHECK_PATH=/up \
+    AUTORUN_ENABLED=true \
+    AUTORUN_LARAVEL_MIGRATION=false \
+    AUTORUN_LARAVEL_STORAGE_LINK=false \
+    PHP_OPCACHE_ENABLE=1 \
+    PHP_OPCACHE_ENABLE_CLI=0 \
+    PHP_UPLOAD_MAX_FILE_SIZE=25M \
+    PHP_POST_MAX_SIZE=30M
 
-RUN useradd --uid 1000 --create-home --shell /usr/sbin/nologin votometer \
+# uid 1000 as in v0.1.0, so existing volumes stay writable.
+RUN docker-php-serversideup-set-id www-data 1000:1000 \
     && mkdir -p /backups \
-    && chown -R votometer:votometer /data /config /backups
+    && docker-php-serversideup-set-file-permissions --owner www-data:www-data --service frankenphp --dir /backups
 
-COPY --from=build --chown=votometer:votometer /app /app
+COPY --from=build --chown=www-data:www-data /var/www/html /var/www/html
 COPY docker/Caddyfile /etc/frankenphp/Caddyfile
-COPY --chmod=0755 docker/entrypoint.sh /usr/local/bin/votometer
 
-USER votometer
-
-EXPOSE 8080
-HEALTHCHECK --interval=30s --timeout=5s --start-period=20s --retries=3 \
-    CMD curl -fsS http://127.0.0.1:8080/up > /dev/null || exit 1
-
-ENTRYPOINT ["votometer"]
-CMD ["web"]
+USER www-data

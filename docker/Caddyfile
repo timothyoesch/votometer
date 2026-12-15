@@ -1,5 +1,8 @@
 # Caddy inside the container (FrankenPHP). TLS is done by the Caddy on the
 # host (deploy/Caddyfile.example), so this one only speaks plain HTTP.
+# Replaces the Caddyfile of serversideup/php, whose headers would override
+# the stricter ones from Laravel (D-081). Its CADDY_* and SSL_MODE settings
+# therefore have no effect.
 {
 	frankenphp
 	auto_https off
@@ -7,7 +10,7 @@
 }
 
 :8080 {
-	root * /app/public
+	root * /var/www/html/public
 	encode zstd gzip
 
 	# The Handbuch is static (VitePress). Its pages need inline scripts for

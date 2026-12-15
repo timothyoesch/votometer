@@ -7,7 +7,7 @@ x-app: &app
     image: ${VOTOMETER_IMAGE:-ghcr.io/timothyoesch/votometer}:${VOTOMETER_VERSION:-latest}
     restart: unless-stopped
     env_file: .env
-    environment:
+    environment: &environment
         DB_HOST: postgres
         DB_PORT: 5432
         REDIS_HOST: redis
@@ -15,11 +15,10 @@ x-app: &app
         REVERB_PORT: 8080
         REVERB_SCHEME: http
     volumes:
-        - storage:/app/storage/app
+        - storage:/var/www/html/storage/app
+    # Wait for "web", which migrates the database before it becomes healthy.
     depends_on:
-        postgres:
-            condition: service_healthy
-        redis:
+        web:
             condition: service_healthy
     security_opt:
         - no-new-privileges:true
@@ -27,13 +26,38 @@ x-app: &app
 services:
     web:
         <<: *app
-        command: web
+        environment:
+            <<: *environment
+            # Migrate on every start. Only here: the others must not.
+            AUTORUN_LARAVEL_MIGRATION: 'true'
+        depends_on:
+            postgres:
+                condition: service_healthy
+            redis:
+                condition: service_healthy
         ports:
             - '127.0.0.1:${WEB_PORT:-8000}:8080'
+        # A migration may take a while; failures in this time do not count.
+        healthcheck:
+            test:
+                [
+                    'CMD',
+                    'curl',
+                    '-fsS',
+                    '-o',
+                    '/dev/null',
+                    'http://127.0.0.1:8080/up',
+                ]
+            interval: 30s
+            timeout: 5s
+            retries: 3
+            start_period: 10m
+            start_interval: 3s
 
     reverb:
         <<: *app
-        command: reverb
+        command:
+            ['php', 'artisan', 'reverb:start', '--host=0.0.0.0', '--port=8080']
         ports:
             - '127.0.0.1:${REVERB_LOCAL_PORT:-8001}:8080'
         healthcheck:
@@ -50,7 +74,7 @@ services:
 
     horizon:
         <<: *app
-        command: horizon
+        command: ['php', 'artisan', 'horizon']
         stop_grace_period: 90s
         healthcheck:
             test: ['CMD', 'php', 'artisan', 'horizon:status']
@@ -60,21 +84,15 @@ services:
 
     scheduler:
         <<: *app
-        command: scheduler
+        command: ['php', 'artisan', 'schedule:work']
         volumes:
-            - storage:/app/storage/app
+            - storage:/var/www/html/storage/app
             - backups:/backups
         healthcheck:
-            disable: true
-
-    # One-off: docker compose run --rm migrate
-    migrate:
-        <<: *app
-        command: migrate
-        restart: 'no'
-        profiles: [tools]
-        healthcheck:
-            disable: true
+            test: ['CMD', 'healthcheck-schedule']
+            interval: 60s
+            timeout: 5s
+            retries: 3
 
     postgres:
         image: postgres:17

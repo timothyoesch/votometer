@@ -486,3 +486,14 @@ Every vote has a page «Szenarien». The bar above the count stays for switching
 - **Description:** up to 500 characters for the assumption behind a scenario, e.g. «Die Mitte gibt die Stimme frei». It can be edited like the name, so not while the scenario is locked or frozen.
 - **Guests** see the page too, as they see all scenarios of their affair (D-071).
 - Taking over differences from one scenario into another is a possible next step.
+
+### D-081 Image based on serversideup/php, migrations on start (Accepted)
+
+Changes D-067: the base image is `serversideup/php` (FrankenPHP, Debian, pinned to a release) instead of `dunglas/frankenphp`. One image for all roles, the host's Caddy and classic mode stay.
+
+- **Why:** it is made for Laravel and maintains what we wrote ourselves: production PHP settings through environment variables, an entrypoint that waits for the database, migrates and optimises, and health checks for Horizon, Reverb and the scheduler. `docker/entrypoint.sh` and `docker/php.ini` are gone. We switch now, while there is only one installation.
+- **Migrations run when `web` starts**, no longer by hand through `migrate`. The image itself has them off, and only `web` turns them on in `docker-compose.yml`. The other roles wait until `web` is healthy, so they never start on an old database. If a migration fails, `up` fails.
+- **Our own Caddyfile stays.** The one in the image sets `X-Frame-Options: SAMEORIGIN` over Laravel's `DENY`. It can also replace the proxy's address with the visitor's, and then Laravel no longer trusts `X-Forwarded-Proto`.
+- **uid 1000 stays** (`www-data` is renumbered), so volumes of 0.1.0 remain writable.
+- **OPcache** is off in the image by default and is turned on in the `Dockerfile`.
+- The release in `SERVERSIDEUP_VERSION` is raised by hand.

@@ -336,7 +336,7 @@ Expected stances of MPs and notes on private conversations are **politically sen
 ## 9. Deployment
 
 - Multi-stage `Dockerfile`: composer deps → node build (Vite) → runtime image (PHP-FPM + Nginx or FrankenPHP; pick one, document why). Non-root user, healthcheck endpoint `/up`.
-- One image, several roles via command: `web`, `horizon`, `scheduler`, `reverb`. Migrations run by a one-off `migrate` service/command on deploy (not on every container start).
+- One image, several roles via command: `web`, `horizon`, `scheduler`, `reverb`. Migrations run when `web` starts; the other roles wait for it (D-081).
 - `docker-compose.yml` (in `deploy/`) with: app, horizon, scheduler, reverb, postgres, redis; volumes for postgres, redis, storage; `.env` from server. No source code on the server.
 - GitHub Actions:
     - `ci.yml` on PR/push: Pint, Larastan, ESLint, type-check, Pest (with Postgres + Redis services), Vite build.
