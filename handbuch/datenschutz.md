@@ -8,14 +8,22 @@ Einschätzungen darüber, wie Ratsmitglieder abstimmen, und Notizen zu vertrauli
 
 ## Was Votometer dafür tut
 
-- **Getrennte Arbeitsbereiche.** Inhalte sind in Votometer nur für Mitglieder des eigenen Arbeitsbereichs sichtbar. Auch Administrator\*innen sehen sie nicht automatisch. Wer den Server betreibt, hat aber technisch Zugriff auf die gespeicherten Daten. Dieser Zugriff wird nur genutzt, wenn es für Betrieb, Wartung oder Support nötig ist.
+- **Getrennte Arbeitsbereiche.** Inhalte sind in Votometer nur für Mitglieder des eigenen Arbeitsbereichs sichtbar, dazu für Gäste, die Mitglieder zu einem einzelnen Geschäft einladen (siehe unten). Auch Administrator\*innen sehen sie nicht automatisch. Wer den Server betreibt, hat aber technisch Zugriff auf die gespeicherten Daten. Dieser Zugriff wird nur genutzt, wenn es für Betrieb, Wartung oder Support nötig ist.
 - **Zugang nur per Einladung.** Es gibt keine öffentliche Registrierung.
 - **Zwei-Faktor-Anmeldung** ist für Inhaber\*innen Pflicht und für alle anderen möglich.
 - **Keine Inhalte in E-Mails.** Einladungen und Erwähnungen enthalten nur einen Link, keinen Text und keine Haltung.
 - **Kein Tracking.** Keine Werbung, keine Analyse-Dienste, keine Schriften oder Skripte von fremden Servern. Auch dieses Handbuch lädt nichts von aussen.
-- **Dokumente** liegen nicht öffentlich auf dem Server, sondern werden nur angemeldeten Mitgliedern des Arbeitsbereichs ausgeliefert.
+- **Dokumente** liegen nicht öffentlich auf dem Server, sondern werden nur Mitgliedern des Arbeitsbereichs und den Gästen des jeweiligen Geschäfts ausgeliefert.
 - **Nachvollziehbar.** Jede Änderung einer Haltung wird mit Person und Zeitpunkt festgehalten. Wichtige Vorgänge wie Einladungen, Rollenwechsel, Sperren und Löschungen werden protokolliert.
 - **Betrieb in der Schweiz** auf eigener Infrastruktur.
+
+## Was Gäste sehen
+
+[Gäste](./gaeste.md) haben kein Konto. Sie erhalten ihren Zugang über einen Link, den jemand aus Ihrem Arbeitsbereich erstellt. Sie sehen alles zu diesem einen Geschäft, auch Notizen und Kontaktprotokolle, und alle Szenarien, aber nichts von anderen Geschäften und keine allgemeinen Notizen zu Ratsmitgliedern.
+
+Votometer speichert von Gästen den Namen, den sie angeben, ihre Beiträge und wann sie zuletzt aktiv waren. Ein Cookie im Browser hält den Zugang offen. Es dient keinem anderen Zweck.
+
+Wer den Link hat, kann beitreten. Behandeln Sie ihn darum wie einen Schlüssel: Geben Sie ihn gezielt weiter, setzen Sie ein Ablaufdatum oder eine Höchstzahl, und ziehen Sie ihn zurück, wenn Sie ihn nicht mehr brauchen.
 
 ## Was Sie selbst tun können
 

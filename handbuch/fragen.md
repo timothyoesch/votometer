@@ -34,7 +34,7 @@ Schauen Sie im Spam-Ordner nach. Die E-Mail nennt nur die Person, die Sie eingel
 
 ## Können Partner\*innen ohne Konto mitarbeiten?
 
-Noch nicht. Einladungslinks für Gäste ohne Konto sind geplant. Bis dahin laden Sie Partner\*innen mit ihrer E-Mail-Adresse ein – für reines Mitlesen mit der Rolle Leser\*in.
+Ja. Mit einem Einladungslink helfen sie bei einem einzelnen Geschäft mit, ohne Konto und ohne E-Mail-Adresse. Wie das geht und was Gäste sehen, steht unter [Gäste einladen](./gaeste.md).
 
 ## Funktioniert Votometer auf dem Telefon?
 

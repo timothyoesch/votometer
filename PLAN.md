@@ -379,11 +379,11 @@ Expected stances of MPs and notes on private conversations are **politically sen
 - Reverb live updates; mobile-friendly list view.
 - ✅ Two browsers editing the same scenario see each other's changes within ~1 s; counts match unit-tested calculator; usable on a phone.
 
-### Phase 5 – Guests & invite links (MVP)
+### Phase 5 – Guests & invite links (after `v0.1.0`) ✔
 
 - Everything in §7.4 except claiming content after registration can be simplified to "claim on first login from the same browser" if needed.
 - Guest UX must be frictionless: open link → enter name → land directly on the affair, mobile-first. No e-mail required.
-- Guests (role editor) can change assessments and assessment notes; they see only their one affair (votes, main scenario, documents).
+- Guests (role editor) can change assessments and assessment notes; they see only their one affair (votes, scenarios, documents; see D-071).
 - Editors see a list of guests per link with last activity, can ban/unban and revoke links.
 - ✅ Max-use, expiry, revoke, ban and claim flows tested; a guest gets 404 for every other affair, workspace and Reverb channel (tests); every guest change is attributed to the guest in the history.
 

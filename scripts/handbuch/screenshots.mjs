@@ -173,6 +173,18 @@ const shots = {
         await shot('geschaeft-details');
     },
 
+    async gaeste() {
+        await open(await firstAffair());
+        await page.locator('[data-test=tab-guests]').click();
+        await settle();
+        await shot('gaeste');
+        await page.locator('[data-test=new-invite-link]').click();
+        await page.getByRole('dialog').waitFor();
+        await page.fill('#link-label', 'Büro Nationalrätin Muster');
+        await settle();
+        await shot('einladungslink');
+    },
+
     async labelPicker() {
         const affair = await firstAffair();
         await open(affair);

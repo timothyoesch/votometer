@@ -38,8 +38,8 @@ Alle Bilder in diesem Handbuch zeigen einen Beispiel-Arbeitsbereich. Die Namen d
 3. [Legen Sie eine Abstimmung an](./abstimmungen.md), zum Beispiel die Gesamtabstimmung im Nationalrat.
 4. [Erfassen Sie die Einschätzungen](./einschaetzen.md) – Fraktion für Fraktion oder Person für Person.
 5. [Halten Sie Gespräche fest](./kommentare.md) und verteilen Sie, wer sich um wen kümmert.
+6. [Laden Sie Gäste ein](./gaeste.md), die nur bei diesem einen Geschäft mithelfen.
 
 ## Was Votometer (noch) nicht kann
 
-- **Gäste per Link:** Partner\*innen ohne Konto über einen Link mitarbeiten zu lassen, ist geplant, aber noch nicht verfügbar. Bis dahin braucht jede Person ein Konto im Arbeitsbereich.
 - **Offizielle Resultate:** Nach einer Abstimmung die erwartete Zählung mit dem tatsächlichen Resultat vergleichen – auch das kommt später.

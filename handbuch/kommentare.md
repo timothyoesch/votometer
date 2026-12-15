@@ -9,7 +9,7 @@ Was Sie wissen, gehört dorthin, wo es gebraucht wird: zum Geschäft, zur Abstim
 - **Notiz** – ein gewöhnlicher Kommentar, z. B. «Die FDP lässt Stimmfreigabe zu».
 - **Kontaktprotokoll** – ein Gespräch mit einem Ratsmitglied, mit Datum, Kanal und auf Wunsch der Haltung, die daraus folgt.
 
-Alle Mitglieder des Arbeitsbereichs können kommentieren, auch Leser\*innen.
+Alle Mitglieder des Arbeitsbereichs können kommentieren, auch Leser\*innen. Bei Geschäften mit [Gästen](./gaeste.md) gilt: Gäste lesen die Kommentare und Kontaktprotokolle dieses Geschäfts mit und schreiben selbst welche.
 
 ## Wo Sie Kommentare finden
 

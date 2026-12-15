@@ -84,6 +84,7 @@ Each phase ends with: acceptance criteria from PLAN §10 met, README updated, ph
 - `invite_links` (hashed token), `guests`; flow: link → name form → signed httpOnly cookie → affair page. Guest guard limits everything to that one affair; rate limiting; activity log.
 - Editor UI: guests per link, last activity, ban/unban, revoke. Claim on login from the same browser re-attributes actor columns.
 - Tests: max uses, expiry, revoke, ban, claim; guest gets 404 on every other affair/workspace/channel (extends the isolation dataset).
+- **Built after `v0.1.0`** (moved by D-060); the details are in D-071 to D-075.
 
 ### Phase 6 – Official results & comparison
 - `ImportOfficialVoteJob`: search candidates by affair/bill/date, user picks, import votings. **NR from OData `Vote`/`Voting`; SR from OpenParlData** (`/v1/votings`, `/v1/votings/{id}/votes`, person key = last part of `external_id`) (D-014). The UI tells users that SR results arrive the night after the vote.

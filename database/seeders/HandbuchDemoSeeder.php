@@ -15,10 +15,12 @@ use App\Enums\OurPosition;
 use App\Enums\Stance;
 use App\Enums\VoteKind;
 use App\Enums\WorkspaceRole;
+use App\Guests\GuestService;
 use App\Jobs\Parliament\SyncParliamentMembersJob;
 use App\Jobs\Parliament\SyncTopicsJob;
 use App\Models\Affair;
 use App\Models\Comment;
+use App\Models\InviteLink;
 use App\Models\Label;
 use App\Models\Parliament\CouncilMembership;
 use App\Models\Parliament\OfficialAffair;
@@ -98,6 +100,8 @@ class HandbuchDemoSeeder extends Seeder
         $mine = $this->owners($workspace, $affair, $nr, [$lea, $sara]);
         $this->comments($workspace, $affair, $nr, $mine, $lea, $sara, $owner);
         app(ScenarioService::class)->verify(app(ScenarioRoster::class)->mainScenario($nr), 'Mit der Kerngruppe am Montag durchgegangen.', $lea);
+
+        $this->guests($affair, $lea);
 
         $this->manualAffairs($workspace, $lea, $labels);
 
@@ -354,6 +358,21 @@ class HandbuchDemoSeeder extends Seeder
             $at = CarbonImmutable::today()->subDays(4 - intdiv($i, 2))->setTime(9 + ($i % 2) * 5, 10 + $i * 7);
             $comment->forceFill(['created_at' => $at, 'updated_at' => $at])->saveQuietly();
         });
+    }
+
+    private function guests(Affair $affair, User $by): void
+    {
+        $service = app(GuestService::class);
+        $links = [
+            ['Büro Nationalrätin Muster', WorkspaceRole::Editor, 5, ['Petra Huber', 'Yves Rochat']],
+            ['Freiwillige', WorkspaceRole::Viewer, null, ['Nina Graf']],
+        ];
+        foreach ($links as [$label, $role, $maxUses, $names]) {
+            ['link' => $link] = $service->createLink($affair, $by, $label, $role, $maxUses, null);
+            foreach ($names as $name) {
+                $service->join($link, $name, InviteLink::newToken());
+            }
+        }
     }
 
     /**

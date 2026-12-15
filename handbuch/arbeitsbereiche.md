@@ -6,7 +6,7 @@ title: Arbeitsbereiche und Rollen
 
 ## Der Arbeitsbereich
 
-Ein Arbeitsbereich ist der gemeinsame Raum Ihrer Allianz. Alles, was Sie in Votometer erfassen – Geschäfte, Einschätzungen, Kommentare, Dokumente – gehört zu genau einem Arbeitsbereich. Wer nicht Mitglied ist, sieht in Votometer nichts davon. Mehr dazu unter [Datenschutz](./datenschutz.md).
+Ein Arbeitsbereich ist der gemeinsame Raum Ihrer Allianz. Alles, was Sie in Votometer erfassen – Geschäfte, Einschätzungen, Kommentare, Dokumente – gehört zu genau einem Arbeitsbereich. Wer nicht Mitglied ist, sieht in Votometer nichts davon. Die einzige Ausnahme sind [Gäste](./gaeste.md), die Sie zu einem einzelnen Geschäft einladen: Sie sehen nur dieses. Mehr dazu unter [Datenschutz](./datenschutz.md).
 
 Nach der Anmeldung sehen Sie die **Übersicht** Ihres Arbeitsbereichs: die nächsten Abstimmungen und die zuletzt geänderten Geschäfte.
 
@@ -36,12 +36,15 @@ Jedes Mitglied hat in einem Arbeitsbereich eine Rolle:
 | Kommentare und Kontaktprotokolle schreiben            |     ✓     |                   ✓                    |        ✓        |
 | Geschäfte, Abstimmungen und Einschätzungen bearbeiten |           |                   ✓                    |        ✓        |
 | Personen einladen                                     |           | ✓ (Bearbeiter\*innen und Leser\*innen) | ✓ (alle Rollen) |
+| Gäste per Link zu einem Geschäft einladen             |           |                   ✓                    |        ✓        |
 | Rollen ändern, Mitglieder entfernen, Einstellungen    |           |                                        |        ✓        |
 | Gesperrte Szenarien anderer entsperren                |           |                                        |        ✓        |
 
 Inhaber\*innen müssen sich mit zwei Faktoren anmelden (siehe [Anmelden und Konto](./anmelden.md#ihr-konto-absichern)).
 
 ## Personen einladen
+
+So laden Sie jemanden in den ganzen Arbeitsbereich ein. Soll die Person nur bei einem Geschäft mithelfen, genügt ein [Einladungslink für Gäste](./gaeste.md).
 
 1. Öffnen Sie **Mitglieder**.
 2. Geben Sie unter «Person einladen» die E-Mail-Adresse ein und wählen Sie die Rolle.
