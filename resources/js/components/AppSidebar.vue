@@ -5,6 +5,7 @@ import {
     Landmark,
     Settings,
     ShieldCheck,
+    Book,
     Tags,
     UserRound,
     Users,
@@ -92,13 +93,21 @@ const isSuperAdmin = computed(
         <SidebarContent>
             <NavMain v-if="mainNavItems.length > 0" :items="mainNavItems" />
 
-            <SidebarGroup v-if="isSuperAdmin" class="mt-auto px-2 py-0">
+            <SidebarGroup class="mt-auto px-2 py-0">
                 <SidebarMenu>
-                    <SidebarMenuItem>
+                    <SidebarMenuItem v-if="isSuperAdmin">
                         <SidebarMenuButton as-child :tooltip="$t('nav.admin')">
                             <a href="/admin">
                                 <ShieldCheck />
                                 <span>{{ $t('nav.admin') }}</span>
+                            </a>
+                        </SidebarMenuButton>
+                    </SidebarMenuItem>
+                    <SidebarMenuItem>
+                        <SidebarMenuButton as-child :tooltip="$t('nav.help')">
+                            <a href="/handbuch">
+                                <Book />
+                                <span>{{ $t('nav.help') }}</span>
                             </a>
                         </SidebarMenuButton>
                     </SidebarMenuItem>
