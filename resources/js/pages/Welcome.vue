@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Head, Link } from '@inertiajs/vue3';
+import { Head, Link } from "@inertiajs/vue3";
 import {
     Check,
     FileInput,
@@ -7,30 +7,30 @@ import {
     MessagesSquare,
     UsersRound,
     X,
-} from '@lucide/vue';
-import AppLogoIcon from '@/components/AppLogoIcon.vue';
-import { Button } from '@/components/ui/button';
-import SampleHemicycle from '@/components/welcome/SampleHemicycle.vue';
-import { login } from '@/routes';
+} from "@lucide/vue";
+import AppLogoIcon from "@/components/AppLogoIcon.vue";
+import { Button } from "@/components/ui/button";
+import SampleHemicycle from "@/components/welcome/SampleHemicycle.vue";
+import { login } from "@/routes";
 
 // Public landing page (Phase 8b, D-013). Shows no data from the database;
 // signed-in users are sent to their workspace by the server.
-const handbook = '/handbuch/';
+const handbook = "/handbuch/";
 
-const before = ['files', 'contacts', 'roster', 'majority'] as const;
-const after = ['live', 'contacts', 'roster', 'majority'] as const;
+const before = ["files", "contacts", "roster", "majority"] as const;
+const after = ["live", "contacts", "roster", "majority"] as const;
 const steps = [
-    { key: 'import', icon: FileInput },
-    { key: 'assess', icon: UsersRound },
-    { key: 'follow', icon: MessagesSquare },
+    { key: "import", icon: FileInput },
+    { key: "assess", icon: UsersRound },
+    { key: "follow", icon: MessagesSquare },
 ] as const;
-const privacy = ['workspaces', 'tracking', 'hosting', 'security'] as const;
+const privacy = ["workspaces", "tracking", "hosting", "security"] as const;
 
 const legend = [
-    { key: 'for', colour: 'bg-emerald-600', count: 96 },
-    { key: 'open', colour: 'border border-dashed border-current', count: 21 },
-    { key: 'abstain', colour: 'bg-amber-200', count: 4 },
-    { key: 'against', colour: 'bg-rose-600', count: 79 },
+    { key: "for", colour: "bg-emerald-600", count: 96 },
+    { key: "open", colour: "border border-dashed border-current", count: 21 },
+    { key: "abstain", colour: "bg-amber-200", count: 4 },
+    { key: "against", colour: "bg-rose-600", count: 79 },
 ] as const;
 </script>
 
@@ -47,11 +47,11 @@ const legend = [
             </span>
             <nav class="flex items-center gap-2">
                 <Button variant="ghost" as-child>
-                    <a :href="handbook">{{ $t('welcome.handbook') }}</a>
+                    <a :href="handbook">{{ $t("welcome.handbook") }}</a>
                 </Button>
                 <Button as-child>
                     <Link :href="login()" data-test="login">
-                        {{ $t('common.logIn') }}
+                        {{ $t("common.logIn") }}
                     </Link>
                 </Button>
             </nav>
@@ -65,20 +65,20 @@ const legend = [
                     <h1
                         class="text-3xl leading-tight font-semibold tracking-tight text-balance sm:text-4xl"
                     >
-                        {{ $t('welcome.hero.title') }}
+                        {{ $t("welcome.hero.title") }}
                     </h1>
                     <p class="text-lg text-muted-foreground">
-                        {{ $t('welcome.hero.lead') }}
+                        {{ $t("welcome.hero.lead") }}
                     </p>
                     <div class="flex flex-wrap gap-3 pt-2">
                         <Button size="lg" as-child>
                             <Link :href="login()">{{
-                                $t('common.logIn')
+                                $t("common.logIn")
                             }}</Link>
                         </Button>
                         <Button size="lg" variant="outline" as-child>
                             <a :href="handbook">{{
-                                $t('welcome.readHandbook')
+                                $t("welcome.readHandbook")
                             }}</a>
                         </Button>
                     </div>
@@ -92,16 +92,14 @@ const legend = [
                         class="mb-3 flex items-baseline justify-between gap-2 text-sm"
                     >
                         <span class="font-medium">{{
-                            $t('welcome.hero.exampleTitle')
+                            $t("welcome.hero.exampleTitle")
                         }}</span>
                         <span class="text-xs text-muted-foreground">{{
-                            $t('welcome.hero.exampleNote')
+                            $t("welcome.hero.exampleNote")
                         }}</span>
                     </figcaption>
                     <SampleHemicycle class="text-foreground" />
-                    <ul
-                        class="mt-4 grid grid-cols-2 gap-x-4 gap-y-1.5 text-xs sm:grid-cols-4"
-                    >
+                    <ul class="mt-4 grid grid-cols-2 gap-x-4 gap-y-1.5 text-xs">
                         <li
                             v-for="item in legend"
                             :key="item.key"
@@ -125,12 +123,12 @@ const legend = [
             <section class="border-y bg-muted/40">
                 <div class="mx-auto max-w-5xl px-6 py-16">
                     <h2 class="text-2xl font-semibold tracking-tight">
-                        {{ $t('welcome.compare.title') }}
+                        {{ $t("welcome.compare.title") }}
                     </h2>
                     <div class="mt-8 grid gap-6 md:grid-cols-2">
                         <div class="rounded-xl border bg-background p-6">
                             <h3 class="font-medium text-muted-foreground">
-                                {{ $t('welcome.compare.beforeTitle') }}
+                                {{ $t("welcome.compare.beforeTitle") }}
                             </h3>
                             <ul class="mt-4 space-y-3">
                                 <li
@@ -152,7 +150,7 @@ const legend = [
                             class="rounded-xl border border-emerald-600/40 bg-background p-6"
                         >
                             <h3 class="font-medium">
-                                {{ $t('welcome.compare.afterTitle') }}
+                                {{ $t("welcome.compare.afterTitle") }}
                             </h3>
                             <ul class="mt-4 space-y-3">
                                 <li
@@ -176,7 +174,7 @@ const legend = [
 
             <section class="mx-auto max-w-5xl px-6 py-16">
                 <h2 class="text-2xl font-semibold tracking-tight">
-                    {{ $t('welcome.steps.title') }}
+                    {{ $t("welcome.steps.title") }}
                 </h2>
                 <ol class="mt-8 grid gap-8 md:grid-cols-3">
                     <li
@@ -205,7 +203,7 @@ const legend = [
                     </li>
                 </ol>
                 <p class="mt-10 text-muted-foreground">
-                    {{ $t('welcome.steps.views') }}
+                    {{ $t("welcome.steps.views") }}
                 </p>
             </section>
 
@@ -219,10 +217,10 @@ const legend = [
                             aria-hidden="true"
                         />
                         <h2 class="text-2xl font-semibold tracking-tight">
-                            {{ $t('welcome.privacy.title') }}
+                            {{ $t("welcome.privacy.title") }}
                         </h2>
                         <p class="text-muted-foreground">
-                            {{ $t('welcome.privacy.lead') }}
+                            {{ $t("welcome.privacy.lead") }}
                         </p>
                     </div>
                     <ul class="grid gap-4 sm:grid-cols-2">
@@ -244,17 +242,17 @@ const legend = [
 
             <section class="mx-auto max-w-5xl px-6 py-16 text-center">
                 <h2 class="text-2xl font-semibold tracking-tight">
-                    {{ $t('welcome.access.title') }}
+                    {{ $t("welcome.access.title") }}
                 </h2>
                 <p class="mx-auto mt-3 max-w-2xl text-muted-foreground">
-                    {{ $t('welcome.access.text') }}
+                    {{ $t("welcome.access.text") }}
                 </p>
                 <div class="mt-6 flex flex-wrap justify-center gap-3">
                     <Button size="lg" as-child>
-                        <Link :href="login()">{{ $t('common.logIn') }}</Link>
+                        <Link :href="login()">{{ $t("common.logIn") }}</Link>
                     </Button>
                     <Button size="lg" variant="outline" as-child>
-                        <a :href="handbook">{{ $t('welcome.readHandbook') }}</a>
+                        <a :href="handbook">{{ $t("welcome.readHandbook") }}</a>
                     </Button>
                 </div>
             </section>
@@ -266,14 +264,14 @@ const legend = [
             >
                 <span class="flex items-center gap-2">
                     <AppLogoIcon class="size-4" />
-                    {{ $page.props.name }} – {{ $t('app.tagline') }}
+                    {{ $page.props.name }} – {{ $t("app.tagline") }}
                 </span>
                 <span class="flex gap-4">
                     <a :href="handbook" class="hover:text-foreground">{{
-                        $t('welcome.handbook')
+                        $t("welcome.handbook")
                     }}</a>
                     <Link :href="login()" class="hover:text-foreground">{{
-                        $t('common.logIn')
+                        $t("common.logIn")
                     }}</Link>
                 </span>
             </div>
