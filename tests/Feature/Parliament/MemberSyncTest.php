@@ -233,11 +233,12 @@ it('marks the run as failed when the API is down', function () {
         ->and($run->finished_at)->not->toBeNull();
 });
 
-it('only talks to the parliament API and OpenParlData', function () {
+it('only talks to the parliament API, OpenParlData and Lobbywatch', function () {
     syncMembers($this->parliament);
 
     expect(collect($this->parliament->requested)->every(fn (string $url) => str_starts_with($url, 'https://ws.parlament.ch/odata.svc/')
-        || str_starts_with($url, 'https://api.openparldata.ch/v1/')))->toBeTrue();
+        || str_starts_with($url, 'https://api.openparldata.ch/v1/')
+        || str_starts_with($url, 'https://cms.lobbywatch.ch/data/interface/v1/json/')))->toBeTrue();
 });
 
 describe('languages (D-048)', function () {

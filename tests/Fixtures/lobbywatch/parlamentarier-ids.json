@@ -1,0 +1,24 @@
+{
+    "success": true,
+    "count": 4,
+    "message": "4 record(s) found",
+    "source": "parlamentarier",
+    "data": [
+        {
+            "id": "102",
+            "parlament_biografie_id": "806"
+        },
+        {
+            "id": "125",
+            "parlament_biografie_id": "3891"
+        },
+        {
+            "id": "166",
+            "parlament_biografie_id": "1109"
+        },
+        {
+            "id": "369",
+            "parlament_biografie_id": "4252"
+        }
+    ]
+}

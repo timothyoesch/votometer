@@ -34,6 +34,7 @@ class FakeParliament
         'SeatOrganisationSr' => 'seat-organisation-sr',
         'Voting' => 'voting-colour-gl',
         'Session' => 'sessions',
+        'PersonInterest' => 'person-interests',
     ];
 
     /** Affair entities: fixture prefix, e.g. business-21.426-de.json. */
@@ -194,6 +195,10 @@ class FakeParliament
             ));
         }
 
+        if (str_starts_with($url, 'https://cms.lobbywatch.ch/')) {
+            return $this->lobbywatch($url);
+        }
+
         if (str_starts_with($url, 'https://api.openparldata.ch/v1/')) {
             return $this->responses['OpenParlData'] ?? Http::response($this->openParlData($url));
         }
@@ -248,6 +253,37 @@ class FakeParliament
 
         if (isset($this->transforms[$entity])) {
             $body = ($this->transforms[$entity])($body);
+        }
+
+        return Http::response($body);
+    }
+
+    /**
+     * Lobbywatch dataIF (D-100): fixtures per list; `respond('Lobbywatch…')`
+     * overrides one (e.g. `Lobbywatch:interessenbindung_liste`) or all.
+     */
+    private function lobbywatch(string $url): PromiseInterface
+    {
+        $lists = [
+            'parlamentarier' => 'parlamentarier-ids',
+            'interessenbindung_liste' => 'interessenbindungen',
+            'zutrittsberechtigung_mit_mandaten' => 'zutrittsberechtigte',
+        ];
+
+        if (preg_match('#/json/(?:table|relation)/(\w+)/flat/list\?#', $url, $match) !== 1 || ! isset($lists[$match[1]])) {
+            throw new RuntimeException("FakeParliament: unexpected Lobbywatch request {$url}");
+        }
+
+        $override = $this->responses['Lobbywatch:'.$match[1]] ?? $this->responses['Lobbywatch'] ?? null;
+
+        if ($override !== null) {
+            return $override;
+        }
+
+        $body = json_decode((string) file_get_contents(base_path("tests/Fixtures/lobbywatch/{$lists[$match[1]]}.json")), true);
+
+        if (isset($this->transforms['Lobbywatch:'.$match[1]])) {
+            $body = ($this->transforms['Lobbywatch:'.$match[1]])($body);
         }
 
         return Http::response($body);

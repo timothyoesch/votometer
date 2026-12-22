@@ -17,6 +17,7 @@ use Illuminate\Database\Eloquent\Relations\HasOne;
  * @property int $id
  * @property int $person_number Stable key across all OData entities.
  * @property int|null $person_id_code Key for portraits.
+ * @property int|null $lobbywatch_id Lobbywatch's `parlamentarier.id` (D-100).
  * @property string $first_name
  * @property string $last_name
  * @property string|null $official_name
@@ -31,6 +32,8 @@ use Illuminate\Database\Eloquent\Relations\HasOne;
  * @property CarbonImmutable|null $synced_at
  * @property-read string $full_name
  * @property-read string|null $portrait_source_url
+ * @property-read string $biography_url
+ * @property-read string $lobbywatch_url
  * @property-read CouncilMembership|null $currentCouncilMembership
  * @property-read ParlGroupMembership|null $currentParlGroupMembership
  * @property-read PartyMembership|null $currentPartyMembership
@@ -72,6 +75,37 @@ class Person extends Model
         }
 
         return str_replace('{id}', (string) $this->person_id_code, (string) config('votometer.parliament.portrait_url'));
+    }
+
+    /**
+     * The biography on parlament.ch, with the register of interests (D-100).
+     */
+    public function getBiographyUrlAttribute(): string
+    {
+        return str_replace('{id}', (string) $this->person_number, (string) config('votometer.parliament.biography_url'));
+    }
+
+    /**
+     * The Lobbywatch profile, or a search by name for members Lobbywatch
+     * does not list yet (D-100).
+     */
+    public function getLobbywatchUrlAttribute(): string
+    {
+        if ($this->lobbywatch_id !== null) {
+            return str_replace('{id}', (string) $this->lobbywatch_id, (string) config('votometer.parliament.lobbywatch.profile_url'));
+        }
+
+        return str_replace('{term}', rawurlencode($this->full_name), (string) config('votometer.parliament.lobbywatch.search_url'));
+    }
+
+    /**
+     * Interessenbindungen, in the register's order (D-100).
+     *
+     * @return HasMany<PersonInterest, $this>
+     */
+    public function interests(): HasMany
+    {
+        return $this->hasMany(PersonInterest::class)->orderBy('sort_order')->orderBy('id');
     }
 
     /**

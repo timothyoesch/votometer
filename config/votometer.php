@@ -48,6 +48,14 @@ return [
         'odata_url' => env('PARLIAMENT_ODATA_URL', 'https://ws.parlament.ch/odata.svc'),
         'openparldata_url' => env('OPENPARLDATA_URL', 'https://api.openparldata.ch/v1'),
         'portrait_url' => env('PARLIAMENT_PORTRAIT_URL', 'https://www.parlament.ch/sitecollectionimages/profil/portrait-260/{id}.jpg'),
+        // Biography with the register of interests (D-100); {id} is the person number.
+        'biography_url' => 'https://www.parlament.ch/de/biografie/name/{id}',
+        // Lobbywatch (D-100): only the ID mapping is synced, no data is shown.
+        'lobbywatch' => [
+            'api_url' => env('LOBBYWATCH_API_URL', 'https://cms.lobbywatch.ch/data/interface/v1/json'),
+            'profile_url' => 'https://daten.lobbywatch.ch/de/parlamentarier/{id}',
+            'search_url' => 'https://daten.lobbywatch.ch/de/search?term={term}',
+        ],
         'user_agent' => env('PARLIAMENT_USER_AGENT', 'Votometer'),
         // The first request of a session can take 16 s (spike, 11.12.2026).
         'timeout' => (int) env('PARLIAMENT_TIMEOUT', 60),
