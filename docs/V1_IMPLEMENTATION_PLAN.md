@@ -224,10 +224,11 @@ Build the protection before the features.
 - **Any** Geschäft can be looked up: if it isn't stored, load it on demand (with the 24-hour reuse). Otherwise the existence of a page would reveal that a workspace tracks it. Rate limits per IP and globally; show a loading state if the import is queued.
 - Content: title, status, texts, official Verlauf, list of Resultate; each Resultat in all views from Phase 4. Note the source and «© ParlCH» for portraits as elsewhere.
 - **Subscriptions:** e-mail field per Geschäft, double opt-in, store only the address and the Geschäft, unsubscribe link in every e-mail, honeypot and rate limits (no captcha). Notifications from `official_changes`.
+- **Public member pages:** a list of today's Ratsmitglieder (search, filter by council, parl group, canton) and one page per member, e.g. `/ratsmitglied/{person}`, with council, canton, parl group, party and committees, the **official voting behaviour** (Resultate, each with the member's decision and a link to the public Resultat page) and the **Interessenbindungen** from Phase 6 (register and Lobbywatch, with the same source and licence lines, D-100). Same rules as the Geschäft pages: official tables only, covered by the architecture test, no workspace data in the props. **Check:** which votes to list. They must not depend on what workspaces have imported, or the page would reveal what they track: either all votes of the current legislature (OData `Voting` for the NR, OpenParlData for the SR; check the volume) or loaded on demand like the Geschäft pages. Link from the public Resultat views to the member pages.
 - A short call to action about Votometer. Indexing allowed; page title and description set.
 - Datenschutz section for public subscriptions.
 
-**Stop 13 – Zu testen:** open a public page logged out for a tracked and an untracked Geschäft; switch result views; subscribe, confirm, receive a change mail, unsubscribe.
+**Stop 13 – Zu testen:** open a public page logged out for a tracked and an untracked Geschäft; switch result views; open a member from a Resultat, check their votes and Interessenbindungen with the sources; subscribe, confirm, receive a change mail, unsubscribe.
 
 ---
 
