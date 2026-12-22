@@ -3,6 +3,7 @@
 namespace App\Actions\Affairs;
 
 use App\Models\Affair;
+use App\Models\Parliament\OfficialAffair;
 use App\Models\User;
 use App\Models\Workspace;
 use App\Parliament\Import\AffairNotFoundException;
@@ -33,18 +34,30 @@ class ImportAffair
         $this->ensureNotTracked($workspace, fn ($q) => $q->where('short_number', $shortNumber));
 
         $official = $this->importer->import($shortNumber);
-        $this->ensureNotTracked($workspace, fn ($q) => $q->where('official_affair_id', $official->id));
 
-        return DB::transaction(function () use ($workspace, $user, $official) {
-            $affair = new Affair;
-            $affair->workspace_id = $workspace->id;
-            $affair->created_by = $user->id;
-            $this->apply->handle($affair, $official);
+        return DB::transaction(fn () => $this->track($workspace, $user, $official));
+    }
 
-            Audit::log('affair.imported', $affair, ['short_number' => $official->short_number], $user);
+    /**
+     * Starts tracking an affair that is already stored. Call it inside a
+     * transaction when more is saved with it (D-095).
+     *
+     * @throws AffairAlreadyTrackedException
+     */
+    public function track(Workspace $workspace, User $user, OfficialAffair $official): Affair
+    {
+        $this->ensureNotTracked($workspace, fn ($q) => $q->where(fn ($q) => $q
+            ->where('official_affair_id', $official->id)
+            ->orWhere('short_number', $official->short_number)));
 
-            return $affair;
-        });
+        $affair = new Affair;
+        $affair->workspace_id = $workspace->id;
+        $affair->created_by = $user->id;
+        $this->apply->handle($affair, $official);
+
+        Audit::log('affair.imported', $affair, ['short_number' => $official->short_number], $user);
+
+        return $affair;
     }
 
     /**

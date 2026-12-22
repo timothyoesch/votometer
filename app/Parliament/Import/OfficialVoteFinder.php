@@ -87,6 +87,30 @@ class OfficialVoteFinder
     }
 
     /**
+     * National Council votes with this number, of any affair (D-095). The
+     * numbers start again with each legislature, so there can be several;
+     * the newest first. The Council of States can't be searched this way.
+     *
+     * @return list<OfficialVoteCandidate>
+     *
+     * @throws RuntimeException when the source can't be reached
+     */
+    public function nationalCouncilByNumber(string $number): array
+    {
+        if (preg_match('/^\d+$/', $number) !== 1) {
+            return [];
+        }
+
+        $candidates = array_map(
+            OfficialVoteCandidate::fromOData(...),
+            array_values($this->odata->rowsIn('Vote', 'DE', "RegistrationNumber eq {$number}")->all()),
+        );
+        usort($candidates, fn ($a, $b) => ($b->votedAt?->getTimestamp() ?? 0) <=> ($a->votedAt?->getTimestamp() ?? 0));
+
+        return $candidates;
+    }
+
+    /**
      * @return list<OfficialVoteCandidate>
      */
     private function candidates(OfficialAffair $affair, Council $council, bool $fresh = false): array

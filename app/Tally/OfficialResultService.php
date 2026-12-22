@@ -5,6 +5,7 @@ namespace App\Tally;
 use App\Enums\Council;
 use App\Enums\MajorityRule;
 use App\Models\Affair;
+use App\Models\Parliament\OfficialVote;
 use App\Models\Result;
 use App\Models\Scenario;
 use App\Models\User;
@@ -53,26 +54,33 @@ class OfficialResultService
 
         $imported = $this->importer->import($candidate, $official);
 
-        return DB::transaction(function () use ($affair, $candidate, $imported, $by, $title, $rule) {
-            // Two people adding the same result at once get the same one.
-            Affair::query()->whereKey($affair->id)->lockForUpdate()->firstOrFail();
-            $existing = $affair->results()->where('official_vote_id', $imported->id)->first();
+        return DB::transaction(fn () => $this->attach($affair, $candidate, $imported, $by, $title, $rule));
+    }
 
-            if ($existing !== null) {
-                return $existing;
-            }
+    /**
+     * Adds a stored official vote to the affair. Runs inside the caller's
+     * transaction; an affair that has it already keeps its result.
+     */
+    public function attach(Affair $affair, OfficialVoteCandidate $candidate, OfficialVote $imported, User $by, ?string $title = null, MajorityRule $rule = MajorityRule::Simple): Result
+    {
+        // Two people adding the same result at once get the same one.
+        Affair::query()->whereKey($affair->id)->lockForUpdate()->firstOrFail();
+        $existing = $affair->results()->where('official_vote_id', $imported->id)->first();
 
-            $result = new Result(['title' => $title ?? self::defaultTitle($candidate), 'majority_rule' => $rule]);
-            $result->workspace_id = $affair->workspace_id;
-            $result->affair_id = $affair->id;
-            $result->official_vote_id = $imported->id;
-            $result->created_by = $by->id;
-            $result->save();
+        if ($existing !== null) {
+            return $existing;
+        }
 
-            Audit::log('result.added', $result, ['affair_id' => $affair->id, 'source' => $imported->source, 'source_id' => $imported->source_id], $by);
+        $result = new Result(['title' => $title ?? self::defaultTitle($candidate), 'majority_rule' => $rule]);
+        $result->workspace_id = $affair->workspace_id;
+        $result->affair_id = $affair->id;
+        $result->official_vote_id = $imported->id;
+        $result->created_by = $by->id;
+        $result->save();
 
-            return $result;
-        });
+        Audit::log('result.added', $result, ['affair_id' => $affair->id, 'source' => $imported->source, 'source_id' => $imported->source_id], $by);
+
+        return $result;
     }
 
     /**

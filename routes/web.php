@@ -16,6 +16,7 @@ use App\Http\Controllers\Guests\InviteLinkController;
 use App\Http\Controllers\Guests\JoinController;
 use App\Http\Controllers\InvitationController;
 use App\Http\Controllers\PortraitController;
+use App\Http\Controllers\Results\WorkspaceResultController;
 use App\Http\Controllers\Tally\AssessmentController;
 use App\Http\Controllers\Tally\OfficialResultController;
 use App\Http\Controllers\Tally\ScenarioController;
@@ -109,6 +110,13 @@ Route::middleware(['auth'])->group(function () {
                 Route::delete('members/{member}', [WorkspaceMemberController::class, 'destroy'])->name('members.destroy');
 
                 Route::get('affairs', [AffairController::class, 'index'])->name('affairs.index');
+
+                // All results, and «Resultat importieren» without the affair (D-095).
+                Route::get('results', [WorkspaceResultController::class, 'index'])->name('results.index');
+                Route::get('results/import', [WorkspaceResultController::class, 'create'])->name('results.create');
+                Route::post('results/lookup', [WorkspaceResultController::class, 'lookup'])->middleware('throttle:30,1')->name('results.lookup');
+                Route::post('results/import', [WorkspaceResultController::class, 'store'])->middleware('throttle:10,1')->name('results.store');
+
                 Route::get('affairs/create', [AffairController::class, 'create'])->name('affairs.create');
                 Route::get('affairs/options', [AffairController::class, 'options'])->middleware('throttle:120,1')->name('affairs.options');
                 Route::post('affairs', [AffairController::class, 'store'])->name('affairs.store');

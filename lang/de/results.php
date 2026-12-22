@@ -22,7 +22,17 @@ return [
         'wrong_link' => 'Dieser Link führt nicht zu einem Abstimmungsprotokoll. Kopieren Sie im Amtlichen Bulletin den Link, der mit «namentlich» beginnt.',
         'other_affair' => '«:reference» gehört zum Geschäft :other, nicht zu :affair. Fügen Sie das Resultat dort hinzu.',
         'unknown_affair' => '«:reference» gehört zum Geschäft :other, nicht zu :affair. Erfassen Sie zuerst das Geschäft :other und fügen Sie das Resultat dort hinzu.',
+        'affair_needed' => 'Bei «:reference» fehlt die Nummer des Geschäfts. Geben Sie sie ein, zum Beispiel «25.059».',
+        'unknown_number' => 'Kein Geschäft mit der Nummer :affair gefunden.',
         'not_found' => 'Im Geschäft :affair gibt es keine Abstimmung mit der Nummer :number. Prüfen Sie die Nummer. Resultate des Ständerates erscheinen meist erst am Morgen nach der Abstimmung.',
+    ],
+
+    // «Resultat importieren» without an affair in the workspace (D-095).
+    'import' => [
+        'done' => 'Das Resultat wurde importiert.',
+        'done_with_affair' => 'Das Geschäft :number und das Resultat wurden importiert.',
+        'already_added' => 'Dieses Resultat ist im Geschäft :number bereits erfasst.',
+        'manual_affair' => 'Das Geschäft :number ist in diesem Arbeitsbereich von Hand erfasst. Resultate gibt es nur für Geschäfte aus Curia Vista.',
     ],
 
     'errors' => [
