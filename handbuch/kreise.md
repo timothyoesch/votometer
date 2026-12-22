@@ -4,7 +4,7 @@ title: Kreise und Kommissionsarbeit
 
 # Kreise und Kommissionsarbeit
 
-Viele Entscheide fallen in den Kommissionen und Subkommissionen, bevor ein Geschäft in den Rat kommt. Mit **Kreisen** bereiten Sie Votometer darauf vor: Ein Kreis ist eine Gruppe von Personen in Ihrem Arbeitsbereich, die die Kommissions-Entscheide bestimmter Kommissionen sehen dürfen. Wie Sie einen Kommissions-Entscheid erfassen, lesen Sie [unten](#kommissions-entscheide). Die Zusammensetzung der Kommission und das Zählen folgen in einer späteren Version.
+Viele Entscheide fallen in den Kommissionen und Subkommissionen, bevor ein Geschäft in den Rat kommt. Mit **Kreisen** bereiten Sie Votometer darauf vor: Ein Kreis ist eine Gruppe von Personen in Ihrem Arbeitsbereich, die die Kommissions-Entscheide bestimmter Kommissionen sehen dürfen. Wie Sie einen Kommissions-Entscheid erfassen, zählen und sein Resultat eintragen, lesen Sie [unten](#kommissions-entscheide).
 
 ::: warning Kommissionsberatungen sind vertraulich
 Wie einzelne Mitglieder in einer Kommission Stellung genommen oder abgestimmt haben, wird nicht bekannt gegeben (Art. 47 Parlamentsgesetz). Votometer enthält darum nur **Erwartungen** vor dem Entscheid und danach nur das **offizielle Gesamtergebnis** – nie einzelne Stimmen aus der Sitzung.
@@ -82,7 +82,7 @@ Ein Kommissions-Entscheid ist ein [Entscheid](./abstimmungen.md), den eine Kommi
 3. Wählen Sie die Kommission. Zur Wahl stehen nur die Kommissionen Ihrer eigenen Kreise. Darunter steht, welche Kreise den Entscheid sehen werden.
 4. Füllen Sie das übrige Formular aus und klicken Sie auf «Entscheid erfassen».
 
-Der Rat ergibt sich aus der Kommission. Minderheitsanträge und Schlussabstimmungen gibt es nur im Rat und stehen darum nicht zur Wahl.
+Der Rat ergibt sich aus der Kommission. Minderheitsanträge und Schlussabstimmungen gibt es nur im Rat und stehen darum nicht zur Wahl. Eine Kommission entscheidet immer mit dem einfachen Mehr; das Feld «Mehr» fehlt darum.
 
 «Wer entscheidet?» erscheint nur, wenn die Kommissionsarbeit eingeschaltet ist, Sie einem Kreis angehören und Ihr Zugang aktiv ist. Ist der Entscheid erfasst, lässt sich nicht mehr ändern, wer entscheidet. Erfassen Sie in diesem Fall einen neuen Entscheid.
 
@@ -102,6 +102,27 @@ Darum lassen sich allgemeine Notizen im Fenster eines Mitglieds auf einem Kommis
 
 Über jedem Eingabefeld steht: «Nur eigene Einschätzungen – nichts aus der Sitzung.» Halten Sie Erwartungen fest, nie, was in der Sitzung gesagt oder abgestimmt wurde.
 
-::: info Noch nicht dabei
-Die Zählung zeigt vorerst die Mitglieder des Rats. Die Zusammensetzung der Kommission mit Stellvertretungen und das offizielle Gesamtergebnis folgen in einer späteren Version. Ein Resultat aus dem Rat lässt sich mit einem Kommissions-Entscheid nicht verknüpfen.
-:::
+### Zählen
+
+Die Seite eines Kommissions-Entscheids zählt die **Mitglieder der Kommission** am Tag der Kommissionszusammensetzung, wie bei einem Ratsentscheid als Liste, nach Fraktion, nach Haltung oder nach Kanton. Einen Sitzplan gibt es nicht. Ständige Ersatzmitglieder, etwa in der Immunitätskommission, zählen nicht mit.
+
+Im Kasten über der Zählung sehen Sie, wer die Sitzung leitet und wer vertreten wird.
+
+**Präsidium.** Anders als im Rat stimmt die Präsidentin oder der Präsident einer Kommission mit. Bei Gleichstand entscheidet ihre oder seine Stimme (Stichentscheid; Art. 16 Abs. 3 GRN, Art. 12 Abs. 3 GRS). In der Liste ist das Präsidium mit ★ markiert. Votometer nimmt die Präsidentin oder den Präsidenten der Kommission. Wird sie oder er vertreten, leitet die Vizepräsidentin oder der Vizepräsident. Leitet jemand anderes, wählen Sie die Person im Kasten aus.
+
+**Vertretungen.** Ein Mitglied kann sich für eine Sitzung vertreten lassen; die Fraktion bestimmt, wer (Art. 18 GRN, Art. 14 GRS):
+
+1. Wählen Sie unter «Wird vertreten» das Mitglied und unter «Durch» die Vertretung.
+2. Klicken Sie auf «Vertretung erfassen».
+
+Die Vertretung zählt dann in allen Szenarien an Stelle des Mitglieds; in der Liste steht «vertritt …». Mit dem Kreuz entfernen Sie die Vertretung wieder. Votometer prüft die Regeln:
+
+- In der **GPK**, einer **PUK** und ihren Subkommissionen gibt es keine Vertretung.
+- In einer **Subkommission** vertritt nur ein anderes Mitglied der Kommission. Ausnahme: die Subkommissionen der Finanzkommission des Nationalrats.
+- Wer schon zur Kommission gehört oder bereits jemanden vertritt, steht nicht zur Wahl.
+
+### Das Resultat
+
+Nach der Sitzung tragen Sie unter «Resultat der Kommission» nur die **offiziellen Zahlen** ein, wie sie die Kommission mitteilt: Ja, Nein und Enthaltungen. Bei Gleichstand wählen Sie zusätzlich, wie das Präsidium entschieden hat. Wer wie gestimmt hat, ist vertraulich und gehört nicht in Votometer.
+
+Mit dem Resultat werden die Szenarien, die Vertretungen und das Präsidium eingefroren, wie bei einem Ratsentscheid. Daneben steht, was das Hauptszenario erwartet hatte. Eine Trefferquote pro Mitglied gibt es nicht, weil keine einzelnen Stimmen bekannt sind. Ein Resultat aus dem Rat lässt sich mit einem Kommissions-Entscheid nicht verknüpfen.
