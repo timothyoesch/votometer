@@ -49,6 +49,23 @@ Votometer übernimmt Geschäft und Resultat zusammen, oder gar nichts, wenn etwa
 
 **Resultate** im Menü links listet alle Resultate Ihres Arbeitsbereichs, die neusten zuerst: mit Titel, Geschäft, Rat, Datum, Ja- und Nein-Stimmen und ob die Vorlage angenommen wurde. Sie können nach Titel oder Geschäft suchen und nach Rat filtern.
 
+## Ein Resultat ansehen
+
+Die Seite eines Resultats zeigt die Stimmen, das Ergebnis und eine Übersicht nach Fraktion. Darunter sehen Sie die Ratsmitglieder in fünf Ansichten, wie bei einer [Zählung](./ansichten.md):
+
+- **Liste**: alle Ratsmitglieder mit ihrer Stimme.
+- **Fraktionen** und **Kantone**: eine Spalte je Fraktion oder Kanton, mit der Zahl der Ja- und Nein-Stimmen.
+- **Kommissionen**: eine Spalte je ständige Kommission des Rats. Wer in mehreren Kommissionen sitzt, steht in mehreren Spalten.
+- **Sitzplan**: der Saal, die Füllung zeigt die Stimme.
+
+Hier ist **Ja grün** und **Nein rot**, gelb heisst enthalten, grau nicht gestimmt oder entschuldigt. Das Suchfeld blendet im Sitzplan alle anderen aus.
+
+Fraktion, Kanton, Kommissionen und Sitz gelten **wie am Tag der Abstimmung**. Haben zwei Ratsmitglieder seither die Plätze getauscht, zeigt ein älteres Resultat sie noch auf den alten Sitzen.
+
+::: info Sitze vor Votometer 1.0
+Curia Vista kennt nur die heutige Sitzordnung. Votometer hält Sitzwechsel seit Version 1.0 fest. Für frühere Abstimmungen nimmt es an, dass die Ratsmitglieder seit Beginn ihres Mandats auf dem heutigen Sitz sitzen. Wer nicht mehr im Rat ist, steht unter dem Sitzplan.
+:::
+
 ## Mit der eigenen Zählung vergleichen
 
 1. Öffnen Sie die Abstimmung und klicken Sie auf «Offizielles Resultat verknüpfen». Der Knopf erscheint ab dem geplanten Datum.
