@@ -4,7 +4,7 @@ title: Kreise und Kommissionsarbeit
 
 # Kreise und Kommissionsarbeit
 
-Viele Entscheide fallen in den Kommissionen und Subkommissionen, bevor ein Geschäft in den Rat kommt. Mit **Kreisen** bereiten Sie Votometer darauf vor: Ein Kreis ist eine Gruppe von Personen in Ihrem Arbeitsbereich, die die Kommissions-Entscheide bestimmter Kommissionen sehen dürfen. Kommissions-Entscheide selbst folgen in einer späteren Version.
+Viele Entscheide fallen in den Kommissionen und Subkommissionen, bevor ein Geschäft in den Rat kommt. Mit **Kreisen** bereiten Sie Votometer darauf vor: Ein Kreis ist eine Gruppe von Personen in Ihrem Arbeitsbereich, die die Kommissions-Entscheide bestimmter Kommissionen sehen dürfen. Wie Sie einen Kommissions-Entscheid erfassen, lesen Sie [unten](#kommissions-entscheide). Die Zusammensetzung der Kommission und das Zählen folgen in einer späteren Version.
 
 ::: warning Kommissionsberatungen sind vertraulich
 Wie einzelne Mitglieder in einer Kommission Stellung genommen oder abgestimmt haben, wird nicht bekannt gegeben (Art. 47 Parlamentsgesetz). Votometer enthält darum nur **Erwartungen** vor dem Entscheid und danach nur das **offizielle Gesamtergebnis** – nie einzelne Stimmen aus der Sitzung.
@@ -69,4 +69,39 @@ Die Vereinbarung gilt für Ihr Konto, nicht für einen einzelnen Arbeitsbereich.
 
 ::: info Entwurf
 Der Text der Kommissions-Vereinbarung ist ein Entwurf. Die rechtliche Prüfung steht noch aus.
+:::
+
+## Kommissions-Entscheide
+
+Ein Kommissions-Entscheid ist ein [Entscheid](./abstimmungen.md), den eine Kommission oder Subkommission trifft statt des Rats.
+
+### Erfassen
+
+1. Öffnen Sie das Geschäft und klicken Sie auf «Entscheid erfassen».
+2. Wählen Sie bei **Wer entscheidet?** «Kommission».
+3. Wählen Sie die Kommission. Zur Wahl stehen nur die Kommissionen Ihrer eigenen Kreise. Darunter steht, welche Kreise den Entscheid sehen werden.
+4. Füllen Sie das übrige Formular aus und klicken Sie auf «Entscheid erfassen».
+
+Der Rat ergibt sich aus der Kommission. Minderheitsanträge und Schlussabstimmungen gibt es nur im Rat und stehen darum nicht zur Wahl.
+
+«Wer entscheidet?» erscheint nur, wenn die Kommissionsarbeit eingeschaltet ist, Sie einem Kreis angehören und Ihr Zugang aktiv ist. Ist der Entscheid erfasst, lässt sich nicht mehr ändern, wer entscheidet. Erfassen Sie in diesem Fall einen neuen Entscheid.
+
+### Wer ihn sieht
+
+Ein Kommissions-Entscheid trägt ein Schloss mit «Sichtbar für Kreis …». Sehen dürfen ihn nur Mitglieder dieser Kreise mit aktivem Zugang. Für alle anderen gibt es ihn nicht: Er fehlt in der Liste der Entscheide, und seine Adresse führt ins Leere. Das gilt auch für Inhaber\*innen und für Gäste.
+
+Was zum Kommissions-Entscheid gehört, bleibt bei ihm: Szenarien, Einschätzungen mit Notizen und Verlauf, und Kommentare, die Sie auf seiner Seite schreiben, auch Kommentare und Kontaktprotokolle zu Ratsmitgliedern aus dem Fenster eines Mitglieds. **Auch für Mitglieder des Kreises erscheint nichts davon an anderen Orten:**
+
+- nicht in der Diskussion des Geschäfts,
+- nicht auf den Personenseiten (Kommentare, Haltungen, Verlauf),
+- nicht in den Hinweisen aus anderen Geschäften und nicht als Vorlage für neue Szenarien,
+- nicht unter «Nächste Entscheide» in der Übersicht und nicht als «Nächster Entscheid» in der Liste der Geschäfte,
+- nicht in E-Mails, die ohnehin nur einen Link enthalten.
+
+Darum lassen sich allgemeine Notizen im Fenster eines Mitglieds auf einem Kommissions-Entscheid nur lesen. Ergänzen Sie sie auf der Personenseite.
+
+Über jedem Eingabefeld steht: «Nur eigene Einschätzungen – nichts aus der Sitzung.» Halten Sie Erwartungen fest, nie, was in der Sitzung gesagt oder abgestimmt wurde.
+
+::: info Noch nicht dabei
+Die Zählung zeigt vorerst die Mitglieder des Rats. Die Zusammensetzung der Kommission mit Stellvertretungen und das offizielle Gesamtergebnis folgen in einer späteren Version. Ein Resultat aus dem Rat lässt sich mit einem Kommissions-Entscheid nicht verknüpfen.
 :::

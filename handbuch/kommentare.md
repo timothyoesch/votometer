@@ -30,6 +30,8 @@ Auf der Seite eines Entscheids öffnet «Diskussion» eine Seitenleiste. Die Zä
 
 Mit den Schaltflächen oben filtern Sie: alle Einträge, nur zum Entscheid, nur zum gewählten Szenario oder nur zu Ratsmitgliedern.
 
+Bei einem [Kommissions-Entscheid](./kreise.md#kommissions-entscheide) bleibt alles, was Sie hier schreiben, beim Entscheid. Es erscheint weder in der Diskussion des Geschäfts noch auf den Personenseiten.
+
 ## Die Diskussion eines Geschäfts
 
 In der Diskussion eines Geschäfts gibt es beim Schreiben das Feld **Betrifft Ratsmitglied**. Lassen Sie es leer, gilt der Kommentar dem ganzen Geschäft. Wählen Sie ein Ratsmitglied, gilt er dieser Person in diesem Geschäft, und Sie können statt einer Notiz ein [Kontaktprotokoll](#kontaktprotokoll) erfassen.

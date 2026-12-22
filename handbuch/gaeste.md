@@ -10,12 +10,12 @@ Einladungslinks erstellen Bearbeiter\*innen und Inhaber\*innen.
 
 ## Was Gäste sehen
 
-| Gäste sehen                                             | Gäste sehen nicht                                        |
-| ------------------------------------------------------- | -------------------------------------------------------- |
-| das eine Geschäft mit Texten, Details und Dokumenten    | andere Geschäfte                                         |
-| seine Entscheide mit allen **Szenarien**                | Hinweise aus anderen Geschäften                          |
-| die Einschätzungen mit Notizen und Verlauf              | allgemeine Notizen zu Ratsmitgliedern und Personenseiten |
-| Kommentare und **Kontaktprotokolle** zu diesem Geschäft |                                                          |
+| Gäste sehen                                             | Gäste sehen nicht                                                                    |
+| ------------------------------------------------------- | ------------------------------------------------------------------------------------ |
+| das eine Geschäft mit Texten, Details und Dokumenten    | andere Geschäfte                                                                     |
+| seine Entscheide mit allen **Szenarien**                | Hinweise aus anderen Geschäften                                                      |
+| die Einschätzungen mit Notizen und Verlauf              | allgemeine Notizen zu Ratsmitgliedern und Personenseiten                             |
+| Kommentare und **Kontaktprotokolle** zu diesem Geschäft | [Kommissions-Entscheide](./kreise.md#kommissions-entscheide) und was zu ihnen gehört |
 
 ::: warning Auch Kontaktprotokolle sind sichtbar
 Prüfen Sie vor dem Einladen, ob in den Notizen und Kontaktprotokollen des Geschäfts etwas steht, das nicht für Gäste bestimmt ist.

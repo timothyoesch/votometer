@@ -19,17 +19,18 @@ Ein Entscheid ist entweder eine **Abstimmung** oder ein **Antrag**:
 
 ![Das Formular für einen neuen Entscheid](./bilder/abstimmung-erfassen.png)
 
-| Feld                                   | Was Sie eintragen                                                                                                                                            |
-| -------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| **Art des Entscheids**                 | Abstimmung oder Antrag.                                                                                                                                      |
-| **Status**                             | Wo der Entscheid steht (siehe unten).                                                                                                                        |
-| **Rat**                                | Nationalrat oder Ständerat.                                                                                                                                  |
-| **Was entschieden wird** und **Titel** | Eintreten, Detailberatung, Minderheitsantrag, Gesamtabstimmung, Schlussabstimmung oder Andere. Der Titel beschreibt den Entscheid genauer.                   |
-| **Vorlage**                            | Bei importierten Geschäften: zu welcher Vorlage der Entscheid gehört (freiwillig).                                                                           |
-| **Geplantes Datum**                    | Wann entschieden wird, wenn bekannt. Der Entscheid erscheint dann unter «Nächste Entscheide».                                                                |
-| **Ratszusammensetzung vom**            | Welche Ratsmitglieder gezählt werden: die Mitglieder an diesem Tag. Leer lassen genügt meistens – dann gilt das geplante Datum, sonst der heutige Tag.       |
-| **Unsere Position**                    | Welchen Knopf die Ratsmitglieder drücken sollen, damit es für Sie gut ausgeht. Meistens «Ja». Bei einem Minderheitsantrag, den Sie bekämpfen, ist es «Nein». |
-| **Mehr**                               | «Einfaches Mehr» für fast alle Entscheide. Bei der **Ausgabenbremse** braucht es die Mehrheit aller Mitglieder: im Nationalrat 101, im Ständerat 24 Stimmen. |
+| Feld                                   | Was Sie eintragen                                                                                                                                                          |
+| -------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Art des Entscheids**                 | Abstimmung oder Antrag.                                                                                                                                                    |
+| **Status**                             | Wo der Entscheid steht (siehe unten).                                                                                                                                      |
+| **Wer entscheidet?**                   | Rat oder Kommission. Erscheint nur mit eingeschalteter Kommissionsarbeit für Mitglieder eines Kreises, siehe [Kommissions-Entscheide](./kreise.md#kommissions-entscheide). |
+| **Rat**                                | Nationalrat oder Ständerat.                                                                                                                                                |
+| **Was entschieden wird** und **Titel** | Eintreten, Detailberatung, Minderheitsantrag, Gesamtabstimmung, Schlussabstimmung oder Andere. Der Titel beschreibt den Entscheid genauer.                                 |
+| **Vorlage**                            | Bei importierten Geschäften: zu welcher Vorlage der Entscheid gehört (freiwillig).                                                                                         |
+| **Geplantes Datum**                    | Wann entschieden wird, wenn bekannt. Der Entscheid erscheint dann unter «Nächste Entscheide».                                                                              |
+| **Ratszusammensetzung vom**            | Welche Ratsmitglieder gezählt werden: die Mitglieder an diesem Tag. Leer lassen genügt meistens – dann gilt das geplante Datum, sonst der heutige Tag.                     |
+| **Unsere Position**                    | Welchen Knopf die Ratsmitglieder drücken sollen, damit es für Sie gut ausgeht. Meistens «Ja». Bei einem Minderheitsantrag, den Sie bekämpfen, ist es «Nein».               |
+| **Mehr**                               | «Einfaches Mehr» für fast alle Entscheide. Bei der **Ausgabenbremse** braucht es die Mehrheit aller Mitglieder: im Nationalrat 101, im Ständerat 24 Stimmen.               |
 
 ### Angaben zum Antrag
 
