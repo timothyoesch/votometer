@@ -62,6 +62,7 @@
         "noWorkspace": "Kein Arbeitsbereich",
         "admin": "Administration",
         "affairs": "Geschäfte",
+        "results": "Resultate",
         "labels": "Labels",
         "people": "Ratsmitglieder",
         "help": "Handbuch"
@@ -498,7 +499,9 @@
         "show": {
             "curiaVista": "In Curia Vista öffnen",
             "resync": "Aus Curia Vista aktualisieren",
-            "syncedAt": "Zuletzt aktualisiert: {date}",
+            "syncNote": "Die Daten aus Curia Vista werden jede Nacht aktualisiert, an Sessionstagen alle zwei Stunden.",
+            "officialChanges": "Verlauf (offizielle Daten)",
+            "noOfficialChanges": "Seit dem Import hat sich an den offiziellen Daten nichts geändert.",
             "officialFields": "Titel, Typ, Status und Themen kommen aus Curia Vista und werden automatisch aktualisiert.",
             "bills": "Vorlagen",
             "noBills": "Keine Vorlagen.",
@@ -1117,6 +1120,25 @@
         "councils": {
             "NR": "Nationalrat",
             "SR": "Ständerat"
+        },
+        "list": {
+            "title": "Resultate",
+            "description": "Alle offiziellen Resultate dieses Arbeitsbereichs, die neusten zuerst.",
+            "search": "Suchen nach Titel oder Geschäft",
+            "allCouncils": "Alle Räte",
+            "empty": "Noch keine Resultate. Importieren Sie eines aus dem Amtlichen Bulletin.",
+            "noMatch": "Kein Resultat passt zu Ihrer Suche."
+        },
+        "import": {
+            "button": "Resultat importieren",
+            "title": "Resultat importieren",
+            "description": "Fügen Sie den Verweis aus dem Amtlichen Bulletin ein. Verfolgt dieser Arbeitsbereich das Geschäft noch nicht, wird es mit importiert.",
+            "affairNumber": "Nummer des Geschäfts",
+            "several": "Welche Abstimmung meinen Sie?",
+            "affair": "Geschäft",
+            "affairToo": "Das Geschäft {number} wird ebenfalls importiert.",
+            "manual": "Das Geschäft {number} ist in diesem Arbeitsbereich von Hand erfasst. Resultate gibt es nur für Geschäfte aus Curia Vista.",
+            "submit": "Importieren"
         }
     }
 }

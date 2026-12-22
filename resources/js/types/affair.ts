@@ -71,7 +71,6 @@ export type AffairDetail = AffairListItem & {
         submissionCouncil: string | null;
         firstCouncil: string | null;
         department: string | null;
-        syncedAt: string | null;
         bills: { id: number; number: string; title: string | null }[];
         rapporteurs: { name: string; bill: string | null }[];
         /** Sanitised HTML from the parliament API (D-061). */
@@ -80,6 +79,16 @@ export type AffairDetail = AffairListItem & {
     documents: DocumentItem[];
     votes: VoteItem[];
     results: ResultItem[];
+};
+
+/** «Verlauf (offizielle Daten)» (D-094). */
+export type OfficialChangeItem = {
+    id: number;
+    kind: 'status' | 'title' | 'texts' | 'bills' | 'resolution' | 'result';
+    kindLabel: string;
+    summary: string;
+    /** The source's date, else the day it was found. */
+    date: string;
 };
 
 export type AffairFormOptions = {

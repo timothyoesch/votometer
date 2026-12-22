@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { Head, Link, router, setLayoutProps, usePage } from '@inertiajs/vue3';
-import { Plus, Search, SlidersHorizontal, X } from '@lucide/vue';
+import { FileInput, Plus, Search, SlidersHorizontal, X } from '@lucide/vue';
 import { computed, reactive, ref, watch } from 'vue';
 import Heading from '@/components/Heading.vue';
 import LabelBadge from '@/components/LabelBadge.vue';
@@ -16,6 +16,7 @@ import { t } from '@/i18n';
 import { labelOf, sortedOptions } from '@/lib/search';
 import type { SearchableOption } from '@/lib/search';
 import { create, index, show } from '@/routes/workspaces/affairs';
+import { create as importResult } from '@/routes/workspaces/results';
 import type { AffairListItem, LabelChip, TopicChip } from '@/types';
 
 type Filters = {
@@ -159,12 +160,20 @@ const reset = () => {
                 :title="$t('affairs.index.heading')"
                 :description="$t('affairs.index.description')"
             />
-            <Button v-if="can.create" as-child>
-                <Link :href="create(slug)" data-test="new-affair">
-                    <Plus class="size-4" />
-                    {{ $t('affairs.index.new') }}
-                </Link>
-            </Button>
+            <div v-if="can.create" class="flex flex-wrap gap-2">
+                <Button variant="outline" as-child>
+                    <Link :href="importResult(slug)" data-test="import-result">
+                        <FileInput class="size-4" />
+                        {{ $t('results.import.button') }}
+                    </Link>
+                </Button>
+                <Button as-child>
+                    <Link :href="create(slug)" data-test="new-affair">
+                        <Plus class="size-4" />
+                        {{ $t('affairs.index.new') }}
+                    </Link>
+                </Button>
+            </div>
         </div>
 
         <div class="space-y-3">

@@ -6,6 +6,7 @@ import {
     Settings,
     ShieldCheck,
     Book,
+    ChartColumn,
     Tags,
     UserRound,
     Users,
@@ -32,6 +33,7 @@ import { index as affairs } from '@/routes/workspaces/affairs';
 import { index as labels } from '@/routes/workspaces/labels';
 import { index as members } from '@/routes/workspaces/members';
 import { index as people } from '@/routes/workspaces/people';
+import { index as results } from '@/routes/workspaces/results';
 import type { NavItem } from '@/types';
 
 const page = usePage();
@@ -49,6 +51,11 @@ const mainNavItems = computed<NavItem[]>(() => {
             title: t('nav.affairs'),
             href: affairs(workspace.slug),
             icon: Landmark,
+        },
+        {
+            title: t('nav.results'),
+            href: results(workspace.slug),
+            icon: ChartColumn,
         },
         { title: t('nav.labels'), href: labels(workspace.slug), icon: Tags },
         {

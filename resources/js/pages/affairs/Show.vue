@@ -48,7 +48,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { useAffairRoutes } from '@/composables/useAffairRoutes';
-import { formatDate, formatDateTime } from '@/composables/useFormat';
+import { formatDate } from '@/composables/useFormat';
 import { useTabQuery } from '@/composables/useTabQuery';
 import { t } from '@/i18n';
 import {
@@ -77,6 +77,7 @@ import type {
     InviteLinkItem,
     LabelChip,
     Mentionable,
+    OfficialChangeItem,
     VoteItem,
 } from '@/types';
 
@@ -109,6 +110,7 @@ const props = defineProps<{
     inviteLinks: InviteLinkItem[];
     comments: CommentItem[];
     mentionable: Mentionable[];
+    officialChanges: OfficialChangeItem[];
 }>();
 
 const page = usePage();
@@ -945,15 +947,60 @@ const hasDetails = computed(
                     </ul>
                 </section>
 
-                <p
-                    v-if="affair.official?.syncedAt"
-                    class="text-xs text-muted-foreground"
+                <section
+                    v-if="affair.official"
+                    class="space-y-2"
+                    data-test="official-changes"
                 >
-                    {{
-                        $t('affairs.show.syncedAt', {
-                            date: formatDateTime(affair.official.syncedAt),
-                        })
-                    }}
+                    <h2 class="font-medium">
+                        {{ $t('affairs.show.officialChanges') }}
+                    </h2>
+                    <ol
+                        v-if="officialChanges.length"
+                        class="divide-y rounded-lg border text-sm"
+                    >
+                        <li
+                            v-for="change in officialChanges"
+                            :key="change.id"
+                            class="flex flex-col gap-1 px-3 py-2 sm:flex-row sm:gap-3"
+                            :data-test="`official-change-${change.kind}`"
+                        >
+                            <span
+                                class="shrink-0 text-muted-foreground tabular-nums sm:w-24"
+                                >{{ formatDate(change.date) }}</span
+                            >
+                            <Badge
+                                variant="outline"
+                                class="w-fit shrink-0 self-start"
+                                >{{ change.kindLabel }}</Badge
+                            >
+                            <span class="min-w-0 break-words">{{
+                                change.summary
+                            }}</span>
+                        </li>
+                    </ol>
+                    <p v-else class="text-sm text-muted-foreground">
+                        {{ $t('affairs.show.noOfficialChanges') }}
+                    </p>
+                </section>
+
+                <!-- No «last updated»: it would show that another workspace tracks the affair (D-094). -->
+                <p
+                    v-if="affair.official"
+                    class="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted-foreground"
+                    data-test="sync-note"
+                >
+                    {{ $t('affairs.show.syncNote') }}
+                    <Button
+                        v-if="can.update"
+                        variant="link"
+                        size="sm"
+                        class="h-auto p-0 text-xs"
+                        :disabled="resyncing"
+                        data-test="resync-details"
+                        @click="runResync"
+                        >{{ $t('affairs.show.resync') }}</Button
+                    >
                 </p>
             </TabsContent>
 

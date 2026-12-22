@@ -233,6 +233,18 @@ export type ResultCandidate = {
     resultId: string | null;
 };
 
+/** «Resultat importieren» (D-095): a vote with the affair it belongs to. */
+export type ImportCandidate = ResultCandidate & {
+    affair: {
+        /** In this workspace; null if it gets imported with the result. */
+        id: string | null;
+        shortNumber: string;
+        title: string | null;
+        /** Entered by hand here: can't have results. */
+        manual: boolean;
+    };
+};
+
 /** Something a new scenario can start from (CreateScenarioPage.php). */
 export type ScenarioSourceItem = {
     type: 'scenario' | 'result';
