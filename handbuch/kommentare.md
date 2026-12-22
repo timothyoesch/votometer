@@ -30,6 +30,12 @@ Auf der Seite einer Abstimmung öffnet «Diskussion» eine Seitenleiste. Die Zä
 
 Mit den Schaltflächen oben filtern Sie: alle Einträge, nur zur Abstimmung, nur zum gewählten Szenario oder nur zu Ratsmitgliedern.
 
+## Die Diskussion eines Geschäfts
+
+In der Diskussion eines Geschäfts gibt es beim Schreiben das Feld **Betrifft Ratsmitglied**. Lassen Sie es leer, gilt der Kommentar dem ganzen Geschäft. Wählen Sie ein Ratsmitglied, gilt er dieser Person in diesem Geschäft, und Sie können statt einer Notiz ein [Kontaktprotokoll](#kontaktprotokoll) erfassen.
+
+Sind Kommentare zu Ratsmitgliedern da, filtert das Feld **Ratsmitglied** über der Liste die Diskussion auf eine Person.
+
 ## Einen Kommentar schreiben
 
 1. Klicken Sie auf «Kommentar schreiben» (im Detailfenster: «Notiz hinzufügen»).
@@ -50,7 +56,7 @@ Die E-Mail enthält bewusst **keinen** Text, kein Geschäft und keine Haltung �
 
 ## Kontaktprotokoll
 
-Nach einem Gespräch mit einem Ratsmitglied halten Sie es am besten direkt in der Zählung fest:
+Nach einem Gespräch mit einem Ratsmitglied halten Sie es direkt in der Zählung fest:
 
 1. Öffnen Sie die Abstimmung und das **Detailfenster** des Ratsmitglieds (Rechtsklick oder langes Drücken).
 2. Klicken Sie unten auf «Notiz hinzufügen» und wählen Sie **Kontaktprotokoll**.
@@ -59,6 +65,8 @@ Nach einem Gespräch mit einem Ratsmitglied halten Sie es am besten direkt in de
 5. Schreiben Sie, was besprochen wurde, und klicken Sie auf «Senden».
 
 ![Ein Kontaktprotokoll im Detailfenster erfassen](./bilder/kontaktprotokoll.png)
+
+Oder in der **Diskussion des Geschäfts**: Wählen Sie unter «Betrifft Ratsmitglied» die Person und dann **Kontaktprotokoll**. Wählen Sie eine Haltung, fragt Votometer, bei welcher Abstimmung des Geschäfts sie eingetragen wird. Abstimmungen mit einem verknüpften Resultat stehen nicht zur Wahl, weil sie eingefroren sind.
 
 Haben Sie eine Haltung gewählt, setzt Votometer sie im **Hauptszenario** dieser Abstimmung, mit der Quelle «Direkter Kontakt». Im Protokoll steht dann z. B. «Haltung «eher Ja» übernommen». Wie jede Änderung lässt sich auch diese rückgängig machen.
 

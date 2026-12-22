@@ -20,7 +20,7 @@ Votometer übernimmt Titel, Typ, Status, die eingereichten Texte, Vorlagen, Them
 
 ## Von Hand erfassen
 
-Für Geschäfte, die (noch) nicht in Curia Vista sind – etwa eine Vernehmlassung oder ein Budgetposten – füllen Sie auf derselben Seite das Formular «Von Hand erfassen» aus: Titel, auf Wunsch Typ, Status, Daten, Themen, eine Zusammenfassung und Labels.
+Für Geschäfte, die (noch) nicht in Curia Vista sind – etwa eine Vernehmlassung oder ein Budgetposten – füllen Sie auf derselben Seite das Formular «Von Hand erfassen» aus: Titel, auf Wunsch Typ, Status, Daten, Themen und Labels.
 
 ## Die Liste der Geschäfte
 
@@ -40,10 +40,10 @@ Ein Klick auf ein Geschäft öffnet seine Seite. Oben stehen Nummer, Typ, Status
 
 | Bereich        | Inhalt                                                                                                                                            |
 | -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Übersicht**  | Ihre Zusammenfassung (nur für Ihren Arbeitsbereich sichtbar) und die Abstimmungen zu diesem Geschäft.                                             |
+| **Übersicht**  | Das [Briefing](#das-briefing), falls Sie eines angeheftet haben, und die Abstimmungen zu diesem Geschäft.                                         |
 | **Texte**      | Eingereichter Text, Begründung, Antwort und Antrag des Bundesrats, Ausgangslage – so, wie sie in Curia Vista stehen.                              |
 | **Diskussion** | Alle Kommentare zum Geschäft, auch die zu seinen Abstimmungen und zu einzelnen Ratsmitgliedern. Siehe [Kommentare und Kontakte](./kommentare.md). |
-| **Dokumente**  | Ihre Unterlagen: Links oder hochgeladene PDF-Dateien.                                                                                             |
+| **Dokumente**  | Ihre Unterlagen: Texte, die Sie in Votometer schreiben, Links oder hochgeladene PDF-Dateien.                                                      |
 | **Details**    | Urheber\*in, Daten, Erstrat, Departement, Themen, Vorlagen, Berichterstattung, verwandte Geschäfte und der Verlauf der offiziellen Daten.         |
 
 ![Die Texte eines Geschäfts aus Curia Vista](./bilder/geschaeft-texte.png)
@@ -60,13 +60,37 @@ Das Datum ist das Datum aus Curia Vista, etwa der Tag des Beschlusses. Wo Curia 
 
 ### Dokumente hinzufügen
 
-Im Bereich **Dokumente** klicken Sie auf «Dokument hinzufügen». Geben Sie einen Titel und die Art an, dann entweder einen Link oder eine PDF-Datei (höchstens 20 MB). Hochgeladene Dateien sehen nur Mitglieder Ihres Arbeitsbereichs.
+Im Bereich **Dokumente** klicken Sie auf «Dokument hinzufügen» und wählen:
+
+- **Text schreiben** – ein Text, den Sie in Votometer schreiben, siehe unten. Geben Sie nur einen Titel an; das Dokument öffnet sich zum Schreiben.
+- **Link** – Titel, Art und Adresse.
+- **Datei hochladen** – Titel, Art und eine PDF-Datei (höchstens 20 MB).
+
+Dokumente sehen die Mitglieder Ihres Arbeitsbereichs und die [Gäste](./gaeste.md) dieses Geschäfts, sonst niemand.
+
+### Textdokumente
+
+Ein Textdokument schreiben Sie direkt in Votometer, zum Beispiel ein Argumentarium oder Sprechnotizen. Neben Fett, Kursiv, Listen, Zitaten und Links gibt es **Überschriften** (drei Stufen) und **Tabellen**. Steht der Cursor in einer Tabelle, erscheinen Knöpfe für neue Zeilen und Spalten und zum Löschen.
+
+- **Speichern** mit dem Knopf oder <span class="key">Ctrl/⌘</span> + <span class="key">S</span>. Jede Speicherung ist eine neue **Version**: Unter «Versionen» sehen Sie, wer wann gespeichert hat. Ein Klick zeigt eine ältere Fassung, und «Diese Version wiederherstellen» macht sie wieder zur aktuellen. Die bisherige bleibt dabei erhalten.
+- **Gleichzeitig bearbeiten:** Votometer zeigt Änderungen anderer nicht live. Hat jemand gespeichert, während Sie schreiben, speichert Votometer Ihre Fassung nicht, sondern meldet es. Ihr Text bleibt im Editor: Kopieren Sie, was Sie behalten möchten, klicken Sie auf «Neue Fassung laden» und fügen Sie es dort ein.
+- **Markdown herunterladen** speichert den Text als Markdown-Datei, etwa für ein anderes Programm.
+
+Schreiben dürfen Inhaber\*innen und Bearbeiter\*innen. Leser\*innen und Gäste lesen und laden herunter; die älteren Versionen sehen Gäste nicht.
+
+### Das Briefing
+
+Ein Textdokument pro Geschäft können Sie mit «Als Briefing anheften» zum **Briefing** machen: Es steht dann zuoberst in der Übersicht des Geschäfts, für alle, die das Geschäft öffnen. Heften Sie ein anderes an, ersetzt es das bisherige; «Nicht mehr als Briefing» nimmt es aus der Übersicht. Das Dokument selbst bleibt in beiden Fällen erhalten.
+
+::: info Aus der Zusammenfassung wird das Briefing
+Bis Version 1.0 hatte jedes Geschäft ein Feld «Zusammenfassung». Votometer hat jede Zusammenfassung in ein Textdokument «Briefing» übernommen und angeheftet.
+:::
 
 ### Bearbeiten, aktualisieren, löschen
 
 Das Menü «⋯» oben rechts enthält:
 
-- **Bearbeiten** – Zusammenfassung, Labels und (bei Geschäften von Hand) alle Angaben.
+- **Bearbeiten** – Labels und (bei Geschäften von Hand) alle Angaben.
 - **Aus Curia Vista aktualisieren** – holt die neusten Angaben sofort statt erst bei der nächsten automatischen Aktualisierung.
 - **Löschen** – entfernt das Geschäft mit seinen Abstimmungen und Dokumenten aus dem Arbeitsbereich.
 
