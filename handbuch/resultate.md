@@ -32,6 +32,23 @@ Bei der Ausgabenbremse und bei Dringlichkeit braucht es die Mehrheit aller Mitgl
 Die Resultate des Ständerates erscheinen meist erst am Morgen nach der Abstimmung.
 :::
 
+## Resultat importieren, ohne das Geschäft zu öffnen
+
+Unter **Resultate** im Menü links und in der Liste der Geschäfte gibt es «Resultat importieren». Das ist praktisch während der Session: Sie brauchen das Geschäft nicht zuerst zu suchen, und es muss auch noch nicht in Ihrem Arbeitsbereich sein.
+
+1. Klicken Sie auf «Resultat importieren».
+2. Fügen Sie den Verweis aus dem Amtlichen Bulletin ein, zum Beispiel «25.059/31147».
+3. Votometer zeigt die Abstimmung und das Geschäft. Verfolgt Ihr Arbeitsbereich das Geschäft noch nicht, steht dort «Das Geschäft 25.059 wird ebenfalls importiert».
+4. Prüfen Sie Titel und nötiges Mehr, und klicken Sie auf «Importieren».
+
+Votometer übernimmt Geschäft und Resultat zusammen, oder gar nichts, wenn etwas schiefgeht. Danach sehen Sie das Resultat.
+
+**Nur der Link zum Abstimmungsprotokoll?** Der Link auf das PDF nennt die Nummer des Geschäfts nicht. Beim Nationalrat findet Votometer die Abstimmung trotzdem; gibt es die Nummer mehrmals (die Nummern beginnen in jeder Legislatur neu), wählen Sie die richtige aus. Beim Ständerat fragt Votometer nach der Nummer des Geschäfts.
+
+## Alle Resultate
+
+**Resultate** im Menü links listet alle Resultate Ihres Arbeitsbereichs, die neusten zuerst: mit Titel, Geschäft, Rat, Datum, Ja- und Nein-Stimmen und ob die Vorlage angenommen wurde. Sie können nach Titel oder Geschäft suchen und nach Rat filtern.
+
 ## Mit der eigenen Zählung vergleichen
 
 1. Öffnen Sie die Abstimmung und klicken Sie auf «Offizielles Resultat verknüpfen». Der Knopf erscheint ab dem geplanten Datum.
