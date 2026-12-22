@@ -7,6 +7,7 @@ import { Label } from '@/components/ui/label';
 import { Spinner } from '@/components/ui/spinner';
 import { t } from '@/i18n';
 import { store } from '@/routes/join';
+import { show as terms } from '@/routes/terms';
 
 defineOptions({ layout: { title: t('guests.join.title'), description: '' } });
 
@@ -79,6 +80,23 @@ defineProps<{
             <p class="text-center text-xs text-muted-foreground">
                 {{ $t('guests.join.confidential') }}
             </p>
+            <!-- Guests have no account: a notice, no stored acceptance (D-090). -->
+            <i18n-t
+                keypath="guests.join.terms"
+                tag="p"
+                class="text-center text-xs text-muted-foreground"
+                data-test="join-terms"
+            >
+                <template #link>
+                    <a
+                        :href="terms().url"
+                        class="underline underline-offset-2"
+                        target="_blank"
+                        rel="noopener"
+                        >{{ $t('guests.join.termsLink') }}</a
+                    >
+                </template>
+            </i18n-t>
         </Form>
     </div>
 </template>

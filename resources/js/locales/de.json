@@ -65,7 +65,8 @@
         "results": "Resultate",
         "labels": "Labels",
         "people": "Ratsmitglieder",
-        "help": "Handbuch"
+        "help": "Handbuch",
+        "circles": "Kreise"
     },
     "welcome": {
         "pageTitle": "Stimmenzählung für Allianzen",
@@ -373,7 +374,12 @@
             "pageTitle": "Einstellungen des Arbeitsbereichs",
             "heading": "Allgemein",
             "description": "Name des Arbeitsbereichs. Die Adresse bleibt beim Umbenennen gleich, damit bestehende Links gültig bleiben.",
-            "address": "Adresse"
+            "address": "Adresse",
+            "committeeWork": {
+                "heading": "Kommissionsarbeit",
+                "label": "Kommissionsarbeit einschalten",
+                "description": "Mit Kreisen verfolgen Sie, wie Kommissionen voraussichtlich entscheiden. Wer einem Kreis angehört, braucht die Kommissions-Vereinbarung und die Zwei-Faktor-Anmeldung. Ausschalten blendet die Kreise aus, ohne sie zu löschen."
+            }
         },
         "members": {
             "pageTitle": "Mitglieder",
@@ -414,6 +420,12 @@
             "sentTitle": "Einladung gesendet",
             "sentDescription": "Die E-Mail an {email} ist unterwegs. Falls sie nicht ankommt, können Sie den Link auch selbst weitergeben.",
             "noLinkForOwners": "Für Einladungen als Inhaber*in gibt es keinen kopierbaren Link, weil Inhaber*innen eine bestätigte E-Mail-Adresse brauchen."
+        },
+        "committeeAccess": {
+            "title": "Zugang zu Kommissionsinhalten",
+            "description": "Sie gehören einem Kreis an. Bevor Sie Kommissionsinhalte sehen, fehlt noch:",
+            "agreement": "Kommissions-Vereinbarung bestätigen",
+            "twoFactor": "Zwei-Faktor-Anmeldung einrichten"
         }
     },
     "invitations": {
@@ -1019,7 +1031,9 @@
             "submit": "Beitreten",
             "confidential": "Ihr Name steht bei allem, was Sie beitragen. Behandeln Sie die Inhalte vertraulich und geben Sie den Link nicht weiter.",
             "invalidTitle": "Dieser Link ist nicht gültig",
-            "invalidDescription": "Der Link ist abgelaufen, ausgeschöpft oder wurde zurückgezogen. Bitten Sie die Person, die Sie eingeladen hat, um einen neuen."
+            "invalidDescription": "Der Link ist abgelaufen, ausgeschöpft oder wurde zurückgezogen. Bitten Sie die Person, die Sie eingeladen hat, um einen neuen.",
+            "terms": "Mit dem Beitritt halten Sie sich an die {link}.",
+            "termsLink": "Nutzungsbedingungen"
         },
         "ended": {
             "title": "Ihr Zugang ist beendet",
@@ -1248,5 +1262,82 @@
         "more": "und {count} weitere | und {count} weitere",
         "showAll": "Alle auf der Personenseite",
         "loading": "Wird geladen …"
+    },
+    "agreements": {
+        "draft": "Entwurf",
+        "version": "Version {version}",
+        "acceptedAt": "Sie haben diese Fassung am {date} bestätigt.",
+        "newVersion": "Es gibt eine neue Fassung. Bitte lesen Sie sie und bestätigen Sie erneut.",
+        "terms": {
+            "intro": "Bitte lesen Sie die Nutzungsbedingungen. Sie bestätigen sie einmal und bei jeder neuen Fassung wieder.",
+            "accept": "Ich akzeptiere die Nutzungsbedingungen",
+            "decline": "Nicht jetzt – abmelden",
+            "toLogin": "Zur Anmeldung"
+        },
+        "committee": {
+            "statements": "Aussagen",
+            "statementsHelp": "Bestätigen Sie jede Aussage einzeln.",
+            "cases": "Fragen aus der Praxis",
+            "casesHelp": "Wählen Sie jeweils die richtige Antwort. Ist eine Antwort falsch, sehen Sie die Erklärung und beantworten die Frage nochmals.",
+            "case": "Frage {number} von {total}",
+            "check": "Antwort prüfen",
+            "correct": "Richtig.",
+            "wrong": "Leider falsch.",
+            "retry": "Nochmals beantworten",
+            "next": "Nächste Frage",
+            "confirmFirst": "Bestätigen Sie zuerst alle Aussagen.",
+            "submit": "Vereinbarung bestätigen",
+            "done": "Alle Fragen sind richtig beantwortet.",
+            "twoFactorMissing": "Für den Zugang brauchen Sie ausserdem die Zwei-Faktor-Anmeldung.",
+            "setUpTwoFactor": "Zwei-Faktor-Anmeldung einrichten",
+            "reread": "Erneut durchgehen",
+            "checkFailed": "Die Antwort liess sich nicht prüfen. Bitte versuchen Sie es noch einmal."
+        }
+    },
+    "circles": {
+        "pageTitle": "Kreise",
+        "heading": "Kreise",
+        "description": "Ein Kreis ist eine Gruppe von Personen, die Kommissions-Entscheide bestimmter Kommissionen sehen. Den Zugang erhält nur, wer die Kommissions-Vereinbarung bestätigt und die Zwei-Faktor-Anmeldung eingerichtet hat – auch Inhaber*innen.",
+        "descriptionMember": "Hier sehen Sie die Kreise, denen Sie angehören.",
+        "empty": "Noch keine Kreise.",
+        "emptyMember": "Sie gehören keinem Kreis an.",
+        "new": "Kreis erstellen",
+        "edit": "Kreis bearbeiten",
+        "name": "Name",
+        "namePlaceholder": "z. B. Gesundheit",
+        "committees": "Kommissionen",
+        "committeesHelp": "Die Entscheide dieser Kommissionen und Subkommissionen sieht der Kreis.",
+        "selectAll": "Alle",
+        "selectNone": "Keine",
+        "members": "Mitglieder",
+        "noMembers": "Noch niemand in diesem Kreis.",
+        "addMember": "Person hinzufügen",
+        "addMemberPlaceholder": "Mitglied des Arbeitsbereichs wählen",
+        "add": "Hinzufügen",
+        "selfNotice": "Fügen Sie sich selbst hinzu, erhalten die anderen Mitglieder des Kreises eine E-Mail.",
+        "remove": "Aus dem Kreis entfernen",
+        "deleteTitle": "Kreis löschen?",
+        "deleteDescription": "Der Kreis «{name}» wird gelöscht. Seine Mitglieder verlieren den Zugang zu den Kommissionsinhalten dieses Kreises.",
+        "status": {
+            "active": "Zugang aktiv",
+            "agreement": "Vereinbarung ausstehend",
+            "twoFactor": "Zwei-Faktor fehlt"
+        },
+        "own": {
+            "title": "Ihr Zugang",
+            "active": "Sie haben Zugang zu den Kommissionsinhalten Ihrer Kreise.",
+            "agreement": "Kommissions-Vereinbarung bestätigen",
+            "twoFactor": "Zwei-Faktor-Anmeldung einrichten",
+            "readAgreement": "Kommissions-Vereinbarung lesen"
+        },
+        "selected": "{count} ausgewählt",
+        "searchCommittees": "Kommission suchen, z. B. SGK oder Cannabis",
+        "council": {
+            "NR": "Nationalrat",
+            "SR": "Ständerat"
+        },
+        "former": "Nicht mehr bestehend",
+        "formerHelp": "Diese Kommissionen gibt es nicht mehr, etwa eine aufgelöste Subkommission. Der Kreis sieht ihre früheren Entscheide weiterhin. Entfernen Sie das Häkchen, wenn er das nicht mehr soll.",
+        "formerShort": "besteht nicht mehr"
     }
 }

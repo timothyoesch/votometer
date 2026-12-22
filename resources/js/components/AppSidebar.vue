@@ -7,6 +7,7 @@ import {
     ShieldCheck,
     Book,
     ChartColumn,
+    CircleDot,
     Tags,
     UserRound,
     Users,
@@ -30,6 +31,7 @@ import { t } from '@/i18n';
 import { dashboard } from '@/routes';
 import { edit, show } from '@/routes/workspaces';
 import { index as affairs } from '@/routes/workspaces/affairs';
+import { index as circles } from '@/routes/workspaces/circles';
 import { index as labels } from '@/routes/workspaces/labels';
 import { index as members } from '@/routes/workspaces/members';
 import { index as people } from '@/routes/workspaces/people';
@@ -65,6 +67,15 @@ const mainNavItems = computed<NavItem[]>(() => {
         },
         { title: t('nav.members'), href: members(workspace.slug), icon: Users },
     ];
+
+    // Kommissionsarbeit (D-102): only when the workspace has it on.
+    if (workspace.committeeWork) {
+        items.push({
+            title: t('nav.circles'),
+            href: circles(workspace.slug),
+            icon: CircleDot,
+        });
+    }
 
     if (workspace.can.update) {
         items.push({

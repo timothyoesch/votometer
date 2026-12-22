@@ -7,3 +7,4 @@ export * from './tally';
 export * from './comments';
 export * from './guest';
 export * from './interests';
+export * from './circles';
