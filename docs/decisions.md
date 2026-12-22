@@ -1,6 +1,6 @@
 # Decisions
 
-Short decision records. **Accepted** = follows PLAN.md or was agreed with the maintainer. **Accepted** = needs the maintainer's OK before the phase that depends on it. **Open** = a question we can't answer yet.
+Short decision records. **Accepted** = follows PLAN.md or was agreed with the maintainer. **Proposed** = needs the maintainer's OK before the phase that depends on it. **Open** = a question we can't answer yet.
 
 Decisions D-002 and D-014 to D-023 were reviewed by the maintainer on 11.12.2026.
 
@@ -532,3 +532,113 @@ The Bulletin links each roll call as «namentlich - nominatif: 25.059/31147». P
 
 - A result appears once, whether votes are linked to it or not.
 - **Direction:** Votometer suggests swapping Ja and Nein from our position (D-079). A result without a vote, or with votes of different positions, has none. Then the page shows what Ja and Nein meant, and people have to choose. A wrong default would turn a whole count around.
+
+---
+
+## v1.0.0 – Phase 0 (preparation)
+
+### D-085 Where the v1.0.0 plan lives (Accepted)
+
+The plan is copied unchanged to `docs/V1_IMPLEMENTATION_PLAN.md`. The scope notes from the planning chat stay private (`docs/v1.0.0/`, ignored by git), and the plan alone is the reference. `docs/PLAN.md` points to it, and the v1.0.0 plan applies where the two disagree.
+
+### D-086 E-mails may contain content (Accepted)
+
+Replaces the «nur ein Link» rule in D-030 (invitations) and D-056 (mentions), and the last bullet of PLAN §7.5.
+
+- From v1.0.0 Phase 11 on, e-mails say what changed and include the comment text, rendered from the Tiptap JSON on the server.
+- **Link only, always:** contact logs and all Kommission content.
+- **Subject lines stay neutral**, e.g. «Votometer: Neue Erwähnung». No affair, person or stance in a subject.
+- Invitation e-mails still name the inviting person and not the workspace (D-030). The scope doesn't change them.
+- Until Phase 11, today's link-only e-mails stay. The Handbuch («Keine Inhalte in E-Mails» in `kommentare.md`, `arbeitsbereiche.md`, `datenschutz.md`) changes in Phase 11, together with the code.
+
+### D-087 Text documents replace the wiki (Accepted)
+
+PLAN §7.3 and its Phase 10 are dropped. Instead, an affair gets text documents (v1.0.0 Phase 5): a new document kind «Text» in `affair_documents`, written in Tiptap, with a version on every save, optimistic locking and restore. One text document can be pinned as the affair's briefing. It replaces `affairs.summary`, which is migrated and later dropped.
+
+- Unlike the wiki plan, there is **no diff** between versions, only view and restore.
+- Real-time co-editing stays in the backlog.
+
+### D-088 `Vote` stays the internal name for «Entscheid» (Accepted)
+
+The UI's umbrella term becomes «Entscheid», with the types «Abstimmung» and «Antrag». Code, tables, routes, policies and events keep `Vote` / `votes`. A rename would touch every layer (`votes`, `vote_id` in five tables, broadcasts, Wayfinder routes, the Handbuch's URLs) and buy nothing. `votes.kind` (what is decided) stays next to the new `type`. Glossary: Entscheid = `Vote`.
+
+### D-089 v1.0.0 changes PLAN.md's limits (Accepted)
+
+- **Public pages** (v1.0.0 Phase 13): PLAN §1 said «Not a public site». From v1.0.0 on, official data (affairs and results) has public pages and e-mail subscriptions. Workspace data stays private, and a test makes sure the public code can't read it.
+- **Lobbying at committee stage** moves from the backlog into v1.0.0 as Kommissions-Entscheide in Kreise, with only own expectations and official totals (v1.0.0 plan, «Rules for Kommission content»).
+- **Notifications** (PLAN §7.5, Phase 11) shrink to what v1.0.0 Phase 11 describes: mentions, replies, an opt-in daily digest and an in-app bell. No web push. No events for stance changes, verifications or locks.
+- **Interest ties:** official parlament.ch data plus a link to Lobbywatch. Lobbywatch data waits until its licence is cleared.
+- **Export: PDF briefing per vote** from the backlog becomes the print view (v1.0.0 Phase 12).
+
+### D-090 Where the v1.0.0 plan doesn't fit the code (Accepted)
+
+Found while reading the code paths of every phase in `f274373`. Each point needs either a «so machen» or another answer before its phase starts. Points marked **decide** need your answer.
+
+**Phase 1 – Searchable selects**
+- Fits. 37 `<NativeSelect>`/`<select>` in 16 files (one is `NativeSelect.vue` itself). reka-ui 2.9.8 has `Combobox`. There is no combobox in `components/ui` yet.
+
+**Phase 2 – Invitation and activation links**
+- The `verified` middleware guards the whole signed-in app (`routes/web.php`, `routes/settings.php`), and `User` implements `MustVerifyEmail`. An unverified account can't open any page today. Phase 2 needs a narrower gate: the inviting workspace and the settings stay open, everything else needs verification. A banner alone is not enough.
+- «Must verify before they can be invited to other workspaces»: invitations go to an address, and accepting through an e-mailed token proves it. Proposal: accepting an e-mailed invitation verifies the address instead of being refused.
+- «Or become owner»: any user may create a workspace (`WorkspacePolicy::create`) and becomes its owner. Creating a workspace and being promoted to owner both need the verified check.
+- «Never activated» can't be told today. Filament `CreateUser` and `votometer:user:create` mark the address verified at creation and set a random password, and no login time is stored. A new `activated_at` column is needed. Existing users are backfilled as activated, which is the safe direction: the action doesn't exist for them.
+- Queuing `WorkspaceInvitationNotification` would put the plaintext token into the queue payload (Redis, Horizon, `failed_jobs`). Proposal: the notification implements `ShouldBeEncrypted`.
+- With a queue, the request doesn't learn whether sending failed. The copy option is therefore always offered on open invitations, not only after a failure (the plan's dialog already works that way).
+
+**Phase 3 – Shared data, change log, result without affair**
+- Only `official_affairs` has `synced_at`. `official_votes` has none, and a roll call doesn't change after the session. Proposal: a stored result is reused whenever it exists, with no 24-hour window. The finder still asks the sources for the list of roll calls, so reuse only saves the votings request.
+- The nightly sync refreshes affairs only (`SyncAffairsJob`). New results are never found automatically. The change kind «new result» and the sessions-day sync of «new results» need a new step: per tracked affair and council, ask the finder (OData for the NR, OpenParlData for the SR). **Decide:** new official votes are stored globally and logged, but not added to workspaces as `results`. Each workspace still decides which results it adds.
+  - **Answer (22.12.):** yes. New official votes are stored globally and logged. People add them to a workspace by hand.
+- **«Behandlung»** isn't stored anywhere. No such entity is synced. **Decide:** limit the change kinds to status, title, texts, bills and new result, or add an entity for Behandlungen (new spike).
+  - **Answer (22.12.):** a Behandlung is one step in the affair's chronology (a Vorberatung in a Kommission, a Beschluss of a council), with date, body and decision text. Phase 3 starts with a check whether OData's `Resolution` and `Preconsultation` deliver them reliably. If they do, they are synced and logged as the change kind «Beschluss / Vorberatung». If not, the change kinds stay at status, title, texts, bills and new result, and the check result is recorded.
+- Workspace `affairs` copy title, status and dates from the official affair (`ApplyOfficialAffair`). Changes must be detected in the importer, before it overwrites the official row.
+- The timestamp leak is in the props, not only the UI: `AffairPresenter` sends `official.syncedAt`, also to guests. It is removed from the props.
+
+**Phase 4 – Seat history, results in all views**
+- `syncSeats` already runs inside `MemberSync`'s transaction. The gap is the history, not the transaction.
+- The plan says a result is «only a list (`ResultView`)». In fact the results page (`results/Show.vue`) has its own list, and `ResultView` is the expected-vs-actual view on the vote page. A result without a linked vote has no «our position» (D-084), so the new views colour by decision, not by match.
+
+**Phase 5 – Comments, text documents, briefing**
+- `TiptapRenderer` allows no headings and no tables, and caps text at 20’000 characters (D-055). Text documents need their own allow-list and limits. Tables need `@tiptap/extension-table`, a new package (to be recorded per PLAN §12). The Markdown download needs a new JSON-to-Markdown renderer.
+- `affair_documents` holds uploads and URLs (media library). The text body and its versions need new columns or a version table.
+- `affairs.summary` is plain text from a textarea. The migration wraps its paragraphs into Tiptap JSON.
+
+**Phase 7 – Entscheid types**
+- `VoteKind` already has `minderheit` (Minderheitsantrag). **Decide** how it relates to the type «Antrag». Proposal: the type says whether we track a proposal (author, text, submitted on) or a vote. The kind still says what is decided, so a Minderheitsantrag can be an Antrag of kind `minderheit`.
+  - **Answer (22.12.):** «Antrag» is the broader term: any proposal someone submits for a decision (Einzelantrag, Antrag in a Kommission, Minderheitsantrag, Ordnungsantrag). «Abstimmung» is a vote we count without tracking a proposal. A minority only exists after a Kommission has prepared the Vorlage, so the kind `minderheit` is only allowed when a council decides. The same applies to `schluss`. An Antrag that fails in a Kommission and comes back as a Minderheitsantrag in the council is two Entscheide. Linking them is in the backlog.
+- `committees.council` is nullable. Joint committees and delegations have no single council, and the list also holds bureaus and subcommittees (182 rows). **Decide** which committees can decide an Entscheid. Accepted: only committees with a council, without bureaus. Still open: may Subkommissionen decide an Entscheid?
+  - **Answer (22.12.):** A Subkommission should be able to decide an Entscheid. Unfortunately, it seems like most Subkommissionen don't derive from the ODATA source. To be decided at a later date.
+
+**Phase 8 – Kreise and agreements**
+- The 2FA enforcement (`EnsureTwoFactorIsEnabled`) is a global redirect for owners and super admins, and `votometer.require_two_factor` can turn it off. Proposal: for Kreis members, 2FA is checked when Kommission content is accessed, not as a global redirect, and this check ignores the config switch.
+- Workspaces have no settings column yet. «Kommissionsarbeit» needs one.
+- **Decide:** do guests accept the Nutzungsbedingungen? They have no account. Proposal: a short notice with a link on the join page, without a stored acceptance.
+  - **Answer (22.12.):** as proposed.
+
+**Phase 9 – Visibility**
+- Rule 2 misses **broadcasts**. `AssessmentsChanged` goes to `scenario.{id}` and to every `guest.{id}` channel of the affair, and the presence channel lists viewers. The channel auth uses `ScenarioPolicy`, and the guest channels need their own exclusion. Both go into the Phase 9 scope and tests.
+- Guests have their own code path (`GuestController`), which lists every vote, scenario and result of their affair (D-071). Kommission content must be excluded there too.
+- A contact log about a person stores the person as its subject and `resulting_vote_id` only when a stance results. «Created in a Kommission context» needs a new column (e.g. `context_vote_id`) on comments, and later on tasks.
+- There is no global search (it is in the backlog). Rule 2's «search results» means `ScenarioSourceSearch`, the hints and the people and affair lists.
+- Super admins see audit properties in Filament (`ActivityResource`). The «IDs only» rule covers that.
+
+**Phase 10 – Kommission count**
+- The synced committee memberships mark the chair: `function_code` 2 «Präsident/in», the same code used for council presidents (D-033). They also contain 6 «Vizepräsident/in» and 12 «Stellvertreter/in». Picking the chair by hand is then only a fallback. The legal checks (GRN/GRS) stay in Phase 10.
+- `TallyCalculator` and `Roster` take the council size and the council presidency. A committee needs its roster size and its chair. The majority of all members (`absolute_members`) doesn't apply.
+
+**Phase 11 – Notifications**
+- There is no `notifications` table yet. `MentionedInComment` is queued, mail only and link only.
+- A Pat\*in is per affair and person (`affair_member_owners`). **Decide:** does the digest's «new comments on Ratsmitglieder I'm Pat\*in of» cover every comment about that person in the workspace, or only in the affairs where I'm Pat\*in? Proposal: every comment in the workspace. Contact logs are link-only anyway.
+  - **Answer (22.12.):** as proposed.
+
+**Phase 12 – Tasks**
+- There is no «Nachfassen bis» date in the code (only a heading «Nachfassen» on the landing page). Tasks are new, and there is nothing to replace or migrate.
+
+**Phase 13 – Public pages**
+- Portraits are served only to signed-in users (`PortraitController`) and guests. Public pages need a public, rate-limited portrait route.
+
+**Phase 14 – Trash, export, deletion**
+- `affairs`, `votes`, `scenarios`, `results` and `comments` already use soft deletes. Deleting an affair doesn't soft-delete its children, because the parent hides them. «Restore what was deleted with it» therefore needs a deletion batch, or restoring would also bring back things that were deleted separately before. There is no purge job yet.
+
+**Phase 15 – Operations**
+- Uploading to S3 needs `league/flysystem-aws-s3-v3`, which isn't installed (to be recorded per PLAN §12). `votometer:backup` writes to a local path and prunes by `keep_days`.
