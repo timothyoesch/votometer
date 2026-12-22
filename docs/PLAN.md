@@ -410,13 +410,17 @@ Expected stances of MPs and notes on private conversations are **politically sen
 - Dockerfile, compose, release workflow, backups, CSP, `docs/deploy.md` (§9), basic e-mail sending (password reset, user invites).
 - ✅ Tagging `v0.1.0` produces an image on GHCR; fresh server install following `docs/deploy.md` works; a guest can join via link on a phone and edit a count, scenarios can be branched, compared, set as main, locked/unlocked, verified. Comments, contact logs, owners and person timelines work as described.
 
-### Phase 10 – Wiki
+### Phase 10 – Wiki ✘ (dropped)
 
-- ✅ Revisions, conflict detection, diff and restore tested.
+- Dropped for `v1.0.0`: text documents with versions and a pinned briefing replace the wiki (D-087).
 
 ### Phase 11 – Notifications
 
-- ✅ Subscriptions, mail (+digest), in-app; web push optional.
+- Superseded by Phase 11 of the `v1.0.0` plan (below).
+
+### Release `v1.0.0`
+
+The way from `v0.1.5` to `v1.0.0` is planned in [`docs/V1_IMPLEMENTATION_PLAN.md`](V1_IMPLEMENTATION_PLAN.md). Where that plan and this file disagree, that plan applies (D-085 to D-089).
 
 ---
 

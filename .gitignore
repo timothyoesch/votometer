@@ -49,3 +49,4 @@ yarn-error.log
 /public/handbuch
 /handbuch/.vitepress/cache
 /handbuch/.vitepress/dist
+/docs/v1.0.0
