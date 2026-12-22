@@ -2,6 +2,8 @@
 
 namespace App\Models;
 
+use App\Agreements\Acceptances;
+use App\Agreements\Agreement;
 use App\Contracts\Actor;
 use App\Enums\WorkspaceRole;
 use App\Models\Concerns\HasIntegerRouteKey;
@@ -146,6 +148,26 @@ class User extends Authenticatable implements Actor, FilamentUser, MustVerifyEma
     public function requiresTwoFactor(): bool
     {
         return $this->is_super_admin || $this->ownsAnyWorkspace();
+    }
+
+    /**
+     * Kreise of all workspaces, without the workspace scope.
+     *
+     * @return BelongsToMany<Circle, $this>
+     */
+    public function circles(): BelongsToMany
+    {
+        return $this->belongsToMany(Circle::class)->withoutGlobalScopes();
+    }
+
+    /**
+     * What Kommission content needs besides a Kreis: the current
+     * Kommissions-Vereinbarung and two-factor login. Owners are not exempt,
+     * and `votometer.require_two_factor` does not switch it off (D-090, D-102).
+     */
+    public function hasCommitteeAccess(): bool
+    {
+        return $this->hasConfirmedTwoFactor() && Acceptances::hasAccepted($this, Agreement::Committee);
     }
 
     public function canAccessPanel(Panel $panel): bool

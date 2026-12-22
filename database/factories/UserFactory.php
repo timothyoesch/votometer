@@ -2,6 +2,8 @@
 
 namespace Database\Factories;
 
+use App\Agreements\Agreement;
+use App\Models\AgreementAcceptance;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Support\Facades\Hash;
@@ -35,6 +37,37 @@ class UserFactory extends Factory
             'two_factor_recovery_codes' => null,
             'two_factor_confirmed_at' => null,
         ];
+    }
+
+    /**
+     * Test users have accepted the current Nutzungsbedingungen, as everyone
+     * who uses the app has (D-102). Without an audit entry.
+     */
+    public function configure(): static
+    {
+        return $this->afterCreating(function (User $user) {
+            AgreementAcceptance::query()->create([
+                'user_id' => $user->id, 'agreement' => Agreement::Terms, 'version' => Agreement::Terms->version(), 'accepted_at' => now(),
+            ]);
+        });
+    }
+
+    /**
+     * Has not accepted the current Nutzungsbedingungen yet.
+     */
+    public function withoutTerms(): static
+    {
+        return $this->afterCreating(fn (User $user) => AgreementAcceptance::query()->where('user_id', $user->id)->delete());
+    }
+
+    /**
+     * Has accepted the current Kommissions-Vereinbarung.
+     */
+    public function withCommitteeAgreement(): static
+    {
+        return $this->afterCreating(fn (User $user) => AgreementAcceptance::query()->create([
+            'user_id' => $user->id, 'agreement' => Agreement::Committee, 'version' => Agreement::Committee->version(), 'accepted_at' => now(),
+        ]));
     }
 
     /**

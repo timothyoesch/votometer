@@ -7,6 +7,9 @@ use App\Http\Controllers\Affairs\AffairLabelController;
 use App\Http\Controllers\Affairs\LabelController;
 use App\Http\Controllers\Affairs\ResultController;
 use App\Http\Controllers\Affairs\VoteController;
+use App\Http\Controllers\Agreements\CommitteeAgreementController;
+use App\Http\Controllers\Agreements\TermsController;
+use App\Http\Controllers\Circles\CircleController;
 use App\Http\Controllers\Comments\AffairOwnerController;
 use App\Http\Controllers\Comments\CommentController;
 use App\Http\Controllers\Comments\PersonController;
@@ -28,6 +31,9 @@ use App\Http\Controllers\Workspaces\WorkspaceMemberController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', WelcomeController::class)->name('home');
+
+// Public to read; accepting needs an account (D-102).
+Route::get('nutzungsbedingungen', [TermsController::class, 'show'])->name('terms.show');
 
 // Invitation links from e-mails (signed in or not).
 Route::middleware('throttle:30,1')->group(function () {
@@ -87,8 +93,15 @@ Route::middleware(['auth'])->group(function () {
         ->middleware('throttle:6,1')
         ->name('invitations.accept');
 
-    Route::middleware('two-factor.required')->group(function () {
+    Route::post('nutzungsbedingungen', [TermsController::class, 'accept'])->middleware('throttle:6,1')->name('terms.accept');
+
+    Route::middleware(['terms.accepted', 'two-factor.required'])->group(function () {
         Route::get('dashboard', DashboardController::class)->name('dashboard');
+
+        // Per person, not per workspace: one Vereinbarung for all Kreise (D-102).
+        Route::get('kommissions-vereinbarung', [CommitteeAgreementController::class, 'show'])->name('committee-agreement.show');
+        Route::post('kommissions-vereinbarung/check', [CommitteeAgreementController::class, 'check'])->middleware('throttle:60,1')->name('committee-agreement.check');
+        Route::post('kommissions-vereinbarung', [CommitteeAgreementController::class, 'store'])->middleware('throttle:10,1')->name('committee-agreement.store');
 
         // Global parliament data (not workspace-scoped).
         Route::get('portraits/{person}', PortraitController::class)->name('portraits.show');
@@ -110,6 +123,14 @@ Route::middleware(['auth'])->group(function () {
                 Route::get('members', [WorkspaceMemberController::class, 'index'])->name('members.index');
                 Route::patch('members/{member}', [WorkspaceMemberController::class, 'update'])->name('members.update');
                 Route::delete('members/{member}', [WorkspaceMemberController::class, 'destroy'])->name('members.destroy');
+
+                // Kreise for Kommissionsarbeit (D-102).
+                Route::get('circles', [CircleController::class, 'index'])->name('circles.index');
+                Route::post('circles', [CircleController::class, 'store'])->name('circles.store');
+                Route::patch('circles/{circle}', [CircleController::class, 'update'])->name('circles.update');
+                Route::delete('circles/{circle}', [CircleController::class, 'destroy'])->name('circles.destroy');
+                Route::post('circles/{circle}/members', [CircleController::class, 'addMember'])->name('circles.members.store');
+                Route::delete('circles/{circle}/members/{member}', [CircleController::class, 'removeMember'])->name('circles.members.destroy');
 
                 Route::get('affairs', [AffairController::class, 'index'])->name('affairs.index');
 

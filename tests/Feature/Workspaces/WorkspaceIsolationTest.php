@@ -5,6 +5,7 @@ use App\Enums\WorkspaceRole;
 use App\Models\Affair;
 use App\Models\AffairDocument;
 use App\Models\AffairDocumentVersion;
+use App\Models\Circle;
 use App\Models\Comment;
 use App\Models\Guest;
 use App\Models\InviteLink;
@@ -154,6 +155,12 @@ const WORKSPACE_ROUTES = [
     'workspaces.labels.store',
     'workspaces.labels.update',
     'workspaces.labels.destroy',
+    'workspaces.circles.index',
+    'workspaces.circles.store',
+    'workspaces.circles.update',
+    'workspaces.circles.destroy',
+    'workspaces.circles.members.store',
+    'workspaces.circles.members.destroy',
 ];
 
 dataset('workspace routes', WORKSPACE_ROUTES);
@@ -164,6 +171,12 @@ dataset('workspace routes', WORKSPACE_ROUTES);
 function childModelsOf(Workspace $workspace): array
 {
     $member = memberOf($workspace, WorkspaceRole::Viewer);
+    // Kreise exist only with Kommissionsarbeit on (D-102).
+    $workspace->update(['committee_work' => true]);
+    $circle = new Circle(['name' => 'Gesundheit']);
+    $circle->workspace_id = $workspace->id;
+    $circle->save();
+    $circle->members()->attach($member->id);
     $invitation = WorkspaceInvitation::factory()->for($workspace)->create();
     $affair = Affair::factory()->create(['workspace_id' => $workspace->id]);
     $vote = Vote::factory()->for_($affair)->create();
@@ -200,6 +213,7 @@ function childModelsOf(Workspace $workspace): array
         'inviteLink' => $link->id,
         'guest' => $guest->id,
         'member' => $member->id,
+        'circle' => $circle->id,
         'invitation' => $invitation->id,
         'affair' => $affair->id,
         'vote' => $vote->id,

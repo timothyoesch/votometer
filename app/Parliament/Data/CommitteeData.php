@@ -16,6 +16,7 @@ class CommitteeData extends Data
         public ?Council $council,
         public ?string $type,
         public bool $isSubcommittee = false,
+        public ?int $mainCommitteeNumber = null,
     ) {}
 
     /**
@@ -33,6 +34,7 @@ class CommitteeData extends Data
             council: Council::fromODataCode($de['Council'] ?? null),
             type: O::text($de['CommitteeTypeName'] ?? null),
             isSubcommittee: ! empty($de['MainCommitteeNumber']),
+            mainCommitteeNumber: empty($de['MainCommitteeNumber']) ? null : (int) $de['MainCommitteeNumber'],
         );
     }
 
@@ -49,6 +51,7 @@ class CommitteeData extends Data
             'council' => $this->council?->value,
             'type' => $this->type,
             'is_subcommittee' => $this->isSubcommittee,
+            'main_committee_number' => $this->mainCommitteeNumber,
         ];
     }
 }

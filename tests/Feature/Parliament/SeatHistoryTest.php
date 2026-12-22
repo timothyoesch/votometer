@@ -151,7 +151,11 @@ it('stores main committees and their short names', function () {
     expect($wak->abbreviation)->toBe('WAK-N')
         ->and($wak->is_subcommittee)->toBeFalse()
         ->and($wak->type)->toBe(Committee::TYPE_PERMANENT)
-        ->and($sub->is_subcommittee)->toBeTrue();
+        ->and($sub->is_subcommittee)->toBeTrue()
+        // GPK-N, for grouping Subkommissionen (D-102).
+        ->and($sub->main_committee_number)->toBe(3)
+        ->and($sub->mainCommittee->abbreviation)->toBe('GPK-N')
+        ->and($wak->main_committee_number)->toBeNull();
 });
 
 it('shows the seat history in the admin panel, read-only', function () {

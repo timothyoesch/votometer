@@ -1,6 +1,8 @@
 <?php
 
+use App\Agreements\Agreement;
 use App\Enums\WorkspaceRole;
+use App\Models\AgreementAcceptance;
 use App\Models\User;
 use App\Models\Workspace;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -63,4 +65,17 @@ function memberOf(Workspace $workspace, WorkspaceRole $role = WorkspaceRole::Edi
     $workspace->addMember($user, $role);
 
     return $user;
+}
+
+/**
+ * The user has accepted the current Kommissions-Vereinbarung (D-102).
+ */
+function acceptCommitteeAgreement(User $user): void
+{
+    AgreementAcceptance::query()->create([
+        'user_id' => $user->id,
+        'agreement' => Agreement::Committee,
+        'version' => Agreement::Committee->version(),
+        'accepted_at' => now(),
+    ]);
 }

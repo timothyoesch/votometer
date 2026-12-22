@@ -9,6 +9,12 @@ return [
     'require_two_factor' => (bool) env('VOTOMETER_REQUIRE_2FA', true),
 
     /*
+    | Nutzungsbedingungen and Kommissions-Vereinbarung (D-102). They are part
+    | of the repository; tests point this elsewhere to raise a version.
+    */
+    'agreements_path' => resource_path('agreements'),
+
+    /*
     | Content Security Policy (App\Http\Middleware\SecurityHeaders, D-068).
     */
     'csp' => (bool) env('VOTOMETER_CSP', true),

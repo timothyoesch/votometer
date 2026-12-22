@@ -3,6 +3,8 @@
 namespace App\Http\Controllers\Workspaces;
 
 use App\Actions\Workspaces\CreateWorkspace;
+use App\Agreements\Acceptances;
+use App\Agreements\Agreement;
 use App\Enums\VoteStatus;
 use App\Enums\WorkspaceRole;
 use App\Http\Controllers\Controller;
@@ -91,7 +93,15 @@ class WorkspaceController extends Controller
             ->get()
             ->map(fn (Affair $affair) => AffairPresenter::listItem($affair));
 
+        // A Kreis member who still lacks what Kommission content needs (D-102).
+        $inCircle = $workspace->committee_work && $workspace->circles()->whereHas('members', fn ($q) => $q->whereKey($user->id))->exists();
+        $committeeAccess = $inCircle && ! $user->hasCommitteeAccess() ? [
+            'agreement' => Acceptances::hasAccepted($user, Agreement::Committee),
+            'twoFactor' => $user->hasConfirmedTwoFactor(),
+        ] : null;
+
         return Inertia::render('workspaces/Show', [
+            'committeeAccess' => $committeeAccess,
             'workspace' => [
                 'name' => $workspace->name,
                 'slug' => $workspace->slug,
@@ -113,6 +123,7 @@ class WorkspaceController extends Controller
             'workspace' => [
                 'name' => $workspace->name,
                 'slug' => $workspace->slug,
+                'committeeWork' => $workspace->committee_work,
             ],
         ]);
     }
@@ -123,13 +134,22 @@ class WorkspaceController extends Controller
 
         $validated = $request->validate([
             'name' => ['required', 'string', 'max:100'],
+            'committee_work' => ['sometimes', 'boolean'],
         ]);
 
         $old = $workspace->name;
-        $workspace->update(['name' => trim($validated['name'])]);
+        $workspace->update([
+            'name' => trim($validated['name']),
+            'committee_work' => $validated['committee_work'] ?? $workspace->committee_work,
+        ]);
 
         if ($old !== $workspace->name) {
             Audit::log('workspace.renamed', $workspace, ['old' => $old, 'new' => $workspace->name]);
+        }
+
+        // Switching it off hides the Kreise but keeps them (D-102).
+        if ($workspace->wasChanged('committee_work')) {
+            Audit::log($workspace->committee_work ? 'workspace.committee_work_enabled' : 'workspace.committee_work_disabled', $workspace);
         }
 
         Inertia::flash('toast', ['type' => 'success', 'message' => __('workspaces.saved')]);

@@ -7,6 +7,7 @@ use App\Guests\GuestSession;
 use App\Models\Affair;
 use App\Models\AffairDocument;
 use App\Models\Assessment;
+use App\Models\Circle;
 use App\Models\Comment;
 use App\Models\Guest;
 use App\Models\InviteLink;
@@ -146,6 +147,7 @@ class AppServiceProvider extends ServiceProvider
             'comment' => Comment::class,
             'invite_link' => InviteLink::class,
             'guest' => Guest::class,
+            'circle' => Circle::class,
             // Subjects of the official change log (D-094).
             'official_vote' => OfficialVote::class,
             'official_resolution' => OfficialResolution::class,

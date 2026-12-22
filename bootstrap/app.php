@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Middleware\EnsureTermsAccepted;
 use App\Http\Middleware\EnsureTwoFactorIsEnabled;
 use App\Http\Middleware\EnsureUserIsActive;
 use App\Http\Middleware\ForgetCurrentWorkspace;
@@ -35,6 +36,7 @@ return Application::configure(basePath: dirname(__DIR__))
             'workspace' => ResolveWorkspace::class,
             'guest-of-affair' => ResolveGuest::class,
             'two-factor.required' => EnsureTwoFactorIsEnabled::class,
+            'terms.accepted' => EnsureTermsAccepted::class,
         ]);
 
         $middleware->web(prepend: [

@@ -23,6 +23,10 @@ class RemoveMember
         }
 
         $workspace->members()->detach($member->id);
+        // Kreise belong to the workspace: leaving it ends them too (D-102).
+        foreach ($workspace->circles()->get() as $circle) {
+            $circle->members()->detach($member->id);
+        }
 
         if ($member->current_workspace_id === $workspace->id) {
             $member->forceFill(['current_workspace_id' => null])->save();
