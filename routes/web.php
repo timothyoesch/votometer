@@ -99,6 +99,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
                 Route::get('affairs', [AffairController::class, 'index'])->name('affairs.index');
                 Route::get('affairs/create', [AffairController::class, 'create'])->name('affairs.create');
+                Route::get('affairs/options', [AffairController::class, 'options'])->middleware('throttle:120,1')->name('affairs.options');
                 Route::post('affairs', [AffairController::class, 'store'])->name('affairs.store');
                 Route::post('affairs/import', [AffairController::class, 'import'])->middleware('throttle:20,1')->name('affairs.import');
                 Route::get('affairs/{affair}', [AffairController::class, 'show'])->name('affairs.show');

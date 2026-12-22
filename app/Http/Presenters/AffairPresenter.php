@@ -162,4 +162,14 @@ class AffairPresenter
     {
         return ['id' => $topic->id, 'name' => $topic->name_de];
     }
+
+    /**
+     * An affair as an option of a searchable select: «21.426 Title».
+     *
+     * @return array{value: string, label: string}
+     */
+    public static function option(Affair $affair): array
+    {
+        return ['value' => $affair->id, 'label' => trim(($affair->short_number ?? '').' '.$affair->title)];
+    }
 }

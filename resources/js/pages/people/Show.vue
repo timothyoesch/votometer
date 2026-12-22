@@ -2,14 +2,18 @@
 import { Head, Link, setLayoutProps, usePage } from '@inertiajs/vue3';
 import { computed, ref } from 'vue';
 import CommentSection from '@/components/comments/CommentSection.vue';
-import NativeSelect from '@/components/NativeSelect.vue';
+import SearchableSelect from '@/components/SearchableSelect.vue';
+import type { SearchableOption } from '@/lib/search';
 import { Badge } from '@/components/ui/badge';
 import { Label } from '@/components/ui/label';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { formatDate, formatDateTime } from '@/composables/useFormat';
 import { useTabQuery } from '@/composables/useTabQuery';
 import { t } from '@/i18n';
-import { show as showAffair } from '@/routes/workspaces/affairs';
+import {
+    options as affairOptions,
+    show as showAffair,
+} from '@/routes/workspaces/affairs';
 import { show as showVote } from '@/routes/workspaces/affairs/votes';
 import { show } from '@/routes/workspaces/people';
 import type {
@@ -69,7 +73,8 @@ const props = defineProps<{
     assessments: Hint[];
     accuracy: MatchSummary;
     owners: { affairId: string; affair: string; name: string }[];
-    affairs: { id: string; label: string }[];
+    /** The newest affairs; the select searches the rest on the server. */
+    affairs: SearchableOption[];
     mentionable: Mentionable[];
     canComment: boolean;
 }>();
@@ -219,15 +224,22 @@ const channels = computed(() => ({
                             <Label for="comment-affair">{{
                                 $t('people.commentAffair')
                             }}</Label>
-                            <NativeSelect
+                            <SearchableSelect
                                 id="comment-affair"
                                 v-model="affairForComment"
-                                :options="{
-                                    '': $t('people.generalNote'),
-                                    ...Object.fromEntries(
-                                        affairs.map((a) => [a.id, a.label]),
-                                    ),
-                                }"
+                                :options="[
+                                    {
+                                        value: '',
+                                        label: $t('people.generalNote'),
+                                    },
+                                    ...affairs,
+                                ]"
+                                :search-url="
+                                    (q) =>
+                                        affairOptions.url(slug, {
+                                            query: { q },
+                                        })
+                                "
                             />
                         </div>
                     </template>

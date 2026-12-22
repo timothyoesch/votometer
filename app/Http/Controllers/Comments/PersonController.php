@@ -5,7 +5,9 @@ namespace App\Http\Controllers\Comments;
 use App\Comments\CommentFeed;
 use App\Comments\CommentService;
 use App\Enums\Council;
+use App\Http\Controllers\Affairs\AffairController;
 use App\Http\Controllers\Controller;
+use App\Http\Presenters\AffairPresenter;
 use App\Http\Presenters\CommentPresenter;
 use App\Models\Affair;
 use App\Models\AssessmentEvent;
@@ -153,8 +155,9 @@ class PersonController extends Controller
                 ->get(['affairs.id as affair_id', 'affairs.title', 'affairs.short_number', 'users.name'])
                 ->map(fn ($row) => ['affairId' => $row->affair_id, 'affair' => $row->short_number ?? $row->title, 'name' => $row->name]),
             // For filing a comment under an affair; without: a general note (D-058).
-            'affairs' => Affair::query()->latest('updated_at')->limit(200)->get(['id', 'title', 'short_number'])
-                ->map(fn (Affair $a) => ['id' => $a->id, 'label' => trim(($a->short_number ?? '').' '.$a->title)]),
+            // The most recent ones; the select searches the rest on the server (D-091).
+            'affairs' => Affair::query()->latest('updated_at')->orderBy('title')->limit(AffairController::OPTIONS)
+                ->get(['id', 'title', 'short_number'])->map(AffairPresenter::option(...)),
             'mentionable' => self::mentionable($workspace),
             'canComment' => Gate::allows('create', Comment::class),
         ]);

@@ -21,7 +21,9 @@ use App\Models\Workspace;
 use App\Parliament\Import\AffairNotFoundException;
 use App\Parliament\Import\OfficialAffairImporter;
 use App\Support\Audit;
+use App\Support\TextSearch;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Arr;
@@ -39,6 +41,28 @@ class AffairController extends Controller
     use AllowsSlowSource;
 
     private const PER_PAGE = 25;
+
+    /** Affairs per answer of options(). */
+    public const OPTIONS = 20;
+
+    /**
+     * Affairs to choose from in a searchable select (D-091): without a query
+     * the most recently changed, else those matching title or number.
+     */
+    public function options(Request $request, Workspace $workspace): JsonResponse
+    {
+        Gate::authorize('viewAny', Affair::class);
+
+        $validated = $request->validate(['q' => ['nullable', 'string', 'max:100']]);
+
+        $affairs = TextSearch::apply(Affair::query(), ['title', 'short_number'], (string) ($validated['q'] ?? ''))
+            ->orderByDesc('updated_at')
+            ->orderBy('title')
+            ->limit(self::OPTIONS)
+            ->get(['id', 'title', 'short_number']);
+
+        return response()->json(['options' => $affairs->map(AffairPresenter::option(...))->values()]);
+    }
 
     public function index(Request $request, Workspace $workspace): Response
     {
