@@ -35,4 +35,4 @@ Wer den Link hat, kann beitreten. Behandeln Sie ihn darum wie einen Schlüssel: 
 
 ## Herkunft der Daten
 
-Die Angaben zu Ratsmitgliedern, Geschäften und Sitzordnung stammen von den Parlamentsdiensten (Curia Vista). Die Sprache der Ratsmitglieder ergänzt Votometer aus OpenParlData.ch. Porträts stammen ebenfalls von den Parlamentsdiensten: © ParlCH.
+Die Angaben zu Ratsmitgliedern, Geschäften und Sitzordnung stammen von den Parlamentsdiensten (Curia Vista). Die Sprache der Ratsmitglieder ergänzt Votometer aus OpenParlData.ch. Die Interessenbindungen stammen aus dem Register der Bundesversammlung und von Lobbywatch.ch (Lizenz CC BY-SA 4.0). Porträts stammen ebenfalls von den Parlamentsdiensten: © ParlCH.

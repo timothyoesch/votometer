@@ -49,6 +49,7 @@ Weiter unten im selben Fenster:
 ![Pat*in, Hinweise und Kontakte im Detailfenster](./bilder/details-kontakte.png)
 
 - **Zuständig in diesem Geschäft (Pat\*in):** Haken Sie an, wer aus Ihrer Allianz sich um dieses Ratsmitglied kümmert. Mehr dazu unter [Ratsmitglieder](./ratsmitglieder.md).
+- **Interessenbindungen:** die ersten Einträge aus dem Register der Bundesversammlung und eine Übersicht von Lobbywatch.ch, mit Link auf die [Personenseite](./ratsmitglieder.md#interessenbindungen). Diesen Teil sehen auch Gäste.
 - **Haltung in ähnlichen Geschäften:** wie Sie die Person in Geschäften mit gleichem Label oder Thema eingeschätzt haben – als Hinweis, nicht als Vorgabe.
 - **Allgemeine Notizen** und **Kommentare und Kontakte** zu dieser Person. Hier erfassen Sie auch ein [Kontaktprotokoll](./kommentare.md#kontaktprotokoll).
 

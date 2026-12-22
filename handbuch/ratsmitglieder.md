@@ -32,7 +32,32 @@ Ein Klick auf einen Namen in der Liste – oder «Personenseite öffnen» im Det
 - Oben: Rat, Kanton, Fraktion, Partei, Kommissionen und in welchen Geschäften wer zuständig ist.
 - **Kommentare und Kontakte** aus allen Geschäften, dazu die allgemeinen Notizen. Neue Einträge schreiben Sie hier mit «Kommentar schreiben»: entweder zu einem Geschäft oder «Allgemein (kein Geschäft)».
 - **Haltungen:** wie Sie die Person in den Hauptszenarien Ihrer Geschäfte eingeschätzt haben. Ist ein [offizielles Resultat](./resultate.md) verknüpft, steht daneben, wie sie gestimmt hat.
+- **Interessenbindungen:** Mandate und Mitgliedschaften der Person, siehe [unten](#interessenbindungen).
 - **Verlauf:** jede Änderung ihrer Haltung, mit wer und wann.
+
+## Interessenbindungen
+
+Der Bereich **Interessenbindungen** auf der Personenseite zeigt zwei Quellen getrennt voneinander. Beide werden jede Nacht nachgeführt.
+
+**Register der Interessenbindungen.** Was das Ratsmitglied selbst offengelegt hat, aus dem Register der Bundesversammlung: Organisation, Rechtsform, Gremium und Funktion, dazu ob das Mandat bezahlt oder ehrenamtlich ist. Das Register kennt nur die heutigen Bindungen. Der Link «Quelle» führt zur Biografie auf parlament.ch.
+
+**Lobbywatch.** [Lobbywatch.ch](https://lobbywatch.ch) recherchiert Interessenbindungen unabhängig und ordnet sie ein:
+
+- **Branche** und **Lobbygruppe** jeder Organisation, z. B. «Gesundheit › Krankenkassen». Mit dem Feld «Alle Branchen» filtern Sie die Liste.
+- **Wirksamkeit** (hoch, mittel, tief): wie stark Lobbywatch den Einfluss der Bindung einschätzt. Die Liste beginnt mit den wirksamsten.
+- **Entschädigung**, soweit bekannt: ehrenamtlich, bezahlt oder ein Betrag pro Jahr.
+
+Lobbywatch führt meist mehr Bindungen als das Register, zum Beispiel Mitgliedschaften in parlamentarischen Gruppen. Darum stehen die beiden Listen nebeneinander und werden nicht zusammengeführt.
+
+**Zutrittsberechtigte.** Jedes Ratsmitglied kann zwei Personen einen Zutrittsausweis zum Parlamentsgebäude geben. Votometer zeigt die Personen, die Lobbywatch dazu erfasst hat, mit ihren Mandaten. Die Liste enthält auch **frühere Zutrittsberechtigte**: Lobbywatch unterscheidet sie in seinen Daten nicht von den heutigen. Wer heute einen Ausweis hat, sehen Sie über den Link «Profil auf Lobbywatch.ch».
+
+Führt Lobbywatch ein Ratsmitglied noch nicht, etwa kurz nach dem Eintritt, führt der Link zur Suche auf Lobbywatch.ch.
+
+::: tip Im Detailfenster
+Auch das [Detailfenster](./einschaetzen.md#details-eines-ratsmitglieds) einer Abstimmung zeigt die Interessenbindungen, gekürzt: die ersten Einträge des Registers und die Zahl der Bindungen bei Lobbywatch nach Wirksamkeit und Branche.
+:::
+
+Die Daten von Lobbywatch stehen unter der Lizenz [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.de). Votometer zeigt sie gekürzt und nennt die Quelle. Wenn Sie sie weiterverwenden, nennen Sie Lobbywatch.ch als Quelle und geben Sie sie unter derselben Lizenz weiter.
 
 ::: info Nur Ihr Arbeitsbereich
 Die Personenseite zeigt nur Einträge aus Ihrem eigenen Arbeitsbereich. Was andere Allianzen über dieselbe Person notieren, sehen Sie nicht – und die anderen nicht Ihres.

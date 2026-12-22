@@ -766,3 +766,23 @@ For accounts a super admin created whose password mail didn't arrive.
 - **Markdown:** `TiptapMarkdown` writes headings, lists, quotes, marks, links and GitHub tables (header from the first row; merged cells written once). Members and guests can download.
 - **Briefing:** `is_briefing`, at most one per affair (partial unique index). Pinning another replaces it. It shows on the Übersicht. The migration turns every non-empty `affairs.summary` into a pinned «Briefing» (blank lines become paragraphs, single line breaks stay). The summary field is gone from the form and the page; the column stays until Phase 15.
 - **Guests:** same as other documents. They read the current text and download it, but don't see older versions or who saved.
+
+### D-099 PDFs through Gotenberg, from Phase 12 on (Accepted)
+
+- **Why:** printable pages (the print view per Entscheid, text documents) should look the same in every browser and on phones. Browser printing differs in page breaks, headers and footers. Instead, a PDF is made on the server.
+- **How:** Gotenberg (headless Chromium behind an HTTP API) as one more container in `deploy/docker-compose.yml`. It sits on the internal network only, with no published port. It gets the finished HTML (never a URL), and outside requests are blocked, so nothing in a document can load anything else. Memory limit about 1 GB, one or two conversions at a time. Fonts are embedded and the app's print CSS is reused.
+- **Scope:** built in Phase 12, for the print view and for text documents («Als PDF herunterladen»). If Gotenberg is unreachable, the download fails with a clear message, and a print stylesheet remains for browser printing.
+- **Not chosen:** dompdf/mPDF (weak modern CSS, so prints would look different from the app); Browsershot/Puppeteer in the web image (same Chromium, but a bigger app image and mixed concerns).
+- **Check in Phase 12:** memory at rest and per conversion on the production server, and the deploy guide's update routine for the image.
+
+## v1.0.0 – Phase 6 (Interessenbindungen)
+
+### D-100 Interessenbindungen from the register and from Lobbywatch (Accepted)
+
+- **Check «register» (22.12.2026):** OData `PersonInterest`: one row per tie and language, today's ties only (no end date). 1’999 DE rows, paged by 1’000. `Agency` is «F» or «T» and undocumented, so it is stored but not shown. Details in `docs/parliament-api.md` §11.
+- **Check «Lobbywatch»:** the dataIF (`cms.lobbywatch.ch/…/v1/json`, spec in `docs/api/`) is licensed CC BY-SA 4.0, which allows showing the data with attribution. `parlamentarier.parlament_biografie_id` is our person number: 243 of 245 current members match. Lists default to 10 rows; `limit=none` and `select_fields` fetch everything in one request (ties: 17’492 rows, 8 MB).
+- **Scope change:** the plan said «no Lobbywatch data in this release». The licence is now clear, so v1.0.0 shows Lobbywatch's ties and access-badge holders.
+- **Storage:** global tables `person_interests` (register), `lobbywatch_interests` and `lobbywatch_guests`, plus `people.lobbywatch_id`. The nightly members sync replaces them. The register runs in the members transaction. Lobbywatch runs afterwards: if it is down, the sync still succeeds, yesterday's data stays, and the error is in the stats. Pruning stops if a response looks incomplete (below half).
+- **Shown:** a tab «Interessenbindungen» on the person page with two separate sections and no merging by name, which would be fuzzy. (1) The register, in its order, with paid/unpaid and the source «Register der Interessenbindungen, parlament.ch». (2) Lobbywatch: current ties (no `bis`, or one in the future), ordered by Wirksamkeit, with Branche › Lobbygruppe, compensation (`verguetung`: 0 ehrenamtlich, 1 bezahlt, more is CHF per year, null or negative unknown) and a filter by Branche, plus the badge holders. Each section carries its own source line; Lobbywatch's names the licence and links the profile, or a search for members Lobbywatch does not list. The member dialog shows the first five register ties, the total, Lobbywatch's counts by Wirksamkeit and its top three Branchen, loaded on demand. Guests get the dialog version: it is public data.
+- **Badge holders:** the public dataIF cannot tell current from former holders. `zutrittsberechtigung_mit_mandaten` joins the mandate's columns over the badge's (`id`, `bis`, `aktiv`); `includeInactive` changes nothing; the badge table is not public; GraphQL is gone. Parliament's `PersonEmployee` lists personal staff only. So the list is labelled «inkl. frühere». Follow-up with Lobbywatch in GitHub issue #8.
+- **Names:** `organisation_name` joins the DE, FR and IT names with «; ». The sync takes `organisation_name_de`.
