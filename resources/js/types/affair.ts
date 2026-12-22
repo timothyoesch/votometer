@@ -55,6 +55,16 @@ export type VoteItem = {
     position: number;
     /** Official result, once linked. */
     result: ResultSummary | null;
+    /** Kommissions-Entscheid (D-103): only Kreis members see it. */
+    committee: VoteCommittee | null;
+};
+
+export type VoteCommittee = {
+    id: number;
+    abbreviation: string;
+    name: string;
+    /** Kreise whose members see the Entscheid. */
+    circles: string[];
 };
 
 export type DocumentItem = {

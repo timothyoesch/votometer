@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import CommitteeLock from '@/components/tally/CommitteeLock.vue';
 import type { VoteItem } from '@/types';
 
 /**
@@ -7,7 +8,8 @@ import type { VoteItem } from '@/types';
  */
 withDefaults(
     defineProps<{
-        vote: Pick<VoteItem, 'type' | 'typeLabel' | 'status' | 'statusLabel'>;
+        vote: Pick<VoteItem, 'type' | 'typeLabel' | 'status' | 'statusLabel'> &
+            Partial<Pick<VoteItem, 'committee'>>;
         /** Also show «Geplant» (e.g. in the header). */
         always?: boolean;
     }>(),
@@ -25,6 +27,15 @@ const statusClass: Record<VoteItem['status'], string> = {
 
 <template>
     <span class="inline-flex flex-wrap items-center gap-1">
+        <template v-if="vote.committee">
+            <span
+                class="rounded-full border px-2 py-0.5 text-xs font-medium"
+                :title="vote.committee.name"
+                data-test="vote-committee"
+                >{{ vote.committee.abbreviation }}</span
+            >
+            <CommitteeLock :circles="vote.committee.circles" />
+        </template>
         <span
             v-if="vote.type === 'antrag'"
             class="rounded-full border border-violet-300 px-2 py-0.5 text-xs font-medium text-violet-800 dark:border-violet-800 dark:text-violet-300"

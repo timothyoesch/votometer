@@ -44,7 +44,23 @@ const RichTextEditor = defineComponent({
     },
 });
 
-const open = (vote: VoteItem | null = null) =>
+type CommitteeOption = {
+    value: string;
+    label: string;
+    council: string;
+    circles: string[];
+};
+const SPK: CommitteeOption = {
+    value: '12',
+    label: 'SPK-S',
+    council: 'SR',
+    circles: ['Staatspolitik'],
+};
+
+const open = (
+    vote: VoteItem | null = null,
+    committees: CommitteeOption[] = [],
+) =>
     mount(Form, {
         props: {
             affair: { id: 'a1', title: 'Importverbot', shortNumber: '25.059' },
@@ -68,10 +84,15 @@ const open = (vote: VoteItem | null = null) =>
                     NR: [{ value: '7', label: 'Rosenwasser Anna' }],
                     SR: [],
                 },
-                kinds: { gesamt: 'Gesamtabstimmung', detail: 'Detailberatung' },
+                kinds: {
+                    gesamt: 'Gesamtabstimmung',
+                    detail: 'Detailberatung',
+                    minderheit: 'Minderheitsantrag',
+                },
                 positions: { yes: 'Ja', no: 'Nein' },
                 majorityRules: { simple: 'Einfaches Mehr' },
                 bills: [],
+                committees,
             },
         },
         global: {
@@ -155,5 +176,57 @@ describe('the type of an Entscheid', () => {
         form.author_person_id = '7';
         await page.find('#council').setValue('SR');
         expect(form.author_person_id).toBe('');
+    });
+});
+
+describe('who decides (D-103)', () => {
+    it("offers no choice without Kommissionen of the user's Kreise", async () => {
+        const page = open();
+        expect(page.find('[data-test="decider"]').exists()).toBe(false);
+        expect(await submit(page)).toMatchObject({ committee_id: null });
+    });
+
+    it('lets a Kommission decide: its council, no council-only kinds, a lock', async () => {
+        const page = open(null, [SPK]);
+        await page.find('#kind').setValue('minderheit');
+        await page.find('[data-test="decider-committee"]').setValue(true);
+
+        expect(page.find<HTMLSelectElement>('#kind').element.value).toBe(
+            'gesamt',
+        );
+        expect(page.findAll('#kind option').map((o) => o.text())).toEqual([
+            'Gesamtabstimmung',
+            'Detailberatung',
+        ]);
+
+        const form = (page.vm as unknown as { form: { committee_id: string } })
+            .form;
+        form.committee_id = '12';
+        await page.vm.$nextTick();
+        expect(page.find('[data-test="committee-lock"]').text()).toBe(
+            'Sichtbar für Kreis Staatspolitik',
+        );
+        expect(page.find<HTMLSelectElement>('#council').element.disabled).toBe(
+            true,
+        );
+
+        expect(await submit(page)).toMatchObject({
+            decider: 'committee',
+            committee_id: 12,
+            council: 'SR',
+        });
+    });
+
+    it('sends no Kommission once the council is chosen again', async () => {
+        const page = open(null, [SPK]);
+        await page.find('[data-test="decider-committee"]').setValue(true);
+        (
+            page.vm as unknown as { form: { committee_id: string } }
+        ).form.committee_id = '12';
+        await page.find('[data-test="decider-council"]').setValue(true);
+        expect(await submit(page)).toMatchObject({
+            decider: 'council',
+            committee_id: null,
+        });
     });
 });

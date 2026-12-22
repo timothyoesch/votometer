@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Affairs;
 
+use App\Committees\CommitteeVisibility;
 use App\Enums\Council;
 use App\Enums\MajorityRule;
 use App\Enums\OurPosition;
@@ -12,6 +13,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Presenters\AffairPresenter;
 use App\Http\Presenters\PersonOptions;
 use App\Models\Affair;
+use App\Models\Parliament\Committee;
 use App\Models\Parliament\CouncilMembership;
 use App\Models\Parliament\OfficialBill;
 use App\Models\Parliament\Person;
@@ -42,24 +44,28 @@ class VoteController extends Controller
 
     public function __construct(private readonly Roster $roster) {}
 
-    public function create(Workspace $workspace, Affair $affair): Response
+    public function create(Request $request, Workspace $workspace, Affair $affair): Response
     {
         Gate::authorize('create', Vote::class);
 
-        return $this->form($affair, null);
+        /** @var User $user */
+        $user = $request->user();
+
+        return $this->form($workspace, $affair, null, $user);
     }
 
     public function store(Request $request, Workspace $workspace, Affair $affair): RedirectResponse
     {
         Gate::authorize('create', Vote::class);
 
-        $validated = $this->validated($request, $affair);
-
         /** @var User $user */
         $user = $request->user();
 
+        $validated = $this->validated($request, $affair, $this->decidingCommittee($request, $workspace, $user));
+
         $vote = new Vote($validated);
         $vote->forceFill(self::text($validated));
+        $vote->committee_id = $validated['committee_id'] ?? null;
         self::fitStatus($vote);
         $vote->workspace_id = $workspace->id;
         $vote->affair_id = $affair->id;
@@ -68,24 +74,28 @@ class VoteController extends Controller
         $vote->save();
         $affair->touch();
 
-        Audit::log('vote.created', $vote, ['affair_id' => $affair->id, 'council' => $vote->council->value, 'type' => $vote->type->value], $user);
+        Audit::log('vote.created', $vote, ['affair_id' => $affair->id, 'committee_id' => $vote->committee_id, 'council' => $vote->council->value, 'type' => $vote->type->value], $user);
         Inertia::flash('toast', ['type' => 'success', 'message' => __('affairs.votes.created')]);
 
         return to_route('workspaces.affairs.show', [$workspace, $affair]);
     }
 
-    public function edit(Workspace $workspace, Affair $affair, Vote $vote): Response
+    public function edit(Request $request, Workspace $workspace, Affair $affair, Vote $vote): Response
     {
         Gate::authorize('update', $vote);
 
-        return $this->form($affair, $vote);
+        /** @var User $user */
+        $user = $request->user();
+
+        return $this->form($workspace, $affair, $vote, $user);
     }
 
     public function update(Request $request, Workspace $workspace, Affair $affair, Vote $vote): RedirectResponse
     {
         Gate::authorize('update', $vote);
 
-        $validated = $this->validated($request, $affair);
+        // Who decides is fixed once the Entscheid exists (D-103).
+        $validated = $this->validated($request, $affair, $vote->committee);
 
         DB::transaction(function () use ($vote, $validated) {
             // Wait for a result that is being linked right now.
@@ -157,7 +167,7 @@ class VoteController extends Controller
         return back();
     }
 
-    private function form(Affair $affair, ?Vote $vote): Response
+    private function form(Workspace $workspace, Affair $affair, ?Vote $vote, User $user): Response
     {
         $affair->loadMissing('officialAffair.bills');
         $today = CarbonImmutable::today();
@@ -191,6 +201,8 @@ class VoteController extends Controller
                 'kinds' => VoteKind::options(),
                 'positions' => OurPosition::options(),
                 'majorityRules' => MajorityRule::options(),
+                // Only Kommissionen of the user's Kreise, with Kommissionsarbeit on (D-103).
+                'committees' => $vote === null ? self::committeeOptions($workspace, $user) : [],
                 'bills' => ($affair->officialAffair->bills ?? collect())
                     ->map(fn (OfficialBill $bill) => ['id' => $bill->id, 'label' => trim("{$bill->number} {$bill->title_de}")])
                     ->values(),
@@ -199,10 +211,73 @@ class VoteController extends Controller
     }
 
     /**
+     * Kommissionen the user may let decide: those of their Kreise that still
+     * decide, if the workspace does Kommissionsarbeit and the user has access.
+     *
+     * @return list<array{value: string, label: string, description: string, council: string, circles: list<string>}>
+     */
+    private static function committeeOptions(Workspace $workspace, User $user): array
+    {
+        $ids = CommitteeVisibility::committeeIdsFor($user, $workspace);
+
+        if ($ids === []) {
+            return [];
+        }
+
+        // All Kreise of the workspace that include it see the Entscheid.
+        $circles = DB::table('circle_committee')
+            ->join('circles', 'circles.id', '=', 'circle_committee.circle_id')
+            ->where('circles.workspace_id', $workspace->id)
+            ->whereIn('circle_committee.committee_id', $ids)
+            ->orderBy('circles.name')
+            ->get(['circle_committee.committee_id', 'circles.name'])
+            ->groupBy('committee_id');
+
+        return array_values(Committee::query()->deciding()->whereIn('id', $ids)
+            ->orderBy('council')->orderBy('abbreviation')
+            ->get(['id', 'abbreviation', 'name_de', 'council'])
+            ->map(fn (Committee $c) => [
+                'value' => (string) $c->id,
+                'label' => $c->abbreviation ?? $c->name_de,
+                'description' => $c->name_de,
+                'council' => $c->council->value,
+                'circles' => array_values(array_map('strval', $circles->get($c->id, collect())->pluck('name')->all())),
+            ])
+            ->all());
+    }
+
+    /**
+     * The Kommission chosen for a new Entscheid, or null for the council.
+     */
+    private function decidingCommittee(Request $request, Workspace $workspace, User $user): ?Committee
+    {
+        $data = $request->validate([
+            'decider' => ['sometimes', Rule::in(['council', 'committee'])],
+            'committee_id' => ['nullable', 'required_if:decider,committee', 'integer'],
+        ]);
+
+        if (($data['decider'] ?? 'council') !== 'committee') {
+            return null;
+        }
+
+        $allowed = array_column(self::committeeOptions($workspace, $user), 'value');
+        if (! in_array((string) $data['committee_id'], $allowed, true)) {
+            throw ValidationException::withMessages(['committee_id' => __('affairs.votes.errors.committee_not_allowed')]);
+        }
+
+        return Committee::query()->whereKey($data['committee_id'])->firstOrFail();
+    }
+
+    /**
      * @return array<string, mixed>
      */
-    private function validated(Request $request, Affair $affair): array
+    private function validated(Request $request, Affair $affair, ?Committee $committee = null): array
     {
+        // The council of a Kommission is that of the Kommission (D-103).
+        if ($committee !== null && $committee->council !== null) {
+            $request->merge(['council' => $committee->council->value]);
+        }
+
         $type = VoteType::tryFrom((string) $request->input('type')) ?? VoteType::Abstimmung;
         $antrag = $type === VoteType::Antrag;
 
@@ -228,6 +303,14 @@ class VoteController extends Controller
         ]);
 
         $validated['roster_date'] ??= Vote::defaultRosterDate($validated['planned_date'] ?? null);
+
+        if ($committee !== null) {
+            $validated['committee_id'] = $committee->id;
+
+            if (in_array(VoteKind::from($validated['kind']), Vote::COUNCIL_ONLY_KINDS, true)) {
+                throw ValidationException::withMessages(['kind' => __('affairs.votes.errors.kind_council_only')]);
+            }
+        }
 
         if (! $antrag) {
             $validated['author_person_id'] = null;

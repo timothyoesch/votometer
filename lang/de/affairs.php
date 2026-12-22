@@ -38,6 +38,7 @@ return [
             'text_invalid' => 'Der Text ist ungültig.',
             'kind_council_only' => 'Minderheitsanträge und Schlussabstimmungen gibt es nur im Rat, nicht in einer Kommission.',
             'committee_council' => 'Die Kommission gehört nicht zu diesem Rat.',
+            'committee_not_allowed' => 'Diese Kommission gehört zu keinem Ihrer Kreise oder entscheidet nicht mehr.',
         ],
         'kinds' => [
             'eintreten' => 'Eintreten',

@@ -1,8 +1,10 @@
 // @vitest-environment happy-dom
 import { mount } from '@vue/test-utils';
-import { nextTick } from 'vue';
+import { defineComponent, h, nextTick } from 'vue';
 import { describe, expect, it } from 'vite-plus/test';
 import SearchableSelect from '@/components/SearchableSelect.vue';
+import { provideCommentContext } from '@/composables/useCommentContext';
+import type { CommentContext } from '@/composables/useCommentContext';
 import { i18n } from '@/i18n';
 import CommentComposer from './CommentComposer.vue';
 
@@ -85,5 +87,43 @@ describe('CommentComposer: «Betrifft Ratsmitglied» (D-098)', () => {
         await choose(wrapper, '7');
         await wrapper.find('[data-test=kind-contact]').setValue(true);
         expect(wrapper.find('#contact-stance').exists()).toBe(false);
+    });
+});
+
+describe('CommentComposer in a Kommissions-Entscheid (D-103)', () => {
+    const mountIn = (context: CommentContext | null) =>
+        mount(
+            defineComponent({
+                setup() {
+                    provideCommentContext(context);
+                    return () =>
+                        h(CommentComposer, {
+                            workspace: 'ws',
+                            affairId: 'a1',
+                            subject: { type: 'person', id: '7' },
+                            mentionable: [],
+                        });
+                },
+            }),
+            { global: { plugins: [i18n] } },
+        );
+
+    it('reminds to write only one’s own assessments', () => {
+        expect(
+            mountIn({ voteId: 'v1', committee: true })
+                .find('[data-test="committee-reminder"]')
+                .text(),
+        ).toBe('Nur eigene Einschätzungen – nichts aus der Sitzung.');
+    });
+
+    it('stays quiet elsewhere', () => {
+        expect(
+            mountIn({ voteId: 'v1', committee: false })
+                .find('[data-test="committee-reminder"]')
+                .exists(),
+        ).toBe(false);
+        expect(
+            mountIn(null).find('[data-test="committee-reminder"]').exists(),
+        ).toBe(false);
     });
 });

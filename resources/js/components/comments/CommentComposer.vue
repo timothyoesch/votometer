@@ -9,6 +9,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { useAffairRoutes } from '@/composables/useAffairRoutes';
+import { useCommentContext } from '@/composables/useCommentContext';
 import { t } from '@/i18n';
 import type { SearchableOption } from '@/lib/search';
 import { store as storeForPerson } from '@/routes/workspaces/people/comments';
@@ -43,6 +44,7 @@ const props = defineProps<{
 const emit = defineEmits<{ done: []; cancel: [] }>();
 
 const routes = useAffairRoutes();
+const context = useCommentContext();
 const editor = ref<InstanceType<typeof RichTextEditor> | null>(null);
 defineExpose({ isEmpty: () => editor.value?.isEmpty() ?? true });
 const today = new Date().toISOString().slice(0, 10);
@@ -115,6 +117,8 @@ const submit = () => {
                 isContact.value && state.stance && stanceVote.value
                     ? stanceVote.value.id
                     : null,
+            context_vote_id:
+                props.affairId === null ? null : (context?.voteId ?? null),
         },
         {
             preserveScroll: true,
@@ -140,6 +144,13 @@ const submit = () => {
         data-test="comment-composer"
         @submit.prevent="submit"
     >
+        <p
+            v-if="context?.committee"
+            class="text-xs text-muted-foreground"
+            data-test="committee-reminder"
+        >
+            {{ $t('comments.committeeReminder') }}
+        </p>
         <div v-if="people && !parentId" class="grid gap-1">
             <Label for="comment-person">{{ $t('comments.aboutPerson') }}</Label>
             <SearchableSelect

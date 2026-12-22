@@ -36,6 +36,7 @@ import {
 import { Label } from '@/components/ui/label';
 import { useAffairRoutes } from '@/composables/useAffairRoutes';
 import { formatDate } from '@/composables/useFormat';
+import { provideCommentContext } from '@/composables/useCommentContext';
 import { useMemberFilter } from '@/composables/useMemberFilter';
 import VoteBadges from '@/components/tally/VoteBadges.vue';
 import { useScenario } from '@/composables/useScenario';
@@ -117,6 +118,12 @@ setLayoutProps({
             href: routes.vote(params.value),
         },
     ],
+});
+
+// Comments written here belong to this Entscheid (D-103).
+provideCommentContext({
+    voteId: props.vote.id,
+    committee: props.vote.committee !== null,
 });
 
 const scenario = useScenario({

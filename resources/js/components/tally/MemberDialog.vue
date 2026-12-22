@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { useCommentContext } from '@/composables/useCommentContext';
 import { router } from '@inertiajs/vue3';
 import { computed, ref, watch } from 'vue';
 import CommentSection from '@/components/comments/CommentSection.vue';
@@ -30,6 +31,10 @@ import type {
     Mentionable,
     TallyOptions,
 } from '@/types';
+
+// On a Kommissions-Entscheid, general notes are only read (D-103): they
+// show everywhere, so nothing written here may go into them.
+const commentContext = useCommentContext();
 
 const props = defineProps<{
     member: Member | null;
@@ -462,9 +467,18 @@ const save = () => {
                         :comments="memberNotes"
                         :workspace="context.workspace"
                         :mentionable="context.mentionable"
-                        :can-comment="context.canComment"
+                        :can-comment="
+                            context.canComment && !commentContext?.committee
+                        "
                         :reload-only="['personNotes']"
                     />
+                    <p
+                        v-if="commentContext?.committee"
+                        class="text-xs text-muted-foreground"
+                        data-test="general-notes-read-only"
+                    >
+                        {{ $t('comments.generalNotesReadOnly') }}
+                    </p>
                 </details>
 
                 <CommentSection

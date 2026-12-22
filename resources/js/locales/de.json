@@ -616,7 +616,18 @@
             "majorityRuleHelp": "Bei der Ausgabenbremse braucht es die Mehrheit aller Mitglieder (Nationalrat 101, Ständerat 24).",
             "submitCreate": "Entscheid erfassen",
             "submitEdit": "Speichern",
-            "frozenHelp": "Ein offizielles Resultat ist verknüpft. Deshalb lassen sich nur noch Titel, Beschreibung und die Angaben zum Antrag ändern. Für alles andere entfernen Sie zuerst die Verknüpfung auf der Seite des Entscheids."
+            "frozenHelp": "Ein offizielles Resultat ist verknüpft. Deshalb lassen sich nur noch Titel, Beschreibung und die Angaben zum Antrag ändern. Für alles andere entfernen Sie zuerst die Verknüpfung auf der Seite des Entscheids.",
+            "decider": "Wer entscheidet?",
+            "deciderCouncil": "Rat",
+            "deciderCommittee": "Kommission",
+            "committee": "Kommission",
+            "chooseCommittee": "Kommission wählen",
+            "committeeHelp": "Nur Mitglieder dieser Kreise sehen den Entscheid – mit angenommener Kommissions-Vereinbarung und Zwei-Faktor-Anmeldung. Das lässt sich später nicht mehr ändern.",
+            "decidedBy": "Entscheid der Kommission {committee}"
+        },
+        "committee": {
+            "visibleFor": "Sichtbar für Kreis {circles}",
+            "visibleForNone": "Für niemanden sichtbar: kein Kreis umfasst diese Kommission"
         }
     },
     "labels": {
@@ -932,7 +943,9 @@
         "aboutAffair": "Das ganze Geschäft",
         "resultingVote": "Haltung eintragen bei",
         "allPeople": "Alle",
-        "filterPerson": "Ratsmitglied"
+        "filterPerson": "Ratsmitglied",
+        "committeeReminder": "Nur eigene Einschätzungen – nichts aus der Sitzung.",
+        "generalNotesReadOnly": "Allgemeine Notizen ergänzen Sie auf der Personenseite, nicht in einem Kommissions-Entscheid."
     },
     "people": {
         "open": "Personenseite öffnen →",
