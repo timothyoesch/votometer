@@ -17,9 +17,28 @@ return [
     ],
 
     'votes' => [
-        'created' => 'Die Abstimmung wurde erfasst.',
-        'saved' => 'Die Abstimmung wurde gespeichert.',
-        'deleted' => 'Die Abstimmung wurde gelöscht.',
+        'created' => 'Der Entscheid wurde erfasst.',
+        'saved' => 'Der Entscheid wurde gespeichert.',
+        'deleted' => 'Der Entscheid wurde gelöscht.',
+        'types' => [
+            'abstimmung' => 'Abstimmung',
+            'antrag' => 'Antrag',
+        ],
+        'statuses' => [
+            'geplant' => 'Geplant',
+            'eingereicht' => 'Eingereicht',
+            'entschieden' => 'Entschieden',
+            'zurueckgezogen' => 'Zurückgezogen',
+        ],
+        'errors' => [
+            'status_for_type' => 'Diesen Status gibt es nur bei einem Antrag.',
+            'decided_with_result' => 'Mit einem verknüpften Resultat ist der Entscheid entschieden.',
+            'author_not_member' => 'Diese Person war am Stichtag der Ratszusammensetzung nicht im :council.',
+            'antrag_only' => 'Das gibt es nur bei einem Antrag.',
+            'text_invalid' => 'Der Text ist ungültig.',
+            'kind_council_only' => 'Minderheitsanträge und Schlussabstimmungen gibt es nur im Rat, nicht in einer Kommission.',
+            'committee_council' => 'Die Kommission gehört nicht zu diesem Rat.',
+        ],
         'kinds' => [
             'eintreten' => 'Eintreten',
             'detail' => 'Detailberatung',

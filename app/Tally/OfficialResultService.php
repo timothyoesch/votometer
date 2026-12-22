@@ -4,6 +4,7 @@ namespace App\Tally;
 
 use App\Enums\Council;
 use App\Enums\MajorityRule;
+use App\Enums\VoteStatus;
 use App\Models\Affair;
 use App\Models\Parliament\OfficialVote;
 use App\Models\Result;
@@ -158,7 +159,8 @@ class OfficialResultService
                 throw ValidationException::withMessages(['result_id' => __('results.errors.not_found')]);
             }
 
-            $locked->forceFill(['result_id' => $available->id])->save();
+            // A result means the Entscheid was taken (D-101).
+            $locked->forceFill(['result_id' => $available->id, 'status' => VoteStatus::Entschieden])->save();
         });
         $vote->refresh();
 
@@ -171,7 +173,9 @@ class OfficialResultService
     public function unlink(Vote $vote, User $by): void
     {
         $previous = $vote->result_id;
-        Vote::query()->whereKey($vote->id)->update(['result_id' => null]);
+        // Back to where it stood before the decision (D-101).
+        $status = $vote->isAntrag() && $vote->submitted_on !== null ? VoteStatus::Eingereicht : VoteStatus::Geplant;
+        Vote::query()->whereKey($vote->id)->update(['result_id' => null, 'status' => $status->value]);
         $vote->refresh();
 
         Audit::log('vote.result_unlinked', $vote, ['result_id' => $previous], $by);

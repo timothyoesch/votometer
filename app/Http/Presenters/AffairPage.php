@@ -17,7 +17,6 @@ use App\Models\Comment;
 use App\Models\Guest;
 use App\Models\InviteLink;
 use App\Models\Label;
-use App\Models\Parliament\CouncilMembership;
 use App\Models\Parliament\OfficialChange;
 use App\Models\Result;
 use App\Models\User;
@@ -44,7 +43,7 @@ class AffairPage
         $gate = Gate::forUser($actor);
 
         $affair->load([
-            'businessType', 'labels', 'topics', 'documents.media', 'votes.officialBill', 'votes.result.officialVote', 'results.officialVote',
+            'businessType', 'labels', 'topics', 'documents.media', 'votes.officialBill', 'votes.author', 'votes.result.officialVote', 'results.officialVote',
             'officialAffair.bills', 'officialAffair.rapporteurs.person', 'officialAffair.rapporteurs.bill',
             'officialAffair.relations',
         ]);
@@ -109,16 +108,7 @@ class AffairPage
         $today = CarbonImmutable::today();
 
         return array_values(collect(Council::cases())
-            ->flatMap(fn (Council $council) => $this->roster->members($council, $today))
-            ->map(fn (CouncilMembership $m) => [
-                'value' => (string) $m->person_id,
-                'label' => trim($m->person->last_name.' '.$m->person->first_name),
-                'description' => implode(' · ', array_filter([
-                    $m->person->parlGroupMemberships->first()?->parlGroup->abbreviation,
-                    $m->canton?->abbreviation,
-                    $m->council->value,
-                ])),
-            ])
+            ->flatMap(fn (Council $council) => PersonOptions::members($this->roster, $council, $today))
             ->sortBy('label', SORT_LOCALE_STRING)
             ->all());
     }

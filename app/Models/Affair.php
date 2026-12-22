@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Enums\VoteStatus;
 use App\Models\Concerns\BelongsToWorkspace;
 use App\Models\Parliament\BusinessType;
 use App\Models\Parliament\OfficialAffair;
@@ -163,6 +164,7 @@ class Affair extends Model
         $query->addSelect(['next_vote_id' => Vote::query()
             ->select('votes.id')
             ->whereColumn('votes.affair_id', 'affairs.id')
+            ->whereIn('votes.status', VoteStatus::openValues())
             ->whereDate('planned_date', '>=', CarbonImmutable::today())
             ->orderBy('planned_date')
             ->orderBy('created_at')

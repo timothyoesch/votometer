@@ -118,8 +118,17 @@ class AffairPresenter
         return [
             'id' => $vote->id,
             'council' => $vote->council->value,
+            'type' => $vote->type->value,
+            'typeLabel' => $vote->type->label(),
+            'status' => $vote->status->value,
+            'statusLabel' => $vote->status->label(),
             'title' => $vote->title,
             'description' => $vote->description,
+            // Antrag (D-101)
+            'author' => $vote->author === null ? null : ['id' => $vote->author->id, 'name' => $vote->author->full_name],
+            'submittedOn' => $vote->submitted_on?->toDateString(),
+            'textJson' => $vote->text_json,
+            'textHtml' => $vote->text_html,
             'kind' => $vote->kind->value,
             'kindLabel' => $vote->kind->label(),
             'officialBillId' => $vote->official_bill_id,

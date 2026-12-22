@@ -6,8 +6,12 @@ use App\Enums\Council;
 use App\Enums\MajorityRule;
 use App\Enums\OurPosition;
 use App\Enums\VoteKind;
+use App\Enums\VoteStatus;
+use App\Enums\VoteType;
 use App\Models\Concerns\BelongsToWorkspace;
+use App\Models\Parliament\Committee;
 use App\Models\Parliament\OfficialBill;
+use App\Models\Parliament\Person;
 use Carbon\CarbonImmutable;
 use Database\Factories\VoteFactory;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
@@ -17,14 +21,23 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use LogicException;
 
 /**
- * A planned vote in one council, e.g. «Gesamtabstimmung NR».
+ * An Entscheid (D-088): an Abstimmung or an Antrag, decided by a council,
+ * from Phase 9 on also by a Kommission. E.g. «Gesamtabstimmung NR».
  *
  * @property string $id
  * @property string $workspace_id
  * @property string $affair_id
  * @property Council $council
+ * @property int|null $committee_id Kommission that decides (Phase 9); null: the council.
+ * @property VoteType $type
+ * @property VoteStatus $status
+ * @property int|null $author_person_id Antrag: who submitted it.
+ * @property CarbonImmutable|null $submitted_on Antrag: when.
+ * @property array<string, mixed>|null $text_json Antrag: its text (rich text, D-055).
+ * @property string|null $text_html
  * @property string $title
  * @property string|null $description
  * @property int|null $official_bill_id
@@ -40,6 +53,8 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  * @property CarbonImmutable|null $updated_at
  * @property-read Affair $affair
  * @property-read OfficialBill|null $officialBill
+ * @property-read Person|null $author
+ * @property-read Committee|null $committee
  * @property-read Result|null $result
  */
 class Vote extends Model
@@ -48,15 +63,66 @@ class Vote extends Model
     use BelongsToWorkspace, HasFactory, HasUuids, SoftDeletes;
 
     protected $fillable = [
-        'council', 'title', 'description', 'official_bill_id', 'kind', 'planned_date',
-        'roster_date', 'our_position', 'majority_rule', 'position',
+        'council', 'type', 'status', 'author_person_id', 'submitted_on', 'title', 'description',
+        'official_bill_id', 'kind', 'planned_date', 'roster_date', 'our_position', 'majority_rule', 'position',
     ];
+
+    /** Kinds that only exist after a Kommission prepared the Vorlage (D-090). */
+    public const array COUNCIL_ONLY_KINDS = [VoteKind::Minderheit, VoteKind::Schluss];
+
+    protected $attributes = [
+        'type' => 'abstimmung',
+        'status' => 'geplant',
+    ];
+
+    protected static function booted(): void
+    {
+        static::saving(function (Vote $vote) {
+            // A linked result means the Entscheid was taken (D-101).
+            if ($vote->result_id !== null) {
+                $vote->status = VoteStatus::Entschieden;
+            }
+
+            $vote->assertConsistent();
+        });
+    }
+
+    /**
+     * Rules that hold whoever saves (D-101). Forms validate them with
+     * readable messages first.
+     */
+    public function assertConsistent(): void
+    {
+        if (! in_array($this->status, $this->type->statuses(), true)) {
+            throw new LogicException("Status {$this->status->value} is not allowed for type {$this->type->value}.");
+        }
+
+        if ($this->type !== VoteType::Antrag && ($this->author_person_id !== null || $this->submitted_on !== null || $this->text_json !== null)) {
+            throw new LogicException('Only an Antrag has an author, a submission date and a text.');
+        }
+
+        if ($this->committee_id !== null) {
+            $committee = Committee::query()->find($this->committee_id);
+
+            if ($committee === null || $committee->council !== $this->council) {
+                throw new LogicException('The Kommission must belong to the council of the Entscheid.');
+            }
+
+            if (in_array($this->kind, self::COUNCIL_ONLY_KINDS, true)) {
+                throw new LogicException('Minderheitsantrag and Schlussabstimmung are decided by a council.');
+            }
+        }
+    }
 
     protected function casts(): array
     {
         return [
             'council' => Council::class,
+            'type' => VoteType::class,
+            'status' => VoteStatus::class,
             'kind' => VoteKind::class,
+            'submitted_on' => 'immutable_date',
+            'text_json' => 'array',
             'our_position' => OurPosition::class,
             'majority_rule' => MajorityRule::class,
             'planned_date' => 'immutable_date',
@@ -86,6 +152,27 @@ class Vote extends Model
     public function officialBill(): BelongsTo
     {
         return $this->belongsTo(OfficialBill::class);
+    }
+
+    /**
+     * @return BelongsTo<Person, $this>
+     */
+    public function author(): BelongsTo
+    {
+        return $this->belongsTo(Person::class, 'author_person_id');
+    }
+
+    /**
+     * @return BelongsTo<Committee, $this>
+     */
+    public function committee(): BelongsTo
+    {
+        return $this->belongsTo(Committee::class);
+    }
+
+    public function isAntrag(): bool
+    {
+        return $this->type === VoteType::Antrag;
     }
 
     /**

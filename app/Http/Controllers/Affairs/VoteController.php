@@ -6,14 +6,23 @@ use App\Enums\Council;
 use App\Enums\MajorityRule;
 use App\Enums\OurPosition;
 use App\Enums\VoteKind;
+use App\Enums\VoteStatus;
+use App\Enums\VoteType;
 use App\Http\Controllers\Controller;
 use App\Http\Presenters\AffairPresenter;
+use App\Http\Presenters\PersonOptions;
 use App\Models\Affair;
+use App\Models\Parliament\CouncilMembership;
 use App\Models\Parliament\OfficialBill;
+use App\Models\Parliament\Person;
 use App\Models\User;
 use App\Models\Vote;
 use App\Models\Workspace;
+use App\Parliament\Roster;
 use App\Support\Audit;
+use App\Support\RichText\InvalidRichTextException;
+use App\Support\RichText\TiptapRenderer;
+use Carbon\CarbonImmutable;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -28,8 +37,10 @@ use Inertia\Response;
  */
 class VoteController extends Controller
 {
-    /** The rest decides how the result reads, so it is fixed while there is one (D-076, D-082). */
-    private const array EDITABLE_WITH_RESULT = ['title', 'description'];
+    /** The rest decides how the result reads, so it is fixed while there is one (D-076, D-082, D-101). */
+    private const array EDITABLE_WITH_RESULT = ['title', 'description', 'text_json', 'text_html', 'author_person_id', 'submitted_on'];
+
+    public function __construct(private readonly Roster $roster) {}
 
     public function create(Workspace $workspace, Affair $affair): Response
     {
@@ -48,6 +59,8 @@ class VoteController extends Controller
         $user = $request->user();
 
         $vote = new Vote($validated);
+        $vote->forceFill(self::text($validated));
+        self::fitStatus($vote);
         $vote->workspace_id = $workspace->id;
         $vote->affair_id = $affair->id;
         $vote->created_by = $user->id;
@@ -55,7 +68,7 @@ class VoteController extends Controller
         $vote->save();
         $affair->touch();
 
-        Audit::log('vote.created', $vote, ['affair_id' => $affair->id, 'council' => $vote->council->value], $user);
+        Audit::log('vote.created', $vote, ['affair_id' => $affair->id, 'council' => $vote->council->value, 'type' => $vote->type->value], $user);
         Inertia::flash('toast', ['type' => 'success', 'message' => __('affairs.votes.created')]);
 
         return to_route('workspaces.affairs.show', [$workspace, $affair]);
@@ -77,7 +90,8 @@ class VoteController extends Controller
         DB::transaction(function () use ($vote, $validated) {
             // Wait for a result that is being linked right now.
             $current = Vote::query()->whereKey($vote->id)->lockForUpdate()->firstOrFail();
-            $vote->setRawAttributes($current->getAttributes(), true)->fill($validated);
+            $vote->setRawAttributes($current->getAttributes(), true)->fill($validated)->forceFill(self::text($validated));
+            self::fitStatus($vote);
             $changed = array_diff(array_keys($vote->getDirty()), self::EDITABLE_WITH_RESULT);
 
             if ($vote->hasResult() && $changed !== []) {
@@ -146,12 +160,34 @@ class VoteController extends Controller
     private function form(Affair $affair, ?Vote $vote): Response
     {
         $affair->loadMissing('officialAffair.bills');
+        $today = CarbonImmutable::today();
+
+        $authors = [];
+        foreach (Council::cases() as $council) {
+            $authors[$council->value] = PersonOptions::members($this->roster, $council, $today);
+        }
+
+        // An author who has left since stays selectable.
+        if ($vote?->author !== null && ! collect($authors[$vote->council->value])->contains('value', (string) $vote->author->id)) {
+            $authors[$vote->council->value][] = ['value' => (string) $vote->author->id, 'label' => trim($vote->author->last_name.' '.$vote->author->first_name), 'description' => ''];
+        }
+
+        foreach ($authors as $council => $options) {
+            usort($options, fn (array $a, array $b) => strcoll($a['label'], $b['label']));
+            $authors[$council] = $options;
+        }
 
         return Inertia::render('votes/Form', [
             'affair' => ['id' => $affair->id, 'title' => $affair->title, 'shortNumber' => $affair->short_number],
             'vote' => $vote === null ? null : AffairPresenter::vote($vote),
             'options' => [
                 'councils' => Council::options(),
+                'types' => VoteType::options(),
+                // Per type, in this order (D-101).
+                'statuses' => collect(VoteType::cases())->mapWithKeys(fn (VoteType $type) => [
+                    $type->value => collect($type->statuses())->mapWithKeys(fn (VoteStatus $s) => [$s->value => $s->label()])->all(),
+                ])->all(),
+                'authors' => $authors,
                 'kinds' => VoteKind::options(),
                 'positions' => OurPosition::options(),
                 'majorityRules' => MajorityRule::options(),
@@ -167,8 +203,14 @@ class VoteController extends Controller
      */
     private function validated(Request $request, Affair $affair): array
     {
+        $type = VoteType::tryFrom((string) $request->input('type')) ?? VoteType::Abstimmung;
+        $antrag = $type === VoteType::Antrag;
+
         $validated = $request->validate([
             'council' => ['required', Rule::enum(Council::class)],
+            // Optional for older clients: an Abstimmung, status unchanged or «Geplant».
+            'type' => ['sometimes', 'required', Rule::enum(VoteType::class)],
+            'status' => ['sometimes', 'required', Rule::enum(VoteStatus::class)->only($type->statuses())],
             'title' => ['required', 'string', 'max:255'],
             'description' => ['nullable', 'string', 'max:5000'],
             'kind' => ['required', Rule::enum(VoteKind::class)],
@@ -177,10 +219,77 @@ class VoteController extends Controller
             'roster_date' => ['nullable', 'date'],
             'our_position' => ['required', Rule::enum(OurPosition::class)],
             'majority_rule' => ['required', Rule::enum(MajorityRule::class)],
+            // Antrag only (D-101); ignored for an Abstimmung.
+            'author_person_id' => ['nullable', 'integer', Rule::exists(Person::class, 'id')],
+            'submitted_on' => ['nullable', 'date'],
+            'text' => ['nullable', 'array'],
+        ], [
+            'status.enum' => __('affairs.votes.errors.status_for_type'),
         ]);
 
         $validated['roster_date'] ??= Vote::defaultRosterDate($validated['planned_date'] ?? null);
 
+        if (! $antrag) {
+            $validated['author_person_id'] = null;
+            $validated['submitted_on'] = null;
+            $validated['text'] = null;
+        }
+
+        // The author sat in that council on the roster day.
+        if (($validated['author_person_id'] ?? null) !== null) {
+            $council = Council::from($validated['council']);
+            $member = CouncilMembership::query()->where('person_id', $validated['author_person_id'])
+                ->where('council', $council)->activeOn($validated['roster_date'])->exists();
+
+            if (! $member) {
+                throw ValidationException::withMessages(['author_person_id' => __('affairs.votes.errors.author_not_member', ['council' => $council->label()])]);
+            }
+        }
+
         return $validated;
+    }
+
+    /**
+     * A status the type does not have (only possible when none was sent)
+     * falls back to «Geplant».
+     */
+    private static function fitStatus(Vote $vote): void
+    {
+        if (! in_array($vote->status, $vote->type->statuses(), true)) {
+            $vote->status = VoteStatus::Geplant;
+        }
+    }
+
+    /**
+     * The Antrag text, checked and rendered on the server (D-055). An empty
+     * editor means no text.
+     *
+     * @param  array<string, mixed>  $validated
+     * @return array{text_json?: array<string, mixed>|null, text_html?: string|null}
+     */
+    private static function text(array $validated): array
+    {
+        // Not sent: leave the text as it is.
+        if (! array_key_exists('text', $validated)) {
+            return [];
+        }
+
+        $text = $validated['text'];
+
+        if ($text === null) {
+            return ['text_json' => null, 'text_html' => null];
+        }
+
+        try {
+            $rendered = (new TiptapRenderer)->render($text);
+        } catch (InvalidRichTextException $e) {
+            if (str_contains($e->getMessage(), 'empty')) {
+                return ['text_json' => null, 'text_html' => null];
+            }
+
+            throw ValidationException::withMessages(['text' => __('affairs.votes.errors.text_invalid')]);
+        }
+
+        return ['text_json' => $text, 'text_html' => $rendered['html']];
     }
 }

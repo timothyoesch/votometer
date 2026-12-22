@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Workspaces;
 
 use App\Actions\Workspaces\CreateWorkspace;
+use App\Enums\VoteStatus;
 use App\Enums\WorkspaceRole;
 use App\Http\Controllers\Controller;
 use App\Http\Presenters\AffairPresenter;
@@ -70,7 +71,8 @@ class WorkspaceController extends Controller
         $role = $user->roleIn($workspace) ?? WorkspaceRole::Viewer;
 
         $upcoming = Vote::query()
-            ->with(['affair:id,title,short_number', 'result.officialVote'])
+            ->with(['affair:id,title,short_number', 'result.officialVote', 'author'])
+            ->whereIn('status', VoteStatus::openValues())
             ->whereDate('planned_date', '>=', CarbonImmutable::today())
             ->orderBy('planned_date')
             ->limit(10)
