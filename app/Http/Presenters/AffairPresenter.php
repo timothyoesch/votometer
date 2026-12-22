@@ -61,7 +61,7 @@ class AffairPresenter
                 'submissionCouncil' => $official->submission_council?->value,
                 'firstCouncil' => $official->first_council?->value,
                 'department' => $official->responsible_department,
-                'syncedAt' => $official->synced_at?->toIso8601String(),
+                // No «synced at»: it would show that another workspace tracks the affair (D-094).
                 'texts' => [
                     'submitted' => $official->submitted_text,
                     'reason' => $official->reason_text,

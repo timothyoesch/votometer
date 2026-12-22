@@ -34,6 +34,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
  * @property string|null $initial_situation
  * @property array<string, mixed>|null $raw
  * @property CarbonImmutable|null $synced_at
+ * @property CarbonImmutable $created_at
  */
 class OfficialAffair extends Model
 {
@@ -100,5 +101,21 @@ class OfficialAffair extends Model
     public function votes(): HasMany
     {
         return $this->hasMany(OfficialVote::class);
+    }
+
+    /**
+     * @return HasMany<OfficialResolution, $this>
+     */
+    public function resolutions(): HasMany
+    {
+        return $this->hasMany(OfficialResolution::class);
+    }
+
+    /**
+     * @return HasMany<OfficialChange, $this>
+     */
+    public function changes(): HasMany
+    {
+        return $this->hasMany(OfficialChange::class);
     }
 }

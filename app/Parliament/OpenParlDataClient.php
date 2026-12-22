@@ -5,6 +5,7 @@ namespace App\Parliament;
 use Illuminate\Http\Client\ConnectionException;
 use Illuminate\Http\Client\Factory as HttpFactory;
 use Illuminate\Http\Client\RequestException;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\LazyCollection;
 use RuntimeException;
 
@@ -73,6 +74,8 @@ class OpenParlDataClient
             $next = $url;
 
             while ($next !== null) {
+                Log::debug('Parliament API request', ['source' => 'openparldata', 'url' => $next]);
+
                 try {
                     /** @var array{data?: list<array<string, mixed>>, meta?: array<string, mixed>} $body */
                     $body = $this->http

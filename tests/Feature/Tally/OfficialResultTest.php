@@ -193,13 +193,19 @@ describe('importing', function () {
         'contested' => ['Council_2_8751', 'votes-of-voting-119688', [28, 11, 0, 6]],
     ]);
 
-    it('is idempotent and follows corrections', function () {
+    it('is idempotent and follows corrections once the stored result is older than a day', function () {
         linkResult($this->nr, '33896');
         $this->parliament->transform('Voting', function (array $body) {
             $rows = array_is_list($body['d']) ? $body['d'] : $body['d']['results'];
 
             return ['d' => ['results' => array_slice($rows, 1)]];
         });
+
+        // Within the reuse window the stored result is used (D-094).
+        linkResult($this->nr, '33896')->assertSessionHasNoErrors();
+        expect(OfficialVote::query()->count())->toBe(1)->and(OfficialVoting::query()->count())->toBe(200);
+
+        $this->travel(25)->hours();
         linkResult($this->nr, '33896')->assertSessionHasNoErrors();
 
         expect(OfficialVote::query()->count())->toBe(1)->and(OfficialVoting::query()->count())->toBe(199);

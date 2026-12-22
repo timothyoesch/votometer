@@ -15,6 +15,7 @@ use App\Models\Comment;
 use App\Models\Guest;
 use App\Models\InviteLink;
 use App\Models\Label;
+use App\Models\Parliament\OfficialChange;
 use App\Models\Result;
 use App\Models\User;
 use App\Models\Workspace;
@@ -62,6 +63,7 @@ class AffairPage
             // Guests can't mention people.
             'mentionable' => $guest ? [] : PersonController::mentionable($workspace),
             'relations' => AffairPresenter::relations($relations, $tracked),
+            'officialChanges' => self::officialChanges($affair),
             'inviteLinks' => $canManageGuests ? $this->inviteLinks($affair) : [],
             'options' => [
                 'documentKinds' => DocumentKind::options(),
@@ -118,5 +120,36 @@ class AffairPage
                     'claimed' => $guest->claimed_at !== null,
                 ])->values()->all(),
             ])->all());
+    }
+
+    /**
+     * «Verlauf (offizielle Daten)» (D-094). Only what was found after the
+     * workspace started tracking the affair: older entries would show that
+     * another workspace tracked it before.
+     *
+     * @return array<int, array<string, mixed>>
+     */
+    public static function officialChanges(Affair $affair): array
+    {
+        if ($affair->official_affair_id === null) {
+            return [];
+        }
+
+        return OfficialChange::query()
+            ->where('official_affair_id', $affair->official_affair_id)
+            ->where('detected_at', '>=', $affair->created_at)
+            ->orderByDesc('detected_at')->orderByDesc('id')
+            ->limit(100)
+            ->get()
+            ->map(fn (OfficialChange $change) => [
+                'id' => $change->id,
+                'kind' => $change->kind->value,
+                'kindLabel' => $change->kind->label(),
+                'summary' => $change->summary(),
+                // The source's date if it names one, else the day it was found.
+                'date' => ($change->occurred_on ?? $change->detected_at)->toDateString(),
+            ])
+            ->values()
+            ->all();
     }
 }

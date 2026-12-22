@@ -168,4 +168,35 @@ return [
         'vacancies_unexplained' => ':council: :open freie Sitze, aber nur :explained erklärbare Vakanzen.',
     ],
 
+    // «Verlauf (offizielle Daten)» on the affair page (D-094).
+    'changes' => [
+        'kinds' => [
+            'status' => 'Status',
+            'title' => 'Titel',
+            'texts' => 'Texte',
+            'bills' => 'Vorlagen',
+            'resolution' => 'Beschluss',
+            'result' => 'Resultat',
+        ],
+        'summaries' => [
+            'status' => 'Status geändert: «:old» → «:new»',
+            'title' => 'Titel geändert: «:old» → «:new»',
+            'texts' => 'Texte geändert: :fields',
+            'resolution' => ':body:bill: :text',
+            'result' => 'Neues Resultat im :council: :subject (:yes Ja, :no Nein)',
+        ],
+        'texts' => [
+            'submitted_text' => 'Eingereichter Text',
+            'reason_text' => 'Begründung',
+            'federal_council_response_text' => 'Stellungnahme des Bundesrates',
+            'federal_council_proposal_text' => 'Antrag des Bundesrates',
+            'initial_situation' => 'Ausgangslage',
+        ],
+        'bills' => [
+            'added' => 'Neue Vorlage: :bills.',
+            'removed' => 'Vorlage entfernt: :bills.',
+            'renamed' => 'Vorlage umbenannt: :bills.',
+        ],
+    ],
+
 ];

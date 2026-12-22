@@ -33,6 +33,7 @@ class FakeParliament
         'SeatOrganisationNr' => 'seat-organisation-nr',
         'SeatOrganisationSr' => 'seat-organisation-sr',
         'Voting' => 'voting-colour-gl',
+        'Session' => 'sessions',
     ];
 
     /** Affair entities: fixture prefix, e.g. business-21.426-de.json. */
@@ -219,7 +220,19 @@ class FakeParliament
         $filter = (string) ($query['$filter'] ?? '');
         $language = preg_match("/Language eq '(\w+)'/", $filter, $lang) === 1 ? strtolower($lang[1]) : 'de';
 
-        if (isset(self::AFFAIR_FILES[$entity])) {
+        if ($entity === 'Resolution') {
+            // Filtered by bill GUIDs, like the importer asks (D-094).
+            $body = ['d' => ['results' => array_values(array_filter(
+                self::rows('resolutions-21.426-de.json'),
+                fn (array $row) => str_contains($filter, "guid'{$row['IdBill']}'"),
+            ))]];
+        } elseif ($entity === 'Vote' && preg_match('/RegistrationNumber eq (\d+)/', $filter, $number) === 1) {
+            // A National Council vote by its number alone (D-095).
+            $body = ['d' => ['results' => array_values(array_filter(
+                array_merge(...array_map(fn (string $short) => self::rows("votes-{$short}-de.json"), array_values(self::AFFAIRS))),
+                fn (array $row) => (string) $row['RegistrationNumber'] === $number[1],
+            ))]];
+        } elseif (isset(self::AFFAIR_FILES[$entity])) {
             $body = $this->affairBody($entity, $filter, $language);
         } elseif ($entity === 'Voting' && preg_match('/IdVote eq (\d+)/', $filter, $vote) === 1) {
             $body = isset(self::VOTINGS[(int) $vote[1]]) ? self::load(self::VOTINGS[(int) $vote[1]].'-de.json') : ['d' => ['results' => []]];

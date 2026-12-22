@@ -28,6 +28,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
  * @property int|null $abstain_count
  * @property int|null $absent_count
  * @property array<string, mixed>|null $raw
+ * @property CarbonImmutable|null $synced_at
  */
 class OfficialVote extends Model
 {
@@ -40,6 +41,7 @@ class OfficialVote extends Model
         return [
             'council' => Council::class,
             'voted_at' => 'immutable_datetime',
+            'synced_at' => 'immutable_datetime',
             'raw' => 'array',
         ];
     }

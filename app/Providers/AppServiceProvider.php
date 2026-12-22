@@ -12,6 +12,8 @@ use App\Models\Guest;
 use App\Models\InviteLink;
 use App\Models\Label;
 use App\Models\Organisation;
+use App\Models\Parliament\OfficialResolution;
+use App\Models\Parliament\OfficialVote;
 use App\Models\Parliament\ParlGroup;
 use App\Models\Parliament\Person;
 use App\Models\Result;
@@ -144,6 +146,9 @@ class AppServiceProvider extends ServiceProvider
             'comment' => Comment::class,
             'invite_link' => InviteLink::class,
             'guest' => Guest::class,
+            // Subjects of the official change log (D-094).
+            'official_vote' => OfficialVote::class,
+            'official_resolution' => OfficialResolution::class,
         ]);
     }
 
