@@ -11,10 +11,10 @@ use App\Models\Parliament\ParlGroup;
 use App\Models\Result;
 use App\Models\Scenario;
 use App\Models\Vote;
-use App\Parliament\Roster;
 use App\Tally\ScenarioService;
 use App\Tally\ScenarioSource;
 use App\Tally\ScenarioSourceSearch;
+use App\Tally\VoteRosters;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
@@ -110,9 +110,9 @@ trait ManagesScenarios
         Gate::authorize('create', [Scenario::class, $vote]);
 
         $search = (string) ($request->validate(['q' => ['nullable', 'string', 'max:100']])['q'] ?? '');
-        $members = app(Roster::class)->members($vote->council, $vote->roster_date)->pluck('person_id')->all();
+        $members = app(VoteRosters::class)->for($vote)->personIds();
 
-        return response()->json(app(ScenarioSourceSearch::class)->search($vote, $actor, array_values($members), $search));
+        return response()->json(app(ScenarioSourceSearch::class)->search($vote, $actor, $members, $search));
     }
 
     protected function scenarioListPage(Request $request, Affair $affair, Vote $vote, Actor $actor): Response

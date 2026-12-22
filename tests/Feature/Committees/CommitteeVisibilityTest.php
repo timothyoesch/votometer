@@ -9,6 +9,7 @@ use App\Models\Affair;
 use App\Models\Comment;
 use App\Models\Guest;
 use App\Models\InviteLink;
+use App\Models\Parliament\CommitteeMembership;
 use App\Models\Parliament\CouncilMembership;
 use App\Models\Parliament\Person;
 use App\Models\Scenario;
@@ -26,6 +27,7 @@ use Illuminate\Routing\Route;
 use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Notification;
 use Illuminate\Support\Facades\Route as RouteFacade;
+use Illuminate\Support\Str;
 use Illuminate\Testing\TestResponse;
 use Spatie\Activitylog\Models\Activity;
 
@@ -52,6 +54,11 @@ beforeEach(function () {
     $this->secret->forceFill(['committee_id' => $this->spk->id])->save();
 
     $this->person = CouncilMembership::factory()->create(['council' => Council::NR])->person_id;
+    // In the Kommission, so they are on the Entscheid's roster (D-106).
+    CommitteeMembership::query()->create([
+        'parl_id' => (string) Str::uuid(), 'person_id' => $this->person, 'committee_id' => $this->spk->id,
+        'function_code' => 1, 'start_date' => '2023-12-04',
+    ]);
     $this->scenario = app(ScenarioRoster::class)->mainScenario($this->secret, $this->insider);
     $this->scenario->update(['name' => 'GEHEIM-SZENARIO']);
     app(AssessmentService::class)->apply($this->scenario, [
@@ -132,6 +139,11 @@ const COMMITTEE_ROUTES = [
     'workspaces.affairs.votes.move',
     'workspaces.affairs.votes.result.update',
     'workspaces.affairs.votes.result.destroy',
+    'workspaces.affairs.votes.substitutions.store',
+    'workspaces.affairs.votes.substitutions.destroy',
+    'workspaces.affairs.votes.presiding.update',
+    'workspaces.affairs.votes.committee-result.update',
+    'workspaces.affairs.votes.committee-result.destroy',
     'workspaces.affairs.votes.scenarios.index',
     'workspaces.affairs.votes.scenarios.create',
     'workspaces.affairs.votes.scenarios.sources',

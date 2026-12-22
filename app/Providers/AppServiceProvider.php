@@ -24,6 +24,7 @@ use App\Models\ScenarioVerification;
 use App\Models\SyncRun;
 use App\Models\User;
 use App\Models\Vote;
+use App\Models\VoteSubstitution;
 use App\Models\Workspace;
 use App\Models\WorkspaceInvitation;
 use App\Support\CurrentActor;
@@ -142,6 +143,7 @@ class AppServiceProvider extends ServiceProvider
             'affair_document' => AffairDocument::class,
             'label' => Label::class,
             'vote' => Vote::class,
+            'vote_substitution' => VoteSubstitution::class,
             'result' => Result::class,
             'scenario' => Scenario::class,
             'assessment' => Assessment::class,

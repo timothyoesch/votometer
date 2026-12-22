@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { useChairVotes } from '@/composables/useTallyMode';
 import { computed } from 'vue';
 import { stanceStyle } from '@/composables/useStanceStyle';
 import type { OurPosition, Stance } from '@/lib/tally';
@@ -16,6 +17,7 @@ const props = defineProps<{
 }>();
 
 const style = computed(() => stanceStyle(props.stance, props.ourPosition));
+const chairVotes = useChairVotes();
 </script>
 
 <template>
@@ -37,7 +39,7 @@ const style = computed(() => stanceStyle(props.stance, props.ourPosition));
         <span
             v-if="member.isPresident"
             class="opacity-70"
-            :title="$t('tally.president')"
+            :title="$t(chairVotes ? 'tally.presidentVotes' : 'tally.president')"
             >★</span
         >
         <span v-if="hasNote" class="opacity-70" aria-hidden="true">✎</span>

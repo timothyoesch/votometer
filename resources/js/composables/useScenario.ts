@@ -23,6 +23,8 @@ export function useScenario(options: {
     size: number;
     rule: MajorityRule;
     ourPosition: OurPosition;
+    /** A Kommission: the chair votes and breaks a tie (D-106). */
+    chairVotes?: boolean;
     updateUrl: string;
     undoUrl: string;
     /** Guests get changes on a channel of their own (D-074). */
@@ -50,6 +52,7 @@ export function useScenario(options: {
             options.size,
             options.rule,
             options.ourPosition,
+            options.chairVotes ?? false,
         ),
     );
 

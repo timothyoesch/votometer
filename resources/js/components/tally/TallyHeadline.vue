@@ -104,7 +104,15 @@ const tone = computed(() =>
                 <dd class="inline tabular-nums">{{ tally.threshold }}</dd>
             </div>
             <div v-if="tally.president">
-                <dt class="inline">{{ $t('tally.headline.president') }}:</dt>
+                <dt class="inline">
+                    {{
+                        $t(
+                            tally.chair_votes
+                                ? 'tally.headline.presidentVotes'
+                                : 'tally.headline.president',
+                        )
+                    }}:
+                </dt>
                 <dd class="inline">
                     {{ $t(`tally.stances.${tally.president.stance}`) }}
                 </dd>

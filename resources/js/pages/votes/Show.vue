@@ -39,6 +39,8 @@ import { formatDate } from '@/composables/useFormat';
 import { provideCommentContext } from '@/composables/useCommentContext';
 import { useMemberFilter } from '@/composables/useMemberFilter';
 import VoteBadges from '@/components/tally/VoteBadges.vue';
+import CommitteePanel from '@/components/tally/CommitteePanel.vue';
+import { provideChairVotes } from '@/composables/useTallyMode';
 import { useScenario } from '@/composables/useScenario';
 import { STANCE_KEYS, nextStance } from '@/composables/useStanceStyle';
 import { t } from '@/i18n';
@@ -57,6 +59,8 @@ import type {
     Member,
     Mentionable,
     OfficialResult,
+    CommitteeResult,
+    CommitteeRoster,
     ResultItem,
     ScenarioDetail,
     ScenarioPermissions,
@@ -79,6 +83,10 @@ const props = defineProps<{
     /** Results of the affair in this council, to link one. */
     results: ResultItem[];
     seatMap: SeatMap | null;
+    /** A Kommissions-Entscheid (D-106); null for a council and for guests. */
+    committeeRoster: CommitteeRoster | null;
+    /** Its official totals: the scenarios are frozen then. */
+    committeeResult: CommitteeResult | null;
     committees: { id: number; name: string; title: string }[];
     options: TallyOptions;
     can: ScenarioPermissions;
@@ -126,6 +134,12 @@ provideCommentContext({
     committee: props.vote.committee !== null,
 });
 
+// A Kommission: the chair votes and breaks a tie (D-106).
+provideChairVotes(props.tally.chair_votes);
+const frozen = computed(
+    () => props.result !== null || props.committeeResult !== null,
+);
+
 const scenario = useScenario({
     scenarioId: props.scenario.id,
     members: props.members,
@@ -133,6 +147,7 @@ const scenario = useScenario({
     size: props.tally.size,
     rule: props.vote.majorityRule,
     ourPosition: props.vote.ourPosition,
+    chairVotes: props.tally.chair_votes,
     updateUrl: routes.assess({ ...params.value, scenario: props.scenario.id }),
     undoUrl: routes.undo({ ...params.value, scenario: props.scenario.id }),
     guestId: page.props.guest?.id ?? null,
@@ -148,7 +163,11 @@ const canAssess = computed(() => props.can.assess && !props.scenario.locked);
 
 // --- Views (remembered per browser) ---------------------------------------
 type View = 'result' | 'list' | 'groups' | 'stance' | 'cantons' | 'hemicycle';
-const VIEWS: View[] = ['list', 'groups', 'stance', 'cantons', 'hemicycle'];
+const ALL_VIEWS: View[] = ['list', 'groups', 'stance', 'cantons', 'hemicycle'];
+// No seating chart for a Kommission (D-106).
+const VIEWS = props.seatMap
+    ? ALL_VIEWS
+    : ALL_VIEWS.filter((v) => v !== 'hemicycle');
 const views = computed<View[]>(() =>
     props.result ? ['result', ...VIEWS] : VIEWS,
 );
@@ -457,9 +476,12 @@ const cantonColumns = computed<Group[]>(() =>
                         >{{ formatDate(vote.plannedDate) }} ·
                     </template>
                     {{
-                        $t('tally.header.roster', {
-                            date: formatDate(vote.rosterDate),
-                        })
+                        $t(
+                            vote.committee
+                                ? 'tally.header.committeeRoster'
+                                : 'tally.header.roster',
+                            { date: formatDate(vote.rosterDate) },
+                        )
                     }}
                 </p>
             </div>
@@ -556,11 +578,21 @@ const cantonColumns = computed<Group[]>(() =>
             :scenario="props.scenario"
             :scenarios="scenarios"
             :can="can"
-            :frozen="result !== null"
+            :frozen="frozen"
             @comment="commentOn('scenario')"
         />
 
+        <CommitteePanel
+            v-if="committeeRoster"
+            :params="params"
+            :vote="vote"
+            :roster="committeeRoster"
+            :members="members"
+            :result="committeeResult"
+            :can-enter-result="can.enterCommitteeResult ?? false"
+        />
         <ResultPanel
+            v-else
             :params="params"
             :vote="vote"
             :result="result"

@@ -7,9 +7,9 @@ use App\Enums\Stance;
 use App\Models\Affair;
 use App\Models\User;
 use App\Models\Vote;
-use App\Parliament\Roster;
 use App\Tally\ScenarioRoster;
 use App\Tally\ScenarioSourceSearch;
+use App\Tally\VoteRosters;
 
 /**
  * Page data of «Neues Szenario»: what a scenario can start from, with the
@@ -18,7 +18,7 @@ use App\Tally\ScenarioSourceSearch;
 class CreateScenarioPage
 {
     public function __construct(
-        private readonly Roster $roster,
+        private readonly VoteRosters $rosters,
         private readonly ScenarioRoster $scenarioRoster,
         private readonly ScenarioSourceSearch $sources,
     ) {}
@@ -29,7 +29,7 @@ class CreateScenarioPage
     public function props(Affair $affair, Vote $vote, Actor $actor, ?string $from): array
     {
         $this->scenarioRoster->mainScenario($vote, $actor instanceof User ? $actor : null);
-        $members = $this->roster->members($vote->council, $vote->roster_date);
+        $members = $this->rosters->for($vote)->members;
 
         return [
             'affair' => ['id' => $affair->id, 'title' => $affair->title, 'shortNumber' => $affair->short_number],

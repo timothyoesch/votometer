@@ -210,10 +210,12 @@ describe('who decides (D-103)', () => {
             true,
         );
 
+        expect(page.find('[data-test="majority-rule"]').exists()).toBe(false);
         expect(await submit(page)).toMatchObject({
             decider: 'committee',
             committee_id: 12,
             council: 'SR',
+            majority_rule: 'simple',
         });
     });
 

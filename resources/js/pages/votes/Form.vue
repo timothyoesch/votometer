@@ -92,6 +92,9 @@ const canChooseDecider = computed(
     () => !props.vote && props.options.committees.length > 0,
 );
 const byCommittee = computed(() => form.decider === 'committee');
+watch(byCommittee, (committee) => {
+    if (committee) form.majority_rule = 'simple';
+});
 const chosenCommittee = computed(() =>
     props.options.committees.find((c) => c.value === form.committee_id),
 );
@@ -458,7 +461,12 @@ const submit = () => {
                 <InputError :message="form.errors.our_position" />
             </fieldset>
 
-            <div class="grid gap-2">
+            <!-- A Kommission decides by a simple majority (D-106). -->
+            <div
+                v-if="!byCommittee"
+                class="grid gap-2"
+                data-test="majority-rule"
+            >
                 <Label for="majority_rule">{{
                     $t('votes.form.majorityRule')
                 }}</Label>

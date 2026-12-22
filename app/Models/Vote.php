@@ -15,6 +15,7 @@ use App\Models\Parliament\OfficialBill;
 use App\Models\Parliament\Person;
 use Carbon\CarbonImmutable;
 use Database\Factories\VoteFactory;
+use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -48,6 +49,11 @@ use LogicException;
  * @property OurPosition $our_position
  * @property MajorityRule $majority_rule
  * @property string|null $result_id
+ * @property int|null $presiding_person_id Kommission: who presides, if not the chair (D-106).
+ * @property int|null $committee_yes Kommission: official totals only (D-106).
+ * @property int|null $committee_no
+ * @property int|null $committee_abstain
+ * @property string|null $committee_outcome accepted|rejected
  * @property int $position
  * @property int|null $created_by
  * @property CarbonImmutable|null $created_at
@@ -57,6 +63,7 @@ use LogicException;
  * @property-read Person|null $author
  * @property-read Committee|null $committee
  * @property-read Result|null $result
+ * @property-read Collection<int, VoteSubstitution> $substitutions
  */
 class Vote extends Model
 {
@@ -79,8 +86,8 @@ class Vote extends Model
     protected static function booted(): void
     {
         static::saving(function (Vote $vote) {
-            // A linked result means the Entscheid was taken (D-101).
-            if ($vote->result_id !== null) {
+            // A linked result means the Entscheid was taken (D-101, D-106).
+            if ($vote->hasResult()) {
                 $vote->status = VoteStatus::Entschieden;
             }
 
@@ -112,6 +119,12 @@ class Vote extends Model
             if (in_array($this->kind, self::COUNCIL_ONLY_KINDS, true)) {
                 throw new LogicException('Minderheitsantrag and Schlussabstimmung are decided by a council.');
             }
+
+            if ($this->result_id !== null) {
+                throw new LogicException('A Kommissions-Entscheid has no roll call.');
+            }
+        } elseif ($this->committee_outcome !== null || $this->presiding_person_id !== null) {
+            throw new LogicException('Only a Kommissions-Entscheid has official totals and a presiding member of its own.');
         }
     }
 
@@ -213,6 +226,14 @@ class Vote extends Model
      */
     public function hasResult(): bool
     {
-        return $this->result_id !== null;
+        return $this->result_id !== null || $this->committee_outcome !== null;
+    }
+
+    /**
+     * @return HasMany<VoteSubstitution, $this>
+     */
+    public function substitutions(): HasMany
+    {
+        return $this->hasMany(VoteSubstitution::class);
     }
 }

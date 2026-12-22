@@ -306,6 +306,8 @@ class VoteController extends Controller
 
         if ($committee !== null) {
             $validated['committee_id'] = $committee->id;
+            // The majority of all members exists only in the councils (Art. 159 Abs. 3 BV).
+            $validated['majority_rule'] = MajorityRule::Simple->value;
 
             if (in_array(VoteKind::from($validated['kind']), Vote::COUNCIL_ONLY_KINDS, true)) {
                 throw ValidationException::withMessages(['kind' => __('affairs.votes.errors.kind_council_only')]);

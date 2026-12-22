@@ -21,6 +21,7 @@ use App\Http\Controllers\InvitationController;
 use App\Http\Controllers\PortraitController;
 use App\Http\Controllers\Results\WorkspaceResultController;
 use App\Http\Controllers\Tally\AssessmentController;
+use App\Http\Controllers\Tally\CommitteeController;
 use App\Http\Controllers\Tally\OfficialResultController;
 use App\Http\Controllers\Tally\ScenarioController;
 use App\Http\Controllers\Tally\VoteTallyController;
@@ -183,6 +184,12 @@ Route::middleware(['auth'])->group(function () {
                 // The result a vote is compared with.
                 Route::put('affairs/{affair}/votes/{vote}/result', [OfficialResultController::class, 'update'])->name('affairs.votes.result.update');
                 Route::delete('affairs/{affair}/votes/{vote}/result', [OfficialResultController::class, 'destroy'])->name('affairs.votes.result.destroy');
+                // Kommissions-Entscheide (D-106).
+                Route::post('affairs/{affair}/votes/{vote}/substitutions', [CommitteeController::class, 'storeSubstitution'])->name('affairs.votes.substitutions.store');
+                Route::delete('affairs/{affair}/votes/{vote}/substitutions', [CommitteeController::class, 'destroySubstitution'])->name('affairs.votes.substitutions.destroy');
+                Route::put('affairs/{affair}/votes/{vote}/presiding', [CommitteeController::class, 'presiding'])->name('affairs.votes.presiding.update');
+                Route::put('affairs/{affair}/votes/{vote}/committee-result', [CommitteeController::class, 'updateResult'])->name('affairs.votes.committee-result.update');
+                Route::delete('affairs/{affair}/votes/{vote}/committee-result', [CommitteeController::class, 'destroyResult'])->name('affairs.votes.committee-result.destroy');
                 Route::post('affairs/{affair}/votes', [VoteController::class, 'store'])->name('affairs.votes.store');
                 Route::get('affairs/{affair}/votes/{vote}/edit', [VoteController::class, 'edit'])->name('affairs.votes.edit');
                 Route::patch('affairs/{affair}/votes/{vote}', [VoteController::class, 'update'])->name('affairs.votes.update');

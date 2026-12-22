@@ -94,7 +94,7 @@ class ScenarioService
      */
     private function applyGroupLines(Scenario $scenario, Vote $vote, array $groupLines, Actor $by): void
     {
-        $members = app(Roster::class)->members($vote->council, $vote->roster_date);
+        $members = app(VoteRosters::class)->for($vote)->members;
         $changes = [];
 
         foreach ($members as $membership) {

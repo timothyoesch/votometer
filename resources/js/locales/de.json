@@ -702,11 +702,13 @@
             "worst": "Schlechtester Fall",
             "threshold": "Nötig (Mehrheit aller Mitglieder)",
             "president": "Präsidium",
-            "vacant": "Vakante Sitze"
+            "vacant": "Vakante Sitze",
+            "presidentVotes": "Präsidium (Stichentscheid)"
         },
         "header": {
             "position": "Unsere Position: {position}",
-            "roster": "Ratszusammensetzung vom {date}"
+            "roster": "Ratszusammensetzung vom {date}",
+            "committeeRoster": "Kommissionszusammensetzung vom {date}"
         },
         "views": {
             "label": "Ansicht",
@@ -792,7 +794,9 @@
         "saveFailed": "Die Änderung konnte nicht gespeichert werden.",
         "viewers": "{count} weitere Person schaut zu | {count} weitere Personen schauen zu",
         "remoteChange": "{name} hat {count} Einschätzungen geändert.",
-        "help": "Klick auf ein Ratsmitglied ändert die Haltung der Reihe nach (Offen → Ja → eher Ja → Enthaltung → eher Nein → Nein → Abwesend). Ctrl/⌘- oder Shift-Klick wählt aus, Rechtsklick oder langes Drücken öffnet die Details."
+        "help": "Klick auf ein Ratsmitglied ändert die Haltung der Reihe nach (Offen → Ja → eher Ja → Enthaltung → eher Nein → Nein → Abwesend). Ctrl/⌘- oder Shift-Klick wählt aus, Rechtsklick oder langes Drücken öffnet die Details.",
+        "standsInFor": "vertritt {name}",
+        "presidentVotes": "Präsidium (stimmt mit und entscheidet bei Gleichstand)"
     },
     "scenarios": {
         "label": "Szenario",
@@ -1354,5 +1358,32 @@
         "former": "Nicht mehr bestehend",
         "formerHelp": "Diese Kommissionen gibt es nicht mehr, etwa eine aufgelöste Subkommission. Der Kreis sieht ihre früheren Entscheide weiterhin. Entfernen Sie das Häkchen, wenn er das nicht mehr soll.",
         "formerShort": "besteht nicht mehr"
+    },
+    "committees": {
+        "members": "{count} Mitglied | {count} Mitglieder",
+        "presiding": "Präsidium",
+        "presidingDefault": "Präsident*in der Kommission (Vize, wenn vertreten)",
+        "noPresiding": "niemand bestimmt",
+        "presidingRule": "stimmt mit und entscheidet bei Gleichstand",
+        "substitutions": "Vertretungen",
+        "noSubstitutions": "Alle Mitglieder nehmen selbst teil.",
+        "substitutedBy": "{person} wird vertreten durch {substitute}",
+        "substitutesNotAllowed": "In der GPK, in einer PUK und in ihren Subkommissionen gibt es keine Vertretung.",
+        "absent": "Wird vertreten",
+        "substitute": "Durch",
+        "addSubstitution": "Vertretung erfassen",
+        "removeSubstitution": "Vertretung entfernen",
+        "fixedWithResult": "Mit dem Resultat sind Vertretungen und Präsidium festgehalten.",
+        "result": "Resultat der Kommission",
+        "totals": "{yes} Ja : {no} Nein, {abstain} Enthaltungen",
+        "expected": "Erwartet im Hauptszenario: {yes} Ja : {no} Nein → {result}",
+        "noResult": "Noch kein Resultat.",
+        "resultHelp": "Nur die offiziellen Zahlen, z. B. aus der Medienmitteilung – nie, wer wie gestimmt hat.",
+        "enterResult": "Resultat erfassen",
+        "saveResult": "Resultat speichern",
+        "tieOutcome": "Gleichstand: Wie hat das Präsidium entschieden?",
+        "removeResult": "Resultat entfernen",
+        "removeResultTitle": "Resultat entfernen?",
+        "removeResultDescription": "Die Szenarien sind danach nicht mehr eingefroren."
     }
 }
