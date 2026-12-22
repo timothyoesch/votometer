@@ -82,6 +82,7 @@ const WORKSPACE_ROUTES = [
     'workspaces.members.destroy',
     'workspaces.invitations.store',
     'workspaces.invitations.destroy',
+    'workspaces.invitations.link',
     'workspaces.affairs.index',
     'workspaces.affairs.create',
     'workspaces.affairs.options',

@@ -5,6 +5,7 @@ namespace App\Models;
 use App\Contracts\Actor;
 use App\Enums\WorkspaceRole;
 use App\Models\Concerns\HasIntegerRouteKey;
+use App\Notifications\VerifyEmailAddress;
 use Carbon\CarbonImmutable;
 use Database\Factories\UserFactory;
 use Filament\Models\Contracts\FilamentUser;
@@ -18,6 +19,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
+use Illuminate\Support\Facades\DB;
 use Laravel\Fortify\Contracts\PasskeyUser;
 use Laravel\Fortify\PasskeyAuthenticatable;
 use Laravel\Fortify\TwoFactorAuthenticatable;
@@ -31,6 +33,7 @@ use Laravel\Fortify\TwoFactorAuthenticatable;
  * @property CarbonImmutable|null $deactivated_at
  * @property string|null $current_workspace_id
  * @property CarbonImmutable|null $email_verified_at
+ * @property CarbonImmutable|null $activated_at
  * @property string $password
  * @property string|null $two_factor_secret
  * @property string|null $two_factor_recovery_codes
@@ -58,6 +61,7 @@ class User extends Authenticatable implements Actor, FilamentUser, MustVerifyEma
     {
         return [
             'email_verified_at' => 'datetime',
+            'activated_at' => 'datetime',
             'password' => 'hashed',
             'two_factor_confirmed_at' => 'datetime',
             'is_super_admin' => 'boolean',
@@ -104,6 +108,31 @@ class User extends Authenticatable implements Actor, FilamentUser, MustVerifyEma
     public function isDeactivated(): bool
     {
         return $this->deactivated_at !== null;
+    }
+
+    /**
+     * Used at least once: signed in or set a password of their own (D-093).
+     */
+    public function isActivated(): bool
+    {
+        return $this->activated_at !== null;
+    }
+
+    /**
+     * Records the first use. Copied activation links stop working.
+     */
+    public function markActivated(): void
+    {
+        if ($this->activated_at === null) {
+            $this->forceFill(['activated_at' => now()])->save();
+        }
+
+        DB::table((string) config('auth.passwords.activation.table'))->where('email', $this->email)->delete();
+    }
+
+    public function sendEmailVerificationNotification(): void
+    {
+        $this->notify(new VerifyEmailAddress);
     }
 
     public function hasConfirmedTwoFactor(): bool

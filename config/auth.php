@@ -104,6 +104,14 @@ return [
             'expire' => 60,
             'throttle' => 60,
         ],
+
+        // Activation links that super admins copy for accounts never used (D-093).
+        'activation' => [
+            'provider' => 'users',
+            'table' => 'user_activation_tokens',
+            'expire' => 7 * 24 * 60,
+            'throttle' => 0,
+        ],
     ],
 
     /*

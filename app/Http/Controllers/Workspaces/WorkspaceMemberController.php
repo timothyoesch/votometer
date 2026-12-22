@@ -39,6 +39,8 @@ class WorkspaceMemberController extends Controller
                 'role' => $member->membership->role->value,
                 'joinedAt' => $member->membership->joined_at->toIso8601String(),
                 'isSelf' => $member->is($user),
+                // Joined through a copied link and not yet confirmed (D-092).
+                'verified' => $member->hasVerifiedEmail(),
             ]);
 
         $invitations = $canInvite
@@ -49,6 +51,7 @@ class WorkspaceMemberController extends Controller
                     'role' => $invitation->role->value,
                     'invitedBy' => $invitation->inviter?->name,
                     'expiresAt' => $invitation->expires_at->toIso8601String(),
+                    'canCopyLink' => $invitation->role !== WorkspaceRole::Owner,
                 ])
             : [];
 

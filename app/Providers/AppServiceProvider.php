@@ -28,6 +28,7 @@ use App\Support\Translation\SwissOrthographyLoader;
 use App\Support\UserSessionHandler;
 use Carbon\CarbonImmutable;
 use Illuminate\Auth\Events\Login;
+use Illuminate\Auth\Events\PasswordReset;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Contracts\Foundation\Application;
 use Illuminate\Contracts\Translation\Loader;
@@ -87,10 +88,21 @@ class AppServiceProvider extends ServiceProvider
         ));
 
         Event::listen(function (Login $event): void {
+            if ($event->user instanceof User) {
+                $event->user->markActivated();
+            }
+
             $token = GuestSession::token(request());
 
             if ($token !== null && $event->user instanceof User) {
                 app(GuestService::class)->claim($event->user, $token);
+            }
+        });
+
+        // A password of one's own is the other first use (D-093).
+        Event::listen(function (PasswordReset $event): void {
+            if ($event->user instanceof User) {
+                $event->user->markActivated();
             }
         });
     }

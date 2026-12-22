@@ -17,9 +17,13 @@ class WorkspacePolicy
         return $actor instanceof User;
     }
 
+    /**
+     * Creating a workspace makes one its owner, so the address must be
+     * confirmed (D-092).
+     */
     public function create(Actor $actor): bool
     {
-        return $actor instanceof User;
+        return $actor instanceof User && $actor->hasVerifiedEmail();
     }
 
     public function view(Actor $actor, Workspace $workspace): bool

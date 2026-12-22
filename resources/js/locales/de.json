@@ -204,6 +204,17 @@
             "returnTo": "Oder zurück zur",
             "loginLink": "Anmeldung"
         },
+        "unverifiedBanner": {
+            "text": "Ihre E-Mail-Adresse ist noch nicht bestätigt. Bitte klicken Sie auf den Link in der E-Mail, die wir Ihnen geschickt haben. Bis dahin können Sie keinen Arbeitsbereich erstellen und nicht Inhaber*in werden.",
+            "resend": "E-Mail erneut senden",
+            "sent": "Gesendet. Bitte prüfen Sie Ihr Postfach."
+        },
+        "activate": {
+            "pageTitle": "Konto aktivieren",
+            "title": "Konto aktivieren",
+            "description": "Legen Sie Ihr Passwort fest. Danach melden Sie sich damit an.",
+            "submit": "Passwort festlegen"
+        },
         "resetPassword": {
             "pageTitle": "Passwort zurücksetzen",
             "title": "Passwort zurücksetzen",
@@ -376,7 +387,9 @@
             "removeDescription": "Die Person verliert sofort den Zugriff auf diesen Arbeitsbereich. Ihre bisherigen Einträge bleiben erhalten.",
             "leave": "Arbeitsbereich verlassen",
             "leaveTitle": "Arbeitsbereich verlassen?",
-            "leaveDescription": "Sie verlieren den Zugriff auf diesen Arbeitsbereich. Um zurückzukehren, brauchen Sie eine neue Einladung."
+            "leaveDescription": "Sie verlieren den Zugriff auf diesen Arbeitsbereich. Um zurückzukehren, brauchen Sie eine neue Einladung.",
+            "unverified": "E-Mail nicht bestätigt",
+            "unverifiedHelp": "Diese Person ist über einen kopierten Link beigetreten und hat ihre E-Mail-Adresse noch nicht bestätigt. Inhaber*in kann sie erst danach werden."
         },
         "invite": {
             "heading": "Person einladen",
@@ -389,6 +402,17 @@
             "expiresAt": "Gültig bis {date}",
             "invitedBy": "Eingeladen von {name}",
             "revoke": "Zurückziehen"
+        },
+        "link": {
+            "copy": "Link kopieren",
+            "copyButton": "Kopieren",
+            "copied": "Kopiert",
+            "title": "Persönlicher Einladungslink",
+            "description": "Nur für {email}, gültig bis {date}. Der Link aus der E-Mail bleibt gültig.",
+            "warning": "Geben Sie den Link nur dieser Person weiter, zum Beispiel per Chat. Wer ihn öffnet, kann mit dieser Adresse ein Konto erstellen. Ein neuer Link ersetzt diesen.",
+            "sentTitle": "Einladung gesendet",
+            "sentDescription": "Die E-Mail an {email} ist unterwegs. Falls sie nicht ankommt, können Sie den Link auch selbst weitergeben.",
+            "noLinkForOwners": "Für Einladungen als Inhaber*in gibt es keinen kopierbaren Link, weil Inhaber*innen eine bestätigte E-Mail-Adresse brauchen."
         }
     },
     "invitations": {
@@ -413,7 +437,12 @@
         },
         "register": {
             "description": "Erstellen Sie Ihr Konto für {email}, um die Einladung anzunehmen.",
+            "copiedLink": "Danach erhalten Sie eine E-Mail, um Ihre Adresse zu bestätigen. Den Arbeitsbereich können Sie sofort nutzen.",
             "submit": "Konto erstellen und beitreten"
+        },
+        "verifyFirst": {
+            "description": "Bitte bestätigen Sie zuerst Ihre E-Mail-Adresse. Danach können Sie diese Einladung annehmen. Den Link zum Bestätigen finden Sie in der E-Mail, die wir Ihnen nach der Registrierung geschickt haben.",
+            "resend": "Bestätigungs-E-Mail erneut senden"
         }
     },
     "affairs": {

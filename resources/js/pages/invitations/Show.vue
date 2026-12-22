@@ -9,6 +9,7 @@ import { Spinner } from '@/components/ui/spinner';
 import { t } from '@/i18n';
 import { login, logout } from '@/routes';
 import { accept, register } from '@/routes/invitations';
+import { send } from '@/routes/verification';
 
 defineOptions({
     layout: {
@@ -18,7 +19,13 @@ defineOptions({
 });
 
 defineProps<{
-    status: 'invalid' | 'accept' | 'wrong_account' | 'login' | 'register';
+    status:
+        | 'invalid'
+        | 'accept'
+        | 'verify_first'
+        | 'wrong_account'
+        | 'login'
+        | 'register';
     token: string;
     invitation?: {
         workspace: string;
@@ -26,6 +33,8 @@ defineProps<{
         role: string;
         email: string;
     };
+    /** The copied link (D-092): a new account's address isn't confirmed. */
+    viaCopyLink?: boolean;
     passwordRules?: string;
 }>();
 </script>
@@ -65,8 +74,10 @@ defineProps<{
         <Form
             v-if="status === 'accept'"
             v-bind="accept.form(token)"
-            v-slot="{ processing }"
+            class="grid gap-2"
+            v-slot="{ errors, processing }"
         >
+            <InputError :message="errors.invitation" />
             <Button
                 type="submit"
                 class="w-full"
@@ -77,6 +88,21 @@ defineProps<{
                 {{ $t('invitations.accept.submit') }}
             </Button>
         </Form>
+
+        <div
+            v-else-if="status === 'verify_first'"
+            class="space-y-4 text-center"
+            data-test="verify-first"
+        >
+            <p class="text-sm text-muted-foreground">
+                {{ $t('invitations.verifyFirst.description') }}
+            </p>
+            <Button variant="outline" as-child class="w-full">
+                <Link :href="send()" as="button">
+                    {{ $t('invitations.verifyFirst.resend') }}
+                </Link>
+            </Button>
+        </div>
 
         <div
             v-else-if="status === 'wrong_account'"
@@ -122,6 +148,9 @@ defineProps<{
                         email: invitation.email,
                     })
                 }}
+                <template v-if="viaCopyLink">
+                    {{ $t('invitations.register.copiedLink') }}</template
+                >
             </p>
 
             <div class="grid gap-2">

@@ -16,6 +16,7 @@ class EditUser extends EditRecord
     {
         return [
             UserResource::sendPasswordResetAction(),
+            UserResource::copyActivationLinkAction(),
         ];
     }
 

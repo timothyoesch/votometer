@@ -16,13 +16,16 @@ use Illuminate\Support\Str;
 
 /**
  * An e-mail invitation to join a workspace. The token itself is only in the
- * e-mail; the database stores its SHA-256 hash.
+ * e-mail; the database stores its SHA-256 hash. A second token can be issued
+ * for a link the inviter copies (D-092); a new one replaces the previous.
+ * Both end with the invitation: accepted, revoked or expired.
  *
  * @property string $id
  * @property string $workspace_id
  * @property string $email
  * @property WorkspaceRole $role
  * @property string $token_hash
+ * @property string|null $copy_token_hash
  * @property int|null $invited_by
  * @property CarbonImmutable $expires_at
  * @property CarbonImmutable|null $accepted_at
@@ -34,7 +37,7 @@ use Illuminate\Support\Str;
  * @property-read User|null $inviter
  */
 #[Fillable(['workspace_id', 'email', 'role', 'token_hash', 'invited_by', 'expires_at'])]
-#[Hidden(['token_hash'])]
+#[Hidden(['token_hash', 'copy_token_hash'])]
 class WorkspaceInvitation extends Model
 {
     /** @use HasFactory<WorkspaceInvitationFactory> */
@@ -62,9 +65,33 @@ class WorkspaceInvitation extends Model
         return hash('sha256', $token);
     }
 
+    /**
+     * The invitation of an e-mailed or a copied token.
+     */
     public static function findByToken(string $token): ?self
     {
-        return static::query()->where('token_hash', static::hashToken($token))->first();
+        $hash = static::hashToken($token);
+
+        return static::query()->where('token_hash', $hash)->orWhere('copy_token_hash', $hash)->first();
+    }
+
+    /**
+     * Whether the token is the copied one (the address is then not proven).
+     */
+    public function isCopyToken(string $token): bool
+    {
+        return $this->copy_token_hash !== null && hash_equals($this->copy_token_hash, static::hashToken($token));
+    }
+
+    /**
+     * A new token for copying; an earlier copied link stops working.
+     */
+    public function issueCopyToken(): string
+    {
+        $token = static::newToken();
+        $this->forceFill(['copy_token_hash' => static::hashToken($token)])->save();
+
+        return $token;
     }
 
     /**

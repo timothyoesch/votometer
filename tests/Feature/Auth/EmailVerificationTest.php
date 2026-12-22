@@ -30,13 +30,16 @@ class EmailVerificationTest extends TestCase
         $response->assertOk();
     }
 
-    public function test_unverified_users_are_redirected_to_the_email_verification_prompt(): void
+    /**
+     * Accounts from a copied invitation link work before confirming (D-092);
+     * only what needs a confirmed address checks it.
+     */
+    public function test_unverified_users_can_use_the_app_but_not_create_workspaces(): void
     {
         $user = User::factory()->unverified()->create();
 
-        $response = $this->actingAs($user)->get(route('appearance.edit'));
-
-        $response->assertRedirect(route('verification.notice'));
+        $this->actingAs($user)->get(route('appearance.edit'))->assertOk();
+        $this->actingAs($user)->post(route('workspaces.store'), ['name' => 'Eigener Bereich'])->assertForbidden();
     }
 
     public function test_email_can_be_verified()

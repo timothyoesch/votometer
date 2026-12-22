@@ -19,8 +19,9 @@ use Inertia\Inertia;
 use Inertia\Response;
 
 /**
- * The link in an invitation e-mail. Works for signed-in users, existing users
- * who still have to sign in, and new people who create their account here.
+ * The link in an invitation e-mail, or the copied link of the same invitation
+ * (D-092). Works for signed-in users, existing users who still have to sign
+ * in, and new people who create their account here.
  */
 class InvitationController extends Controller
 {
@@ -36,8 +37,11 @@ class InvitationController extends Controller
 
         $user = $request->user();
         $emailMatches = $user instanceof User && Str::lower($user->email) === $invitation->email;
+        $viaCopyLink = $invitation->isCopyToken($token);
 
         $status = match (true) {
+            // A copied link doesn't prove the address (AcceptInvitation).
+            $user instanceof User && $emailMatches && $viaCopyLink && ! $user->hasVerifiedEmail() && $user->workspaces()->exists() => 'verify_first',
             $user !== null && $emailMatches => 'accept',
             $user !== null => 'wrong_account',
             User::query()->whereRaw('lower(email) = ?', [$invitation->email])->exists() => 'login',
@@ -58,6 +62,7 @@ class InvitationController extends Controller
                 'role' => $invitation->role->label(),
                 'email' => $invitation->email,
             ],
+            'viaCopyLink' => $viaCopyLink,
             'passwordRules' => Password::defaults()->toPasswordRulesString(),
         ]);
     }
@@ -69,7 +74,7 @@ class InvitationController extends Controller
 
         /** @var User $user */
         $user = $request->user();
-        $accept->handle($invitation, $user);
+        $accept->handle($invitation, $user, $invitation->isCopyToken($token));
 
         // Was a guest in this browser before: now a member, so it's theirs.
         if (($session = GuestSession::token($request)) !== null) {
@@ -93,7 +98,7 @@ class InvitationController extends Controller
 
         abort_if(User::query()->whereRaw('lower(email) = ?', [$invitation->email])->exists(), 409);
 
-        $user = $register->handle($invitation, $validated['name'], $validated['password']);
+        $user = $register->handle($invitation, $validated['name'], $validated['password'], $invitation->isCopyToken($token));
 
         Auth::login($user);
         $request->session()->regenerate();

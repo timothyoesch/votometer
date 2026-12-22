@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\ActivationController;
 use App\Http\Controllers\Affairs\AffairController;
 use App\Http\Controllers\Affairs\AffairDocumentController;
 use App\Http\Controllers\Affairs\AffairLabelController;
@@ -35,6 +36,12 @@ Route::middleware('throttle:30,1')->group(function () {
         ->name('invitations.register');
 });
 
+// Activation links that super admins copy (D-093).
+Route::middleware(['guest', 'throttle:30,1'])->group(function () {
+    Route::get('activate/{token}', [ActivationController::class, 'show'])->name('activation.show');
+    Route::post('activate', [ActivationController::class, 'store'])->middleware('throttle:6,1')->name('activation.store');
+});
+
 // Invite links for guests without an account (PLAN.md §7.4).
 Route::get('join/{token}', [JoinController::class, 'show'])->middleware('throttle:30,1')->name('join.show');
 Route::post('join/{token}', [JoinController::class, 'store'])->middleware('throttle:10,1')->name('join.store');
@@ -68,7 +75,11 @@ Route::prefix('guest/{affair}')
         Route::get('portraits/{person}', [GuestController::class, 'portrait'])->withoutScopedBindings()->name('portraits.show');
     });
 
-Route::middleware(['auth', 'verified'])->group(function () {
+// No «verified» here: accounts from a copied invitation link use their
+// workspace before confirming the address. What needs a confirmed address
+// checks it itself: creating a workspace, becoming owner, joining another
+// workspace through a copied link (D-092).
+Route::middleware(['auth'])->group(function () {
     Route::post('invitations/{token}/accept', [InvitationController::class, 'accept'])
         ->middleware('throttle:6,1')
         ->name('invitations.accept');
@@ -178,6 +189,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
                 Route::post('invitations', [WorkspaceInvitationController::class, 'store'])->name('invitations.store');
                 Route::delete('invitations/{invitation}', [WorkspaceInvitationController::class, 'destroy'])->name('invitations.destroy');
+                Route::post('invitations/{invitation}/link', [WorkspaceInvitationController::class, 'link'])->middleware('throttle:20,1')->name('invitations.link');
             });
     });
 });
