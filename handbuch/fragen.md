@@ -8,6 +8,10 @@ title: Häufige Fragen
 
 Nein. Haltungen und Labels sind gespeichert, sobald Sie sie setzen, Kommentare, sobald Sie sie senden. Nur in Formularen (z. B. Abstimmung erfassen, Detailfenster mit Notiz) klicken Sie auf «Speichern».
 
+## Wie finde ich einen Eintrag in einer langen Auswahlliste?
+
+Listen mit vielen Einträgen, etwa Fraktionen, Kantone, Kommissionen, Themen, Labels oder Geschäfte, haben ein Suchfeld. Öffnen Sie die Liste und tippen Sie einen Teil des Namens. Gross- und Kleinschreibung spielen keine Rolle, Akzente und Umlaute auch nicht: «zurich» und «zuerich» finden «Zürich». Mit den Pfeiltasten wählen Sie einen Eintrag, mit der Eingabetaste übernehmen Sie ihn, mit Escape schliessen Sie die Liste ohne Änderung. Sie können auch auf dem geschlossenen Feld zu tippen beginnen. Kurze Listen mit festen Einträgen, etwa Haltung, Kanal oder Rolle, bleiben gewöhnliche Auswahlfelder.
+
 ## Wie mache ich eine Änderung rückgängig?
 
 Direkt nach einer Änderung erscheint unten «Rückgängig». Später finden Sie im Detailfenster eines Ratsmitglieds unter «Verlauf anzeigen», wer wann was geändert hat, und können die Haltung von Hand zurücksetzen.

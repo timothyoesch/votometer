@@ -64,4 +64,4 @@ Haben Sie eine Haltung gewählt, setzt Votometer sie im **Hauptszenario** dieser
 
 ## Allgemeine Notizen zu einer Person
 
-Manches gilt unabhängig von einem Geschäft: «Am besten über die Hochschulen ansprechen.» Solche Notizen schreiben Sie auf der [Personenseite](./ratsmitglieder.md#die-personenseite) mit «Allgemein (kein Geschäft)». Sie erscheinen bei jeder Abstimmung im Detailfenster unter «Allgemeine Notizen zu dieser Person».
+Manches gilt unabhängig von einem Geschäft: «Am besten über die Hochschulen ansprechen.» Solche Notizen schreiben Sie auf der [Personenseite](./ratsmitglieder.md#die-personenseite) mit «Allgemein (kein Geschäft)». Im Feld «Geschäft» können Sie auch ein bestimmtes Geschäft wählen: Es zeigt zuerst die zuletzt geänderten, und mit Nummer oder Titel finden Sie jedes Geschäft des Arbeitsbereichs. Sie erscheinen bei jeder Abstimmung im Detailfenster unter «Allgemeine Notizen zu dieser Person».
