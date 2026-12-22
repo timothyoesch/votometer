@@ -11,6 +11,7 @@ use App\Filament\Resources\People\RelationManagers\CommitteeMembershipsRelationM
 use App\Filament\Resources\People\RelationManagers\CouncilMembershipsRelationManager;
 use App\Filament\Resources\People\RelationManagers\ParlGroupMembershipsRelationManager;
 use App\Filament\Resources\People\RelationManagers\PartyMembershipsRelationManager;
+use App\Filament\Resources\People\RelationManagers\SeatAssignmentsRelationManager;
 use App\Models\Parliament\CouncilMembership;
 use App\Models\Parliament\ParlGroup;
 use App\Models\Parliament\ParlGroupMembership;
@@ -189,6 +190,7 @@ class PersonResource extends Resource
     {
         return [
             CouncilMembershipsRelationManager::class,
+            SeatAssignmentsRelationManager::class,
             ParlGroupMembershipsRelationManager::class,
             PartyMembershipsRelationManager::class,
             CommitteeMembershipsRelationManager::class,

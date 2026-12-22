@@ -23,6 +23,7 @@ use App\Models\User;
 use App\Models\Vote;
 use App\Models\Workspace;
 use App\Parliament\Roster;
+use App\Parliament\SeatHistory;
 use App\Tally\AssessmentService;
 use App\Tally\ScenarioRoster;
 use App\Tally\TallyCalculator;
@@ -42,6 +43,7 @@ class VotePage
         private readonly Roster $roster,
         private readonly TallyCalculator $calculator,
         private readonly ResultPresenter $results,
+        private readonly SeatHistory $seatHistory,
     ) {}
 
     /**
@@ -64,9 +66,11 @@ class VotePage
 
         $members = $this->roster->members($vote->council, $day)->load('person.committeeMemberships');
         $president = $this->roster->president($vote->council, $day);
+        // On the roster day (D-097).
+        $seats = $this->seatHistory->on($vote->council, $day);
         $assessments = Assessment::query()->where('scenario_id', $scenario->id)->get()->keyBy('person_id');
 
-        $memberRows = $members->map(function (CouncilMembership $membership) use ($president, $day, $affair, $guest) {
+        $memberRows = $members->map(function (CouncilMembership $membership) use ($president, $day, $affair, $guest, $seats) {
             $person = $membership->person;
             $group = $person->parlGroupMemberships->first()?->parlGroup;
 
@@ -80,9 +84,9 @@ class VotePage
                 'party' => $person->partyMemberships->first()?->party->abbreviation,
                 'gender' => $person->gender,
                 'language' => $person->language,
-                'seat' => $membership->seat_number,
+                'seat' => $seats[$person->id] ?? null,
                 'isPresident' => $president?->person_id === $person->id,
-                'portrait' => $this->portrait($person, $affair, $guest),
+                'portrait' => self::portrait($person, $affair, $guest),
                 'portraitSource' => $person->portrait_source_url,
                 'committees' => $person->committeeMemberships
                     ->filter(fn (CommitteeMembership $m) => $m->isActiveOn($day))
@@ -109,7 +113,7 @@ class VotePage
             ),
             // To choose from when linking one.
             'results' => $gate->allows('linkResult', $vote) ? $this->availableResults($affair, $vote->council) : [],
-            'seatMap' => $this->seatMap($vote->council),
+            'seatMap' => self::seatMap($vote->council),
             // Phase 8: comments on the vote, its scenarios and on persons in this affair.
             'comments' => CommentPresenter::threads(CommentFeed::forVote($vote)->get(), $actor, $role),
             // Guests can't mention people (D-071).
@@ -162,7 +166,7 @@ class VotePage
             ->map(fn (Result $r) => ResultPresenter::item($r, $affair))->all());
     }
 
-    private function portrait(Person $person, Affair $affair, bool $guest): ?string
+    public static function portrait(Person $person, Affair $affair, bool $guest): ?string
     {
         if ($person->portrait_path === null) {
             return null;
@@ -187,7 +191,7 @@ class VotePage
      *
      * @return array<string, mixed>|null
      */
-    private function seatMap(Council $council): ?array
+    public static function seatMap(Council $council): ?array
     {
         $path = resource_path('seat-maps/'.strtolower($council->value).'.json');
 

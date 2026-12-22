@@ -84,6 +84,14 @@ return [
         ],
     ],
 
+    // Seat history (D-097).
+    'seats' => [
+        'title' => 'Sitze',
+        'description' => 'Curia Vista kennt nur die heutige Sitzordnung. Votometer hält jede Änderung an dem Tag fest, an dem die nächtliche Synchronisation sie sieht.',
+        'backfilled' => 'Ab Mandatsbeginn angenommen',
+        'backfilled_help' => 'Die Sitzgeschichte beginnt mit Votometer 1.0. Für frühere Tage wird der damalige Sitz ab Beginn des Mandats angenommen.',
+    ],
+
     // «Sessionen» (D-096).
     'sessions' => [
         'singular' => 'Session',

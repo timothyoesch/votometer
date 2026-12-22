@@ -20,6 +20,7 @@ use App\Parliament\Data\ParlGroupData;
 use App\Parliament\Data\PartyData;
 use App\Parliament\Data\PersonData;
 use App\Parliament\ODataClient;
+use App\Parliament\SeatHistory;
 use Carbon\CarbonImmutable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Collection;
@@ -39,6 +40,7 @@ class MemberSync
     public function __construct(
         private readonly ODataClient $odata,
         private readonly LanguageSync $languages,
+        private readonly SeatHistory $seats,
     ) {}
 
     /**
@@ -328,7 +330,9 @@ class MemberSync
     }
 
     /**
-     * Seat numbers of today's members (OData `SeatOrganisationNr/Sr`).
+     * Seat numbers of today's members (OData `SeatOrganisationNr/Sr`), and
+     * the seat history (D-097): OData has no dates, so a change is recorded
+     * on the day the sync sees it. Runs in the sync's transaction.
      *
      * @param  array<int, int>  $people
      */
@@ -337,22 +341,30 @@ class MemberSync
         CouncilMembership::query()->whereNotNull('seat_number')->update(['seat_number' => null]);
 
         foreach (Council::cases() as $council) {
-            $assigned = 0;
+            /** @var array<int, CouncilMembership> $mandates person id => today's mandate */
+            $mandates = CouncilMembership::query()->where('council', $council)->activeOn($today)
+                ->orderBy('start_date')->get()->keyBy('person_id')->all();
+            $seats = [];
             $unmatched = 0;
 
             foreach ($this->odata->rowsIn('SeatOrganisation'.ucfirst(strtolower($council->value)), 'DE') as $row) {
-                $personId = $people[(int) $row['PersonNumber']] ?? null;
+                $mandate = $mandates[$people[(int) $row['PersonNumber']] ?? 0] ?? null;
 
-                $updated = $personId === null ? 0 : CouncilMembership::query()
-                    ->where('person_id', $personId)
-                    ->where('council', $council)
-                    ->activeOn($today)
-                    ->update(['seat_number' => (int) $row['SeatNumber']]);
+                if ($mandate === null) {
+                    $unmatched++;
 
-                $updated > 0 ? $assigned++ : $unmatched++;
+                    continue;
+                }
+
+                $mandate->update(['seat_number' => (int) $row['SeatNumber']]);
+                $seats[$mandate->person_id] = ['seat' => (int) $row['SeatNumber'], 'mandate_start' => $mandate->start_date];
             }
 
-            $this->stats['seats_'.strtolower($council->value)] = ['assigned' => $assigned, 'unmatched' => $unmatched];
+            $this->stats['seats_'.strtolower($council->value)] = [
+                'assigned' => count($seats),
+                'unmatched' => $unmatched,
+                ...$this->seats->record($council, $seats, $today),
+            ];
         }
     }
 }

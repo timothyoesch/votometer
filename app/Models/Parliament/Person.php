@@ -83,6 +83,16 @@ class Person extends Model
     }
 
     /**
+     * Seat history (D-097).
+     *
+     * @return HasMany<SeatAssignment, $this>
+     */
+    public function seatAssignments(): HasMany
+    {
+        return $this->hasMany(SeatAssignment::class)->orderByDesc('start_date');
+    }
+
+    /**
      * Today's mandate (NR or SR), if any.
      *
      * @return HasOne<CouncilMembership, $this>

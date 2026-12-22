@@ -1,0 +1,11 @@
+{
+    "_comment": "Official decision -> stance its colour and column follow (D-097). Shared by Pest (OfficialDecision::stance) and Vitest (decisionStance).",
+    "yes": "yes",
+    "no": "no",
+    "abstain": "abstain",
+    "present": "absent",
+    "absent": "absent",
+    "excused": "absent",
+    "president": "unknown",
+    "resigned": "unknown"
+}
