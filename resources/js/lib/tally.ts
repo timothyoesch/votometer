@@ -31,6 +31,8 @@ export type Outcome = {
 export type Tally = {
     rule: MajorityRule;
     our_position: OurPosition;
+    /** A Kommission: the chair votes and breaks a tie (D-106). */
+    chair_votes: boolean;
     size: number;
     members: number;
     vacant: number;
@@ -122,14 +124,16 @@ export function calculateTally(
     rule: MajorityRule,
     ourPosition: OurPosition,
     presidentOnRoster = false,
+    chairVotes = false,
 ): Tally {
     const counts = Object.fromEntries(
         STANCES.map((s) => [s, partialCounts[s] ?? 0]),
     ) as Counts;
     const c = (s: Stance) => counts[s];
     const hasPresident = presidentOnRoster || president !== null;
-    const members =
-        STANCES.reduce((sum, s) => sum + c(s), 0) + (hasPresident ? 1 : 0);
+    // A voting chair is in the counts already (D-106).
+    const apart = !chairVotes && hasPresident;
+    const members = STANCES.reduce((sum, s) => sum + c(s), 0) + (apart ? 1 : 0);
     const threshold =
         rule === 'absolute_members' ? Math.floor(size / 2) + 1 : null;
 
@@ -143,6 +147,7 @@ export function calculateTally(
     return {
         rule,
         our_position: ourPosition,
+        chair_votes: chairVotes,
         size,
         members,
         vacant: Math.max(0, size - members),
@@ -205,6 +210,7 @@ export function tallyForMembers(
     size: number,
     rule: MajorityRule,
     ourPosition: OurPosition,
+    chairVotes = false,
 ): Tally {
     const counts = Object.fromEntries(STANCES.map((s) => [s, 0])) as Counts;
     let president: Stance | null = null;
@@ -212,7 +218,7 @@ export function tallyForMembers(
     for (const member of members) {
         if (member.isPresident && rule === 'simple') {
             president = member.stance;
-            continue;
+            if (!chairVotes) continue;
         }
         counts[member.stance]++;
     }
@@ -224,5 +230,6 @@ export function tallyForMembers(
         rule,
         ourPosition,
         president !== null,
+        chairVotes,
     );
 }

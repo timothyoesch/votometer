@@ -39,6 +39,7 @@ it('matches the shared vector', function (array $input, array $expected) {
         $input['size'],
         MajorityRule::from($input['rule']),
         OurPosition::from($input['our_position']),
+        chairVotes: $input['chair_votes'] ?? false,
     );
 
     expectSubset($result, $expected);
@@ -65,4 +66,19 @@ it('counts members, with the president apart under the simple rule', function ()
 
 it('uses 5 votes as «knapp» in the NR and 2 in the SR', function () {
     expect(TallyCalculator::narrowLimit(200))->toBe(5)->and(TallyCalculator::narrowLimit(46))->toBe(2);
+});
+
+it('counts a voting chair with the members and lets them break a tie (D-106)', function () {
+    $members = [
+        ['stance' => Stance::Yes], ['stance' => Stance::No], ['stance' => Stance::No],
+        ['stance' => Stance::Yes, 'is_president' => true],
+    ];
+
+    $tally = (new TallyCalculator)->forMembers($members, 4, MajorityRule::Simple, OurPosition::Yes, chairVotes: true);
+
+    expect($tally['members'])->toBe(4)
+        ->and($tally['chair_votes'])->toBeTrue()
+        ->and($tally['counts']['yes'])->toBe(2)
+        ->and($tally['president'])->toBe(['stance' => 'yes'])
+        ->and($tally['expected'])->toMatchArray(['yes' => 2, 'no' => 2, 'result' => 'accepted', 'by_president' => true]);
 });
