@@ -15,6 +15,7 @@ import {
     options as affairOptions,
     show as showAffair,
 } from '@/routes/workspaces/affairs';
+import { show as showResult } from '@/routes/workspaces/affairs/results';
 import { show as showVote } from '@/routes/workspaces/affairs/votes';
 import { show } from '@/routes/workspaces/people';
 import type {
@@ -73,6 +74,15 @@ const props = defineProps<{
         } | null;
     }[];
     assessments: Hint[];
+    /** Official results without an Entscheid; never rated (D-105). */
+    unlinkedResults: {
+        id: string;
+        title: string;
+        council: string;
+        votedAt: string | null;
+        affair: { id: string; title: string; shortNumber: string | null };
+        decision: OfficialDecision;
+    }[];
     /** Register and Lobbywatch (D-100). */
     interests: PersonInterests;
     accuracy: MatchSummary;
@@ -201,7 +211,7 @@ const channels = computed(() => ({
                 <TabsTrigger value="haltungen">
                     {{ $t('people.tabs.assessments') }}
                     <span class="text-xs text-muted-foreground tabular-nums">{{
-                        assessments.length
+                        assessments.length + unlinkedResults.length
                     }}</span>
                 </TabsTrigger>
                 <TabsTrigger value="interessen">
@@ -366,6 +376,61 @@ const channels = computed(() => ({
                         >
                     </li>
                 </ul>
+
+                <section
+                    v-if="unlinkedResults.length"
+                    class="space-y-2 pt-3"
+                    data-test="unlinked-results"
+                >
+                    <h3 class="text-sm font-medium">
+                        {{ $t('people.unlinkedResults') }}
+                    </h3>
+                    <p class="text-sm text-muted-foreground">
+                        {{ $t('people.unlinkedResultsHelp') }}
+                    </p>
+                    <ul class="divide-y rounded-lg border text-sm">
+                        <li
+                            v-for="result in unlinkedResults"
+                            :key="result.id"
+                            class="flex flex-wrap items-center gap-2 p-3"
+                        >
+                            <Link
+                                :href="
+                                    showResult({
+                                        workspace: slug,
+                                        affair: result.affair.id,
+                                        result: result.id,
+                                    })
+                                "
+                                class="min-w-0 flex-1 hover:underline"
+                            >
+                                <span
+                                    v-if="result.affair.shortNumber"
+                                    class="font-mono text-muted-foreground"
+                                    >{{ result.affair.shortNumber }}</span
+                                >
+                                {{ result.affair.title }}
+                                <span class="text-muted-foreground"
+                                    >· {{ result.council }} – {{ result.title
+                                    }}<template v-if="result.votedAt"
+                                        >,
+                                        {{
+                                            formatDate(result.votedAt)
+                                        }}</template
+                                    ></span
+                                >
+                            </Link>
+                            <span
+                                class="rounded-full border px-2 py-0.5 text-xs"
+                                data-test="decision"
+                                >{{ $t('results.voted') }}:
+                                {{
+                                    $t(`results.decisions.${result.decision}`)
+                                }}</span
+                            >
+                        </li>
+                    </ul>
+                </section>
             </TabsContent>
 
             <TabsContent value="verlauf" class="space-y-3">

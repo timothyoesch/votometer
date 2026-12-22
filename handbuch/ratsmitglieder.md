@@ -31,7 +31,7 @@ Ein Klick auf einen Namen in der Liste – oder «Personenseite öffnen» im Det
 
 - Oben: Rat, Kanton, Fraktion, Partei, Kommissionen und in welchen Geschäften wer zuständig ist.
 - **Kommentare und Kontakte** aus allen Geschäften, dazu die allgemeinen Notizen. Neue Einträge schreiben Sie hier mit «Kommentar schreiben»: entweder zu einem Geschäft oder «Allgemein (kein Geschäft)».
-- **Haltungen:** wie Sie die Person in den Hauptszenarien Ihrer Geschäfte eingeschätzt haben. Ist ein [offizielles Resultat](./resultate.md) verknüpft, steht daneben, wie sie gestimmt hat.
+- **Haltungen:** wie Sie die Person in den Hauptszenarien Ihrer Geschäfte eingeschätzt haben. Ist ein [offizielles Resultat](./resultate.md) verknüpft, steht daneben, wie sie gestimmt hat. Darunter folgen unter «Resultate ohne Entscheid» die offiziellen Resultate Ihrer Geschäfte, die noch mit keinem Entscheid verknüpft sind, mit der Stimme der Person. Weil es dazu keine Einschätzung gibt, zählen sie nicht zur Trefferquote.
 - **Interessenbindungen:** Mandate und Mitgliedschaften der Person, siehe [unten](#interessenbindungen).
 - **Verlauf:** jede Änderung ihrer Haltung, mit wer und wann.
 

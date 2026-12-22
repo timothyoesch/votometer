@@ -146,6 +146,8 @@ class PersonController extends Controller
                 ];
             }),
             'assessments' => $assessments,
+            // Official results without an Entscheid: how they voted, not rated (D-105).
+            'unlinkedResults' => $hints->unlinkedResults($person, $workspace->id),
             // Register of interests and Lobbywatch (D-100).
             'interests' => InterestPresenter::full($person),
             // How often the main scenarios were right about this member.

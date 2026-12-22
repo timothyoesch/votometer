@@ -6,6 +6,7 @@ use App\Enums\Stance;
 use App\Models\Affair;
 use App\Models\Assessment;
 use App\Models\Parliament\Person;
+use App\Models\Result;
 use App\Models\Scenario;
 
 /**
@@ -92,5 +93,38 @@ class PersonHints
         usort($hints, fn ($a, $b) => strcmp((string) $b['vote']['plannedDate'], (string) $a['vote']['plannedDate']));
 
         return $hints;
+    }
+
+    /**
+     * How the member voted in the workspace's official results that no
+     * Entscheid is linked to (yet). There was no expectation, so they never
+     * count towards the Trefferquote (D-105).
+     *
+     * @return list<array{id: string, title: string, council: string, votedAt: string|null, affair: array{id: string, title: string, shortNumber: string|null}, decision: string}>
+     */
+    public function unlinkedResults(Person $person, string $workspaceId): array
+    {
+        $results = Result::query()
+            ->where('results.workspace_id', $workspaceId)
+            ->whereDoesntHave('votes')
+            ->whereHas('affair')
+            ->whereHas('officialVote.votings', fn ($q) => $q->where('person_id', $person->id))
+            ->with([
+                'affair:id,title,short_number',
+                'officialVote.votings' => fn ($q) => $q->where('person_id', $person->id),
+            ])
+            ->get();
+
+        return array_values($results
+            ->sortByDesc(fn (Result $result) => $result->officialVote->voted_at?->toIso8601String() ?? '')
+            ->map(fn (Result $result) => [
+                'id' => $result->id,
+                'title' => $result->title,
+                'council' => $result->officialVote->council->value,
+                'votedAt' => $result->officialVote->voted_at?->toDateString(),
+                'affair' => ['id' => $result->affair->id, 'title' => $result->affair->title, 'shortNumber' => $result->affair->short_number],
+                'decision' => $result->officialVote->votings->firstOrFail()->decision->value,
+            ])
+            ->all());
     }
 }

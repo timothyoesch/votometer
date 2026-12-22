@@ -981,7 +981,9 @@
             "history": "Verlauf",
             "interests": "Interessenbindungen"
         },
-        "addNote": "Notiz hinzufügen"
+        "addNote": "Notiz hinzufügen",
+        "unlinkedResults": "Resultate ohne Entscheid",
+        "unlinkedResultsHelp": "Wie die Person in offiziellen Resultaten Ihrer Geschäfte gestimmt hat, die noch mit keinem Entscheid verknüpft sind. Ohne Erwartung zählen sie nicht zur Trefferquote."
     },
     "guests": {
         "badge": "Gast",

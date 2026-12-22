@@ -316,6 +316,43 @@ describe('comparison', function () {
             ->assertInertia(fn ($page) => $page->where('assessments.0.stance', 'unknown')->where('assessments.0.decision', 'yes')->where('accuracy.open', 1));
     });
 
+    it('shows results without an Entscheid on the person page, without rating them (D-105)', function () {
+        $this->actingAs($this->editor)->post(route('workspaces.affairs.results.store', [$this->workspace, $this->sr->affair_id]), [
+            'council' => 'SR', 'source_id' => 'Council_2_8755', 'title' => 'Gesamtabstimmung', 'majority_rule' => 'simple',
+        ])->assertSessionHasNoErrors();
+        $result = Result::query()->sole();
+
+        $this->get(route('workspaces.people.show', [$this->workspace, personId(4055)]))
+            ->assertInertia(fn ($page) => $page
+                ->has('assessments', 0)
+                ->has('unlinkedResults', 1)
+                ->where('unlinkedResults.0.id', $result->id)
+                ->where('unlinkedResults.0.title', 'Gesamtabstimmung')
+                ->where('unlinkedResults.0.council', 'SR')
+                ->where('unlinkedResults.0.decision', 'yes')
+                ->where('unlinkedResults.0.affair.id', $this->sr->affair_id)
+                ->where('accuracy.rated', 0)
+                ->where('accuracy.accuracy', null));
+
+        // Linked, it moves to the Haltungen and is rated as usual.
+        assess(resultScenario($this->sr), [personId(4055) => Stance::Yes]);
+        $this->put(route('workspaces.affairs.votes.result.update', [$this->workspace, $this->sr->affair_id, $this->sr]), ['result_id' => $result->id])
+            ->assertSessionHasNoErrors();
+
+        $this->get(route('workspaces.people.show', [$this->workspace, personId(4055)]))
+            ->assertInertia(fn ($page) => $page
+                ->has('unlinkedResults', 0)
+                ->where('assessments.0.decision', 'yes')
+                ->where('accuracy.hits', 1)
+                ->where('accuracy.accuracy', 100));
+
+        // Another workspace sees none of it.
+        $foreign = Workspace::factory()->create();
+        $this->actingAs(memberOf($foreign, WorkspaceRole::Editor))
+            ->get(route('workspaces.people.show', [$foreign, personId(4055)]))
+            ->assertInertia(fn ($page) => $page->has('unlinkedResults', 0));
+    });
+
     it('keeps results in their workspace', function () {
         linkResult($this->sr, 'Council_2_8755');
         $foreign = Workspace::factory()->create();

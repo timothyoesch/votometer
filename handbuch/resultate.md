@@ -103,4 +103,4 @@ Jedes Resultat, auch ein nicht verknüpftes, kann der Ausgangspunkt für eine ne
 
 ## Auf der Seite eines Ratsmitglieds
 
-Auf der [Personenseite](./ratsmitglieder.md#die-personenseite) sehen Sie unter «Haltungen», wie die Person bei Ihren verknüpften Entscheiden gestimmt hat und wie oft Ihre Einschätzung zutraf. Auch die Hinweise auf ähnliche Geschäfte im Detailfenster zeigen das.
+Auf der [Personenseite](./ratsmitglieder.md#die-personenseite) sehen Sie unter «Haltungen», wie die Person bei Ihren verknüpften Entscheiden gestimmt hat und wie oft Ihre Einschätzung zutraf. Resultate ohne Entscheid stehen dort ebenfalls, mit der Stimme der Person, zählen aber nicht zur Trefferquote. Auch die Hinweise auf ähnliche Geschäfte im Detailfenster zeigen das.

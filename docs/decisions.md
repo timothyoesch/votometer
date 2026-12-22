@@ -844,3 +844,10 @@ For accounts a super admin created whose password mail didn't arrive.
 - **Where the context comes from:** written on an Entscheid's page, including the member dialog → that Entscheid. A contact log with a Haltung → the Entscheid of the Haltung, wherever it was written (refinement; the Haltung says what it's about). Written in the Geschäft's Diskussion or on the person page without a Haltung → the whole Geschäft. Replies keep their thread's context.
 - **Unchanged:** the Geschäft's Diskussion and the person page show all of them (except Kommission content).
 - **Existing data:** contact logs with a Haltung get the Haltung's Entscheid (migration `backfill_comment_context_from_stance`). Other member comments written on Entscheid pages before Phase 9 have no context and stay Geschäft-wide; they can't be told apart.
+
+### D-105 Results without an Entscheid on the person page (Accepted)
+
+- **What:** the person page's «Haltungen» tab lists, below the Haltungen, «Resultate ohne Entscheid»: the workspace's official results (`results`) that no Entscheid is linked to, and in which the member voted. Each row shows the Geschäft, the council, the result's title, the date, and the member's decision, and links to the result page. The tab count includes them.
+- **Trefferquote unchanged:** it still comes only from the Haltungen of main scenarios of Entscheide with a linked result, and only from rated matches: a Haltung other than «Offen» against a real vote (D-077). Results without an Entscheid have no expectation, so they never count. Once a result is linked, it moves into the Haltungen and is rated as usual.
+- **Where:** `PersonHints::unlinkedResults`, a separate prop `unlinkedResults`. The hints in the member dialog stay as they are: without an Entscheid there is no Haltung to hint at.
+- **Edge:** a result whose only linked Entscheid was deleted counts as unlinked.
