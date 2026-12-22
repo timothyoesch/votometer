@@ -667,6 +667,7 @@
             "groups": "Fraktionen",
             "stance": "Haltung",
             "cantons": "Kantone",
+            "committees": "Kommissionen",
             "hemicycle": "Sitzplan"
         },
         "filters": {
@@ -732,6 +733,9 @@
         "forUs": "{count} dafür",
         "againstUs": "{count} dagegen",
         "other": "{count} übrige",
+        "yesCount": "{count} Ja",
+        "noCount": "{count} Nein",
+        "abstainCount": "{count} Enth.",
         "selectGroup": "Alle in dieser Gruppe auswählen",
         "president": "Präsidium (stimmt nur bei Stichentscheid oder Ausgabenbremse)",
         "portraitCredit": "Porträts: © ParlCH",
@@ -1106,7 +1110,9 @@
             "editTitle": "Resultat bearbeiten",
             "deleteTitle": "Resultat löschen?",
             "deleteDescription": "Das Resultat verschwindet aus dem Geschäft. Szenarien, die davon ausgehen, bleiben erhalten. Sie können das Resultat jederzeit wieder hinzufügen.",
-            "inUse": "Löschen geht erst, wenn keine Abstimmung mehr damit verglichen wird. Entfernen Sie dort zuerst die Verknüpfung."
+            "inUse": "Löschen geht erst, wenn keine Abstimmung mehr damit verglichen wird. Entfernen Sie dort zuerst die Verknüpfung.",
+            "noCommittee": "Ohne ständige Kommission",
+            "seatsOnDay": "Fraktion, Kanton, Kommissionen und Sitz wie am Tag der Abstimmung."
         },
         "assign": {
             "open": "Offizielles Resultat verknüpfen",

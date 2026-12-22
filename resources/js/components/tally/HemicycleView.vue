@@ -17,6 +17,8 @@ const props = defineProps<{
     selected: Set<number>;
     ourPosition: OurPosition;
     canAssess: boolean;
+    /** Instead of the stance, e.g. the official decision (D-097). */
+    labelOf?: (id: number) => string;
 }>();
 const emit = defineEmits<{
     cycle: [id: number];
@@ -183,6 +185,7 @@ const onPointerUp = () => {
                                         ?.abbreviation
                                 }}, {{ seat.canton }}):
                                 {{
+                                    labelOf?.(bySeat.get(seat.seat)!.id) ??
                                     $t(
                                         `tally.stances.${stanceOf(bySeat.get(seat.seat)!.id)}`,
                                     )
@@ -281,6 +284,7 @@ const onPointerUp = () => {
                     :stance="stanceOf(member.id)"
                     :our-position="ourPosition"
                     :selected="selected.has(member.id)"
+                    :label="labelOf?.(member.id)"
                     @click="pointer.onClick($event, member.id)"
                     @contextmenu="pointer.onContextMenu($event, member.id)"
                 />

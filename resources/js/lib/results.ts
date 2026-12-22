@@ -1,6 +1,7 @@
 import { t } from '@/i18n';
 import { HttpError } from '@/lib/http';
-import type { ResultCandidate } from '@/types';
+import type { Stance } from '@/lib/tally';
+import type { OfficialDecision, ResultCandidate } from '@/types';
 
 /** IDs are only unique within a council: the councils have different sources. */
 export const candidateKey = (c: ResultCandidate): string =>
@@ -40,3 +41,22 @@ export function pastedReference(data: DataTransfer): string {
 
     return links.length > 0 ? oneLine(links.join(' ')) : plain;
 }
+
+/**
+ * The stance whose colour and column an official decision takes in the views
+ * (D-097). Same as OfficialDecision::stance(); both run the shared table in
+ * tests/Fixtures/tally/decisions.json.
+ */
+const DECISION_STANCE: Record<OfficialDecision, Stance> = {
+    yes: 'yes',
+    no: 'no',
+    abstain: 'abstain',
+    present: 'absent',
+    absent: 'absent',
+    excused: 'absent',
+    president: 'unknown',
+    resigned: 'unknown',
+};
+
+export const decisionStance = (decision: OfficialDecision): Stance =>
+    DECISION_STANCE[decision];

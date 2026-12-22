@@ -193,7 +193,7 @@ describe('pages', function () {
         $result = Result::query()->sole();
         $check = fn (bool $edit) => fn ($page) => $page->component('results/Show')
             ->where('result.yes', 41)->where('result.no', 0)->where('result.outcome', 'accepted')->where('result.reference', '26.042/8755')
-            ->has('result.rows', 46)->has('votes', 0)->where('can.update', $edit);
+            ->has('members', 46)->has('votes', 0)->where('can.update', $edit);
 
         $url = route('workspaces.affairs.results.show', [$this->workspace, $this->sr, $result]);
         $this->get($url)->assertOk()->assertInertia($check(true));

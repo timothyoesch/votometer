@@ -213,8 +213,10 @@ export type ResultDetail = ResultItem & {
     source: 'odata' | 'openparldata';
     abstain: number;
     absent: number;
-    rows: DecisionRow[];
 };
+
+/** A member who took part, as on the day of the vote (D-097). */
+export type ResultMember = Member & { decision: OfficialDecision };
 
 /** A vote of the council that can be added as a result (ResultController). */
 export type ResultCandidate = {

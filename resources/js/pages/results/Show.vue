@@ -12,6 +12,7 @@ import { computed, ref } from 'vue';
 import ConfirmDialog from '@/components/ConfirmDialog.vue';
 import InputError from '@/components/InputError.vue';
 import NativeSelect from '@/components/NativeSelect.vue';
+import ResultViews from '@/components/results/ResultViews.vue';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import {
@@ -28,12 +29,22 @@ import { formatDateTime } from '@/composables/useFormat';
 import { t } from '@/i18n';
 import { index as affairsIndex } from '@/routes/workspaces/affairs';
 import { destroy, update } from '@/routes/workspaces/affairs/results';
-import type { DecisionRow, OfficialDecision, ResultDetail } from '@/types';
+import { show as personRoute } from '@/routes/workspaces/people';
+import type {
+    OfficialDecision,
+    ResultDetail,
+    ResultMember,
+    SeatMap,
+} from '@/types';
 
 /** An official result, with or without votes compared with it (D-082). */
 const props = defineProps<{
     affair: { id: string; title: string; shortNumber: string | null };
     result: ResultDetail;
+    /** Who took part, as on the day of the vote (D-097). */
+    members: ResultMember[];
+    committees: { id: number; name: string; title: string }[];
+    seatMap: SeatMap | null;
     votes: { id: string; title: string }[];
     options: { majorityRules: Record<string, string> };
     can: { update: boolean; delete: boolean };
@@ -73,7 +84,7 @@ const groups = computed(() => {
         string,
         { name: string; color: string | null } & Record<Column, number>
     >();
-    for (const row of props.result.rows) {
+    for (const row of props.members) {
         const name = row.parlGroup?.abbreviation ?? '';
         const group = byName.get(name) ?? {
             name,
@@ -96,30 +107,10 @@ const groups = computed(() => {
 });
 
 // --- Members -----------------------------------------------------------------------
-const search = ref('');
-// The database doesn't know that «ä» belongs to «a».
-const rows = computed(() =>
-    [...props.result.rows].sort((a, b) =>
-        a.name.localeCompare(b.name, 'de-CH'),
-    ),
-);
-const shown = computed(() => {
-    const words = search.value.toLowerCase().split(/\s+/).filter(Boolean);
-    return rows.value.filter((row) => {
-        const text =
-            `${row.name} ${row.canton ?? ''} ${row.parlGroup?.abbreviation ?? ''} ${t(`results.decisions.${row.decision}`)}`.toLowerCase();
-        return words.every((word) => text.includes(word));
-    });
-});
-const about = (row: DecisionRow) =>
-    [row.parlGroup?.abbreviation, row.canton].filter(Boolean).join(' · ');
-// Plain Ja and Nein: without a vote, nobody said which one is «ours».
-const CHIP: Record<Column, string> = {
-    yes: 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300',
-    no: 'bg-rose-100 text-rose-800 dark:bg-rose-950 dark:text-rose-300',
-    abstain:
-        'bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300',
-    others: 'bg-muted text-muted-foreground',
+// Guests have no person pages.
+const openPerson = (id: number) => {
+    if (!routes.isGuest)
+        router.visit(personRoute({ workspace: slug, person: id }));
 };
 
 // --- Edit and delete ------------------------------------------------------------------
@@ -330,39 +321,12 @@ const remove = () => {
 
         <section class="space-y-3">
             <h2 class="font-medium">{{ $t('results.show.members') }}</h2>
-            <Input
-                v-model="search"
-                type="search"
-                class="w-full sm:w-64"
-                :placeholder="$t('results.search')"
-                :aria-label="$t('results.search')"
+            <ResultViews
+                :members="members"
+                :committees="committees"
+                :seat-map="seatMap"
+                @open="openPerson"
             />
-            <ul
-                v-if="shown.length"
-                class="grid rounded-lg border text-sm sm:grid-cols-2"
-                data-test="decisions"
-            >
-                <li
-                    v-for="row in shown"
-                    :key="row.personId"
-                    class="flex items-center justify-between gap-3 border-b p-2"
-                >
-                    <span class="min-w-0"
-                        >{{ row.name }}
-                        <span class="text-xs text-muted-foreground">{{
-                            about(row)
-                        }}</span></span
-                    >
-                    <span
-                        class="shrink-0 rounded-full px-2 py-0.5 text-xs font-medium"
-                        :class="CHIP[columnOf(row.decision)]"
-                        >{{ $t(`results.decisions.${row.decision}`) }}</span
-                    >
-                </li>
-            </ul>
-            <p v-else class="text-sm text-muted-foreground" role="status">
-                {{ $t('results.noRows') }}
-            </p>
         </section>
     </div>
 
