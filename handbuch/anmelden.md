@@ -37,6 +37,10 @@ Gehen Sie auf die Startseite von Votometer und klicken Sie auf «Anmelden». Geb
 
 Nach der Anmeldung landen Sie direkt im Arbeitsbereich, den Sie zuletzt benutzt haben.
 
+### Nutzungsbedingungen
+
+Bei der ersten Anmeldung lesen Sie die **Nutzungsbedingungen** und klicken auf «Ich akzeptiere die Nutzungsbedingungen». Gibt es eine neue Fassung, bestätigen Sie sie bei der nächsten Anmeldung erneut. Bis dahin sind nur Ihre Einstellungen erreichbar. Nachlesen können Sie die Bedingungen jederzeit unter `/nutzungsbedingungen`. Der Text ist noch ein Entwurf; die rechtliche Prüfung steht aus.
+
 ### Passwort vergessen
 
 Klicken Sie auf der Anmeldeseite auf «Passwort vergessen?». Sie erhalten eine E-Mail mit einem Link, über den Sie ein neues Passwort setzen.
@@ -46,7 +50,7 @@ Klicken Sie auf der Anmeldeseite auf «Passwort vergessen?». Sie erhalten eine 
 Unter **Einstellungen → Sicherheit** (Menü unten links bei Ihrem Namen) finden Sie:
 
 - **Passwort ändern.**
-- **Zwei-Faktor-Anmeldung:** Zusätzlich zum Passwort geben Sie einen Code aus einer Authenticator-App ein (z. B. auf Ihrem Telefon). Für **Inhaber\*innen** eines Arbeitsbereichs ist das Pflicht: Votometer führt Sie nach der ersten Anmeldung direkt dorthin. Für alle anderen ist es freiwillig, aber empfohlen.
+- **Zwei-Faktor-Anmeldung:** Zusätzlich zum Passwort geben Sie einen Code aus einer Authenticator-App ein (z. B. auf Ihrem Telefon). Für **Inhaber\*innen** eines Arbeitsbereichs ist das Pflicht: Votometer führt Sie nach der ersten Anmeldung direkt dorthin. Wer einem [Kreis](./kreise.md) angehört, braucht sie für den Zugang zu Kommissionsinhalten. Für alle anderen ist es freiwillig, aber empfohlen.
 - **Passkeys:** Anmelden mit Fingerabdruck, Gesichtserkennung oder dem Sperrcode Ihres Geräts, ganz ohne Passwort.
 
 ::: warning Wiederherstellungscodes aufbewahren

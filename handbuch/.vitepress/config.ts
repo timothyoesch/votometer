@@ -63,6 +63,7 @@ export default defineConfig({
                     { text: 'Kommentare und Kontakte', link: '/kommentare' },
                     { text: 'Ratsmitglieder', link: '/ratsmitglieder' },
                     { text: 'Gäste einladen', link: '/gaeste' },
+                    { text: 'Kreise und Kommissionsarbeit', link: '/kreise' },
                 ],
             },
             {

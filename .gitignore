@@ -49,4 +49,5 @@ yarn-error.log
 /public/handbuch
 /handbuch/.vitepress/cache
 /handbuch/.vitepress/dist
+/handbuch/.vitepress/.temp
 /docs/v1.0.0

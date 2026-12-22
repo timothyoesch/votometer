@@ -40,7 +40,7 @@ Höchstzahl und Ablaufdatum gelten für **neue** Gäste. Wer schon dabei ist, be
 
 ## So treten Gäste bei
 
-Gäste öffnen den Link, geben ihren Namen ein und klicken auf «Beitreten». Der Zugang gilt für diesen Browser: Wer ihn dort wieder öffnet, arbeitet unter demselben Namen weiter. Auf einem anderen Gerät treten Gäste mit dem Link noch einmal bei und zählen dann als weiterer Gast.
+Gäste öffnen den Link, geben ihren Namen ein und klicken auf «Beitreten». Ein Hinweis auf der Seite verlinkt die Nutzungsbedingungen. Weil Gäste kein Konto haben, bestätigen sie diese nicht eigens. Der Zugang gilt für diesen Browser: Wer ihn dort wieder öffnet, arbeitet unter demselben Namen weiter. Auf einem anderen Gerät treten Gäste mit dem Link noch einmal bei und zählen dann als weiterer Gast.
 
 Alles, was Gäste beitragen, erscheint mit ihrem Namen und dem Zusatz «(Gast)». Änderungen an der Zählung sind wie gewohnt sofort bei allen sichtbar. Mitglieder mit `@` erwähnen können Gäste nicht.
 

@@ -19,6 +19,7 @@ Links in der Navigation finden Sie:
 - **Labels** – Ihre eigenen Stichworte für Geschäfte.
 - **Ratsmitglieder** – alle heutigen Mitglieder von National- und Ständerat.
 - **Mitglieder** – die Personen in Ihrem Arbeitsbereich.
+- **Kreise** – nur wenn die [Kommissionsarbeit](./kreise.md) eingeschaltet ist.
 
 ### Mehrere Arbeitsbereiche
 
