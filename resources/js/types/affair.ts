@@ -47,6 +47,9 @@ export type DocumentItem = {
     title: string;
     url: string | null;
     file: { name: string; size: number } | null;
+    /** Written in Votometer (D-098). */
+    isText: boolean;
+    isBriefing: boolean;
     createdAt: string | null;
 };
 
@@ -64,7 +67,8 @@ export type AffairDetail = AffairListItem & {
     businessTypeId: number | null;
     statusDate: string | null;
     submissionDate: string | null;
-    summary: string | null;
+    /** The pinned text document (D-098). */
+    briefing: { id: string; title: string; html: string } | null;
     curiaVistaUrl: string | null;
     official: {
         submittedBy: string | null;

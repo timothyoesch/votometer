@@ -488,8 +488,6 @@
             "status": "Status",
             "statusDate": "Stand vom",
             "submissionDate": "Eingereicht am",
-            "summary": "Zusammenfassung",
-            "summaryHelp": "Nur für Ihren Arbeitsbereich sichtbar.",
             "topics": "Themen",
             "labels": "Labels",
             "submittedBy": "Urheber*in",
@@ -537,9 +535,15 @@
             "file": "PDF-Datei",
             "fileHelp": "Höchstens 20 MB. Wird nur Mitgliedern des Arbeitsbereichs angezeigt.",
             "linkOrFile": "Geben Sie einen Link an oder laden Sie eine PDF-Datei hoch.",
+            "modeText": "Text schreiben",
             "modeLink": "Link",
             "modeFile": "Datei hochladen",
-            "deleteTitle": "Dokument löschen?"
+            "deleteTitle": "Dokument löschen?",
+            "text": {
+                "open": "Öffnen",
+                "briefing": "Briefing",
+                "help": "Ein Text, den Sie hier schreiben und gemeinsam bearbeiten. Jede gespeicherte Fassung bleibt erhalten."
+            }
         },
         "tabs": {
             "label": "Bereiche des Geschäfts",
@@ -890,7 +894,12 @@
         "discardDescription": "Der Text, den Sie geschrieben haben, geht verloren.",
         "discard": "Verwerfen",
         "openPanel": "Diskussion öffnen",
-        "noneForFilter": "Keine Kommentare für diesen Filter."
+        "noneForFilter": "Keine Kommentare für diesen Filter.",
+        "aboutPerson": "Betrifft Ratsmitglied",
+        "aboutAffair": "Das ganze Geschäft",
+        "resultingVote": "Haltung eintragen bei",
+        "allPeople": "Alle",
+        "filterPerson": "Ratsmitglied"
     },
     "people": {
         "open": "Personenseite öffnen →",
@@ -1145,6 +1154,40 @@
             "affairToo": "Das Geschäft {number} wird ebenfalls importiert.",
             "manual": "Das Geschäft {number} ist in diesem Arbeitsbereich von Hand erfasst. Resultate gibt es nur für Geschäfte aus Curia Vista.",
             "submit": "Importieren"
+        }
+    },
+    "documents": {
+        "placeholder": "Schreiben Sie hier …",
+        "help": "Ctrl/⌘ + S speichert. Jede Speicherung ist eine neue Version.",
+        "empty": "Dieses Dokument ist noch leer.",
+        "saved": "Version {version}, gespeichert am {date}",
+        "savedBy": "Version {version}, gespeichert von {name} am {date}",
+        "discard": "Ihre Änderungen sind nicht gespeichert. Trotzdem schliessen?",
+        "conflictHelp": "Ihre Änderungen sind noch im Editor. Kopieren Sie, was Sie behalten möchten, laden Sie die neue Fassung und fügen Sie es dort ein.",
+        "loadLatest": "Neue Fassung laden",
+        "conflictReplace": "Die neue Fassung ersetzt den Text im Editor. Ihre ungespeicherten Änderungen gehen verloren. Fortfahren?",
+        "pin": "Als Briefing anheften",
+        "unpin": "Nicht mehr als Briefing",
+        "markdown": "Markdown herunterladen",
+        "versions": "Versionen",
+        "version": "Version {version}",
+        "current": "aktuell",
+        "restoredFrom": "wiederhergestellt aus Version {version}",
+        "viewing": "Sie sehen Version {version}, nicht die aktuelle Fassung.",
+        "backToCurrent": "Zur aktuellen Fassung",
+        "restore": "Diese Version wiederherstellen",
+        "restoreConfirm": "Version {version} wird zur neuen aktuellen Fassung. Die bisherige bleibt in den Versionen erhalten.",
+        "format": {
+            "heading1": "Überschrift 1",
+            "heading2": "Überschrift 2",
+            "heading3": "Überschrift 3",
+            "strike": "Durchgestrichen",
+            "table": "Tabelle einfügen",
+            "addRow": "Zeile",
+            "addColumn": "Spalte",
+            "deleteRow": "Zeile löschen",
+            "deleteColumn": "Spalte löschen",
+            "deleteTable": "Tabelle löschen"
         }
     }
 }

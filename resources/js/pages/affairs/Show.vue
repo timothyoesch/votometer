@@ -11,8 +11,10 @@ import {
     ArrowDown,
     ArrowUp,
     ExternalLink,
+    FilePen,
     FileText,
     Link2,
+    Pin,
     MoreHorizontal,
     Pencil,
     Plus,
@@ -27,6 +29,8 @@ import InputError from '@/components/InputError.vue';
 import LabelBadge from '@/components/LabelBadge.vue';
 import LabelPicker from '@/components/LabelPicker.vue';
 import NativeSelect from '@/components/NativeSelect.vue';
+import SearchableSelect from '@/components/SearchableSelect.vue';
+import type { SearchableOption } from '@/lib/search';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import {
@@ -96,6 +100,8 @@ const props = defineProps<{
         positions: Record<string, string>;
         majorityRules: Record<string, string>;
         labels: LabelChip[];
+        stances: Record<string, string>;
+        channels: Record<string, string>;
     };
     can: {
         update: boolean;
@@ -111,6 +117,9 @@ const props = defineProps<{
     comments: CommentItem[];
     mentionable: Mentionable[];
     officialChanges: OfficialChangeItem[];
+    /** «Betrifft Ratsmitglied» (D-098). */
+    people: SearchableOption[];
+    resultingVotes: { id: string; label: string }[];
 }>();
 
 const page = usePage();
@@ -234,9 +243,17 @@ const runResync = () =>
 const importRelated = (shortNumber: string) =>
     router.post(importMethod(slug.value).url, { short_number: shortNumber });
 
-// --- Add a document (dialog): a link or a PDF upload -----------------------
+// --- Add a document (dialog): a text, a link or a PDF upload ---------------
 const documentDialog = ref(false);
-const documentMode = ref<'link' | 'file'>('link');
+const documentMode = ref<'text' | 'link' | 'file'>('text');
+// «Text» is the mode, not a kind to pick.
+const fileKinds = computed(() =>
+    Object.fromEntries(
+        Object.entries(props.options.documentKinds).filter(
+            ([kind]) => kind !== 'text',
+        ),
+    ),
+);
 const documentForm = useForm<{
     kind: string;
     title: string;
@@ -251,9 +268,11 @@ const documentForm = useForm<{
 const addDocument = () => {
     documentForm
         .transform((data) =>
-            documentMode.value === 'link'
-                ? { kind: data.kind, title: data.title, url: data.url }
-                : { kind: data.kind, title: data.title, file: data.file },
+            documentMode.value === 'text'
+                ? { kind: 'text', title: data.title }
+                : documentMode.value === 'link'
+                  ? { kind: data.kind, title: data.title, url: data.url }
+                  : { kind: data.kind, title: data.title, file: data.file },
         )
         .post(storeDocument(params.value).url, {
             preserveScroll: true,
@@ -269,6 +288,39 @@ const urlPlaceholder = 'https://';
 const onFile = (event: Event) => {
     documentForm.file = (event.target as HTMLInputElement).files?.[0] ?? null;
 };
+
+// --- Diskussion: filter by the member a comment is about (D-098) -------------
+const personFilter = ref('');
+const commentPeople = computed<SearchableOption[]>(() => {
+    const counts = new Map<string, { label: string; count: number }>();
+    for (const c of props.comments) {
+        if (c.subject.type !== 'person') continue;
+        const entry = counts.get(c.subject.id) ?? {
+            label: c.subject.label ?? c.subject.id,
+            count: 0,
+        };
+        entry.count++;
+        counts.set(c.subject.id, entry);
+    }
+    return [
+        { value: '', label: t('comments.allPeople') },
+        ...[...counts.entries()]
+            .map(([value, { label, count }]) => ({
+                value,
+                label: `${label} (${count})`,
+            }))
+            .sort((a, b) => a.label.localeCompare(b.label, 'de-CH')),
+    ];
+});
+const shownComments = computed(() =>
+    personFilter.value === ''
+        ? props.comments
+        : props.comments.filter(
+              (c) =>
+                  c.subject.type === 'person' &&
+                  c.subject.id === personFilter.value,
+          ),
+);
 
 const councilName = (code: string | null) =>
     code ? (props.options.councils[code] ?? code) : '–';
@@ -435,15 +487,32 @@ const hasDetails = computed(
                 >
             </TabsList>
 
-            <!-- Overview: our summary and the votes -->
+            <!-- Overview: the Briefing (D-098) and the votes -->
             <TabsContent value="uebersicht" class="space-y-6">
-                <section v-if="affair.summary" class="space-y-1">
-                    <h2 class="text-sm font-medium text-muted-foreground">
-                        {{ $t('affairs.fields.summary') }}
-                    </h2>
-                    <p class="text-sm whitespace-pre-line">
-                        {{ affair.summary }}
-                    </p>
+                <section
+                    v-if="affair.briefing"
+                    class="space-y-2 rounded-lg border bg-card p-4"
+                    data-test="briefing"
+                >
+                    <div class="flex items-center justify-between gap-3">
+                        <h2
+                            class="flex items-center gap-1.5 text-sm font-medium text-muted-foreground"
+                        >
+                            <Pin class="size-3.5" />{{ affair.briefing.title }}
+                        </h2>
+                        <Link
+                            :href="
+                                routes.document({
+                                    ...params,
+                                    document: affair.briefing.id,
+                                })
+                            "
+                            class="text-sm underline-offset-4 hover:underline"
+                            >{{ $t('affairs.documents.text.open') }}</Link
+                        >
+                    </div>
+                    <!-- eslint-disable-next-line vue/no-v-html -- rendered on the server from checked JSON (D-055) -->
+                    <div class="prose-document" v-html="affair.briefing.html" />
                 </section>
 
                 <section class="space-y-3">
@@ -724,15 +793,40 @@ const hasDetails = computed(
             <TabsContent value="diskussion">
                 <CommentSection
                     :description="$t('comments.affairHelp')"
-                    :comments="comments"
+                    :count="comments.length"
+                    :comments="shownComments"
                     :workspace="slug"
                     :affair-id="affair.id"
                     :subject="{ type: 'affair', id: affair.id }"
                     :mentionable="mentionable"
                     :can-comment="can.comment"
+                    :people="people"
+                    :resulting-votes="resultingVotes"
+                    :stances="options.stances"
+                    :channels="options.channels"
+                    :empty-text="
+                        comments.length
+                            ? $t('comments.noneForFilter')
+                            : undefined
+                    "
                     show-subject
                     :reload-only="['comments']"
-                />
+                >
+                    <template v-if="commentPeople.length > 1" #filters>
+                        <div class="flex items-center gap-2 text-sm">
+                            <Label for="comment-person-filter">{{
+                                $t('comments.filterPerson')
+                            }}</Label>
+                            <SearchableSelect
+                                id="comment-person-filter"
+                                v-model="personFilter"
+                                :options="commentPeople"
+                                class="w-64"
+                                data-test="comment-person-filter"
+                            />
+                        </div>
+                    </template>
+                </CommentSection>
             </TabsContent>
 
             <!-- Documents -->
@@ -763,15 +857,33 @@ const hasDetails = computed(
                         :key="document.id"
                         class="flex items-center gap-3 p-3 text-sm"
                     >
+                        <FilePen
+                            v-if="document.isText"
+                            class="size-4 shrink-0 text-muted-foreground"
+                        />
                         <FileText
-                            v-if="document.file"
+                            v-else-if="document.file"
                             class="size-4 shrink-0 text-muted-foreground"
                         />
                         <Link2
                             v-else
                             class="size-4 shrink-0 text-muted-foreground"
                         />
+                        <Link
+                            v-if="document.isText"
+                            :href="
+                                routes.document({
+                                    ...params,
+                                    document: document.id,
+                                })
+                            "
+                            class="min-w-0 flex-1 truncate hover:underline"
+                            data-test="text-document"
+                        >
+                            {{ document.title }}
+                        </Link>
                         <a
+                            v-else
                             :href="
                                 document.file
                                     ? routes.document({
@@ -786,6 +898,11 @@ const hasDetails = computed(
                         >
                             {{ document.title }}
                         </a>
+                        <Badge v-if="document.isBriefing" variant="secondary"
+                            ><Pin class="size-3" />{{
+                                $t('affairs.documents.text.briefing')
+                            }}</Badge
+                        >
                         <Badge variant="outline">{{
                             document.kindLabel
                         }}</Badge>
@@ -1021,15 +1138,40 @@ const hasDetails = computed(
                         $t('affairs.documents.fileHelp')
                     }}</DialogDescription>
                 </DialogHeader>
+                <div class="flex gap-4 text-sm">
+                    <label
+                        v-for="mode in ['text', 'link', 'file'] as const"
+                        :key="mode"
+                        class="flex items-center gap-2"
+                    >
+                        <input
+                            v-model="documentMode"
+                            type="radio"
+                            :value="mode"
+                            :data-test="`document-mode-${mode}`"
+                        />
+                        {{
+                            $t(
+                                `affairs.documents.mode${mode[0].toUpperCase()}${mode.slice(1)}`,
+                            )
+                        }}
+                    </label>
+                </div>
+                <p
+                    v-if="documentMode === 'text'"
+                    class="text-sm text-muted-foreground"
+                >
+                    {{ $t('affairs.documents.text.help') }}
+                </p>
                 <div class="grid gap-3 sm:grid-cols-2">
-                    <div class="grid gap-1">
+                    <div v-if="documentMode !== 'text'" class="grid gap-1">
                         <Label for="doc-kind">{{
                             $t('affairs.documents.kind')
                         }}</Label>
                         <NativeSelect
                             id="doc-kind"
                             v-model="documentForm.kind"
-                            :options="options.documentKinds"
+                            :options="fileKinds"
                         />
                     </div>
                     <div class="grid gap-1">
@@ -1045,24 +1187,6 @@ const hasDetails = computed(
                         <InputError :message="documentForm.errors.title" />
                     </div>
                 </div>
-                <div class="flex gap-4 text-sm">
-                    <label class="flex items-center gap-2">
-                        <input
-                            v-model="documentMode"
-                            type="radio"
-                            value="link"
-                        />
-                        {{ $t('affairs.documents.modeLink') }}
-                    </label>
-                    <label class="flex items-center gap-2">
-                        <input
-                            v-model="documentMode"
-                            type="radio"
-                            value="file"
-                        />
-                        {{ $t('affairs.documents.modeFile') }}
-                    </label>
-                </div>
                 <div v-if="documentMode === 'link'" class="grid gap-1">
                     <Label for="doc-url">{{
                         $t('affairs.documents.url')
@@ -1075,7 +1199,7 @@ const hasDetails = computed(
                     />
                     <InputError :message="documentForm.errors.url" />
                 </div>
-                <div v-else class="grid gap-1">
+                <div v-else-if="documentMode === 'file'" class="grid gap-1">
                     <Label for="doc-file">{{
                         $t('affairs.documents.file')
                     }}</Label>

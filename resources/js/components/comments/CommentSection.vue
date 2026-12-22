@@ -5,6 +5,7 @@ import CommentComposer from '@/components/comments/CommentComposer.vue';
 import CommentThread from '@/components/comments/CommentThread.vue';
 import ConfirmDialog from '@/components/ConfirmDialog.vue';
 import { Button } from '@/components/ui/button';
+import type { SearchableOption } from '@/lib/search';
 import type { CommentItem, Mentionable } from '@/types';
 
 /**
@@ -34,6 +35,9 @@ const props = withDefaults(
         channels?: Record<string, string>;
         resultingVote?: { id: string; label: string } | null;
         stances?: Record<string, string>;
+        /** «Betrifft Ratsmitglied» (D-098). */
+        people?: SearchableOption[];
+        resultingVotes?: { id: string; label: string }[];
         showSubject?: boolean;
         showAffair?: boolean;
         reloadOnly?: string[];
@@ -114,6 +118,8 @@ defineExpose({ open: show, close });
                 :channels="channels"
                 :resulting-vote="resultingVote"
                 :stances="stances"
+                :people="people"
+                :resulting-votes="resultingVotes"
                 :reload-only="reloadOnly"
                 autofocus
                 cancellable
