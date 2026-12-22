@@ -64,6 +64,9 @@ class ScenarioSourceSearch
             ->leftJoin('official_votes', 'official_votes.id', '=', 'results.official_vote_id')
             ->whereHas('vote', fn (Builder $q) => $q->where('council', $vote->council)->whereHas('affair'))
             ->when($actor instanceof Guest, fn (Builder $q) => $q->where('votes.affair_id', $vote->affair_id))
+            // Kommission scenarios are no source elsewhere (rule 2, D-103);
+            // within the same Entscheid they are.
+            ->where(fn (Builder $q) => $q->whereNull('votes.committee_id')->orWhere('scenarios.vote_id', $vote->id))
             ->with(['vote.affair', 'vote.result.officialVote']);
 
         foreach ($words as $word) {

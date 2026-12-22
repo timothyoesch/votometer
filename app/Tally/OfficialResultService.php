@@ -19,6 +19,7 @@ use App\Support\Audit;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
+use LogicException;
 
 /**
  * Official results of an affair (D-082): add from the source, edit, delete,
@@ -142,6 +143,11 @@ class OfficialResultService
      */
     public function link(Vote $vote, Result $result, User $by): void
     {
+        // A roll call of a council never belongs to a Kommissions-Entscheid (D-103).
+        if ($vote->isCommitteeDecided()) {
+            throw new LogicException('A Kommissions-Entscheid has no roll call.');
+        }
+
         // Bring all scenarios up to date once more; from now on they stay as they are.
         $this->roster->mainScenario($vote, $by);
         foreach ($vote->scenarios()->get() as $scenario) {

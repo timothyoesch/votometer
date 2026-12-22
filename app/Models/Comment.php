@@ -7,6 +7,7 @@ use App\Enums\ContactChannel;
 use App\Enums\Stance;
 use App\Models\Concerns\BelongsToWorkspace;
 use App\Models\Concerns\HasActors;
+use App\Models\Concerns\HasCommitteeVisibility;
 use Carbon\CarbonImmutable;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Model;
@@ -26,6 +27,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  * @property string|null $affair_id null: general note about a person (D-058)
  * @property string $commentable_type affair|vote|scenario|person
  * @property string $commentable_id
+ * @property string|null $context_vote_id The Entscheid it was written in (D-103).
  * @property string|null $parent_id
  * @property CommentKind $kind
  * @property array<string, mixed> $body_json
@@ -47,7 +49,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  */
 class Comment extends Model
 {
-    use BelongsToWorkspace, HasActors, HasUuids, SoftDeletes;
+    use BelongsToWorkspace, HasActors, HasCommitteeVisibility, HasUuids, SoftDeletes;
 
     public const SUBJECTS = ['affair', 'vote', 'scenario', 'person'];
 
@@ -71,6 +73,14 @@ class Comment extends Model
     public function affair(): BelongsTo
     {
         return $this->belongsTo(Affair::class);
+    }
+
+    /**
+     * @return BelongsTo<Vote, $this>
+     */
+    public function contextVote(): BelongsTo
+    {
+        return $this->belongsTo(Vote::class, 'context_vote_id');
     }
 
     /**

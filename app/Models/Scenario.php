@@ -4,6 +4,7 @@ namespace App\Models;
 
 use App\Models\Concerns\BelongsToWorkspace;
 use App\Models\Concerns\HasActors;
+use App\Models\Concerns\HasCommitteeVisibility;
 use Carbon\CarbonImmutable;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Model;
@@ -34,7 +35,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  */
 class Scenario extends Model
 {
-    use BelongsToWorkspace, HasActors, HasUuids, SoftDeletes;
+    use BelongsToWorkspace, HasActors, HasCommitteeVisibility, HasUuids, SoftDeletes;
 
     protected $fillable = ['name', 'description', 'is_main'];
 

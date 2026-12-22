@@ -2,6 +2,7 @@
 
 namespace App\Providers;
 
+use App\Committees\CommitteeVisibility;
 use App\Guests\GuestService;
 use App\Guests\GuestSession;
 use App\Models\Affair;
@@ -55,6 +56,7 @@ class AppServiceProvider extends ServiceProvider
     public function register(): void
     {
         $this->app->scoped(CurrentWorkspace::class);
+        $this->app->scoped(CommitteeVisibility::class);
         $this->app->scoped(CurrentActor::class);
 
         // «ss» instead of «ß» in all German translations, including vendor packages.

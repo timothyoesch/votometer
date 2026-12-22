@@ -49,10 +49,11 @@ class CommentService
         Actor $author,
         ?Comment $parent = null,
         array $contact = [],
+        ?string $contextVoteId = null,
     ): Comment {
         $rendered = $this->render($workspace->id, $body, $author);
 
-        return DB::transaction(function () use ($workspace, $affair, $subjectType, $subjectId, $body, $kind, $author, $parent, $contact, $rendered) {
+        return DB::transaction(function () use ($workspace, $affair, $subjectType, $subjectId, $body, $kind, $author, $parent, $contact, $rendered, $contextVoteId) {
             $comment = new Comment([
                 // Null: a general note about a member (D-058).
                 'affair_id' => $affair?->id,
@@ -66,6 +67,8 @@ class CommentService
                 'body_text' => $rendered['text'],
                 'contact_date' => $kind === CommentKind::ContactLog ? ($contact['date'] ?? null) : null,
                 'contact_channel' => $kind === CommentKind::ContactLog ? ($contact['channel'] ?? null) : null,
+                // Replies stay in the context of their thread (D-103).
+                'context_vote_id' => $parent !== null ? $parent->context_vote_id : $contextVoteId,
             ]);
             $comment->workspace_id = $workspace->id;
             $comment->setActor('author', $author);

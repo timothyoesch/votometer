@@ -29,4 +29,5 @@ return [
         'action' => 'Kommentar ansehen',
     ],
 
+    'committee_stance_elsewhere' => 'Eine Haltung zu einem Kommissions-Entscheid erfassen Sie nur auf dessen Seite, und von dort nur für ihn.',
 ];

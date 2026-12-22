@@ -28,7 +28,8 @@ class PersonHints
             return [];
         }
 
-        $rows = Assessment::query()
+        // Never from Kommission content, not even for Kreis members (rule 2, D-103).
+        $rows = Assessment::query()->outsideCommittees()
             ->where('assessments.workspace_id', $workspaceId)
             ->where('person_id', $person->id)
             ->where('off_roster', false)

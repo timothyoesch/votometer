@@ -56,7 +56,8 @@ class PersonController extends Controller
             ->pluck('affair_member_owners.person_id')
             ->flip();
 
-        $commentCounts = Comment::query()
+        // Never Kommission content on the people pages (rule 2, D-103).
+        $commentCounts = Comment::query()->outsideCommittees()
             ->where('workspace_id', $workspace->id)
             ->where('commentable_type', 'person')
             ->selectRaw('commentable_id, count(*) as total')
@@ -100,7 +101,7 @@ class PersonController extends Controller
         $assessments = $hints->for($person, $workspace->id);
         $comments = CommentFeed::forPerson($person, $workspace->id)->get();
 
-        $events = AssessmentEvent::query()
+        $events = AssessmentEvent::query()->outsideCommittees()
             ->where('workspace_id', $workspace->id)
             ->where('person_id', $person->id)
             ->with(['actor'])

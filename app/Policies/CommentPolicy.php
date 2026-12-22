@@ -6,6 +6,7 @@ use App\Contracts\Actor;
 use App\Enums\WorkspaceRole;
 use App\Models\Affair;
 use App\Models\Comment;
+use App\Policies\Concerns\ChecksCommitteeVisibility;
 use App\Policies\Concerns\ChecksWorkspaceRole;
 
 /**
@@ -14,7 +15,7 @@ use App\Policies\Concerns\ChecksWorkspaceRole;
  */
 class CommentPolicy
 {
-    use ChecksWorkspaceRole;
+    use ChecksCommitteeVisibility, ChecksWorkspaceRole;
 
     /**
      * @param  Affair|null  $affair  guests may only comment in their own affair

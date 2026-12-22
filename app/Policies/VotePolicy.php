@@ -4,6 +4,7 @@ namespace App\Policies;
 
 use App\Contracts\Actor;
 use App\Models\Vote;
+use App\Policies\Concerns\ChecksCommitteeVisibility;
 use App\Policies\Concerns\ChecksWorkspaceRole;
 
 /**
@@ -11,7 +12,7 @@ use App\Policies\Concerns\ChecksWorkspaceRole;
  */
 class VotePolicy
 {
-    use ChecksWorkspaceRole;
+    use ChecksCommitteeVisibility, ChecksWorkspaceRole;
 
     public function viewAny(Actor $actor): bool
     {
@@ -42,7 +43,8 @@ class VotePolicy
      */
     public function linkResult(Actor $actor, Vote $vote): bool
     {
-        return $vote->affair->official_affair_id !== null && $this->canEdit($actor, $vote->workspace_id);
+        // Kommissionen have no roll calls; their totals come with Phase 10 (D-103).
+        return ! $vote->isCommitteeDecided() && $vote->affair->official_affair_id !== null && $this->canEdit($actor, $vote->workspace_id);
     }
 
     public function delete(Actor $actor, Vote $vote): bool

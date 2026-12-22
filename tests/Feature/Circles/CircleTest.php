@@ -3,16 +3,12 @@
 use App\Enums\Council;
 use App\Enums\WorkspaceRole;
 use App\Models\Circle;
-use App\Models\Parliament\Committee;
-use App\Models\Parliament\CommitteeMembership;
-use App\Models\Parliament\Person;
 use App\Models\User;
 use App\Models\Workspace;
 use App\Notifications\OwnerJoinedCircle;
 use Carbon\CarbonImmutable;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Notification;
-use Illuminate\Support\Str;
 use Inertia\Testing\AssertableInertia;
 use Spatie\Activitylog\Models\Activity;
 
@@ -32,29 +28,6 @@ beforeEach(function () {
 });
 
 /** A Kommission with one current member. */
-function kommission(string $abbreviation, ?Council $council, array $data = [], ?string $memberUntil = null): Committee
-{
-    static $number = 100;
-    $committee = Committee::query()->create(['parl_number' => ++$number, 'abbreviation' => $abbreviation, 'name_de' => "Kommission {$abbreviation}", 'council' => $council, ...$data]);
-    CommitteeMembership::query()->create([
-        'parl_id' => (string) Str::uuid(), 'person_id' => Person::factory()->create()->id, 'committee_id' => $committee->id,
-        'function_code' => 1, 'start_date' => '2023-12-04', 'end_date' => $memberUntil,
-    ]);
-
-    return $committee;
-}
-
-function circleIn(Workspace $workspace, string $name, array $committees = [], array $members = []): Circle
-{
-    $circle = new Circle(['name' => $name]);
-    $circle->workspace_id = $workspace->id;
-    $circle->save();
-    $circle->committees()->sync(array_map(fn (Committee $c) => $c->id, $committees));
-    $circle->members()->attach(array_map(fn (User $u) => $u->id, $members));
-
-    return $circle;
-}
-
 function circlesUrl(string $name = 'index', array $extra = []): string
 {
     return route("workspaces.circles.{$name}", [test()->workspace, ...$extra]);

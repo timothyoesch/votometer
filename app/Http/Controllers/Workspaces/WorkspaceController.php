@@ -72,7 +72,8 @@ class WorkspaceController extends Controller
         $user = $request->user();
         $role = $user->roleIn($workspace) ?? WorkspaceRole::Viewer;
 
-        $upcoming = Vote::query()
+        // Never Kommissions-Entscheide on the dashboard (rule 2, D-103).
+        $upcoming = Vote::query()->outsideCommittees()
             ->with(['affair:id,title,short_number', 'result.officialVote', 'author'])
             ->whereIn('status', VoteStatus::openValues())
             ->whereDate('planned_date', '>=', CarbonImmutable::today())

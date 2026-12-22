@@ -2,6 +2,7 @@
 
 namespace App\Http\Presenters;
 
+use App\Committees\CommitteeVisibility;
 use App\Models\Affair;
 use App\Models\AffairDocument;
 use App\Models\Label;
@@ -140,6 +141,13 @@ class AffairPresenter
             'majorityRuleLabel' => $vote->majority_rule->label(),
             'position' => $vote->position,
             'result' => $vote->result === null ? null : ResultPresenter::summary($vote, $vote->result->officialVote),
+            // Kommissions-Entscheid (D-103): who decides and who sees it.
+            'committee' => $vote->committee === null ? null : [
+                'id' => $vote->committee->id,
+                'abbreviation' => $vote->committee->abbreviation ?? $vote->committee->name_de,
+                'name' => $vote->committee->name_de,
+                'circles' => CommitteeVisibility::circleNames($vote),
+            ],
         ];
     }
 

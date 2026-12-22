@@ -43,7 +43,7 @@ class AffairPage
         $gate = Gate::forUser($actor);
 
         $affair->load([
-            'businessType', 'labels', 'topics', 'documents.media', 'votes.officialBill', 'votes.author', 'votes.result.officialVote', 'results.officialVote',
+            'businessType', 'labels', 'topics', 'documents.media', 'votes.officialBill', 'votes.author', 'votes.committee', 'votes.result.officialVote', 'results.officialVote',
             'officialAffair.bills', 'officialAffair.rapporteurs.person', 'officialAffair.rapporteurs.bill',
             'officialAffair.relations',
         ]);
@@ -125,7 +125,8 @@ class AffairPage
 
         return array_values($affair->votes
             ->filter(function (Vote $vote) use ($gate, $affair) {
-                if ($vote->hasResult()) {
+                // The Diskussion is outside every Kommission (D-103).
+                if ($vote->hasResult() || $vote->isCommitteeDecided()) {
                     return false;
                 }
                 $main = $vote->scenarios()->where('is_main', true)->first();

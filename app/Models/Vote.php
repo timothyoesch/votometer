@@ -9,6 +9,7 @@ use App\Enums\VoteKind;
 use App\Enums\VoteStatus;
 use App\Enums\VoteType;
 use App\Models\Concerns\BelongsToWorkspace;
+use App\Models\Concerns\HasCommitteeVisibility;
 use App\Models\Parliament\Committee;
 use App\Models\Parliament\OfficialBill;
 use App\Models\Parliament\Person;
@@ -60,7 +61,7 @@ use LogicException;
 class Vote extends Model
 {
     /** @use HasFactory<VoteFactory> */
-    use BelongsToWorkspace, HasFactory, HasUuids, SoftDeletes;
+    use BelongsToWorkspace, HasCommitteeVisibility, HasFactory, HasUuids, SoftDeletes;
 
     protected $fillable = [
         'council', 'type', 'status', 'author_person_id', 'submitted_on', 'title', 'description',
@@ -168,6 +169,12 @@ class Vote extends Model
     public function committee(): BelongsTo
     {
         return $this->belongsTo(Committee::class);
+    }
+
+    /** Decided by a Kommission: Kommission content (D-103). */
+    public function isCommitteeDecided(): bool
+    {
+        return $this->committee_id !== null;
     }
 
     public function isAntrag(): bool

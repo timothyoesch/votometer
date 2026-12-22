@@ -161,7 +161,8 @@ class Affair extends Model
      */
     public function scopeWithNextVoteId(Builder $query): void
     {
-        $query->addSelect(['next_vote_id' => Vote::query()
+        // Kommissions-Entscheide stay out of the lists (D-103).
+        $query->addSelect(['next_vote_id' => Vote::query()->outsideCommittees()
             ->select('votes.id')
             ->whereColumn('votes.affair_id', 'affairs.id')
             ->whereIn('votes.status', VoteStatus::openValues())
