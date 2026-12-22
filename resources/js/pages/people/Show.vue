@@ -2,6 +2,7 @@
 import { Head, Link, setLayoutProps, usePage } from '@inertiajs/vue3';
 import { computed, ref } from 'vue';
 import CommentSection from '@/components/comments/CommentSection.vue';
+import InterestsPanel from '@/components/people/InterestsPanel.vue';
 import SearchableSelect from '@/components/SearchableSelect.vue';
 import type { SearchableOption } from '@/lib/search';
 import { Badge } from '@/components/ui/badge';
@@ -21,6 +22,7 @@ import type {
     MatchSummary,
     Mentionable,
     OfficialDecision,
+    PersonInterests,
     ResultMatch,
     Stance,
 } from '@/types';
@@ -71,6 +73,8 @@ const props = defineProps<{
         } | null;
     }[];
     assessments: Hint[];
+    /** Register and Lobbywatch (D-100). */
+    interests: PersonInterests;
     accuracy: MatchSummary;
     owners: { affairId: string; affair: string; name: string }[];
     /** The newest affairs; the select searches the rest on the server. */
@@ -91,7 +95,12 @@ setLayoutProps({
     ],
 });
 
-const tab = useTabQuery(['kommentare', 'haltungen', 'verlauf'] as const);
+const tab = useTabQuery([
+    'kommentare',
+    'haltungen',
+    'interessen',
+    'verlauf',
+] as const);
 
 // '' = general note about the person, without an affair (D-058).
 const affairForComment = ref('');
@@ -195,6 +204,12 @@ const channels = computed(() => ({
                         assessments.length
                     }}</span>
                 </TabsTrigger>
+                <TabsTrigger value="interessen">
+                    {{ $t('people.tabs.interests') }}
+                    <span class="text-xs text-muted-foreground tabular-nums">{{
+                        interests.register.items.length
+                    }}</span>
+                </TabsTrigger>
                 <TabsTrigger value="verlauf">
                     {{ $t('people.tabs.history') }}
                     <span class="text-xs text-muted-foreground tabular-nums">{{
@@ -244,6 +259,10 @@ const channels = computed(() => ({
                         </div>
                     </template>
                 </CommentSection>
+            </TabsContent>
+
+            <TabsContent value="interessen">
+                <InterestsPanel :interests="interests" />
             </TabsContent>
 
             <TabsContent value="haltungen" class="space-y-3">

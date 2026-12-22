@@ -75,6 +75,7 @@ Route::prefix('guest/{affair}')
         Route::get('documents/{document}', [GuestController::class, 'document'])->name('documents.show');
         Route::get('documents/{document}/markdown', [GuestController::class, 'documentMarkdown'])->name('documents.markdown');
         Route::get('portraits/{person}', [GuestController::class, 'portrait'])->withoutScopedBindings()->name('portraits.show');
+        Route::get('interests', [GuestController::class, 'interests'])->name('interests');
     });
 
 // No «verified» here: accounts from a copied invitation link use their
@@ -189,6 +190,7 @@ Route::middleware(['auth'])->group(function () {
                 Route::delete('comments/{comment}', [CommentController::class, 'destroy'])->name('comments.destroy');
                 Route::put('affairs/{affair}/owners', [AffairOwnerController::class, 'update'])->name('affairs.owners.update');
                 Route::get('affairs/{affair}/hints', [PersonController::class, 'hints'])->name('affairs.hints');
+                Route::get('affairs/{affair}/interests', [PersonController::class, 'interests'])->name('affairs.interests');
                 // Persons are global parliament data: no scoped binding; the
                 // page only shows what the current workspace knows.
                 Route::get('people', [PersonController::class, 'index'])->name('people.index');

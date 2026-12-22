@@ -932,7 +932,8 @@
             "label": "Bereiche der Personenseite",
             "comments": "Kommentare und Kontakte",
             "assessments": "Haltungen",
-            "history": "Verlauf"
+            "history": "Verlauf",
+            "interests": "Interessenbindungen"
         },
         "addNote": "Notiz hinzufügen"
     },
@@ -1189,5 +1190,42 @@
             "deleteColumn": "Spalte löschen",
             "deleteTable": "Tabelle löschen"
         }
+    },
+    "interests": {
+        "title": "Interessenbindungen",
+        "register": "Register der Interessenbindungen",
+        "registerHelp": "Was das Ratsmitglied selbst offengelegt hat, aus dem Register der Bundesversammlung.",
+        "registerSource": "Quelle: Register der Interessenbindungen, parlament.ch",
+        "updated": "Stand {date}",
+        "noRegister": "Keine Einträge im Register.",
+        "paid": "bezahlt",
+        "unpaid": "ehrenamtlich",
+        "since": "seit {date}",
+        "lobbywatch": "Lobbywatch",
+        "lobbywatchHelp": "Recherchen von Lobbywatch.ch mit Einordnung in Branchen und Lobbygruppen. Lobbywatch führt mehr Bindungen als das Register, z. B. parlamentarische Gruppen.",
+        "lobbywatchSource": "Daten: Lobbywatch.ch, Lizenz CC BY-SA 4.0, gekürzt",
+        "licence": "Lizenz",
+        "profile": "Profil auf Lobbywatch.ch",
+        "notListed": "Lobbywatch führt dieses Ratsmitglied noch nicht.",
+        "search": "Auf Lobbywatch.ch suchen",
+        "effectiveness": "Wirksamkeit",
+        "levels": {
+            "hoch": "hoch",
+            "mittel": "mittel",
+            "tief": "tief"
+        },
+        "countsLine": "{hoch} hoch, {mittel} mittel, {tief} tief",
+        "branches": "Branchen",
+        "allBranches": "Alle Branchen",
+        "filterBranch": "Nach Branche filtern",
+        "noLobbywatch": "Keine Bindungen bei Lobbywatch.",
+        "guests": "Zutrittsberechtigte",
+        "guestsHelp": "Personen, die laut Lobbywatch einen Zutrittsausweis dieses Ratsmitglieds haben oder hatten. Lobbywatch unterscheidet in seinen Daten nicht zwischen heutigen und früheren Zutrittsberechtigten; die heutigen zeigt das Profil auf Lobbywatch.ch.",
+        "guestsLabel": "inkl. frühere",
+        "noGuests": "Keine Zutrittsberechtigten erfasst.",
+        "noMandates": "Keine Mandate erfasst.",
+        "more": "und {count} weitere | und {count} weitere",
+        "showAll": "Alle auf der Personenseite",
+        "loading": "Wird geladen …"
     }
 }

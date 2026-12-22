@@ -17,6 +17,7 @@ use App\Models\Parliament\Person;
 use App\Models\Scenario;
 use App\Models\User;
 use App\Models\Workspace;
+use App\Parliament\InterestPresenter;
 use App\Parliament\Roster;
 use App\Tally\PersonHints;
 use App\Tally\ResultComparison;
@@ -144,6 +145,8 @@ class PersonController extends Controller
                 ];
             }),
             'assessments' => $assessments,
+            // Register of interests and Lobbywatch (D-100).
+            'interests' => InterestPresenter::full($person),
             // How often the main scenarios were right about this member.
             'accuracy' => ResultComparison::summary(array_filter(array_column($assessments, 'match'))),
             'owners' => DB::table('affair_member_owners')
@@ -174,6 +177,28 @@ class PersonController extends Controller
         $person = Person::query()->findOrFail((int) $request->validate(['person' => ['required', 'integer']])['person']);
 
         return response()->json(['hints' => $hints->for($person, $workspace->id, $affair)]);
+    }
+
+    /**
+     * Interessenbindungen for the vote page's member dialog, shortened (D-100).
+     */
+    public function interests(Request $request, Workspace $workspace, Affair $affair): JsonResponse
+    {
+        Gate::authorize('view', $affair);
+
+        return response()->json(self::interestSummary($request));
+    }
+
+    /**
+     * Shared with the guest view: parliament data, the same for everyone.
+     *
+     * @return array<string, mixed>
+     */
+    public static function interestSummary(Request $request): array
+    {
+        $person = Person::query()->findOrFail((int) $request->validate(['person' => ['required', 'integer']])['person']);
+
+        return InterestPresenter::summary($person);
     }
 
     /**

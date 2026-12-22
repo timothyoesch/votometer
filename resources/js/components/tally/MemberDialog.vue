@@ -17,6 +17,7 @@ import {
 import { Label } from '@/components/ui/label';
 import { STANCE_KEYS, stanceStyle } from '@/composables/useStanceStyle';
 import { formatDateTime } from '@/composables/useFormat';
+import InterestSummary from '@/components/people/InterestSummary.vue';
 import { getJson } from '@/lib/http';
 import type { OurPosition, Stance } from '@/lib/tally';
 import type {
@@ -53,6 +54,8 @@ const props = defineProps<{
         /** null for guests: these lead outside their affair. */
         ownersUrl: string | null;
         hintsUrl: string | null;
+        /** Interessenbindungen, also for guests (D-100). */
+        interestsUrl: string | null;
         personUrl: string | null;
     };
 }>();
@@ -373,6 +376,13 @@ const save = () => {
                         }}
                     </p>
                 </section>
+
+                <InterestSummary
+                    v-if="context.interestsUrl"
+                    :url="context.interestsUrl"
+                    :person-id="member.id"
+                    :person-url="context.personUrl"
+                />
 
                 <details
                     v-if="context.hintsUrl"

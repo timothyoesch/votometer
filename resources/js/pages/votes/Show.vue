@@ -937,6 +937,10 @@ const cantonColumns = computed<Group[]>(() =>
             hintsUrl: routes.isGuest
                 ? null
                 : hintsRoute({ workspace: slug, affair: affair.id }).url,
+            interestsUrl: routes.interests({
+                workspace: slug,
+                affair: affair.id,
+            }),
             personUrl:
                 openId !== null && !routes.isGuest
                     ? personRoute({ workspace: slug, person: openId }).url

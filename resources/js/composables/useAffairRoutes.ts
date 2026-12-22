@@ -6,7 +6,10 @@ import * as guestDocuments from '@/routes/guest/documents';
 import * as guestResults from '@/routes/guest/results';
 import * as guestScenarios from '@/routes/guest/scenarios';
 import * as guestVotes from '@/routes/guest/votes';
-import { show as showAffair } from '@/routes/workspaces/affairs';
+import {
+    interests as affairInterests,
+    show as showAffair,
+} from '@/routes/workspaces/affairs';
 import { store as storeComment } from '@/routes/workspaces/affairs/comments';
 import {
     markdown as documentMarkdown,
@@ -63,6 +66,11 @@ export function useAffairRoutes() {
                       document: p.document,
                   }).url
                 : documentMarkdown(p).url,
+        /** Interessenbindungen for the member dialog (D-100). */
+        interests: (p: AffairParams) =>
+            guest
+                ? guestRoutes.interests(p.affair).url
+                : affairInterests(p).url,
         storeComment: (p: AffairParams) =>
             guest ? guestComments.store(p.affair).url : storeComment(p).url,
         updateComment: (p: { workspace: string; comment: string }) =>

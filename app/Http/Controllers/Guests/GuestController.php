@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Guests;
 
 use App\Comments\CommentService;
 use App\Http\Controllers\Affairs\AffairDocumentController;
+use App\Http\Controllers\Comments\PersonController;
 use App\Http\Controllers\Concerns\ChangesAssessments;
 use App\Http\Controllers\Concerns\ManagesScenarios;
 use App\Http\Controllers\Concerns\ShowsMemberHistory;
@@ -145,6 +146,17 @@ class GuestController extends Controller
     public function documentMarkdown(Affair $affair, AffairDocument $document, AffairDocumentController $documents): HttpResponse
     {
         return $documents->markdown($affair->workspace, $affair, $document);
+    }
+
+    /**
+     * Interessenbindungen for the member dialog (D-100): public parliament
+     * and Lobbywatch data.
+     *
+     * @return array<string, mixed>
+     */
+    public function interests(Request $request, Affair $affair): array
+    {
+        return PersonController::interestSummary($request);
     }
 
     public function portrait(Affair $affair, Person $person, PortraitController $portraits): HttpResponse

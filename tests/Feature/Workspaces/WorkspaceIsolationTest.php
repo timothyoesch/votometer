@@ -146,6 +146,7 @@ const WORKSPACE_ROUTES = [
     'workspaces.affairs.owners.update',
     'workspaces.affairs.labels.update',
     'workspaces.affairs.hints',
+    'workspaces.affairs.interests',
     'workspaces.people.index',
     'workspaces.people.show',
     'workspaces.people.comments.store',
