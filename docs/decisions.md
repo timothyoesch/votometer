@@ -696,3 +696,23 @@ Found while reading the code paths of every phase in `f274373`. Each point needs
 - Sicherheit, Quelle: member dialog.
 
 Later phases follow the same rule.
+
+### D-092 Copied invitation links and unconfirmed addresses (Accepted)
+
+Some organisations filter mail from unknown senders. Whoever may invite can now pass the link on themselves.
+
+- **Two tokens per invitation:** the e-mailed one (`token_hash`) and a copy token (`copy_token_hash`). «Link kopieren» makes a new copy token and replaces the earlier one; the e-mailed link stays valid. Both end with the invitation (expiry, revoke, accept). The link is shown once, only hashes are stored.
+- **Who:** owners and editors, as for inviting. No copy link for owner invitations, since owners need a confirmed address.
+- **Audit:** `workspace.invitation_link_copied` with the invitation ID only, never the token. `workspace.invitation_accepted` records `via` (`email` or `copied_link`).
+- **Mail:** the invitation is queued and encrypted. If sending fails, it is reported, the invitation stays and the dialog after inviting offers the link anyway.
+- **Verification per path:** an account made through the e-mailed link is confirmed; through a copied link it is not, and a confirmation mail (queued) goes out. Accepting any invitation through its e-mailed link confirms the address.
+- **Unconfirmed accounts:** the global `verified` middleware is gone. They work in their workspaces and see a banner with «E-Mail erneut senden». A confirmed address is needed to create a workspace, to become owner, and to join a further workspace through a copied link (page status `verify_first`). Side effect: someone who changes their e-mail address is no longer locked out until they confirm it; they see the banner.
+
+### D-093 Activation links for unused accounts (Accepted)
+
+For accounts a super admin created whose password mail didn't arrive.
+
+- **Activated:** new column `users.activated_at`, set at the first login or the first password set (reset or activation link). Existing accounts were backfilled. Accounts from the CLI or Filament start without it; accounts from an invitation are activated at once.
+- **Filament:** «Aktivierungslink kopieren» on the list and edit page, only for accounts never activated and not deactivated; checked again when run. The link is shown once in a notification that stays open, with a copy button. Audit `user.activation_link_copied` without the token. The list shows «Nie angemeldet».
+- **Own broker** `activation` (table `user_activation_tokens`, 7 days), so password-reset tokens and activation tokens don't mix. A new link replaces the earlier one.
+- **No takeover:** `/activate` refuses once the account is activated or deactivated and deletes any open token. Activating deletes the token too.

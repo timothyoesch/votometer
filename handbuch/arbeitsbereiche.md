@@ -52,7 +52,22 @@ So laden Sie jemanden in den ganzen Arbeitsbereich ein. Soll die Person nur bei 
 
 ![Die Mitgliederseite mit dem Formular «Person einladen»](./bilder/mitglieder.png)
 
-Die Person erhält eine E-Mail mit einem Link, der 7 Tage gültig ist. Offene Einladungen sehen Sie weiter unten auf der Seite und können sie dort zurückziehen.
+Die Person erhält eine E-Mail mit einem Link, der 7 Tage gültig ist. Offene Einladungen sehen Sie weiter unten auf der Seite und können sie dort zurückziehen. Damit werden alle Links dieser Einladung ungültig.
+
+### Wenn die E-Mail nicht ankommt
+
+Manche Organisationen filtern E-Mails von unbekannten Absendern. Dann können Sie den Link selbst weitergeben:
+
+1. Klicken Sie nach dem Einladen im Fenster «Einladung gesendet» auf «Link kopieren» – oder später bei der offenen Einladung.
+2. Klicken Sie auf «Kopieren» und schicken Sie den Link der Person, zum Beispiel per Chat.
+
+Der Link ist persönlich: Er gilt nur für diese E-Mail-Adresse und so lange wie die Einladung. Er wird nur einmal angezeigt. Brauchen Sie ihn noch einmal, klicken Sie erneut auf «Link kopieren»; der frühere kopierte Link wird dann ungültig. Der Link aus der E-Mail bleibt in jedem Fall gültig.
+
+Wer über einen kopierten Link ein Konto erstellt, hat die E-Mail-Adresse noch nicht bestätigt. Die Person kann sofort im Arbeitsbereich arbeiten; in der Mitgliederliste steht bei ihr «E-Mail nicht bestätigt». Bis sie die Adresse bestätigt hat, kann sie keinen eigenen Arbeitsbereich erstellen und nicht Inhaber\*in werden.
+
+::: info Keine kopierten Links für Inhaber\*innen
+Für Einladungen als Inhaber\*in gibt es keinen kopierbaren Link, weil Inhaber\*innen eine bestätigte E-Mail-Adresse brauchen.
+:::
 
 ::: tip Keine Inhalte in E-Mails
 Einladungen nennen nur die Person, die einlädt – nicht den Arbeitsbereich und keine Inhalte. Den Namen des Arbeitsbereichs sieht die eingeladene Person erst nach dem Öffnen des Links.

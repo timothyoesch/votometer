@@ -17,6 +17,18 @@ Votometer hat keine öffentliche Registrierung. Jemand aus Ihrem Arbeitsbereich 
 Bitten Sie die Person, die Sie eingeladen hat, um eine neue Einladung. Die alte wird dabei automatisch ungültig.
 :::
 
+### Die E-Mail ist nicht angekommen?
+
+Die Person, die Sie eingeladen hat, kann Ihnen den Link auch direkt schicken, zum Beispiel per Chat. Über diesen Link erstellen Sie Ihr Konto genau gleich. Ihre E-Mail-Adresse ist danach aber noch nicht bestätigt:
+
+- Oben auf jeder Seite steht «Ihre E-Mail-Adresse ist noch nicht bestätigt». Votometer schickt Ihnen eine E-Mail mit einem Link zum Bestätigen. Kam sie nicht an, klicken Sie auf «E-Mail erneut senden».
+- Im Arbeitsbereich, in den Sie eingeladen wurden, können Sie sofort arbeiten.
+- Bis Sie die Adresse bestätigt haben, können Sie keinen eigenen Arbeitsbereich erstellen, nicht Inhaber\*in werden und weitere Einladungen nur über den Link aus der E-Mail annehmen. Wer eine Einladung über den Link aus der E-Mail annimmt, bestätigt damit auch die Adresse.
+
+### Ihr Konto wurde für Sie erstellt
+
+Haben die Administrator\*innen von Votometer Ihr Konto angelegt, erhalten Sie eine E-Mail, um Ihr Passwort festzulegen. Kommt sie nicht an, können sie Ihnen einen **Aktivierungslink** schicken. Öffnen Sie ihn, legen Sie Ihr Passwort fest und klicken Sie auf «Passwort festlegen». Danach melden Sie sich damit an. Der Link gilt 7 Tage und nur, solange Sie sich noch nie angemeldet haben.
+
 ## Anmelden
 
 Gehen Sie auf die Startseite von Votometer und klicken Sie auf «Anmelden». Geben Sie Ihre E-Mail-Adresse und Ihr Passwort ein.

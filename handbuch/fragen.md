@@ -38,7 +38,7 @@ Kaum. Jede Änderung einer Haltung ist im Verlauf festgehalten und lässt sich z
 
 ## Ich habe meine Einladung nicht erhalten.
 
-Schauen Sie im Spam-Ordner nach. Die E-Mail nennt nur die Person, die Sie eingeladen hat, nicht den Arbeitsbereich. Ist sie abgelaufen (nach 7 Tagen), bitten Sie um eine neue.
+Schauen Sie im Spam-Ordner nach. Die E-Mail nennt nur die Person, die Sie eingeladen hat, nicht den Arbeitsbereich. Ist sie abgelaufen (nach 7 Tagen), bitten Sie um eine neue. Kommt sie gar nicht an, kann Ihnen die Person den Link auch direkt schicken, zum Beispiel per Chat. Mehr dazu unter [Anmelden und Konto](./anmelden.md#die-e-mail-ist-nicht-angekommen).
 
 ## Können Partner\*innen ohne Konto mitarbeiten?
 
