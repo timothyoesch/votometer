@@ -1,8 +1,10 @@
 <?php
 
+use App\Documents\TextDocuments;
 use App\Enums\WorkspaceRole;
 use App\Models\Affair;
 use App\Models\AffairDocument;
+use App\Models\AffairDocumentVersion;
 use App\Models\Comment;
 use App\Models\Guest;
 use App\Models\InviteLink;
@@ -130,6 +132,10 @@ const WORKSPACE_ROUTES = [
     'workspaces.affairs.documents.store',
     'workspaces.affairs.documents.show',
     'workspaces.affairs.documents.destroy',
+    'workspaces.affairs.documents.update',
+    'workspaces.affairs.documents.restore',
+    'workspaces.affairs.documents.briefing',
+    'workspaces.affairs.documents.markdown',
     'workspaces.affairs.invite-links.store',
     'workspaces.affairs.invite-links.destroy',
     'workspaces.affairs.guests.ban',
@@ -160,10 +166,12 @@ function childModelsOf(Workspace $workspace): array
     $invitation = WorkspaceInvitation::factory()->for($workspace)->create();
     $affair = Affair::factory()->create(['workspace_id' => $workspace->id]);
     $vote = Vote::factory()->for_($affair)->create();
-    $document = new AffairDocument(['kind' => 'other', 'title' => 'Link', 'url' => 'https://example.ch']);
-    $document->workspace_id = $workspace->id;
-    $document->affair_id = $affair->id;
-    $document->save();
+    // A text document: some routes are for texts only (D-098).
+    $document = new AffairDocument(['kind' => 'text', 'title' => 'Briefing']);
+    $document->forceFill(['workspace_id' => $workspace->id, 'affair_id' => $affair->id, 'body_json' => TextDocuments::EMPTY, 'body_html' => '<p></p>', 'version' => 1])->save();
+    $version = new AffairDocumentVersion(['affair_document_id' => $document->id, 'version' => 1, 'title' => 'Briefing', 'body_json' => TextDocuments::EMPTY]);
+    $version->workspace_id = $workspace->id;
+    $version->save();
     $label = Label::factory()->create(['workspace_id' => $workspace->id]);
     $scenario = new Scenario(['name' => 'Variante', 'is_main' => false]);
     $scenario->workspace_id = $workspace->id;
@@ -195,6 +203,7 @@ function childModelsOf(Workspace $workspace): array
         'affair' => $affair->id,
         'vote' => $vote->id,
         'document' => $document->id,
+        'version' => 1,
         'label' => $label->id,
         'scenario' => $scenario->id,
         'comment' => $comment->id,

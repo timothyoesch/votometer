@@ -142,6 +142,11 @@ class GuestController extends Controller
         return $documents->show($affair->workspace, $affair, $document);
     }
 
+    public function documentMarkdown(Affair $affair, AffairDocument $document, AffairDocumentController $documents): HttpResponse
+    {
+        return $documents->markdown($affair->workspace, $affair, $document);
+    }
+
     public function portrait(Affair $affair, Person $person, PortraitController $portraits): HttpResponse
     {
         return $portraits($person);

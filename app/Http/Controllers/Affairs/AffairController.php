@@ -233,7 +233,6 @@ class AffairController extends Controller
                 'businessTypeId' => $affair->business_type_id,
                 'statusDate' => $affair->status_date?->toDateString(),
                 'submissionDate' => $affair->submission_date?->toDateString(),
-                'summary' => $affair->summary,
             ],
             'options' => $this->formOptions($workspace),
         ]);
@@ -247,8 +246,10 @@ class AffairController extends Controller
         $validated = $this->validateAffair($request, $workspace, manual: ! $affair->isImported());
 
         DB::transaction(function () use ($affair, $validated, $request) {
-            $affair->fill($affair->isImported() ? ['summary' => $validated['summary'] ?? null] : Arr::except($validated, ['topics', 'labels']));
-            $affair->save();
+            // The summary became the Briefing, a text document (D-098).
+            if (! $affair->isImported()) {
+                $affair->fill(Arr::except($validated, ['topics', 'labels']))->save();
+            }
 
             if (! $affair->isImported()) {
                 $affair->topics()->sync($validated['topics'] ?? []);
@@ -323,7 +324,6 @@ class AffairController extends Controller
         $labelRule = Rule::exists(Label::class, 'id')->where('workspace_id', $workspace->id);
 
         $rules = [
-            'summary' => ['nullable', 'string', 'max:5000'],
             'labels' => ['array'],
             'labels.*' => ['uuid', $labelRule],
         ];

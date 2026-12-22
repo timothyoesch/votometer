@@ -5,6 +5,7 @@ namespace Database\Seeders;
 use App\Actions\Affairs\ImportAffair;
 use App\Actions\Workspaces\CreateWorkspace;
 use App\Comments\CommentService;
+use App\Documents\TextDocuments;
 use App\Enums\AssessmentSource;
 use App\Enums\CommentKind;
 use App\Enums\Confidence;
@@ -91,7 +92,11 @@ class HandbuchDemoSeeder extends Seeder
         $labels = $this->labels($workspace);
 
         $affair = app(ImportAffair::class)->handle($workspace, $lea, '21.426');
-        $affair->update(['summary' => 'Kernanliegen der Allianz: mehr Geld und klare Anreize für Methoden, die Tierversuche ersetzen. Wir unterstützen die Vorlage der Kommission.']);
+        $briefing = app(TextDocuments::class)->create($affair, 'Briefing', ['type' => 'doc', 'content' => [
+            ['type' => 'heading', 'attrs' => ['level' => 1], 'content' => [['type' => 'text', 'text' => 'Kernanliegen']]],
+            ['type' => 'paragraph', 'content' => [['type' => 'text', 'text' => 'Mehr Geld und klare Anreize für Methoden, die Tierversuche ersetzen. Wir unterstützen die Vorlage der Kommission.']]],
+        ]], $lea);
+        app(TextDocuments::class)->pin($briefing, $lea);
         $affair->labels()->sync([$labels['Kernanliegen'], $labels['Frühjahrssession']]);
         $this->hideRealNames($affair);
 

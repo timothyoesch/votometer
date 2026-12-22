@@ -1,5 +1,6 @@
 <?php
 
+use App\Documents\TextDocuments;
 use App\Enums\Council;
 use App\Enums\SyncStatus;
 use App\Enums\SyncType;
@@ -164,11 +165,12 @@ it('keeps workspace fields on re-sync', function () {
     $this->actingAs($this->editor);
     importAffair($this->workspace);
     $affair = Affair::query()->sole();
-    $affair->update(['summary' => 'Unsere Einschätzung']);
+    $briefing = app(TextDocuments::class)->create($affair, 'Briefing', null, $this->editor);
+    app(TextDocuments::class)->pin($briefing, $this->editor);
 
     $this->post(route('workspaces.affairs.resync', [$this->workspace, $affair]));
 
-    expect($affair->refresh()->summary)->toBe('Unsere Einschätzung');
+    expect($briefing->refresh()->is_briefing)->toBeTrue();
 });
 
 it('refreshes tracked affairs every night', function () {

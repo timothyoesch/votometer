@@ -54,7 +54,12 @@ class AffairPresenter
             'businessTypeId' => $affair->business_type_id,
             'statusDate' => $affair->status_date?->toDateString(),
             'submissionDate' => $affair->submission_date?->toDateString(),
-            'summary' => $affair->summary,
+            // The pinned text document (D-098).
+            'briefing' => ($briefing = $affair->documents->first(fn (AffairDocument $d) => $d->is_briefing)) === null ? null : [
+                'id' => $briefing->id,
+                'title' => $briefing->title,
+                'html' => $briefing->body_html ?? '',
+            ],
             'curiaVistaUrl' => $affair->curiaVistaUrl(),
             'official' => $official === null ? null : [
                 'submittedBy' => $official->submitted_by,
@@ -143,6 +148,8 @@ class AffairPresenter
             'title' => $document->title,
             'url' => $document->url,
             'file' => $file === null ? null : ['name' => $file->file_name, 'size' => $file->size],
+            'isText' => $document->isText(),
+            'isBriefing' => $document->is_briefing,
             'createdAt' => $document->created_at?->toIso8601String(),
         ];
     }

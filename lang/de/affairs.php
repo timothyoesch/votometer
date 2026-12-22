@@ -46,6 +46,18 @@ return [
             'bericht' => 'Kommissionsbericht',
             'faktenblatt' => 'Faktenblatt',
             'other' => 'Anderes',
+            'text' => 'Text',
+        ],
+        // Text documents (D-098).
+        'text' => [
+            'saved' => 'Gespeichert.',
+            'unchanged' => 'Keine Änderungen.',
+            'restored' => 'Version :version ist wiederhergestellt.',
+            'pinned' => 'Das Dokument ist jetzt das Briefing des Geschäfts.',
+            'unpinned' => 'Das Dokument ist nicht mehr das Briefing.',
+            'conflict' => ':name hat das Dokument um :time Uhr gespeichert, nachdem Sie mit Bearbeiten begonnen haben. Ihre Fassung wurde nicht gespeichert.',
+            'someone' => 'Jemand',
+            'invalid' => 'Der Text enthält eine Formatierung, die Votometer nicht speichern kann.',
         ],
     ],
 

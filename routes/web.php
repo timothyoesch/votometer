@@ -73,6 +73,7 @@ Route::prefix('guest/{affair}')
         Route::patch('comments/{comment}', [GuestController::class, 'updateComment'])->name('comments.update');
         Route::delete('comments/{comment}', [GuestController::class, 'destroyComment'])->name('comments.destroy');
         Route::get('documents/{document}', [GuestController::class, 'document'])->name('documents.show');
+        Route::get('documents/{document}/markdown', [GuestController::class, 'documentMarkdown'])->name('documents.markdown');
         Route::get('portraits/{person}', [GuestController::class, 'portrait'])->withoutScopedBindings()->name('portraits.show');
     });
 
@@ -168,6 +169,12 @@ Route::middleware(['auth'])->group(function () {
 
                 Route::post('affairs/{affair}/documents', [AffairDocumentController::class, 'store'])->name('affairs.documents.store');
                 Route::get('affairs/{affair}/documents/{document}', [AffairDocumentController::class, 'show'])->name('affairs.documents.show');
+                // Text documents (D-098).
+                Route::put('affairs/{affair}/documents/{document}', [AffairDocumentController::class, 'update'])->middleware('throttle:60,1')->name('affairs.documents.update');
+                Route::post('affairs/{affair}/documents/{document}/versions/{version}/restore', [AffairDocumentController::class, 'restore'])
+                    ->whereNumber('version')->name('affairs.documents.restore');
+                Route::put('affairs/{affair}/documents/{document}/briefing', [AffairDocumentController::class, 'briefing'])->name('affairs.documents.briefing');
+                Route::get('affairs/{affair}/documents/{document}/markdown', [AffairDocumentController::class, 'markdown'])->name('affairs.documents.markdown');
                 Route::delete('affairs/{affair}/documents/{document}', [AffairDocumentController::class, 'destroy'])->name('affairs.documents.destroy');
 
                 // Invite links and guests (Phase 5).

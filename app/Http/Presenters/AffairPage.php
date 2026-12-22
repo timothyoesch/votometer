@@ -4,10 +4,12 @@ namespace App\Http\Presenters;
 
 use App\Comments\CommentFeed;
 use App\Contracts\Actor;
+use App\Enums\ContactChannel;
 use App\Enums\Council;
 use App\Enums\DocumentKind;
 use App\Enums\MajorityRule;
 use App\Enums\OurPosition;
+use App\Enums\Stance;
 use App\Enums\VoteKind;
 use App\Http\Controllers\Comments\PersonController;
 use App\Models\Affair;
@@ -15,10 +17,14 @@ use App\Models\Comment;
 use App\Models\Guest;
 use App\Models\InviteLink;
 use App\Models\Label;
+use App\Models\Parliament\CouncilMembership;
 use App\Models\Parliament\OfficialChange;
 use App\Models\Result;
 use App\Models\User;
+use App\Models\Vote;
 use App\Models\Workspace;
+use App\Parliament\Roster;
+use Carbon\CarbonImmutable;
 use Illuminate\Support\Facades\Gate;
 
 /**
@@ -27,6 +33,8 @@ use Illuminate\Support\Facades\Gate;
  */
 class AffairPage
 {
+    public function __construct(private readonly Roster $roster) {}
+
     /**
      * @return array<string, mixed>
      */
@@ -62,6 +70,9 @@ class AffairPage
             ),
             // Guests can't mention people.
             'mentionable' => $guest ? [] : PersonController::mentionable($workspace),
+            // «Betrifft Ratsmitglied» in the Diskussion (D-098): public data.
+            'people' => $this->people(),
+            'resultingVotes' => $this->resultingVotes($affair, $actor),
             'relations' => AffairPresenter::relations($relations, $tracked),
             'officialChanges' => self::officialChanges($affair),
             'inviteLinks' => $canManageGuests ? $this->inviteLinks($affair) : [],
@@ -71,6 +82,8 @@ class AffairPage
                 'councils' => Council::options(),
                 'positions' => OurPosition::options(),
                 'majorityRules' => MajorityRule::options(),
+                'stances' => Stance::options(),
+                'channels' => ContactChannel::options(),
                 'labels' => $guest ? [] : $workspace->labels->map(AffairPresenter::label(...)),
             ],
             'can' => [
@@ -84,6 +97,53 @@ class AffairPage
                 'comment' => $gate->allows('create', [Comment::class, $affair]),
             ],
         ];
+    }
+
+    /**
+     * Today's members of both councils, to pick in the composer.
+     *
+     * @return list<array{value: string, label: string, description: string}>
+     */
+    private function people(): array
+    {
+        $today = CarbonImmutable::today();
+
+        return array_values(collect(Council::cases())
+            ->flatMap(fn (Council $council) => $this->roster->members($council, $today))
+            ->map(fn (CouncilMembership $m) => [
+                'value' => (string) $m->person_id,
+                'label' => trim($m->person->last_name.' '.$m->person->first_name),
+                'description' => implode(' · ', array_filter([
+                    $m->person->parlGroupMemberships->first()?->parlGroup->abbreviation,
+                    $m->canton?->abbreviation,
+                    $m->council->value,
+                ])),
+            ])
+            ->sortBy('label', SORT_LOCALE_STRING)
+            ->all());
+    }
+
+    /**
+     * Votes whose main scenario can take the Haltung that resulted from a
+     * contact: no result yet, and the actor may assess.
+     *
+     * @return list<array{id: string, label: string}>
+     */
+    private function resultingVotes(Affair $affair, Actor $actor): array
+    {
+        $gate = Gate::forUser($actor);
+
+        return array_values($affair->votes
+            ->filter(function (Vote $vote) use ($gate, $affair) {
+                if ($vote->hasResult()) {
+                    return false;
+                }
+                $main = $vote->scenarios()->where('is_main', true)->first();
+
+                return $main === null ? $gate->allows('update', $affair) : $gate->allows('assess', $main);
+            })
+            ->map(fn (Vote $vote) => ['id' => $vote->id, 'label' => "{$vote->council->value} – {$vote->title}"])
+            ->all());
     }
 
     /**
