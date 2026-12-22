@@ -834,3 +834,13 @@ For accounts a super admin created whose password mail didn't arrive.
 - **UI:** `vote.committee` (`abbreviation`, `name`, `circles`) in `AffairPresenter::vote`. `VoteBadges` shows the Kommission and a lock badge «Sichtbar für Kreis …» on the Geschäft's list and the Entscheid page. The form shows the lock for the chosen Kommission. Every composer on a Kommissions-Entscheid shows «Nur eigene Einschätzungen – nichts aus der Sitzung.»
 - **Not yet:** the vote page still counts the council roster; Phase 10 brings the Kommission roster. Workspace exports and public pages don't exist yet; Phases 13 and 14 must use `outsideCommittees()`.
 - **Tests:** `CommitteeVisibilityTest` checks every route with a vote, scenario or comment parameter against six outsiders (member and owner not in a Kreis, Kreis member without agreement, without 2FA, with Kommissionsarbeit off, other workspace), every guest route, and every listing. Its first test fails when a new route with such a parameter is missing from its list.
+
+## v1.0.0 – after Phase 9
+
+### D-104 Comments about members belong to the Geschäft or to one Entscheid (Accepted)
+
+- **Before:** an Entscheid's Diskussion and member dialog showed every comment about a member in the Geschäft (D-098), so a note about one Entscheid showed up on all the others.
+- **Now:** a comment about a member belongs to one Entscheid when `context_vote_id` is set (D-103), and to the whole Geschäft otherwise. `CommentFeed::forVote` shows member comments without a context and those of this Entscheid, never those of another one. This also covers D-103's exclusion of Kommission content.
+- **Where the context comes from:** written on an Entscheid's page, including the member dialog → that Entscheid. A contact log with a Haltung → the Entscheid of the Haltung, wherever it was written (refinement; the Haltung says what it's about). Written in the Geschäft's Diskussion or on the person page without a Haltung → the whole Geschäft. Replies keep their thread's context.
+- **Unchanged:** the Geschäft's Diskussion and the person page show all of them (except Kommission content).
+- **Existing data:** contact logs with a Haltung get the Haltung's Entscheid (migration `backfill_comment_context_from_stance`). Other member comments written on Entscheid pages before Phase 9 have no context and stay Geschäft-wide; they can't be told apart.

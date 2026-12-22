@@ -90,10 +90,11 @@ trait StoresAffairComments
     }
 
     /**
-     * The Entscheid a comment belongs to (D-103): the one it is about, the
-     * one of its scenario or thread, or the page it was written on. Content
-     * of a Kommissions-Entscheid stays in its context: a Haltung for it is
-     * only taken from its own page, and nothing from its page goes elsewhere.
+     * The Entscheid a comment belongs to (D-103, D-104): the one it is about,
+     * the one of its scenario or thread, the one its Haltung goes to, or the
+     * page it was written on. Content of a Kommissions-Entscheid stays in its
+     * context: a Haltung for it is only taken from its own page, and nothing
+     * from its page goes elsewhere.
      *
      * @param  array<string, mixed>  $validated
      */
@@ -121,6 +122,12 @@ trait StoresAffairComments
 
         if ($resulting !== null && ($resulting->isCommitteeDecided() || $inCommittee) && $resulting->id !== $context) {
             throw ValidationException::withMessages(['resulting_vote_id' => __('comments.committee_stance_elsewhere')]);
+        }
+
+        // A contact log with a Haltung belongs to that Entscheid, wherever
+        // it was written (D-104). Replies keep their thread's context.
+        if ($resulting !== null && $parent === null) {
+            return $resulting->id;
         }
 
         return $context;

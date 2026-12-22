@@ -16,7 +16,7 @@ Alle Mitglieder des Arbeitsbereichs können kommentieren, auch Leser\*innen. Bei
 | Ort                                   | Was dort erscheint                                                                             |
 | ------------------------------------- | ---------------------------------------------------------------------------------------------- |
 | Geschäft, Bereich **Diskussion**      | Alles zum Geschäft – auch die Kommentare zu seinen Entscheiden, Szenarien und Ratsmitgliedern. |
-| Entscheid, **Diskussion**             | Kommentare zum Entscheid, zu seinen Szenarien und zu Ratsmitgliedern in diesem Geschäft.       |
+| Entscheid, **Diskussion**             | Kommentare zum Entscheid, zu seinen Szenarien und zu Ratsmitgliedern (siehe unten).            |
 | **Detailfenster** eines Ratsmitglieds | Kommentare und Kontakte zu dieser Person in diesem Geschäft, dazu die allgemeinen Notizen.     |
 | **Personenseite**                     | Alles zu dieser Person aus allen Geschäften Ihres Arbeitsbereichs.                             |
 
@@ -29,6 +29,18 @@ Auf der Seite eines Entscheids öffnet «Diskussion» eine Seitenleiste. Die Zä
 ![Die Diskussion als Seitenleiste neben der Zählung](./bilder/diskussion.png)
 
 Mit den Schaltflächen oben filtern Sie: alle Einträge, nur zum Entscheid, nur zum gewählten Szenario oder nur zu Ratsmitgliedern.
+
+### Welche Kommentare zu Ratsmitgliedern hier stehen
+
+Ein Kommentar zu einem Ratsmitglied gilt entweder dem ganzen Geschäft oder einem einzelnen Entscheid:
+
+| Geschrieben …                                                         | Erscheint bei                    |
+| --------------------------------------------------------------------- | -------------------------------- |
+| in der Diskussion des Geschäfts oder auf der Personenseite            | allen Entscheiden des Geschäfts  |
+| auf der Seite eines Entscheids, auch im Detailfenster eines Mitglieds | nur diesem Entscheid             |
+| als Kontaktprotokoll mit einer Haltung                                | nur dem Entscheid dieser Haltung |
+
+Antworten bleiben bei ihrem Kommentar. In der Diskussion des Geschäfts und auf der Personenseite stehen alle Kommentare, unabhängig davon, wo sie geschrieben wurden. Halten Sie darum in der Diskussion des Geschäfts fest, was für alle Entscheide gilt, z. B. «lehnt die Vorlage grundsätzlich ab».
 
 Bei einem [Kommissions-Entscheid](./kreise.md#kommissions-entscheide) bleibt alles, was Sie hier schreiben, beim Entscheid. Es erscheint weder in der Diskussion des Geschäfts noch auf den Personenseiten.
 

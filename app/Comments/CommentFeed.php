@@ -37,16 +37,11 @@ class CommentFeed
     {
         $scenarioIds = Scenario::withTrashed()->where('vote_id', $vote->id)->pluck('id');
 
-        // Comments about members: those outside Kommissionen, and on a
-        // Kommissions-Entscheid those written in its own context (D-103).
-        $inContext = function (Builder $q) use ($vote): void {
-            /** @var Builder<Comment> $q */
-            $q->outsideCommittees();
-            if ($vote->isCommitteeDecided()) {
-                $q->orWhere('context_vote_id', $vote->id);
-            }
-        };
-        $aboutMembers = fn (Builder $q) => $q->where('commentable_type', 'person')->where($inContext);
+        // Comments about members: those for the whole Geschäft (no
+        // Entscheid) and those belonging to this Entscheid, never those of
+        // another one (D-104). This also keeps out every Kommission (D-103).
+        $aboutMembers = fn (Builder $q) => $q->where('commentable_type', 'person')
+            ->where(fn (Builder $q) => $q->whereNull('context_vote_id')->orWhere('context_vote_id', $vote->id));
 
         return self::base()
             ->where('affair_id', $vote->affair_id)
