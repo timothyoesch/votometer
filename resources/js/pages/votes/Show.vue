@@ -3,6 +3,9 @@ import { Head, Link, router, setLayoutProps, usePage } from '@inertiajs/vue3';
 import { MessageSquare, Pencil, Undo2, Users } from '@lucide/vue';
 import { computed, nextTick, onMounted, reactive, ref, watch } from 'vue';
 import NativeSelect from '@/components/NativeSelect.vue';
+import SearchableSelect from '@/components/SearchableSelect.vue';
+import { labelOf } from '@/lib/search';
+import type { SearchableOption } from '@/lib/search';
 import GroupedView from '@/components/tally/GroupedView.vue';
 import type { Group } from '@/components/tally/GroupedView.vue';
 import HemicycleView from '@/components/tally/HemicycleView.vue';
@@ -195,26 +198,24 @@ const clearSelection = () => selected.clear();
 const uniq = <T>(values: (T | null)[]) => [
     ...new Set(values.filter((v): v is T => v !== null)),
 ];
+// Arrays keep their order; objects with numeric keys would be sorted by key.
+const byLabel = (a: SearchableOption, b: SearchableOption) =>
+    a.label.localeCompare(b.label, 'de-CH');
 const filterOptions = computed(() => ({
-    parlGroups: Object.fromEntries(
-        uniq(props.members.map((m) => m.parlGroup)).map((g) => [
-            String(g.id),
-            g.abbreviation,
-        ]),
-    ),
-    parties: Object.fromEntries(
-        uniq(props.members.map((m) => m.party))
-            .sort()
-            .map((p) => [p, p]),
-    ),
-    cantons: Object.fromEntries(
-        uniq(props.members.map((m) => m.canton))
-            .sort()
-            .map((c) => [c, c]),
-    ),
-    committees: Object.fromEntries(
-        props.committees.map((c) => [String(c.id), c.name]),
-    ),
+    parlGroups: uniq(props.members.map((m) => m.parlGroup))
+        .map((g) => ({ value: String(g.id), label: g.abbreviation }))
+        .sort(byLabel),
+    parties: uniq(props.members.map((m) => m.party))
+        .map((p) => ({ value: p, label: p }))
+        .sort(byLabel),
+    cantons: uniq(props.members.map((m) => m.canton))
+        .map((c) => ({ value: c, label: c }))
+        .sort(byLabel),
+    committees: props.committees.map((c) => ({
+        value: String(c.id),
+        label: c.name,
+        description: c.title !== c.name ? c.title : undefined,
+    })),
     languages: {
         ...props.options.languages,
         '-': t('tally.filters.languageUnknown'),
@@ -226,6 +227,10 @@ const all = (options: Record<string, string>) => ({
     '': t('common.all'),
     ...options,
 });
+const allOf = (options: SearchableOption[]): SearchableOption[] => [
+    { value: '', label: t('common.all') },
+    ...options,
+];
 
 // --- Changes -----------------------------------------------------------------
 const cycle = (id: number) =>
@@ -269,7 +274,7 @@ const applyLine = async () => {
                 (!line.onlyUnknown || scenario.stanceOf(m.id) === 'unknown'),
         )
         .map((m) => m.id);
-    const group = filterOptions.value.parlGroups[line.parlGroup];
+    const group = labelOf(filterOptions.value.parlGroups, line.parlGroup);
     if (
         await scenario.apply(
             ids.map((id) => ({
@@ -575,38 +580,38 @@ const cantonColumns = computed<Group[]>(() =>
                     <Label for="f-group">{{
                         $t('tally.filters.parlGroup')
                     }}</Label
-                    ><NativeSelect
+                    ><SearchableSelect
                         id="f-group"
                         v-model="filter.parlGroup"
-                        :options="all(filterOptions.parlGroups)"
+                        :options="allOf(filterOptions.parlGroups)"
                     />
                 </div>
                 <div class="grid gap-1">
                     <Label for="f-party">{{ $t('tally.filters.party') }}</Label
-                    ><NativeSelect
+                    ><SearchableSelect
                         id="f-party"
                         v-model="filter.party"
-                        :options="all(filterOptions.parties)"
+                        :options="allOf(filterOptions.parties)"
                     />
                 </div>
                 <div class="grid gap-1">
                     <Label for="f-canton">{{
                         $t('tally.filters.canton')
                     }}</Label
-                    ><NativeSelect
+                    ><SearchableSelect
                         id="f-canton"
                         v-model="filter.canton"
-                        :options="all(filterOptions.cantons)"
+                        :options="allOf(filterOptions.cantons)"
                     />
                 </div>
                 <div class="grid gap-1">
                     <Label for="f-committee">{{
                         $t('tally.filters.committee')
                     }}</Label
-                    ><NativeSelect
+                    ><SearchableSelect
                         id="f-committee"
                         v-model="filter.committee"
-                        :options="all(filterOptions.committees)"
+                        :options="allOf(filterOptions.committees)"
                     />
                 </div>
                 <div class="grid gap-1">
@@ -961,11 +966,13 @@ const cantonColumns = computed<Group[]>(() =>
                     <Label for="l-group">{{
                         $t('tally.filters.parlGroup')
                     }}</Label
-                    ><NativeSelect
+                    ><SearchableSelect
                         id="l-group"
                         v-model="line.parlGroup"
-                        :options="{ '': '–', ...filterOptions.parlGroups }"
-                        required
+                        :options="[
+                            { value: '', label: '–' },
+                            ...filterOptions.parlGroups,
+                        ]"
                     />
                 </div>
                 <div class="grid gap-1">

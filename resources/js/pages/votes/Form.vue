@@ -4,6 +4,7 @@ import { computed } from 'vue';
 import Heading from '@/components/Heading.vue';
 import InputError from '@/components/InputError.vue';
 import NativeSelect from '@/components/NativeSelect.vue';
+import SearchableSelect from '@/components/SearchableSelect.vue';
 import TextArea from '@/components/TextArea.vue';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -62,12 +63,14 @@ const form = useForm({
     majority_rule: props.vote?.majorityRule ?? 'simple',
 });
 
-const billOptions = computed(() => ({
-    '': t('votes.form.noBill'),
-    ...Object.fromEntries(
-        props.options.bills.map((bill) => [String(bill.id), bill.label]),
-    ),
-}));
+// An array keeps the server's order (numeric keys would be sorted).
+const billOptions = computed(() => [
+    { value: '', label: t('votes.form.noBill') },
+    ...props.options.bills.map((bill) => ({
+        value: String(bill.id),
+        label: bill.label,
+    })),
+]);
 
 const submit = () => {
     form.transform((data) => ({
@@ -158,7 +161,7 @@ const submit = () => {
 
             <div v-if="options.bills.length" class="grid gap-2">
                 <Label for="bill">{{ $t('votes.form.bill') }}</Label>
-                <NativeSelect
+                <SearchableSelect
                     id="bill"
                     v-model="form.official_bill_id"
                     :disabled="frozen"

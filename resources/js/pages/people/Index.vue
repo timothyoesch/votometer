@@ -4,6 +4,8 @@ import { MessageSquare } from '@lucide/vue';
 import { computed, reactive } from 'vue';
 import Heading from '@/components/Heading.vue';
 import NativeSelect from '@/components/NativeSelect.vue';
+import SearchableSelect from '@/components/SearchableSelect.vue';
+import type { SearchableOption } from '@/lib/search';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { t } from '@/i18n';
@@ -39,10 +41,11 @@ const filter = reactive({
     mine: false,
 });
 
-const all = (entries: [string, string][]) => ({
-    '': t('common.all'),
-    ...Object.fromEntries(entries),
-});
+// Arrays keep the order (numeric keys would be sorted by key).
+const all = (entries: [string, string][]): SearchableOption[] => [
+    { value: '', label: t('common.all') },
+    ...entries.map(([value, label]) => ({ value, label })),
+];
 const groups = computed(() =>
     all(
         [
@@ -115,17 +118,12 @@ const filtered = computed(() => {
                 <NativeSelect
                     id="p-council"
                     v-model="filter.council"
-                    :options="
-                        all([
-                            ['NR', 'NR'],
-                            ['SR', 'SR'],
-                        ])
-                    "
+                    :options="{ '': $t('common.all'), NR: 'NR', SR: 'SR' }"
                 />
             </div>
             <div class="grid gap-1">
                 <Label for="p-group">{{ $t('tally.filters.parlGroup') }}</Label>
-                <NativeSelect
+                <SearchableSelect
                     id="p-group"
                     v-model="filter.parlGroup"
                     :options="groups"
@@ -133,7 +131,7 @@ const filtered = computed(() => {
             </div>
             <div class="grid gap-1">
                 <Label for="p-canton">{{ $t('tally.filters.canton') }}</Label>
-                <NativeSelect
+                <SearchableSelect
                     id="p-canton"
                     v-model="filter.canton"
                     :options="cantons"

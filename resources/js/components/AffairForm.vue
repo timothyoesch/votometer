@@ -2,11 +2,12 @@
 import { useForm } from '@inertiajs/vue3';
 import InputError from '@/components/InputError.vue';
 import LabelBadge from '@/components/LabelBadge.vue';
-import NativeSelect from '@/components/NativeSelect.vue';
+import SearchableSelect from '@/components/SearchableSelect.vue';
 import TextArea from '@/components/TextArea.vue';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
+import { sortedOptions } from '@/lib/search';
 import type { AffairFormOptions } from '@/types';
 
 type Values = {
@@ -50,7 +51,10 @@ const form = useForm<Values>({
     labels: props.initial?.labels ?? [],
 });
 
-const typeOptions = { '': '–', ...props.options.types };
+const typeOptions = [
+    { value: '', label: '–' },
+    ...sortedOptions(props.options.types),
+];
 
 const submit = () => {
     form.transform((data) => ({
@@ -85,7 +89,7 @@ const submit = () => {
             <div class="grid gap-4 sm:grid-cols-2">
                 <div class="grid gap-2">
                     <Label for="type">{{ $t('affairs.fields.type') }}</Label>
-                    <NativeSelect
+                    <SearchableSelect
                         id="type"
                         :model-value="String(form.business_type_id ?? '')"
                         :options="typeOptions"

@@ -10,7 +10,7 @@ import {
     Star,
 } from '@lucide/vue';
 import { computed } from 'vue';
-import NativeSelect from '@/components/NativeSelect.vue';
+import SearchableSelect from '@/components/SearchableSelect.vue';
 import ScenarioMenu from '@/components/tally/ScenarioMenu.vue';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -64,17 +64,15 @@ const compareUrl = computed(() => {
         <label class="sr-only" for="scenario-select">{{
             $t('scenarios.label')
         }}</label>
-        <NativeSelect
+        <SearchableSelect
             id="scenario-select"
-            class="w-auto min-w-40"
+            class="w-auto max-w-full min-w-40"
             :model-value="scenario.id"
             :options="
-                Object.fromEntries(
-                    scenarios.map((s) => [
-                        s.id,
-                        `${s.name}${s.isMain ? ' ★' : ''}${s.locked && !frozen ? ' 🔒' : ''}`,
-                    ]),
-                )
+                scenarios.map((s) => ({
+                    value: s.id,
+                    label: `${s.name}${s.isMain ? ' ★' : ''}${s.locked && !frozen ? ' 🔒' : ''}`,
+                }))
             "
             @update:model-value="switchTo"
         />
