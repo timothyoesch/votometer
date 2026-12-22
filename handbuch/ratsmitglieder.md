@@ -18,10 +18,10 @@ Unter **Ratsmitglieder** in der Navigation sehen Sie alle heutigen Mitglieder. S
 
 In einer Allianz kümmern sich verschiedene Personen um verschiedene Ratsmitglieder. Halten Sie das fest, damit niemand doppelt anruft und niemand vergessen geht:
 
-1. Öffnen Sie eine Abstimmung und das **Detailfenster** des Ratsmitglieds.
+1. Öffnen Sie einen Entscheid und das **Detailfenster** des Ratsmitglieds.
 2. Haken Sie unter «Zuständig in diesem Geschäft (Pat\*in)» die zuständigen Personen an.
 
-Die Zuständigkeit gilt für das ganze Geschäft, also für alle seine Abstimmungen. In der Zählung finden Sie Ihre Ratsmitglieder unter «Filter und Auswahl» mit «Nur meine Ratsmitglieder (Pat\*in)».
+Die Zuständigkeit gilt für das ganze Geschäft, also für alle seine Entscheide. In der Zählung finden Sie Ihre Ratsmitglieder unter «Filter und Auswahl» mit «Nur meine Ratsmitglieder (Pat\*in)».
 
 ## Die Personenseite
 
@@ -54,7 +54,7 @@ Lobbywatch führt meist mehr Bindungen als das Register, zum Beispiel Mitgliedsc
 Führt Lobbywatch ein Ratsmitglied noch nicht, etwa kurz nach dem Eintritt, führt der Link zur Suche auf Lobbywatch.ch.
 
 ::: tip Im Detailfenster
-Auch das [Detailfenster](./einschaetzen.md#details-eines-ratsmitglieds) einer Abstimmung zeigt die Interessenbindungen, gekürzt: die ersten Einträge des Registers und die Zahl der Bindungen bei Lobbywatch nach Wirksamkeit und Branche.
+Auch das [Detailfenster](./einschaetzen.md#details-eines-ratsmitglieds) eines Entscheids zeigt die Interessenbindungen, gekürzt: die ersten Einträge des Registers und die Zahl der Bindungen bei Lobbywatch nach Wirksamkeit und Branche.
 :::
 
 Die Daten von Lobbywatch stehen unter der Lizenz [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.de). Votometer zeigt sie gekürzt und nennt die Quelle. Wenn Sie sie weiterverwenden, nennen Sie Lobbywatch.ch als Quelle und geben Sie sie unter derselben Lizenz weiter.

@@ -4,7 +4,7 @@ title: Kommentare und Kontakte
 
 # Kommentare und Kontakte
 
-Was Sie wissen, gehört dorthin, wo es gebraucht wird: zum Geschäft, zur Abstimmung, zum Ratsmitglied. Votometer kennt zwei Arten von Einträgen:
+Was Sie wissen, gehört dorthin, wo es gebraucht wird: zum Geschäft, zum Entscheid, zum Ratsmitglied. Votometer kennt zwei Arten von Einträgen:
 
 - **Notiz** – ein gewöhnlicher Kommentar, z. B. «Die FDP lässt Stimmfreigabe zu».
 - **Kontaktprotokoll** – ein Gespräch mit einem Ratsmitglied, mit Datum, Kanal und auf Wunsch der Haltung, die daraus folgt.
@@ -13,22 +13,22 @@ Alle Mitglieder des Arbeitsbereichs können kommentieren, auch Leser\*innen. Bei
 
 ## Wo Sie Kommentare finden
 
-| Ort                                   | Was dort erscheint                                                                              |
-| ------------------------------------- | ----------------------------------------------------------------------------------------------- |
-| Geschäft, Bereich **Diskussion**      | Alles zum Geschäft – auch die Kommentare zu seinen Abstimmungen, Szenarien und Ratsmitgliedern. |
-| Abstimmung, **Diskussion**            | Kommentare zur Abstimmung, zu ihren Szenarien und zu Ratsmitgliedern in diesem Geschäft.        |
-| **Detailfenster** eines Ratsmitglieds | Kommentare und Kontakte zu dieser Person in diesem Geschäft, dazu die allgemeinen Notizen.      |
-| **Personenseite**                     | Alles zu dieser Person aus allen Geschäften Ihres Arbeitsbereichs.                              |
+| Ort                                   | Was dort erscheint                                                                             |
+| ------------------------------------- | ---------------------------------------------------------------------------------------------- |
+| Geschäft, Bereich **Diskussion**      | Alles zum Geschäft – auch die Kommentare zu seinen Entscheiden, Szenarien und Ratsmitgliedern. |
+| Entscheid, **Diskussion**             | Kommentare zum Entscheid, zu seinen Szenarien und zu Ratsmitgliedern in diesem Geschäft.       |
+| **Detailfenster** eines Ratsmitglieds | Kommentare und Kontakte zu dieser Person in diesem Geschäft, dazu die allgemeinen Notizen.     |
+| **Personenseite**                     | Alles zu dieser Person aus allen Geschäften Ihres Arbeitsbereichs.                             |
 
 Die neusten Einträge stehen jeweils zuoberst.
 
-## Die Diskussion bei einer Abstimmung
+## Die Diskussion bei einem Entscheid
 
-Auf der Seite einer Abstimmung öffnet «Diskussion» eine Seitenleiste. Die Zählung bleibt daneben sichtbar und bedienbar.
+Auf der Seite eines Entscheids öffnet «Diskussion» eine Seitenleiste. Die Zählung bleibt daneben sichtbar und bedienbar.
 
 ![Die Diskussion als Seitenleiste neben der Zählung](./bilder/diskussion.png)
 
-Mit den Schaltflächen oben filtern Sie: alle Einträge, nur zur Abstimmung, nur zum gewählten Szenario oder nur zu Ratsmitgliedern.
+Mit den Schaltflächen oben filtern Sie: alle Einträge, nur zum Entscheid, nur zum gewählten Szenario oder nur zu Ratsmitgliedern.
 
 ## Die Diskussion eines Geschäfts
 
@@ -42,7 +42,7 @@ Sind Kommentare zu Ratsmitgliedern da, filtert das Feld **Ratsmitglied** über d
 2. Schreiben Sie Ihren Text. Fett, kursiv, Listen, Zitate und Links sind möglich.
 3. Klicken Sie auf «Senden» oder drücken Sie <span class="key">Ctrl/⌘</span> + <span class="key">Enter</span>.
 
-Bei einer Abstimmung wählen Sie zusätzlich, worauf sich der Kommentar bezieht: auf die Abstimmung oder auf das aktuelle Szenario.
+Bei einem Entscheid wählen Sie zusätzlich, worauf sich der Kommentar bezieht: auf den Entscheid oder auf das aktuelle Szenario.
 
 **Antworten:** Unter jedem Kommentar steht «Antworten». **Bearbeiten** und **Löschen** können Sie Ihre eigenen Kommentare; Inhaber\*innen können jeden Kommentar löschen.
 
@@ -58,7 +58,7 @@ Die E-Mail enthält bewusst **keinen** Text, kein Geschäft und keine Haltung �
 
 Nach einem Gespräch mit einem Ratsmitglied halten Sie es direkt in der Zählung fest:
 
-1. Öffnen Sie die Abstimmung und das **Detailfenster** des Ratsmitglieds (Rechtsklick oder langes Drücken).
+1. Öffnen Sie den Entscheid und das **Detailfenster** des Ratsmitglieds (Rechtsklick oder langes Drücken).
 2. Klicken Sie unten auf «Notiz hinzufügen» und wählen Sie **Kontaktprotokoll**.
 3. Geben Sie Datum und Kanal an: Gespräch, Telefon, E-Mail, Wandelhalle, Anlass oder Andere.
 4. Wählen Sie bei Bedarf die **daraus folgende Haltung**, z. B. «eher Ja».
@@ -66,10 +66,10 @@ Nach einem Gespräch mit einem Ratsmitglied halten Sie es direkt in der Zählung
 
 ![Ein Kontaktprotokoll im Detailfenster erfassen](./bilder/kontaktprotokoll.png)
 
-Oder in der **Diskussion des Geschäfts**: Wählen Sie unter «Betrifft Ratsmitglied» die Person und dann **Kontaktprotokoll**. Wählen Sie eine Haltung, fragt Votometer, bei welcher Abstimmung des Geschäfts sie eingetragen wird. Abstimmungen mit einem verknüpften Resultat stehen nicht zur Wahl, weil sie eingefroren sind.
+Oder in der **Diskussion des Geschäfts**: Wählen Sie unter «Betrifft Ratsmitglied» die Person und dann **Kontaktprotokoll**. Wählen Sie eine Haltung, fragt Votometer, bei welchem Entscheid des Geschäfts sie eingetragen wird. Entscheide mit einem verknüpften Resultat stehen nicht zur Wahl, weil sie eingefroren sind.
 
-Haben Sie eine Haltung gewählt, setzt Votometer sie im **Hauptszenario** dieser Abstimmung, mit der Quelle «Direkter Kontakt». Im Protokoll steht dann z. B. «Haltung «eher Ja» übernommen». Wie jede Änderung lässt sich auch diese rückgängig machen.
+Haben Sie eine Haltung gewählt, setzt Votometer sie im **Hauptszenario** dieses Entscheids, mit der Quelle «Direkter Kontakt». Im Protokoll steht dann z. B. «Haltung «eher Ja» übernommen». Wie jede Änderung lässt sich auch diese rückgängig machen.
 
 ## Allgemeine Notizen zu einer Person
 
-Manches gilt unabhängig von einem Geschäft: «Am besten über die Hochschulen ansprechen.» Solche Notizen schreiben Sie auf der [Personenseite](./ratsmitglieder.md#die-personenseite) mit «Allgemein (kein Geschäft)». Im Feld «Geschäft» können Sie auch ein bestimmtes Geschäft wählen: Es zeigt zuerst die zuletzt geänderten, und mit Nummer oder Titel finden Sie jedes Geschäft des Arbeitsbereichs. Sie erscheinen bei jeder Abstimmung im Detailfenster unter «Allgemeine Notizen zu dieser Person».
+Manches gilt unabhängig von einem Geschäft: «Am besten über die Hochschulen ansprechen.» Solche Notizen schreiben Sie auf der [Personenseite](./ratsmitglieder.md#die-personenseite) mit «Allgemein (kein Geschäft)». Im Feld «Geschäft» können Sie auch ein bestimmtes Geschäft wählen: Es zeigt zuerst die zuletzt geänderten, und mit Nummer oder Titel finden Sie jedes Geschäft des Arbeitsbereichs. Sie erscheinen bei jedem Entscheid im Detailfenster unter «Allgemeine Notizen zu dieser Person».

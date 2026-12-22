@@ -8,7 +8,7 @@ title: Arbeitsbereiche und Rollen
 
 Ein Arbeitsbereich ist der gemeinsame Raum Ihrer Allianz. Alles, was Sie in Votometer erfassen – Geschäfte, Einschätzungen, Kommentare, Dokumente – gehört zu genau einem Arbeitsbereich. Wer nicht Mitglied ist, sieht in Votometer nichts davon. Die einzige Ausnahme sind [Gäste](./gaeste.md), die Sie zu einem einzelnen Geschäft einladen: Sie sehen nur dieses. Mehr dazu unter [Datenschutz](./datenschutz.md).
 
-Nach der Anmeldung sehen Sie die **Übersicht** Ihres Arbeitsbereichs: die nächsten Abstimmungen und die zuletzt geänderten Geschäfte.
+Nach der Anmeldung sehen Sie die **Übersicht** Ihres Arbeitsbereichs: die nächsten Entscheide und die zuletzt geänderten Geschäfte.
 
 ![Die Übersicht eines Arbeitsbereichs](./bilder/uebersicht.png)
 
@@ -30,15 +30,15 @@ Einen **neuen Arbeitsbereich** kann jede angemeldete Person erstellen (über «A
 
 Jedes Mitglied hat in einem Arbeitsbereich eine Rolle:
 
-| Was darf ich?                                         | Leser\*in |             Bearbeiter\*in             |   Inhaber\*in   |
-| ----------------------------------------------------- | :-------: | :------------------------------------: | :-------------: |
-| Alles lesen                                           |     ✓     |                   ✓                    |        ✓        |
-| Kommentare und Kontaktprotokolle schreiben            |     ✓     |                   ✓                    |        ✓        |
-| Geschäfte, Abstimmungen und Einschätzungen bearbeiten |           |                   ✓                    |        ✓        |
-| Personen einladen                                     |           | ✓ (Bearbeiter\*innen und Leser\*innen) | ✓ (alle Rollen) |
-| Gäste per Link zu einem Geschäft einladen             |           |                   ✓                    |        ✓        |
-| Rollen ändern, Mitglieder entfernen, Einstellungen    |           |                                        |        ✓        |
-| Gesperrte Szenarien anderer entsperren                |           |                                        |        ✓        |
+| Was darf ich?                                       | Leser\*in |             Bearbeiter\*in             |   Inhaber\*in   |
+| --------------------------------------------------- | :-------: | :------------------------------------: | :-------------: |
+| Alles lesen                                         |     ✓     |                   ✓                    |        ✓        |
+| Kommentare und Kontaktprotokolle schreiben          |     ✓     |                   ✓                    |        ✓        |
+| Geschäfte, Entscheide und Einschätzungen bearbeiten |           |                   ✓                    |        ✓        |
+| Personen einladen                                   |           | ✓ (Bearbeiter\*innen und Leser\*innen) | ✓ (alle Rollen) |
+| Gäste per Link zu einem Geschäft einladen           |           |                   ✓                    |        ✓        |
+| Rollen ändern, Mitglieder entfernen, Einstellungen  |           |                                        |        ✓        |
+| Gesperrte Szenarien anderer entsperren              |           |                                        |        ✓        |
 
 Inhaber\*innen müssen sich mit zwei Faktoren anmelden (siehe [Anmelden und Konto](./anmelden.md#ihr-konto-absichern)).
 

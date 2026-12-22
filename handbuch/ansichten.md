@@ -41,7 +41,7 @@ Der Saal, wie er wirklich besetzt ist. Der Rahmen um einen Sitz zeigt die Frakti
 - Mit **+** und **−** vergrössern und verkleinern Sie den Plan. Bei starker Vergrösserung erscheinen die Porträts.
 - **Rahmen ziehen** wählt mehrere Sitze auf einmal aus.
 - Wer (noch) keinen Sitz im Plan hat, steht darunter unter «Ohne Sitz im Plan».
-- Der Plan zeigt die Sitze am Tag der **Ratszusammensetzung** der Abstimmung. Wechselt jemand später den Platz, bleibt eine ältere Zählung, wie sie war.
+- Der Plan zeigt die Sitze am Tag der **Ratszusammensetzung** des Entscheids. Wechselt jemand später den Platz, bleibt eine ältere Zählung, wie sie war.
 
 ::: tip Auf dem Telefon
 Auf kleinen Bildschirmen ist die Liste am bequemsten. Langes Drücken auf eine Zeile öffnet die Details.

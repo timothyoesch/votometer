@@ -13,7 +13,7 @@ Einladungslinks erstellen Bearbeiter\*innen und Inhaber\*innen.
 | Gäste sehen                                             | Gäste sehen nicht                                        |
 | ------------------------------------------------------- | -------------------------------------------------------- |
 | das eine Geschäft mit Texten, Details und Dokumenten    | andere Geschäfte                                         |
-| seine Abstimmungen mit allen **Szenarien**              | Hinweise aus anderen Geschäften                          |
+| seine Entscheide mit allen **Szenarien**                | Hinweise aus anderen Geschäften                          |
 | die Einschätzungen mit Notizen und Verlauf              | allgemeine Notizen zu Ratsmitgliedern und Personenseiten |
 | Kommentare und **Kontaktprotokolle** zu diesem Geschäft |                                                          |
 

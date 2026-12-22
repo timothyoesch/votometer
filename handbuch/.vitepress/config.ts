@@ -48,9 +48,9 @@ export default defineConfig({
                 ],
             },
             {
-                text: 'Abstimmungen',
+                text: 'Entscheide',
                 items: [
-                    { text: 'Abstimmung anlegen', link: '/abstimmungen' },
+                    { text: 'Entscheid erfassen', link: '/abstimmungen' },
                     { text: 'Einschätzungen erfassen', link: '/einschaetzen' },
                     { text: 'Ansichten', link: '/ansichten' },
                     { text: 'Szenarien', link: '/szenarien' },

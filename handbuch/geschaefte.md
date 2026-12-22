@@ -4,7 +4,7 @@ title: Geschäft importieren
 
 # Geschäft importieren
 
-Ein **Geschäft** ist das, was Ihre Allianz im Parlament verfolgt: eine Motion, eine Parlamentarische Initiative, eine Vorlage des Bundesrats. Zu jedem Geschäft erfassen Sie danach eine oder mehrere [Abstimmungen](./abstimmungen.md).
+Ein **Geschäft** ist das, was Ihre Allianz im Parlament verfolgt: eine Motion, eine Parlamentarische Initiative, eine Vorlage des Bundesrats. Zu jedem Geschäft erfassen Sie danach einen oder mehrere [Entscheide](./abstimmungen.md).
 
 ## Aus Curia Vista importieren
 
@@ -24,7 +24,7 @@ Für Geschäfte, die (noch) nicht in Curia Vista sind – etwa eine Vernehmlassu
 
 ## Die Liste der Geschäfte
 
-Unter **Geschäfte** sehen Sie alle Geschäfte Ihres Arbeitsbereichs mit Status, Labels und der nächsten geplanten Abstimmung.
+Unter **Geschäfte** sehen Sie alle Geschäfte Ihres Arbeitsbereichs mit Status, Labels und dem nächsten offenen Entscheid.
 
 ![Die Liste der Geschäfte](./bilder/geschaefte-liste.png)
 
@@ -38,13 +38,13 @@ Ein Klick auf ein Geschäft öffnet seine Seite. Oben stehen Nummer, Typ, Status
 
 ![Die Seite eines Geschäfts](./bilder/geschaeft-uebersicht.png)
 
-| Bereich        | Inhalt                                                                                                                                            |
-| -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Übersicht**  | Das [Briefing](#das-briefing), falls Sie eines angeheftet haben, und die Abstimmungen zu diesem Geschäft.                                         |
-| **Texte**      | Eingereichter Text, Begründung, Antwort und Antrag des Bundesrats, Ausgangslage – so, wie sie in Curia Vista stehen.                              |
-| **Diskussion** | Alle Kommentare zum Geschäft, auch die zu seinen Abstimmungen und zu einzelnen Ratsmitgliedern. Siehe [Kommentare und Kontakte](./kommentare.md). |
-| **Dokumente**  | Ihre Unterlagen: Texte, die Sie in Votometer schreiben, Links oder hochgeladene PDF-Dateien.                                                      |
-| **Details**    | Urheber\*in, Daten, Erstrat, Departement, Themen, Vorlagen, Berichterstattung, verwandte Geschäfte und der Verlauf der offiziellen Daten.         |
+| Bereich        | Inhalt                                                                                                                                           |
+| -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| **Übersicht**  | Das [Briefing](#das-briefing), falls Sie eines angeheftet haben, und die Entscheide zu diesem Geschäft.                                          |
+| **Texte**      | Eingereichter Text, Begründung, Antwort und Antrag des Bundesrats, Ausgangslage – so, wie sie in Curia Vista stehen.                             |
+| **Diskussion** | Alle Kommentare zum Geschäft, auch die zu seinen Entscheiden und zu einzelnen Ratsmitgliedern. Siehe [Kommentare und Kontakte](./kommentare.md). |
+| **Dokumente**  | Ihre Unterlagen: Texte, die Sie in Votometer schreiben, Links oder hochgeladene PDF-Dateien.                                                     |
+| **Details**    | Urheber\*in, Daten, Erstrat, Departement, Themen, Vorlagen, Berichterstattung, verwandte Geschäfte und der Verlauf der offiziellen Daten.        |
 
 ![Die Texte eines Geschäfts aus Curia Vista](./bilder/geschaeft-texte.png)
 
@@ -92,6 +92,6 @@ Das Menü «⋯» oben rechts enthält:
 
 - **Bearbeiten** – Labels und (bei Geschäften von Hand) alle Angaben.
 - **Aus Curia Vista aktualisieren** – holt die neusten Angaben sofort statt erst bei der nächsten automatischen Aktualisierung.
-- **Löschen** – entfernt das Geschäft mit seinen Abstimmungen und Dokumenten aus dem Arbeitsbereich.
+- **Löschen** – entfernt das Geschäft mit seinen Entscheiden und Dokumenten aus dem Arbeitsbereich.
 
 «In Curia Vista öffnen» führt Sie zum Geschäft auf parlament.ch.

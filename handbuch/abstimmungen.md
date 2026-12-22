@@ -1,36 +1,66 @@
 ---
-title: Abstimmung anlegen
+title: Entscheid erfassen
 ---
 
-# Abstimmung anlegen
+# Entscheid erfassen
 
-Zu jedem Geschäft legen Sie die Abstimmungen an, die für Ihre Allianz zählen – zum Beispiel die Gesamtabstimmung im Nationalrat und später die im Ständerat. Jede Abstimmung hat ihre eigene Zählung.
+Zu jedem Geschäft erfassen Sie die Entscheide, die für Ihre Allianz zählen – zum Beispiel die Gesamtabstimmung im Nationalrat oder einen Einzelantrag, den Sie unterstützen. Jeder Entscheid hat seine eigene Zählung.
 
-## Neue Abstimmung
+Ein Entscheid ist entweder eine **Abstimmung** oder ein **Antrag**:
+
+- **Abstimmung:** Sie zählen die Stimmen, ohne einen bestimmten Antrag zu verfolgen – etwa beim Eintreten oder in der Gesamtabstimmung.
+- **Antrag:** Sie verfolgen einen Antrag mit Urheber\*in, Text und Einreichungsdatum – etwa einen Einzelantrag, einen Minderheitsantrag oder einen Ordnungsantrag.
+
+## Neuer Entscheid
 
 1. Öffnen Sie das Geschäft.
-2. Klicken Sie in der Übersicht auf «Abstimmung erfassen».
-3. Füllen Sie das Formular aus und klicken Sie auf «Abstimmung erfassen».
+2. Klicken Sie in der Übersicht auf «Entscheid erfassen».
+3. Füllen Sie das Formular aus und klicken Sie auf «Entscheid erfassen».
 
-![Das Formular für eine neue Abstimmung](./bilder/abstimmung-erfassen.png)
+![Das Formular für einen neuen Entscheid](./bilder/abstimmung-erfassen.png)
 
-| Feld                        | Was Sie eintragen                                                                                                                                              |
-| --------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Rat**                     | Nationalrat oder Ständerat.                                                                                                                                    |
-| **Art** und **Titel**       | Eintreten, Detailberatung, Minderheitsantrag, Gesamtabstimmung, Schlussabstimmung oder Andere. Der Titel beschreibt die Abstimmung genauer.                    |
-| **Vorlage**                 | Bei importierten Geschäften: zu welcher Vorlage die Abstimmung gehört (freiwillig).                                                                            |
-| **Geplantes Datum**         | Wann abgestimmt wird, wenn bekannt. Die Abstimmung erscheint dann unter «Nächste Abstimmungen».                                                                |
-| **Ratszusammensetzung vom** | Welche Ratsmitglieder gezählt werden: die Mitglieder an diesem Tag. Leer lassen genügt meistens – dann gilt das geplante Datum, sonst der heutige Tag.         |
-| **Unsere Position**         | Welchen Knopf die Ratsmitglieder drücken sollen, damit es für Sie gut ausgeht. Meistens «Ja». Bei einem Minderheitsantrag, den Sie bekämpfen, ist es «Nein».   |
-| **Mehr**                    | «Einfaches Mehr» für fast alle Abstimmungen. Bei der **Ausgabenbremse** braucht es die Mehrheit aller Mitglieder: im Nationalrat 101, im Ständerat 24 Stimmen. |
+| Feld                                   | Was Sie eintragen                                                                                                                                            |
+| -------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| **Art des Entscheids**                 | Abstimmung oder Antrag.                                                                                                                                      |
+| **Status**                             | Wo der Entscheid steht (siehe unten).                                                                                                                        |
+| **Rat**                                | Nationalrat oder Ständerat.                                                                                                                                  |
+| **Was entschieden wird** und **Titel** | Eintreten, Detailberatung, Minderheitsantrag, Gesamtabstimmung, Schlussabstimmung oder Andere. Der Titel beschreibt den Entscheid genauer.                   |
+| **Vorlage**                            | Bei importierten Geschäften: zu welcher Vorlage der Entscheid gehört (freiwillig).                                                                           |
+| **Geplantes Datum**                    | Wann entschieden wird, wenn bekannt. Der Entscheid erscheint dann unter «Nächste Entscheide».                                                                |
+| **Ratszusammensetzung vom**            | Welche Ratsmitglieder gezählt werden: die Mitglieder an diesem Tag. Leer lassen genügt meistens – dann gilt das geplante Datum, sonst der heutige Tag.       |
+| **Unsere Position**                    | Welchen Knopf die Ratsmitglieder drücken sollen, damit es für Sie gut ausgeht. Meistens «Ja». Bei einem Minderheitsantrag, den Sie bekämpfen, ist es «Nein». |
+| **Mehr**                               | «Einfaches Mehr» für fast alle Entscheide. Bei der **Ausgabenbremse** braucht es die Mehrheit aller Mitglieder: im Nationalrat 101, im Ständerat 24 Stimmen. |
+
+### Angaben zum Antrag
+
+Bei einem Antrag erscheinen drei weitere Felder, alle freiwillig:
+
+- **Eingereicht von:** das Ratsmitglied, das den Antrag stellt. Zur Auswahl stehen die heutigen Mitglieder des gewählten Rats. Die Person muss am Tag der Ratszusammensetzung im Rat gewesen sein.
+- **Eingereicht am:** das Datum der Einreichung.
+- **Text des Antrags:** der Wortlaut, mit einfacher Formatierung.
+
+Die Angaben erscheinen auf der Seite des Entscheids; den Text klappen Sie dort mit «Text des Antrags» auf. Wechseln Sie die Art zurück zu «Abstimmung», werden die Angaben beim Speichern entfernt.
+
+### Status
+
+| Status            | Bedeutung                                                    | Für                   |
+| ----------------- | ------------------------------------------------------------ | --------------------- |
+| **Geplant**       | Der Entscheid steht noch bevor.                              | Abstimmung und Antrag |
+| **Eingereicht**   | Der Antrag ist eingereicht, aber noch nicht behandelt.       | Antrag                |
+| **Entschieden**   | Der Rat hat entschieden.                                     | Abstimmung und Antrag |
+| **Zurückgezogen** | Der Antrag wurde zurückgezogen. Die Zählung bleibt erhalten. | Antrag                |
+
+Sobald Sie ein [offizielles Resultat](./resultate.md) verknüpfen, steht der Entscheid auf «Entschieden». Entfernen Sie die Verknüpfung, steht ein Antrag mit Einreichungsdatum wieder auf «Eingereicht», alles andere auf «Geplant». Sie können «Entschieden» auch selbst setzen, wenn es kein Resultat gibt – etwa wenn ein Antrag stillschweigend angenommen wurde.
+
+Entschiedene und zurückgezogene Entscheide zählen nicht mehr als «Nächster Entscheid» in der Geschäftsliste und erscheinen nicht unter «Nächste Entscheide» auf der Startseite.
 
 ::: tip Warum «Unsere Position» wichtig ist
 Votometer färbt alles relativ zu Ihrer Position: **grün heisst «für uns»**, **rot heisst «gegen uns»**. Wenn Ihre Position «Nein» ist, ist ein Nein also grün. Die eigentliche Haltung (Ja oder Nein) steht trotzdem immer als Text daneben.
 :::
 
-## Die Seite der Abstimmung
+## Die Seite des Entscheids
 
-Ein Klick auf eine Abstimmung öffnet die Zählung. Wie Sie darin arbeiten, steht unter [Einschätzungen erfassen](./einschaetzen.md) und [Ansichten](./ansichten.md).
+Ein Klick auf einen Entscheid öffnet die Zählung. Wie Sie darin arbeiten, steht unter [Einschätzungen erfassen](./einschaetzen.md) und [Ansichten](./ansichten.md).
 
 Oben sehen Sie die Zählung im Überblick:
 
@@ -44,4 +74,10 @@ Oben sehen Sie die Zählung im Überblick:
 
 ## Bearbeiten, verschieben, löschen
 
-Auf der Seite des Geschäfts hat jede Abstimmung ein Menü «⋯» zum Bearbeiten, zum Verschieben nach oben oder unten und zum Löschen. Auf der Abstimmungsseite selbst öffnet der Stift neben «Diskussion» das Formular.
+Auf der Seite des Geschäfts hat jeder Entscheid ein Menü «⋯» zum Bearbeiten, zum Verschieben nach oben oder unten und zum Löschen. Auf der Seite des Entscheids selbst öffnet der Stift neben «Diskussion» das Formular.
+
+## Nach Status filtern
+
+Ein Antrag trägt in der Liste des Geschäfts das Abzeichen «Antrag», ein Entscheid, der nicht mehr geplant ist, zusätzlich seinen Status. Zurückgezogene Anträge sind durchgestrichen.
+
+Haben die Entscheide eines Geschäfts unterschiedliche Status, erscheinen über der Liste Filter: «Alle», «Offen» (geplant oder eingereicht), «Entschieden» und «Zurückgezogen». Ein Filter erscheint nur, wenn er etwas findet. Solange ein Filter aktiv ist, lassen sich die Entscheide nicht verschieben.

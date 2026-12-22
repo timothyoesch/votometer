@@ -10,7 +10,7 @@ Hat der Rat abgestimmt, holen Sie das offizielle Resultat in Ihr Geschäft. Sie 
 
 ## Resultat hinzufügen
 
-Ein Resultat braucht keine eigene Abstimmung in Votometer. Hinzufügen können es Inhaber\*innen und Bearbeiter\*innen, und nur bei Geschäften, die aus Curia Vista importiert sind.
+Ein Resultat braucht keinen eigenen Entscheid in Votometer. Hinzufügen können es Inhaber\*innen und Bearbeiter\*innen, und nur bei Geschäften, die aus Curia Vista importiert sind.
 
 ![Die Seite «Resultat hinzufügen»](./bilder/resultat-hinzufuegen.png)
 
@@ -68,19 +68,19 @@ Curia Vista kennt nur die heutige Sitzordnung. Votometer hält Sitzwechsel seit 
 
 ## Mit der eigenen Zählung vergleichen
 
-1. Öffnen Sie die Abstimmung und klicken Sie auf «Offizielles Resultat verknüpfen». Der Knopf erscheint ab dem geplanten Datum.
+1. Öffnen Sie den Entscheid und klicken Sie auf «Offizielles Resultat verknüpfen». Der Knopf erscheint ab dem geplanten Datum.
 2. Wählen Sie ein Resultat dieses Geschäfts oder klicken Sie auf «Neues Resultat hinzufügen». Gibt es noch keines, kommen Sie direkt zum Hinzufügen.
 3. Klicken Sie auf «Verknüpfen».
 
-Für den Vergleich gilt das Mehr, das bei Ihrer Abstimmung steht.
+Für den Vergleich gilt das Mehr, das bei Ihrem Entscheid steht.
 
-## Abstimmung und Szenarien werden eingefroren
+## Entscheid und Szenarien werden eingefroren
 
-Mit dem Resultat sind die Abstimmung und alle ihre Szenarien **eingefroren**. Ändern lassen sich nur noch Titel und Beschreibung der Abstimmung. So bleibt sichtbar, was Sie vorher erwartet haben. Kommentare und Kontakte können Sie weiterhin erfassen.
+Mit dem Resultat sind der Entscheid und alle seine Szenarien **eingefroren**, und der Entscheid steht auf «Entschieden». Ändern lassen sich nur noch Titel und Beschreibung des Entscheids und bei einem Antrag die Angaben zum Antrag. So bleibt sichtbar, was Sie vorher erwartet haben. Kommentare und Kontakte können Sie weiterhin erfassen.
 
 Haben Sie das falsche Resultat gewählt? Mit «Anderes Resultat» wählen Sie ein neues. «Verknüpfung entfernen» hebt den Vergleich auf, und alles lässt sich wieder bearbeiten. Das Resultat bleibt im Geschäft, und Ihre Einschätzungen bleiben in beiden Fällen erhalten.
 
-**Löschen** können Sie ein Resultat auf seiner Seite, sobald keine Abstimmung mehr damit verglichen wird.
+**Löschen** können Sie ein Resultat auf seiner Seite, sobald kein Entscheid mehr damit verglichen wird.
 
 ## Den Vergleich lesen
 
@@ -97,10 +97,10 @@ Unter dem Resultat steht für jedes Szenario, wie gut es war. Ein Klick auf eine
 
 Steht bei einem Szenario «nach der Abstimmung erstellt oder geändert», war es keine echte Vorhersage.
 
-## Für die nächste Abstimmung nutzen
+## Für den nächsten Entscheid nutzen
 
-Jedes Resultat, auch ein nicht verknüpftes, kann der Ausgangspunkt für eine neue Zählung sein: Legen Sie bei der nächsten Abstimmung ein [neues Szenario](./szenarien.md#haltungen-aus-einer-anderen-abstimmung) an und übernehmen Sie daraus das Abstimmungsverhalten.
+Jedes Resultat, auch ein nicht verknüpftes, kann der Ausgangspunkt für eine neue Zählung sein: Legen Sie beim nächsten Entscheid ein [neues Szenario](./szenarien.md#haltungen-aus-einem-anderen-entscheid) an und übernehmen Sie daraus das Abstimmungsverhalten.
 
 ## Auf der Seite eines Ratsmitglieds
 
-Auf der [Personenseite](./ratsmitglieder.md#die-personenseite) sehen Sie unter «Haltungen», wie die Person bei Ihren verknüpften Abstimmungen gestimmt hat und wie oft Ihre Einschätzung zutraf. Auch die Hinweise auf ähnliche Geschäfte im Detailfenster zeigen das.
+Auf der [Personenseite](./ratsmitglieder.md#die-personenseite) sehen Sie unter «Haltungen», wie die Person bei Ihren verknüpften Entscheiden gestimmt hat und wie oft Ihre Einschätzung zutraf. Auch die Hinweise auf ähnliche Geschäfte im Detailfenster zeigen das.

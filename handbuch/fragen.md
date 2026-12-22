@@ -6,7 +6,7 @@ title: Häufige Fragen
 
 ## Muss ich speichern?
 
-Nein. Haltungen und Labels sind gespeichert, sobald Sie sie setzen, Kommentare, sobald Sie sie senden. Nur in Formularen (z. B. Abstimmung erfassen, Detailfenster mit Notiz) klicken Sie auf «Speichern».
+Nein. Haltungen und Labels sind gespeichert, sobald Sie sie setzen, Kommentare, sobald Sie sie senden. Nur in Formularen (z. B. Entscheid erfassen, Detailfenster mit Notiz) klicken Sie auf «Speichern».
 
 ## Wie finde ich einen Eintrag in einer langen Auswahlliste?
 
@@ -18,11 +18,11 @@ Direkt nach einer Änderung erscheint unten «Rückgängig». Später finden Sie
 
 ## Ein Ratsmitglied fehlt oder ist in der falschen Fraktion.
 
-Die Daten kommen jede Nacht von den Parlamentsdiensten. Welche Ratsmitglieder eine Abstimmung zählt, richtet sich nach dem Datum «Ratszusammensetzung vom». Dieses Datum wird beim Erfassen der Abstimmung festgelegt und ändert sich nicht von selbst. Gab es seither einen Wechsel, setzen Sie das Datum neu (Stift auf der Abstimmungsseite). Wer neu dazukommt, startet als «Offen»; wer ausgeschieden ist, wird nicht mehr gezählt.
+Die Daten kommen jede Nacht von den Parlamentsdiensten. Welche Ratsmitglieder ein Entscheid zählt, richtet sich nach dem Datum «Ratszusammensetzung vom». Dieses Datum wird beim Erfassen des Entscheids festgelegt und ändert sich nicht von selbst. Gab es seither einen Wechsel, setzen Sie das Datum neu (Stift auf der Seite des Entscheids). Wer neu dazukommt, startet als «Offen»; wer ausgeschieden ist, wird nicht mehr gezählt.
 
 ## Warum ist «Nein» bei mir grün?
 
-Weil Ihre Position bei dieser Abstimmung «Nein» ist. Grün heisst immer «für uns», Rot «gegen uns». Siehe [Abstimmung anlegen](./abstimmungen.md#neue-abstimmung).
+Weil Ihre Position bei diesem Entscheid «Nein» ist. Grün heisst immer «für uns», Rot «gegen uns». Siehe [Entscheid erfassen](./abstimmungen.md#neuer-entscheid).
 
 ## Was ist der Unterschied zwischen «eher Ja» und «Ja» mit Sicherheit «Unsicher»?
 
@@ -30,7 +30,7 @@ Weil Ihre Position bei dieser Abstimmung «Nein» ist. Grün heisst immer «für
 
 ## Warum kann ich keine Haltung mehr ändern?
 
-Entweder hat jemand das Szenario gesperrt, oder die Abstimmung ist mit dem [offiziellen Resultat](./resultate.md) verknüpft. Dann steht in der Szenario-Leiste «Gesperrt von …» oder «Eingefroren».
+Entweder hat jemand das Szenario gesperrt, oder der Entscheid ist mit dem [offiziellen Resultat](./resultate.md) verknüpft. Dann steht in der Szenario-Leiste «Gesperrt von …» oder «Eingefroren».
 
 ## Kann ich etwas kaputt machen?
 

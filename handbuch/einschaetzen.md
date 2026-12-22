@@ -16,7 +16,7 @@ Für jedes Ratsmitglied halten Sie fest, wie es voraussichtlich stimmt. Votomete
 | **eher Nein**  | Wird wohl Nein stimmen. Zählt im erwarteten Resultat als Nein. |   4   |
 | **Nein**       | Stimmt sicher Nein.                                            |   5   |
 | **Abwesend**   | Wird nicht da sein.                                            |   6   |
-| **Offen**      | Noch keine Einschätzung. So beginnt jede neue Abstimmung.      |   7   |
+| **Offen**      | Noch keine Einschätzung. So beginnt jeder neue Entscheid.      |   7   |
 
 ## Eine Haltung ändern
 
@@ -71,7 +71,7 @@ Im **Sitzplan** ziehen Sie mit der Maus einen Rahmen um mehrere Sitze. In den An
 
 ### Fraktionslinie anwenden
 
-Der schnellste Start für eine neue Abstimmung: Setzen Sie für eine ganze Fraktion dieselbe Haltung.
+Der schnellste Start für einen neuen Entscheid: Setzen Sie für eine ganze Fraktion dieselbe Haltung.
 
 1. Öffnen Sie «Filter und Auswahl» und klicken Sie auf «Fraktionslinie anwenden».
 2. Wählen Sie die Fraktion und die Haltung.
@@ -84,4 +84,4 @@ Als Quelle steht danach «Fraktionslinie». Wer abweicht, passen Sie danach einz
 
 ## Gemeinsam arbeiten
 
-Arbeiten mehrere Personen gleichzeitig an derselben Abstimmung, sehen alle die Änderungen der anderen sofort. Oben steht, wie viele weitere Personen gerade zuschauen, und eine kurze Meldung zeigt, wer wie viele Einschätzungen geändert hat.
+Arbeiten mehrere Personen gleichzeitig am selben Entscheid, sehen alle die Änderungen der anderen sofort. Oben steht, wie viele weitere Personen gerade zuschauen, und eine kurze Meldung zeigt, wer wie viele Einschätzungen geändert hat.
