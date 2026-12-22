@@ -21,11 +21,28 @@ export type AffairListItem = {
     updatedAt: string | null;
 };
 
+export type VoteType = 'abstimmung' | 'antrag';
+export type VoteStatus =
+    | 'geplant'
+    | 'eingereicht'
+    | 'entschieden'
+    | 'zurueckgezogen';
+
+/** An Entscheid (D-088): Abstimmung or Antrag. */
 export type VoteItem = {
     id: string;
     council: 'NR' | 'SR';
+    type: VoteType;
+    typeLabel: string;
+    status: VoteStatus;
+    statusLabel: string;
     title: string;
     description: string | null;
+    /** Antrag only (D-101). */
+    author: { id: number; name: string } | null;
+    submittedOn: string | null;
+    textJson: Record<string, unknown> | null;
+    textHtml: string | null;
     kind: string;
     kindLabel: string;
     officialBillId: number | null;

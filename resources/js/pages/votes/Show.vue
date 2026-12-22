@@ -37,6 +37,7 @@ import { Label } from '@/components/ui/label';
 import { useAffairRoutes } from '@/composables/useAffairRoutes';
 import { formatDate } from '@/composables/useFormat';
 import { useMemberFilter } from '@/composables/useMemberFilter';
+import VoteBadges from '@/components/tally/VoteBadges.vue';
 import { useScenario } from '@/composables/useScenario';
 import { STANCE_KEYS, nextStance } from '@/composables/useStanceStyle';
 import { t } from '@/i18n';
@@ -416,7 +417,28 @@ const cantonColumns = computed<Group[]>(() =>
                     class="flex flex-wrap items-center gap-2 text-xl font-semibold tracking-tight"
                 >
                     <Badge>{{ vote.council }}</Badge> {{ vote.title }}
+                    <VoteBadges :vote="vote" />
                 </h1>
+                <p
+                    v-if="vote.type === 'antrag'"
+                    class="text-sm"
+                    data-test="antrag-info"
+                >
+                    <template v-if="vote.author">{{
+                        $t('affairs.votes.antragBy', {
+                            author: vote.author.name,
+                        })
+                    }}</template
+                    ><template v-else>{{ vote.typeLabel }}</template
+                    ><template v-if="vote.submittedOn"
+                        >,
+                        {{
+                            $t('affairs.votes.submittedOn', {
+                                date: formatDate(vote.submittedOn),
+                            })
+                        }}</template
+                    >
+                </p>
                 <p class="text-sm text-muted-foreground">
                     {{
                         $t('tally.header.position', {
@@ -488,6 +510,26 @@ const cantonColumns = computed<Group[]>(() =>
                 </Button>
             </div>
         </header>
+
+        <p
+            v-if="vote.status === 'zurueckgezogen'"
+            class="rounded-lg border bg-muted/50 p-3 text-sm"
+            data-test="vote-withdrawn"
+        >
+            {{ $t('affairs.votes.withdrawnHelp') }}
+        </p>
+
+        <details
+            v-if="vote.textHtml"
+            class="rounded-lg border p-3 text-sm"
+            data-test="antrag-text"
+        >
+            <summary class="cursor-pointer font-medium">
+                {{ $t('affairs.votes.antragText') }}
+            </summary>
+            <!-- eslint-disable-next-line vue/no-v-html -- rendered on the server from checked JSON (D-055) -->
+            <div class="prose-comment mt-2" v-html="vote.textHtml" />
+        </details>
 
         <p
             v-if="scenario.lastRemoteChange.value"

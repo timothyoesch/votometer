@@ -3,7 +3,7 @@
 return [
 
     'created' => 'Das Szenario wurde erstellt.',
-    'source_unavailable' => 'Aus dieser Abstimmung lassen sich keine Haltungen übernehmen. Wählen Sie eine andere.',
+    'source_unavailable' => 'Aus dieser Quelle lassen sich keine Haltungen übernehmen. Wählen Sie eine andere.',
     'main_set' => 'Das Szenario ist jetzt das Hauptszenario.',
     'locked' => 'Das Szenario ist gesperrt.',
     'unlocked' => 'Das Szenario ist entsperrt.',

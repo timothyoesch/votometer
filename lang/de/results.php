@@ -4,13 +4,13 @@ return [
 
     'linked' => 'Das Resultat ist verknüpft. Die Szenarien sind jetzt eingefroren.',
     'unlinked' => 'Die Verknüpfung wurde entfernt. Die Szenarien lassen sich wieder bearbeiten.',
-    'frozen' => 'Mit dem Resultat ist diese Abstimmung abgeschlossen. Ihre Szenarien lassen sich nicht mehr ändern.',
+    'frozen' => 'Mit dem Resultat ist dieser Entscheid abgeschlossen. Ihre Szenarien lassen sich nicht mehr ändern.',
     'vote_fixed' => 'Das lässt sich nicht ändern, solange ein Resultat verknüpft ist.',
 
     'added' => 'Das Resultat wurde hinzugefügt.',
     'saved' => 'Das Resultat wurde gespeichert.',
     'deleted' => 'Das Resultat wurde gelöscht.',
-    'in_use' => 'Mit diesem Resultat wird eine Abstimmung verglichen. Entfernen Sie dort zuerst die Verknüpfung.',
+    'in_use' => 'Mit diesem Resultat wird ein Entscheid verglichen. Entfernen Sie dort zuerst die Verknüpfung.',
     'untitled' => 'Abstimmung Nr. :number',
 
     // Looking up a vote by what people copy from the Amtliches Bulletin.

@@ -30,6 +30,9 @@ import LabelBadge from '@/components/LabelBadge.vue';
 import LabelPicker from '@/components/LabelPicker.vue';
 import NativeSelect from '@/components/NativeSelect.vue';
 import SearchableSelect from '@/components/SearchableSelect.vue';
+import VoteBadges from '@/components/tally/VoteBadges.vue';
+import { voteFilterCounts, voteMatches } from '@/lib/votes';
+import type { VoteFilter } from '@/lib/votes';
 import type { SearchableOption } from '@/lib/search';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -194,6 +197,20 @@ onMounted(async () => {
 // --- Delete affair / vote / document, each with a confirmation -------------
 const confirmAffair = ref(false);
 const voteToDelete = ref<VoteItem | null>(null);
+
+// Status filter of the Entscheide (D-101).
+const voteFilter = ref<VoteFilter>('all');
+const filteredVotes = computed(() =>
+    props.affair.votes.filter(voteMatches[voteFilter.value]),
+);
+const voteFilterOptions = computed(() =>
+    voteFilterCounts(props.affair.votes).map((o) => ({
+        ...o,
+        label: t(`affairs.votes.filter.${o.value}`),
+    })),
+);
+// Only worth it once there is more than one kind of status.
+const showVoteFilter = computed(() => voteFilterOptions.value.length > 2);
 const documentToDelete = ref<DocumentItem | null>(null);
 
 const deleteAffair = () => router.delete(destroy(params.value).url);
@@ -541,13 +558,46 @@ const hasDetails = computed(
                     >
                         {{ $t('affairs.votes.empty') }}
                     </p>
+                    <div
+                        v-if="showVoteFilter"
+                        class="flex flex-wrap gap-1"
+                        role="group"
+                        :aria-label="$t('affairs.votes.filter.label')"
+                        data-test="vote-filter"
+                    >
+                        <Button
+                            v-for="option in voteFilterOptions"
+                            :key="option.value"
+                            size="sm"
+                            :variant="
+                                voteFilter === option.value
+                                    ? 'secondary'
+                                    : 'ghost'
+                            "
+                            :aria-pressed="voteFilter === option.value"
+                            :data-test="`vote-filter-${option.value}`"
+                            @click="voteFilter = option.value"
+                        >
+                            {{ option.label }}
+                            <span
+                                class="text-xs text-muted-foreground tabular-nums"
+                                >{{ option.count }}</span
+                            >
+                        </Button>
+                    </div>
+                    <p
+                        v-if="affair.votes.length && filteredVotes.length === 0"
+                        class="text-sm text-muted-foreground"
+                    >
+                        {{ $t('affairs.votes.noneInFilter') }}
+                    </p>
                     <ul
-                        v-else
+                        v-else-if="affair.votes.length"
                         class="divide-y rounded-lg border"
                         data-test="vote-list"
                     >
                         <li
-                            v-for="(vote, i) in affair.votes"
+                            v-for="vote in filteredVotes"
                             :key="vote.id"
                             class="relative flex items-center gap-3 p-3 transition-colors hover:bg-muted/50"
                         >
@@ -563,9 +613,14 @@ const hasDetails = computed(
                                         })
                                     "
                                     class="font-medium after:absolute after:inset-0"
+                                    :class="{
+                                        'text-muted-foreground line-through':
+                                            vote.status === 'zurueckgezogen',
+                                    }"
                                     data-test="open-vote"
                                     >{{ vote.title }}</Link
                                 >
+                                <VoteBadges :vote="vote" class="ml-2" />
                                 <p class="text-xs text-muted-foreground">
                                     {{
                                         vote.plannedDate
@@ -573,6 +628,14 @@ const hasDetails = computed(
                                             : $t('affairs.votes.unplanned')
                                     }}
                                     · {{ vote.kindLabel }}
+                                    <template v-if="vote.author">
+                                        ·
+                                        {{
+                                            $t('affairs.votes.antragBy', {
+                                                author: vote.author.name,
+                                            })
+                                        }}</template
+                                    >
                                     <template v-if="vote.billNumber">
                                         ·
                                         <span class="font-mono">{{
@@ -647,7 +710,10 @@ const hasDetails = computed(
                                         }}
                                     </DropdownMenuItem>
                                     <DropdownMenuItem
-                                        :disabled="i === 0"
+                                        :disabled="
+                                            voteFilter !== 'all' ||
+                                            affair.votes[0]?.id === vote.id
+                                        "
                                         @select="move(vote, 'up')"
                                     >
                                         <ArrowUp class="size-4" />{{
@@ -656,7 +722,10 @@ const hasDetails = computed(
                                     </DropdownMenuItem>
                                     <DropdownMenuItem
                                         :disabled="
-                                            i === affair.votes.length - 1
+                                            voteFilter !== 'all' ||
+                                            affair.votes[
+                                                affair.votes.length - 1
+                                            ]?.id === vote.id
                                         "
                                         @select="move(vote, 'down')"
                                     >

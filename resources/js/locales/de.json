@@ -363,9 +363,9 @@
             "yourRole": "Ihre Rolle: {role}",
             "membersCount": "{count} Mitglied | {count} Mitglieder",
             "emptyTitle": "Noch keine Geschäfte",
-            "emptyText": "Importieren Sie das erste Geschäft mit seiner Nummer (z. B. 21.426) oder erfassen Sie es von Hand. Danach können Sie Abstimmungen planen.",
-            "upcomingVotes": "Nächste Abstimmungen",
-            "noUpcomingVotes": "Keine geplanten Abstimmungen.",
+            "emptyText": "Importieren Sie das erste Geschäft mit seiner Nummer (z. B. 21.426) oder erfassen Sie es von Hand. Danach können Sie Entscheide planen.",
+            "upcomingVotes": "Nächste Entscheide",
+            "noUpcomingVotes": "Keine geplanten Entscheide.",
             "recentAffairs": "Zuletzt geändert",
             "allAffairs": "Alle {count} Geschäfte"
         },
@@ -455,8 +455,8 @@
             "noResults": "Keine Geschäfte passen zu diesen Filtern.",
             "new": "Geschäft hinzufügen",
             "searchPlaceholder": "Titel oder Nummer",
-            "nextVote": "Nächste Abstimmung: {council}, {date}",
-            "noNextVote": "Keine Abstimmung geplant",
+            "nextVote": "Nächster Entscheid: {council}, {date}",
+            "noNextVote": "Kein Entscheid geplant",
             "manual": "von Hand erfasst",
             "count": "{count} Geschäft | {count} Geschäfte"
         },
@@ -511,18 +511,30 @@
             "noTopics": "Keine Themen",
             "noLabels": "Keine Labels",
             "deleteTitle": "Geschäft löschen?",
-            "deleteDescription": "Das Geschäft wird mit seinen Abstimmungen und Dokumenten aus dem Arbeitsbereich entfernt."
+            "deleteDescription": "Das Geschäft wird mit seinen Entscheiden und Dokumenten aus dem Arbeitsbereich entfernt."
         },
         "votes": {
-            "heading": "Abstimmungen",
-            "empty": "Noch keine Abstimmungen erfasst.",
-            "new": "Abstimmung erfassen",
+            "heading": "Entscheide",
+            "empty": "Noch keine Entscheide erfasst. Ein Entscheid ist eine Abstimmung oder ein Antrag, den Sie verfolgen.",
+            "new": "Entscheid erfassen",
             "ourPosition": "Unsere Position: {position}",
             "rosterDate": "Ratszusammensetzung vom {date}",
             "planned": "Geplant am {date}",
             "unplanned": "Datum offen",
-            "deleteTitle": "Abstimmung löschen?",
-            "deleteDescription": "Die Abstimmung wird gelöscht.",
+            "filter": {
+                "label": "Entscheide nach Status filtern",
+                "all": "Alle",
+                "open": "Offen",
+                "decided": "Entschieden",
+                "withdrawn": "Zurückgezogen"
+            },
+            "noneInFilter": "Keine Entscheide mit diesem Status.",
+            "antragBy": "Antrag von {author}",
+            "submittedOn": "eingereicht am {date}",
+            "antragText": "Text des Antrags",
+            "withdrawnHelp": "Dieser Antrag wurde zurückgezogen. Die Auszählung bleibt zum Nachlesen erhalten.",
+            "deleteTitle": "Entscheid löschen?",
+            "deleteDescription": "Der Entscheid wird gelöscht.",
             "open": "Auszählung öffnen"
         },
         "documents": {
@@ -565,13 +577,22 @@
     },
     "votes": {
         "form": {
-            "createTitle": "Abstimmung erfassen",
-            "editTitle": "Abstimmung bearbeiten",
+            "createTitle": "Entscheid erfassen",
+            "type": "Art des Entscheids",
+            "typeHelp": "Ein Antrag hat eine Urheberin oder einen Urheber, einen Text und ein Einreichungsdatum. Eine Abstimmung zählen Sie, ohne einen Antrag zu verfolgen.",
+            "status": "Status",
+            "antrag": "Antrag",
+            "author": "Eingereicht von",
+            "noAuthor": "Niemand ausgewählt",
+            "submittedOn": "Eingereicht am",
+            "text": "Text des Antrags",
+            "textPlaceholder": "Wortlaut des Antrags …",
+            "editTitle": "Entscheid bearbeiten",
             "council": "Rat",
             "title": "Titel",
             "titlePlaceholder": "z. B. Gesamtabstimmung",
             "description": "Beschreibung",
-            "kind": "Art",
+            "kind": "Was entschieden wird",
             "bill": "Vorlage",
             "noBill": "Keine Vorlage",
             "plannedDate": "Geplantes Datum",
@@ -581,9 +602,9 @@
             "ourPositionHelp": "Welchen Knopf sollen die Ratsmitglieder drücken? Bei Minderheitsanträgen kann das «Nein» sein.",
             "majorityRule": "Mehr",
             "majorityRuleHelp": "Bei der Ausgabenbremse braucht es die Mehrheit aller Mitglieder (Nationalrat 101, Ständerat 24).",
-            "submitCreate": "Abstimmung erfassen",
+            "submitCreate": "Entscheid erfassen",
             "submitEdit": "Speichern",
-            "frozenHelp": "Ein offizielles Resultat ist verknüpft. Deshalb lassen sich nur noch Titel und Beschreibung ändern. Für alles andere entfernen Sie zuerst die Verknüpfung auf der Seite der Abstimmung."
+            "frozenHelp": "Ein offizielles Resultat ist verknüpft. Deshalb lassen sich nur noch Titel, Beschreibung und die Angaben zum Antrag ändern. Für alles andere entfernen Sie zuerst die Verknüpfung auf der Seite des Entscheids."
         }
     },
     "labels": {
@@ -788,7 +809,7 @@
             "search": "Suchen, z. B. Titel, Geschäft oder 25.059/31147",
             "result": "Offizielles Resultat",
             "scopes": {
-                "vote": "Diese Abstimmung",
+                "vote": "Dieser Entscheid",
                 "affair": "Dieses Geschäft",
                 "workspace": "Andere Geschäfte"
             },
@@ -796,8 +817,8 @@
                 "label": "Bedeutet ein Ja dort auch hier ein Ja?",
                 "same": "Ja, Haltungen unverändert übernehmen",
                 "swap": "Nein, Ja und Nein vertauschen",
-                "positionsMatch": "Vorschlag: unverändert, weil Ihre Position in beiden Abstimmungen gleich ist.",
-                "positionsDiffer": "Vorschlag: vertauschen, weil Ihre Position in den beiden Abstimmungen verschieden ist.",
+                "positionsMatch": "Vorschlag: unverändert, weil Ihre Position in beiden Fällen gleich ist.",
+                "positionsDiffer": "Vorschlag: vertauschen, weil Ihre Position in den beiden Fällen verschieden ist.",
                 "undecided": "Zu diesem Resultat ist keine eindeutige Position von Ihnen bekannt. Vergleichen Sie, was ein Ja bedeutete, und wählen Sie."
             },
             "covered": "Haltungen für {covered} von {total} Ratsmitgliedern:",
@@ -814,7 +835,7 @@
         "verifyHelp": "Bestätigt, dass dieses Szenario dem aktuellen Wissensstand entspricht. Jede spätere Änderung einer Haltung macht die Verifizierung «veraltet».",
         "verifyComment": "Kommentar (optional)",
         "deleteTitle": "Szenario «{name}» löschen?",
-        "deleteDescription": "Das Szenario und seine Einschätzungen werden aus der Abstimmung entfernt.",
+        "deleteDescription": "Das Szenario und seine Einschätzungen werden aus dem Entscheid entfernt.",
         "noDifferences": "Keine Unterschiede.",
         "comment": "Kommentieren",
         "all": "Alle Szenarien ({count})",
@@ -837,8 +858,8 @@
     },
     "comments": {
         "heading": "Kommentare und Kontakte",
-        "affairHelp": "Alle Kommentare zu diesem Geschäft, auch zu seinen Abstimmungen, Szenarien und Ratsmitgliedern.",
-        "voteHelp": "Kommentare zu dieser Abstimmung, ihren Szenarien und zu Ratsmitgliedern in diesem Geschäft.",
+        "affairHelp": "Alle Kommentare zu diesem Geschäft, auch zu seinen Entscheiden, Szenarien und Ratsmitgliedern.",
+        "voteHelp": "Kommentare zu diesem Entscheid, seinen Szenarien und zu Ratsmitgliedern in diesem Geschäft.",
         "placeholder": "Kommentar schreiben … mit {'@'} erwähnen Sie Mitglieder des Arbeitsbereichs",
         "help": "Ctrl/⌘ + Enter sendet. Erwähnte Personen erhalten eine E-Mail ohne Inhalt.",
         "send": "Senden",
@@ -876,14 +897,14 @@
         },
         "general": "Allgemein (kein Geschäft)",
         "subjectLabel": "Kommentar zu",
-        "aboutVote": "Zur Abstimmung",
+        "aboutVote": "Zum Entscheid",
         "aboutScenario": "Zum Szenario «{name}»",
-        "placeholderVote": "Kommentar zur Abstimmung …",
+        "placeholderVote": "Kommentar zum Entscheid …",
         "placeholderScenario": "Kommentar zum Szenario «{name}» …",
         "filterLabel": "Kommentare filtern",
         "filters": {
             "all": "Alle",
-            "vote": "Abstimmung",
+            "vote": "Entscheid",
             "scenario": "Dieses Szenario",
             "person": "Ratsmitglieder"
         },
@@ -1028,7 +1049,7 @@
         "notInCouncil": "{count} Mitglied der gewählten Ratszusammensetzung war bei dieser Abstimmung nicht im Rat. | {count} Mitglieder der gewählten Ratszusammensetzung waren bei dieser Abstimmung nicht im Rat.",
         "changedLater": "nach der Abstimmung erstellt oder geändert",
         "frozen": "Eingefroren",
-        "frozenHelp": "Ein offizielles Resultat ist verknüpft. Die Abstimmung und ihre Szenarien lassen sich nicht mehr ändern.",
+        "frozenHelp": "Ein offizielles Resultat ist verknüpft. Der Entscheid und seine Szenarien lassen sich nicht mehr ändern.",
         "search": "Name, Kanton oder Fraktion",
         "noRows": "Keine Ratsmitglieder gefunden.",
         "matches": {
@@ -1074,7 +1095,7 @@
         "section": {
             "heading": "Resultate",
             "new": "Resultat hinzufügen",
-            "empty": "Noch keine Resultate. Fügen Sie das Resultat einer Abstimmung aus dem Amtlichen Bulletin hinzu. Sie brauchen dafür keine eigene Abstimmung zu erfassen."
+            "empty": "Noch keine Resultate. Fügen Sie das Resultat einer Abstimmung aus dem Amtlichen Bulletin hinzu. Sie brauchen dafür keinen eigenen Entscheid zu erfassen."
         },
         "create": {
             "title": "Resultat hinzufügen",
@@ -1097,7 +1118,7 @@
             "noMatch": "Keine passende Abstimmung.",
             "added": "Bereits hinzugefügt",
             "addedLink": "Dieses Resultat ist schon in diesem Geschäft.",
-            "wrongCouncil": "Diese Abstimmung fand im {found} statt, Ihre Abstimmung ist aber im {expected}. Verknüpfen lässt sie sich nur mit einer Abstimmung im selben Rat.",
+            "wrongCouncil": "Diese Abstimmung fand im {found} statt, Ihr Entscheid ist aber im {expected}. Verknüpfen lässt sie sich nur mit einem Entscheid im selben Rat.",
             "name": "Titel",
             "majorityRule": "Nötiges Mehr",
             "majorityRuleHelp": "Davon hängt ab, ob die Vorlage als angenommen gilt. Die Quellen nennen das Mehr nicht.",
@@ -1110,8 +1131,8 @@
             "slow": "Die Quelle antwortet langsam. Das kann bis zu einer Minute dauern."
         },
         "show": {
-            "votes": "Damit verglichene Abstimmungen",
-            "noVotes": "Mit diesem Resultat wird noch keine Abstimmung verglichen.",
+            "votes": "Damit verglichene Entscheide",
+            "noVotes": "Mit diesem Resultat wird noch kein Entscheid verglichen.",
             "groups": "Nach Fraktion",
             "members": "Ratsmitglieder",
             "group": "Fraktion",
@@ -1120,17 +1141,17 @@
             "editTitle": "Resultat bearbeiten",
             "deleteTitle": "Resultat löschen?",
             "deleteDescription": "Das Resultat verschwindet aus dem Geschäft. Szenarien, die davon ausgehen, bleiben erhalten. Sie können das Resultat jederzeit wieder hinzufügen.",
-            "inUse": "Löschen geht erst, wenn keine Abstimmung mehr damit verglichen wird. Entfernen Sie dort zuerst die Verknüpfung.",
+            "inUse": "Löschen geht erst, wenn kein Entscheid mehr damit verglichen wird. Entfernen Sie dort zuerst die Verknüpfung.",
             "noCommittee": "Ohne ständige Kommission",
             "seatsOnDay": "Fraktion, Kanton, Kommissionen und Sitz wie am Tag der Abstimmung."
         },
         "assign": {
             "open": "Offizielles Resultat verknüpfen",
             "title": "Offizielles Resultat verknüpfen",
-            "help": "Wählen Sie das Resultat, das zu dieser Abstimmung gehört.",
+            "help": "Wählen Sie das Resultat, das zu diesem Entscheid gehört.",
             "new": "Neues Resultat hinzufügen",
-            "freezes": "Danach lassen sich an der Abstimmung nur noch Titel und Beschreibung ändern, an ihren Szenarien nichts mehr. Sie können die Verknüpfung jederzeit wieder entfernen.",
-            "rule": "Im Vergleich gilt das Mehr, das bei Ihrer Abstimmung steht: {rule}.",
+            "freezes": "Danach lassen sich am Entscheid nur noch Titel, Beschreibung und die Angaben zum Antrag ändern, an seinen Szenarien nichts mehr. Sie können die Verknüpfung jederzeit wieder entfernen.",
+            "rule": "Im Vergleich gilt das Mehr, das bei Ihrem Entscheid steht: {rule}.",
             "submit": "Verknüpfen"
         },
         "councils": {

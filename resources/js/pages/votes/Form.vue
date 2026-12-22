@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { Head, setLayoutProps, useForm, usePage } from '@inertiajs/vue3';
-import { computed } from 'vue';
+import { computed, ref, watch } from 'vue';
+import RichTextEditor from '@/components/comments/RichTextEditor.vue';
 import Heading from '@/components/Heading.vue';
 import InputError from '@/components/InputError.vue';
 import NativeSelect from '@/components/NativeSelect.vue';
@@ -12,13 +13,19 @@ import { Label } from '@/components/ui/label';
 import { t } from '@/i18n';
 import { index, show } from '@/routes/workspaces/affairs';
 import { store, update } from '@/routes/workspaces/affairs/votes';
-import type { VoteItem } from '@/types';
+import type { SearchableOption } from '@/lib/search';
+import type { VoteItem, VoteStatus, VoteType } from '@/types';
 
 const props = defineProps<{
     affair: { id: string; title: string; shortNumber: string | null };
     vote: VoteItem | null;
     options: {
         councils: Record<string, string>;
+        types: Record<VoteType, string>;
+        /** Allowed statuses per type, in order (D-101). */
+        statuses: Record<VoteType, Partial<Record<VoteStatus, string>>>;
+        /** Today's members per council, for the author of an Antrag. */
+        authors: Record<string, SearchableOption[]>;
         kinds: Record<string, string>;
         positions: Record<string, string>;
         majorityRules: Record<string, string>;
@@ -32,7 +39,7 @@ const params = computed(() => ({
     workspace: slug.value,
     affair: props.affair.id,
 }));
-// With an official result, only title and description can change.
+// With an official result, only title, description and the Antrag's details can change.
 const frozen = computed(() => props.vote?.result != null);
 const title = computed(() =>
     props.vote ? t('votes.form.editTitle') : t('votes.form.createTitle'),
@@ -51,6 +58,12 @@ setLayoutProps({
 
 const form = useForm({
     council: props.vote?.council ?? 'NR',
+    type: (props.vote?.type ?? 'abstimmung') as VoteType,
+    status: (props.vote?.status ?? 'geplant') as VoteStatus,
+    author_person_id: props.vote?.author ? String(props.vote.author.id) : '',
+    submitted_on: props.vote?.submittedOn ?? '',
+    // Only a key for its errors: the editor's JSON is read on submit.
+    text: '',
     title: props.vote?.title ?? '',
     description: props.vote?.description ?? '',
     kind: props.vote?.kind ?? 'gesamt',
@@ -63,6 +76,28 @@ const form = useForm({
     majority_rule: props.vote?.majorityRule ?? 'simple',
 });
 
+const isAntrag = computed(() => form.type === 'antrag');
+const statusOptions = computed(() => props.options.statuses[form.type]);
+// A status the new type does not have falls back to «Geplant».
+watch(
+    () => form.type,
+    () => {
+        if (!(form.status in statusOptions.value)) form.status = 'geplant';
+    },
+);
+const authorOptions = computed(() => [
+    { value: '', label: t('votes.form.noAuthor') },
+    ...(props.options.authors[form.council] ?? []),
+]);
+watch(
+    () => form.council,
+    () => {
+        if (!authorOptions.value.some((o) => o.value === form.author_person_id))
+            form.author_person_id = '';
+    },
+);
+const textEditor = ref<InstanceType<typeof RichTextEditor> | null>(null);
+
 // An array keeps the server's order (numeric keys would be sorted).
 const billOptions = computed(() => [
     { value: '', label: t('votes.form.noBill') },
@@ -73,8 +108,18 @@ const billOptions = computed(() => [
 ]);
 
 const submit = () => {
+    const antrag = isAntrag.value;
     form.transform((data) => ({
         ...data,
+        author_person_id:
+            antrag && data.author_person_id !== ''
+                ? Number(data.author_person_id)
+                : null,
+        submitted_on: (antrag && data.submitted_on) || null,
+        text:
+            antrag && textEditor.value && !textEditor.value.isEmpty()
+                ? textEditor.value.json()
+                : null,
         official_bill_id:
             data.official_bill_id === '' ? null : Number(data.official_bill_id),
         planned_date: data.planned_date || null,
@@ -111,6 +156,44 @@ const submit = () => {
         </p>
 
         <form class="space-y-6" @submit.prevent="submit">
+            <div class="grid gap-4 sm:grid-cols-2">
+                <fieldset class="grid gap-2" :disabled="frozen">
+                    <legend class="mb-1 text-sm font-medium">
+                        {{ $t('votes.form.type') }}
+                    </legend>
+                    <div class="flex gap-6">
+                        <label
+                            v-for="(label, value) in options.types"
+                            :key="value"
+                            class="flex items-center gap-2 text-sm"
+                        >
+                            <input
+                                v-model="form.type"
+                                type="radio"
+                                class="disabled:opacity-50"
+                                :value="value"
+                                :data-test="`type-${value}`"
+                            />
+                            {{ label }}
+                        </label>
+                    </div>
+                    <p class="text-xs text-muted-foreground">
+                        {{ $t('votes.form.typeHelp') }}
+                    </p>
+                    <InputError :message="form.errors.type" />
+                </fieldset>
+                <div class="grid content-start gap-2">
+                    <Label for="status">{{ $t('votes.form.status') }}</Label>
+                    <NativeSelect
+                        id="status"
+                        v-model="form.status"
+                        :disabled="frozen"
+                        :options="statusOptions"
+                    />
+                    <InputError :message="form.errors.status" />
+                </div>
+            </div>
+
             <div class="grid gap-4 sm:grid-cols-2">
                 <div class="grid gap-2">
                     <Label for="council">{{ $t('votes.form.council') }}</Label>
@@ -158,6 +241,50 @@ const submit = () => {
                 />
                 <InputError :message="form.errors.description" />
             </div>
+
+            <fieldset
+                v-if="isAntrag"
+                class="space-y-4 rounded-lg border p-4"
+                data-test="antrag-fields"
+            >
+                <legend class="px-1 text-sm font-medium">
+                    {{ $t('votes.form.antrag') }}
+                </legend>
+                <div class="grid gap-4 sm:grid-cols-2">
+                    <div class="grid gap-2">
+                        <Label for="author">{{
+                            $t('votes.form.author')
+                        }}</Label>
+                        <SearchableSelect
+                            id="author"
+                            v-model="form.author_person_id"
+                            :options="authorOptions"
+                        />
+                        <InputError :message="form.errors.author_person_id" />
+                    </div>
+                    <div class="grid gap-2">
+                        <Label for="submitted_on">{{
+                            $t('votes.form.submittedOn')
+                        }}</Label>
+                        <Input
+                            id="submitted_on"
+                            v-model="form.submitted_on"
+                            type="date"
+                        />
+                        <InputError :message="form.errors.submitted_on" />
+                    </div>
+                </div>
+                <div class="grid gap-2">
+                    <Label>{{ $t('votes.form.text') }}</Label>
+                    <RichTextEditor
+                        ref="textEditor"
+                        :mentionable="[]"
+                        :initial="vote?.textJson ?? null"
+                        :placeholder="$t('votes.form.textPlaceholder')"
+                    />
+                    <InputError :message="form.errors.text" />
+                </div>
+            </fieldset>
 
             <div v-if="options.bills.length" class="grid gap-2">
                 <Label for="bill">{{ $t('votes.form.bill') }}</Label>
