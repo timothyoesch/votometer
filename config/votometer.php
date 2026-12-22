@@ -58,21 +58,6 @@ return [
         // On session days, tracked affairs and new results are synced every
         // two hours in this window, Europe/Zurich (D-094).
         'session_sync_hours' => [8, 20],
-        // Session dates (first and last day). OData `Session` only lists a
-        // session once it has begun (checked 22.12.2026), so the dates
-        // published on parlament.ch are kept here as well (D-094).
-        'session_dates' => [
-            ['2027-03-01', '2027-03-19'],
-            ['2027-04-19', '2027-04-23'],
-            ['2027-05-31', '2027-06-18'],
-            ['2027-09-13', '2027-10-01'],
-            ['2027-12-06', '2027-12-23'],
-            ['2028-02-28', '2028-03-17'],
-            ['2028-05-01', '2028-05-05'],
-            ['2028-05-29', '2028-06-18'],
-            ['2028-09-11', '2028-09-29'],
-            ['2028-11-27', '2028-12-15'],
-        ],
         // Pause between portrait downloads, in milliseconds (be polite).
         'portrait_delay_ms' => (int) env('PARLIAMENT_PORTRAIT_DELAY_MS', 250),
         // Queue for the sync jobs; tests run them synchronously.

@@ -84,6 +84,24 @@ return [
         ],
     ],
 
+    // «Sessionen» (D-096).
+    'sessions' => [
+        'singular' => 'Session',
+        'plural' => 'Sessionen',
+        'description' => 'An Sessionstagen werden die verfolgten Geschäfte und neue Resultate zwischen 8 und 20 Uhr alle zwei Stunden aktualisiert. Curia Vista nennt eine Session erst, wenn sie begonnen hat: Tragen Sie kommende Sessionen und kurzfristig einberufene Sondersessionen hier selbst ein.',
+        'name_placeholder' => 'z. B. Sondersession 2027',
+        'fields' => [
+            'name' => 'Name',
+            'start_date' => 'Erster Tag',
+            'end_date' => 'Letzter Tag',
+            'source' => 'Quelle',
+        ],
+        'sources' => [
+            'odata' => 'Curia Vista',
+            'manual' => 'Von Hand',
+        ],
+    ],
+
     'topics' => [
         'singular' => 'Thema',
         'plural' => 'Themen',

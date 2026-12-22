@@ -226,12 +226,12 @@ describe('session days', function () {
     it('syncs the sessions from OData', function () {
         SyncTopicsJob::dispatchSync();
 
-        expect(ParliamentSession::query()->orderBy('start_date')->pluck('name')->all())
+        expect(ParliamentSession::query()->where('source', 'odata')->orderBy('start_date')->pluck('name')->all())
             ->toBe(['Sommersession 2026', 'Herbstsession 2026', 'Wintersession 2026'])
             ->and(ParliamentSession::query()->where('name', 'Wintersession 2026')->sole()->end_date->toDateString())->toBe('2026-12-18');
     });
 
-    it('knows session days from OData and from the config', function () {
+    it('knows session days from OData and from the ones entered by hand', function () {
         $calendar = app(SessionCalendar::class);
 
         expect($calendar->isSessionDay(CarbonImmutable::parse('2026-12-12')))->toBeFalse();
@@ -239,7 +239,7 @@ describe('session days', function () {
 
         expect($calendar->isSessionDay(CarbonImmutable::parse('2026-12-12')))->toBeTrue()
             ->and($calendar->isSessionDay(CarbonImmutable::parse('2026-12-21')))->toBeFalse()
-            // Published on parlament.ch, not yet in OData.
+            // Entered by the migration (D-096), not yet in OData.
             ->and($calendar->isSessionDay(CarbonImmutable::parse('2027-03-01')))->toBeTrue()
             ->and($calendar->isSessionDay(CarbonImmutable::parse('2027-03-19')))->toBeTrue()
             ->and($calendar->isSessionDay(CarbonImmutable::parse('2027-03-20')))->toBeFalse();

@@ -48,6 +48,7 @@ class TopicSync
 
             $rows[] = [
                 'parl_id' => (int) $row['ID'],
+                'source' => ParliamentSession::SOURCE_ODATA,
                 'name' => (string) ODataClient::text($row['SessionName'] ?? $row['ID']),
                 'start_date' => $start->toDateString(),
                 'end_date' => $end->toDateString(),

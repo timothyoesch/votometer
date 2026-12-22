@@ -7,22 +7,15 @@ use Carbon\CarbonImmutable;
 use Carbon\CarbonInterface;
 
 /**
- * Whether the Federal Assembly is in session on a day (D-094): a session
- * from OData `Session` or from the dates in the config. OData lists a
- * session only once it has begun, so the config carries the published
- * dates of the coming ones.
+ * Whether the Federal Assembly is in session on a day (D-094, D-096): a
+ * session from OData `Session`, or one a super admin entered. OData lists a
+ * session only once it has begun, so the coming ones are entered by hand.
  */
 class SessionCalendar
 {
     public function isSessionDay(?CarbonInterface $day = null): bool
     {
         $date = CarbonImmutable::parse($day ?? now())->setTimezone('Europe/Zurich')->toDateString();
-
-        foreach ((array) config('votometer.parliament.session_dates', []) as [$start, $end]) {
-            if ($date >= $start && $date <= $end) {
-                return true;
-            }
-        }
 
         return ParliamentSession::query()->whereDate('start_date', '<=', $date)->whereDate('end_date', '>=', $date)->exists();
     }
