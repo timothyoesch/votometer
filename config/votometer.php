@@ -20,6 +20,15 @@ return [
     'csp' => (bool) env('VOTOMETER_CSP', true),
 
     /*
+    | Gotenberg turns finished HTML into PDFs (App\Pdf\Gotenberg, D-099, D-108).
+    | Without a URL, PDF downloads are off and browser printing remains.
+    */
+    'gotenberg' => [
+        'url' => env('GOTENBERG_URL'),
+        'timeout' => (int) env('GOTENBERG_TIMEOUT', 60),
+    ],
+
+    /*
     | Where the browser connects to Reverb (App\Support\ReverbClient). Without
     | a host the app's own host is used. The VITE_REVERB_* fallbacks keep
     | older local .env files working.

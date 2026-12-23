@@ -133,6 +133,8 @@ dataset('outsiders', [
  */
 const COMMITTEE_ROUTES = [
     'workspaces.affairs.votes.show',
+    'workspaces.affairs.votes.print',
+    'workspaces.affairs.votes.print.pdf',
     'workspaces.affairs.votes.edit',
     'workspaces.affairs.votes.update',
     'workspaces.affairs.votes.destroy',

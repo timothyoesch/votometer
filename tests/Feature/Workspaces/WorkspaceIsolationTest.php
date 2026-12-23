@@ -14,6 +14,7 @@ use App\Models\Parliament\OfficialVote;
 use App\Models\Parliament\Person;
 use App\Models\Result;
 use App\Models\Scenario;
+use App\Models\Task;
 use App\Models\User;
 use App\Models\Vote;
 use App\Models\Workspace;
@@ -142,6 +143,9 @@ const WORKSPACE_ROUTES = [
     'workspaces.affairs.documents.restore',
     'workspaces.affairs.documents.briefing',
     'workspaces.affairs.documents.markdown',
+    'workspaces.affairs.documents.pdf',
+    'workspaces.affairs.votes.print',
+    'workspaces.affairs.votes.print.pdf',
     'workspaces.affairs.invite-links.store',
     'workspaces.affairs.invite-links.destroy',
     'workspaces.affairs.guests.ban',
@@ -153,6 +157,11 @@ const WORKSPACE_ROUTES = [
     'workspaces.affairs.labels.update',
     'workspaces.affairs.follow.store',
     'workspaces.affairs.follow.destroy',
+    'workspaces.tasks.index',
+    'workspaces.tasks.store',
+    'workspaces.tasks.update',
+    'workspaces.tasks.destroy',
+    'workspaces.conversations.index',
     'workspaces.affairs.hints',
     'workspaces.affairs.interests',
     'workspaces.people.index',
@@ -212,6 +221,10 @@ function childModelsOf(Workspace $workspace): array
         'official_vote_id' => OfficialVote::query()->create(['council' => 'NR', 'source' => 'odata', 'source_id' => (string) Str::uuid()])->id,
     ])->save();
 
+    $task = new Task(['title' => 'Nachfragen', 'affair_id' => $affair->id]);
+    $task->workspace_id = $workspace->id;
+    $task->save();
+
     $link = InviteLink::factory()->forAffair($affair)->create();
     $guest = Guest::factory()->through($link)->create();
 
@@ -229,6 +242,7 @@ function childModelsOf(Workspace $workspace): array
         'label' => $label->id,
         'scenario' => $scenario->id,
         'comment' => $comment->id,
+        'task' => $task->id,
         // Global parliament data, not owned by a workspace.
         'person' => Person::factory()->create()->id,
     ];

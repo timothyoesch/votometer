@@ -22,6 +22,7 @@ use App\Models\Parliament\Person;
 use App\Models\Result;
 use App\Models\Scenario;
 use App\Models\Vote;
+use App\Pdf\Gotenberg;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -146,6 +147,11 @@ class GuestController extends Controller
     public function documentMarkdown(Affair $affair, AffairDocument $document, AffairDocumentController $documents): HttpResponse
     {
         return $documents->markdown($affair->workspace, $affair, $document);
+    }
+
+    public function documentPdf(Affair $affair, AffairDocument $document, AffairDocumentController $documents, Gotenberg $gotenberg): HttpResponse|RedirectResponse
+    {
+        return $documents->pdf($affair->workspace, $affair, $document, $gotenberg);
     }
 
     /**

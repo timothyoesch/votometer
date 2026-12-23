@@ -6,16 +6,20 @@ use App\Contracts\Actor;
 use App\Documents\TextDocuments;
 use App\Enums\DocumentKind;
 use App\Http\Controllers\Controller;
+use App\Http\Controllers\Tally\PrintController;
 use App\Models\Affair;
 use App\Models\AffairDocument;
 use App\Models\AffairDocumentVersion;
 use App\Models\Guest;
 use App\Models\User;
 use App\Models\Workspace;
+use App\Pdf\Gotenberg;
+use App\Pdf\PdfUnavailable;
 use App\Support\Audit;
 use App\Support\RichText\TiptapMarkdown;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Http\Response as HttpResponse;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Str;
@@ -175,6 +179,25 @@ class AffairDocumentController extends Controller
             'Cache-Control' => 'private, no-store',
             'X-Content-Type-Options' => 'nosniff',
         ]);
+    }
+
+    /**
+     * A text document as PDF (D-099, D-108); members and guests alike.
+     */
+    public function pdf(Workspace $workspace, Affair $affair, AffairDocument $document, Gotenberg $gotenberg): HttpResponse|RedirectResponse
+    {
+        Gate::authorize('view', $document);
+        abort_unless($document->isText(), 404);
+
+        try {
+            $pdf = $gotenberg->render(view('print.document', ['affair' => $affair, 'document' => $document])->render());
+        } catch (PdfUnavailable) {
+            Inertia::flash('toast', ['type' => 'error', 'message' => __('print.pdf_unavailable')]);
+
+            return back();
+        }
+
+        return PrintController::download($pdf, Str::slug($document->title) ?: 'dokument');
     }
 
     /**

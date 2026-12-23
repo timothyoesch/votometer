@@ -26,8 +26,11 @@ use App\Http\Controllers\Results\WorkspaceResultController;
 use App\Http\Controllers\Tally\AssessmentController;
 use App\Http\Controllers\Tally\CommitteeController;
 use App\Http\Controllers\Tally\OfficialResultController;
+use App\Http\Controllers\Tally\PrintController;
 use App\Http\Controllers\Tally\ScenarioController;
 use App\Http\Controllers\Tally\VoteTallyController;
+use App\Http\Controllers\Tasks\ConversationController;
+use App\Http\Controllers\Tasks\TaskController;
 use App\Http\Controllers\WelcomeController;
 use App\Http\Controllers\Workspaces\WorkspaceController;
 use App\Http\Controllers\Workspaces\WorkspaceInvitationController;
@@ -90,6 +93,7 @@ Route::prefix('guest/{affair}')
         Route::delete('comments/{comment}', [GuestController::class, 'destroyComment'])->name('comments.destroy');
         Route::get('documents/{document}', [GuestController::class, 'document'])->name('documents.show');
         Route::get('documents/{document}/markdown', [GuestController::class, 'documentMarkdown'])->name('documents.markdown');
+        Route::get('documents/{document}/pdf', [GuestController::class, 'documentPdf'])->middleware('throttle:10,1')->name('documents.pdf');
         Route::get('portraits/{person}', [GuestController::class, 'portrait'])->withoutScopedBindings()->name('portraits.show');
         Route::get('interests', [GuestController::class, 'interests'])->name('interests');
     });
@@ -198,6 +202,9 @@ Route::middleware(['auth'])->group(function () {
                 // The result a vote is compared with.
                 Route::put('affairs/{affair}/votes/{vote}/result', [OfficialResultController::class, 'update'])->name('affairs.votes.result.update');
                 Route::delete('affairs/{affair}/votes/{vote}/result', [OfficialResultController::class, 'destroy'])->name('affairs.votes.result.destroy');
+                // Print view and PDF (D-108).
+                Route::get('affairs/{affair}/votes/{vote}/print', [PrintController::class, 'show'])->name('affairs.votes.print');
+                Route::get('affairs/{affair}/votes/{vote}/print/pdf', [PrintController::class, 'pdf'])->middleware('throttle:10,1')->name('affairs.votes.print.pdf');
                 // Kommissions-Entscheide (D-106).
                 Route::post('affairs/{affair}/votes/{vote}/substitutions', [CommitteeController::class, 'storeSubstitution'])->name('affairs.votes.substitutions.store');
                 Route::delete('affairs/{affair}/votes/{vote}/substitutions', [CommitteeController::class, 'destroySubstitution'])->name('affairs.votes.substitutions.destroy');
@@ -218,6 +225,7 @@ Route::middleware(['auth'])->group(function () {
                     ->whereNumber('version')->name('affairs.documents.restore');
                 Route::put('affairs/{affair}/documents/{document}/briefing', [AffairDocumentController::class, 'briefing'])->name('affairs.documents.briefing');
                 Route::get('affairs/{affair}/documents/{document}/markdown', [AffairDocumentController::class, 'markdown'])->name('affairs.documents.markdown');
+                Route::get('affairs/{affair}/documents/{document}/pdf', [AffairDocumentController::class, 'pdf'])->middleware('throttle:10,1')->name('affairs.documents.pdf');
                 Route::delete('affairs/{affair}/documents/{document}', [AffairDocumentController::class, 'destroy'])->name('affairs.documents.destroy');
 
                 // Invite links and guests (Phase 5).
@@ -241,6 +249,12 @@ Route::middleware(['auth'])->group(function () {
                     ->withoutScopedBindings()->middleware('throttle:60,1')->name('people.comments.store');
 
                 Route::put('affairs/{affair}/labels', [AffairLabelController::class, 'update'])->name('affairs.labels.update');
+                // Tasks and «Meine Gespräche» (D-108).
+                Route::get('tasks', [TaskController::class, 'index'])->name('tasks.index');
+                Route::post('tasks', [TaskController::class, 'store'])->name('tasks.store');
+                Route::patch('tasks/{task}', [TaskController::class, 'update'])->name('tasks.update');
+                Route::delete('tasks/{task}', [TaskController::class, 'destroy'])->name('tasks.destroy');
+                Route::get('gespraeche', ConversationController::class)->name('conversations.index');
                 // Follow: new comments go into the digest (D-107).
                 Route::post('affairs/{affair}/follow', [FollowController::class, 'store'])->name('affairs.follow.store');
                 Route::delete('affairs/{affair}/follow', [FollowController::class, 'destroy'])->name('affairs.follow.destroy');
