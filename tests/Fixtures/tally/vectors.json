@@ -117,5 +117,33 @@
             "members": 0, "vacant": 200, "president": null,
             "expected": { "result": "tie", "for_us": null }
         }
+        },
+    {
+        "name": "Kommission: Gleichstand, das Präsidium stimmt mit und entscheidet mit Ja",
+        "input": { "counts": { "yes": 12, "no": 12, "absent": 1 }, "president": "yes", "size": 25, "rule": "simple", "our_position": "yes", "chair_votes": true },
+        "expect": {
+            "chair_votes": true, "members": 25, "vacant": 0, "president": { "stance": "yes" },
+            "headline": { "yes": 12, "no": 12, "abstain": 0, "open": 0, "absent": 1 },
+            "expected": { "yes": 12, "no": 12, "result": "accepted", "by_president": true, "for_us": true, "margin": -1, "narrow": true },
+            "firm": { "result": "accepted", "by_president": true }
+        }
+    },
+    {
+        "name": "Kommission: die Stimme des Präsidiums zählt ohne Gleichstand wie jede andere",
+        "input": { "counts": { "yes": 13, "no": 12 }, "president": "no", "size": 25, "rule": "simple", "our_position": "yes", "chair_votes": true },
+        "expect": {
+            "members": 25, "vacant": 0,
+            "expected": { "yes": 13, "no": 12, "result": "accepted", "by_president": false, "for_us": true, "margin": 1, "narrow": true }
+        }
+    },
+    {
+        "name": "Kommission: Präsidium offen, im besten und schlechtesten Fall für oder gegen uns",
+        "input": { "counts": { "yes": 11, "no": 11, "unknown": 3 }, "president": "unknown", "size": 25, "rule": "simple", "our_position": "yes", "chair_votes": true },
+        "expect": {
+            "members": 25,
+            "expected": { "result": "tie", "for_us": null },
+            "best": { "yes": 14, "no": 11, "result": "accepted", "margin": 3 },
+            "worst": { "yes": 11, "no": 14, "result": "rejected", "margin": -4 }
+        }
     }
 ]

@@ -1,0 +1,22 @@
+{
+ "d": {
+  "results": [
+   {
+    "ID": 52,
+    "Language": "DE",
+    "LegislativePeriodNumber": 52,
+    "StartDate": "/Date(1701648000000)/",
+    "EndDate": "/Date(1827964800000)/",
+    "LegislativePeriodName": "52. Legislatur"
+   },
+   {
+    "ID": 51,
+    "Language": "DE",
+    "LegislativePeriodNumber": 51,
+    "StartDate": "/Date(1575244800000)/",
+    "EndDate": "/Date(1701561600000)/",
+    "LegislativePeriodName": "51. Legislatur"
+   }
+  ]
+ }
+}

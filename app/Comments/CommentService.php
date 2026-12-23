@@ -2,16 +2,19 @@
 
 namespace App\Comments;
 
+use App\Committees\CommitteeVisibility;
 use App\Contracts\Actor;
 use App\Enums\CommentKind;
 use App\Enums\ContactChannel;
 use App\Enums\Stance;
 use App\Models\Affair;
 use App\Models\Comment;
+use App\Models\NotificationPreference;
 use App\Models\User;
 use App\Models\Vote;
 use App\Models\Workspace;
 use App\Notifications\MentionedInComment;
+use App\Notifications\RepliedToComment;
 use App\Support\Audit;
 use App\Support\RichText\InvalidRichTextException;
 use App\Support\RichText\TiptapRenderer;
@@ -49,10 +52,11 @@ class CommentService
         Actor $author,
         ?Comment $parent = null,
         array $contact = [],
+        ?string $contextVoteId = null,
     ): Comment {
         $rendered = $this->render($workspace->id, $body, $author);
 
-        return DB::transaction(function () use ($workspace, $affair, $subjectType, $subjectId, $body, $kind, $author, $parent, $contact, $rendered) {
+        return DB::transaction(function () use ($workspace, $affair, $subjectType, $subjectId, $body, $kind, $author, $parent, $contact, $rendered, $contextVoteId) {
             $comment = new Comment([
                 // Null: a general note about a member (D-058).
                 'affair_id' => $affair?->id,
@@ -66,6 +70,8 @@ class CommentService
                 'body_text' => $rendered['text'],
                 'contact_date' => $kind === CommentKind::ContactLog ? ($contact['date'] ?? null) : null,
                 'contact_channel' => $kind === CommentKind::ContactLog ? ($contact['channel'] ?? null) : null,
+                // Replies stay in the context of their thread (D-103).
+                'context_vote_id' => $parent !== null ? $parent->context_vote_id : $contextVoteId,
             ]);
             $comment->workspace_id = $workspace->id;
             $comment->setActor('author', $author);
@@ -80,7 +86,8 @@ class CommentService
             }
 
             $comment->save();
-            $this->syncMentions($comment, $rendered['mentions'], $author);
+            $mentioned = $this->syncMentions($comment, $rendered['mentions'], $author);
+            $this->notifyReply($comment, $parent, $author, $mentioned);
 
             return $comment;
         });
@@ -158,30 +165,67 @@ class CommentService
     }
 
     /**
-     * Stores mentions and e-mails people mentioned for the first time
-     * (never the author, never people outside the workspace).
+     * Stores mentions and notifies people mentioned for the first time
+     * (never the author, never people outside the workspace, never people
+     * who can't see the comment). E-mail only if they want it (D-107).
      *
      * @param  list<int>  $userIds
+     * @return list<int> who was notified
      */
-    private function syncMentions(Comment $comment, array $userIds, Actor $author): void
+    private function syncMentions(Comment $comment, array $userIds, Actor $author): array
     {
         $already = $comment->mentions()->pluck('users.id')->all();
         $comment->mentions()->sync($userIds);
 
         $new = array_diff($userIds, $already, $author instanceof User ? [$author->id] : []);
         if ($new === []) {
+            return [];
+        }
+
+        $notified = [];
+        foreach (User::query()->whereKey($new)->whereNull('deactivated_at')->get() as $user) {
+            if (! self::maySee($user, $comment)) {
+                continue;
+            }
+
+            $byMail = NotificationPreference::for($user, $comment->workspace_id)->mentions;
+            $user->notify(new MentionedInComment($comment, $author->actorName(), $byMail));
+            $comment->mentions()->updateExistingPivot($user->id, ['notified_at' => now()]);
+            $notified[] = $user->id;
+        }
+
+        return $notified;
+    }
+
+    /**
+     * Tells the author of the comment replied to, unless they wrote the
+     * reply or were just mentioned in it (D-107). Guests hear nothing.
+     *
+     * @param  list<int>  $mentioned
+     */
+    private function notifyReply(Comment $reply, ?Comment $parent, Actor $author, array $mentioned): void
+    {
+        if ($parent === null || $parent->author_type !== 'user' || $parent->actorIs('author', $author)) {
             return;
         }
 
-        $slug = Workspace::query()->whereKey($comment->workspace_id)->value('slug');
-        $url = ($comment->affair_id === null
-            ? route('workspaces.people.show', [$slug, (int) $comment->commentable_id])
-            : route('workspaces.affairs.show', [$slug, $comment->affair_id])).'#comment-'.$comment->id;
-        $authorName = $author->actorName();
-
-        foreach (User::query()->whereKey($new)->whereNull('deactivated_at')->get() as $user) {
-            $user->notify(new MentionedInComment($comment, $authorName, $url));
-            $comment->mentions()->updateExistingPivot($user->id, ['notified_at' => now()]);
+        $user = User::query()->whereKey((int) $parent->author_id)->whereNull('deactivated_at')->first();
+        if ($user === null || in_array($user->id, $mentioned, true) || ! $user->workspaces()->whereKey($reply->workspace_id)->exists() || ! self::maySee($user, $reply)) {
+            return;
         }
+
+        $byMail = NotificationPreference::for($user, $reply->workspace_id)->replies;
+        $user->notify(new RepliedToComment($reply, $author->actorName(), $byMail));
+    }
+
+    private static function maySee(User $user, Comment $comment): bool
+    {
+        if ($comment->context_vote_id === null) {
+            return true;
+        }
+
+        $vote = Vote::withTrashed()->withoutGlobalScopes()->find($comment->context_vote_id);
+
+        return $vote === null || CommitteeVisibility::canSee($user, $vote);
     }
 }

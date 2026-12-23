@@ -18,9 +18,10 @@ class TallyCalculator
 {
     /**
      * @param  iterable<array{stance: Stance|string, is_president?: bool}>  $members  Members on the roster (off-roster rows left out).
+     * @param  bool  $chairVotes  a Kommission: the chair votes and breaks a tie (D-106)
      * @return array<string, mixed>
      */
-    public function forMembers(iterable $members, int $size, MajorityRule $rule, OurPosition $ourPosition): array
+    public function forMembers(iterable $members, int $size, MajorityRule $rule, OurPosition $ourPosition, bool $chairVotes = false): array
     {
         $counts = array_fill_keys(array_map(fn (Stance $s) => $s->value, Stance::cases()), 0);
         $president = null;
@@ -31,38 +32,41 @@ class TallyCalculator
             if (($member['is_president'] ?? false) && $rule === MajorityRule::Simple) {
                 $president = $stance;
 
-                continue;
+                if (! $chairVotes) {
+                    continue;
+                }
             }
 
             $counts[$stance->value]++;
         }
 
-        return $this->calculate($counts, $president, $size, $rule, $ourPosition, presidentOnRoster: $president !== null);
+        return $this->calculate($counts, $president, $size, $rule, $ourPosition, presidentOnRoster: $president !== null, chairVotes: $chairVotes);
     }
 
     /**
      * The count of a vote for the members on its roster; whoever has no
      * stance is open.
      *
-     * @param  Collection<int, CouncilMembership>  $members
      * @param  Collection<int, Stance>  $stances  by person
      * @return array<string, mixed>
      */
-    public function forRoster(Vote $vote, Collection $members, ?int $presidentId, Collection $stances): array
+    public function forRoster(Vote $vote, VoteRoster $roster, Collection $stances): array
     {
         return $this->forMembers(
-            $members->map(fn (CouncilMembership $m) => [
+            $roster->members->map(fn (CouncilMembership $m) => [
                 'stance' => $stances[$m->person_id] ?? Stance::Unknown,
-                'is_president' => $presidentId === $m->person_id,
+                'is_president' => $roster->presidingId === $m->person_id,
             ]),
-            $vote->council->size(),
+            $roster->size,
             $vote->majority_rule,
             $vote->our_position,
+            $roster->chairVotes,
         );
     }
 
     /**
-     * @param  array<string, int>  $counts  Stance value => number of members (president excluded under the simple rule).
+     * @param  array<string, int>  $counts  Stance value => number of members (president excluded under the simple rule, unless the chair votes).
+     * @param  bool  $chairVotes  a Kommission: the presiding member is in $counts and $president only breaks a tie (D-106)
      * @return array<string, mixed>
      */
     public function calculate(
@@ -72,9 +76,11 @@ class TallyCalculator
         MajorityRule $rule,
         OurPosition $ourPosition,
         bool $presidentOnRoster = false,
+        bool $chairVotes = false,
     ): array {
         $c = fn (Stance $s): int => (int) ($counts[$s->value] ?? 0);
-        $members = array_sum(array_map(fn (Stance $s) => $c($s), Stance::cases())) + ($presidentOnRoster || $president !== null ? 1 : 0);
+        $apart = ! $chairVotes && ($presidentOnRoster || $president !== null);
+        $members = array_sum(array_map(fn (Stance $s) => $c($s), Stance::cases())) + ($apart ? 1 : 0);
         $threshold = $rule === MajorityRule::AbsoluteMembers ? intdiv($size, 2) + 1 : null;
 
         $leanYes = $c(Stance::LeanYes);
@@ -98,6 +104,7 @@ class TallyCalculator
         return [
             'rule' => $rule->value,
             'our_position' => $ourPosition->value,
+            'chair_votes' => $chairVotes,
             'size' => $size,
             'members' => $members,
             'vacant' => max(0, $size - $members),

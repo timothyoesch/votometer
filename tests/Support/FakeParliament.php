@@ -2,6 +2,7 @@
 
 namespace Tests\Support;
 
+use App\Jobs\Parliament\SyncParliamentMembersJob;
 use Closure;
 use GuzzleHttp\Promise\PromiseInterface;
 use Illuminate\Http\Client\Request;
@@ -33,6 +34,9 @@ class FakeParliament
         'SeatOrganisationNr' => 'seat-organisation-nr',
         'SeatOrganisationSr' => 'seat-organisation-sr',
         'Voting' => 'voting-colour-gl',
+        'Session' => 'sessions',
+        'PersonInterest' => 'person-interests',
+        'LegislativePeriod' => 'legislative-periods',
     ];
 
     /** Affair entities: fixture prefix, e.g. business-21.426-de.json. */
@@ -135,6 +139,32 @@ class FakeParliament
     }
 
     /**
+     * The members sync as a starting point for tests (D-109). Without
+     * transforms or fixed responses its outcome depends only on the fixtures
+     * and the clock, so it runs once per test process, former members and
+     * time; later calls restore the rows it wrote. Tests of the sync itself
+     * dispatch SyncParliamentMembersJob directly.
+     */
+    public function syncMembers(): self
+    {
+        if (self::$current !== $this) {
+            throw new RuntimeException('FakeParliament: call fake() before syncMembers()');
+        }
+
+        $sync = fn () => SyncParliamentMembersJob::dispatchSync();
+
+        if ($this->transforms !== [] || $this->responses !== [] || $this->portraits !== null) {
+            $sync();
+
+            return $this;
+        }
+
+        MemberSyncSnapshot::run(($this->former ? 'former' : 'current').'@'.now()->format('Y-m-d H:i:s.u'), $sync);
+
+        return $this;
+    }
+
+    /**
      * Rows of a fixture, for assertions.
      *
      * @return list<array<string, mixed>>
@@ -166,11 +196,14 @@ class FakeParliament
         $path = (string) parse_url($url, PHP_URL_PATH);
 
         $file = match (true) {
-            $path === '/v1/affairs/' => match ($query['external_id'] ?? null) {
-                '20260042' => 'affair-26.042',
-                '20210426' => 'affair-21.426',
+            $path === '/v1/affairs/' => match ($query['external_id'] ?? $query['id'] ?? null) {
+                '20260042', '280490' => 'affair-26.042',
+                '20210426', '157733' => 'affair-21.426',
                 default => null,
             },
+            // Public pages (D-109): the Council of States' votings, one member's votes.
+            $path === '/v1/votings/' => 'votings-council-2',
+            preg_match('#^/v1/persons/(\d+)/votes$#', $path, $m) === 1 => "votes-of-person-{$m[1]}",
             preg_match('#^/v1/affairs/(\d+)/votings$#', $path, $m) === 1 => "votings-of-affair-{$m[1]}",
             preg_match('#^/v1/votings/(\d+)/votes$#', $path, $m) === 1 => "votes-of-voting-{$m[1]}",
             default => throw new RuntimeException("FakeParliament: unexpected request {$url}"),
@@ -178,6 +211,10 @@ class FakeParliament
 
         $file = base_path("tests/Fixtures/openparldata/{$file}.json");
         $body = is_file($file) ? json_decode((string) file_get_contents($file), true, flags: JSON_THROW_ON_ERROR) : ['data' => [], 'meta' => []];
+
+        if ($path === '/v1/votings/' && isset($query['external_id'])) {
+            $body['data'] = array_values(array_filter($body['data'], fn (array $row) => $row['external_id'] === $query['external_id']));
+        }
 
         return isset($this->transforms['OpenParlData']) ? ($this->transforms['OpenParlData'])($body) : $body;
     }
@@ -187,10 +224,20 @@ class FakeParliament
         $url = $request->url();
         $this->requested[] = $url;
 
-        if (str_starts_with($url, 'https://api.openparldata.ch/v1/persons/')) {
-            return $this->responses['OpenParlData'] ?? Http::response(json_decode(
-                (string) file_get_contents(base_path('tests/Fixtures/openparldata/persons-active-che.json')), true,
-            ));
+        if (str_starts_with($url, 'https://api.openparldata.ch/v1/persons/') && ! str_contains((string) parse_url($url, PHP_URL_PATH), '/votes')) {
+            $body = json_decode((string) file_get_contents(base_path('tests/Fixtures/openparldata/persons-active-che.json')), true);
+            parse_str((string) parse_url($url, PHP_URL_QUERY), $query);
+
+            // One member by person number (D-109).
+            if (isset($query['external_id'])) {
+                $body['data'] = array_values(array_filter($body['data'], fn (array $row) => (string) $row['external_id'] === (string) $query['external_id']));
+            }
+
+            return $this->responses['OpenParlData'] ?? Http::response($body);
+        }
+
+        if (str_starts_with($url, 'https://cms.lobbywatch.ch/')) {
+            return $this->lobbywatch($url);
         }
 
         if (str_starts_with($url, 'https://api.openparldata.ch/v1/')) {
@@ -219,7 +266,31 @@ class FakeParliament
         $filter = (string) ($query['$filter'] ?? '');
         $language = preg_match("/Language eq '(\w+)'/", $filter, $lang) === 1 ? strtolower($lang[1]) : 'de';
 
-        if (isset(self::AFFAIR_FILES[$entity])) {
+        if ($entity === 'Resolution') {
+            // Filtered by bill GUIDs, like the importer asks (D-094).
+            $body = ['d' => ['results' => array_values(array_filter(
+                self::rows('resolutions-21.426-de.json'),
+                fn (array $row) => str_contains($filter, "guid'{$row['IdBill']}'"),
+            ))]];
+        } elseif ($entity === 'Vote' && preg_match('/IdLegislativePeriod eq (\d+)|ID eq (\d+)/', $filter, $match) === 1) {
+            // Public pages (D-109): the votes of a legislature, or one by its ID.
+            $body = ['d' => ['results' => array_values(array_filter(
+                array_merge(...array_map(fn (string $short) => self::rows("votes-{$short}-de.json"), array_values(self::AFFAIRS))),
+                fn (array $row) => ($match[2] ?? '') !== '' ? (string) $row['ID'] === $match[2] : (string) ($row['IdLegislativePeriod'] ?? '') === $match[1],
+            ))]];
+        } elseif ($entity === 'Voting' && preg_match('/PersonNumber eq (\d+)/', $filter, $person) === 1) {
+            // One member's votes (D-109), from the recorded votings.
+            $body = ['d' => ['results' => array_values(array_filter(
+                array_merge(...array_map(fn (string $file) => self::rows("{$file}-de.json"), array_values(self::VOTINGS))),
+                fn (array $row) => (string) $row['PersonNumber'] === $person[1],
+            ))]];
+        } elseif ($entity === 'Vote' && preg_match('/RegistrationNumber eq (\d+)/', $filter, $number) === 1) {
+            // A National Council vote by its number alone (D-095).
+            $body = ['d' => ['results' => array_values(array_filter(
+                array_merge(...array_map(fn (string $short) => self::rows("votes-{$short}-de.json"), array_values(self::AFFAIRS))),
+                fn (array $row) => (string) $row['RegistrationNumber'] === $number[1],
+            ))]];
+        } elseif (isset(self::AFFAIR_FILES[$entity])) {
             $body = $this->affairBody($entity, $filter, $language);
         } elseif ($entity === 'Voting' && preg_match('/IdVote eq (\d+)/', $filter, $vote) === 1) {
             $body = isset(self::VOTINGS[(int) $vote[1]]) ? self::load(self::VOTINGS[(int) $vote[1]].'-de.json') : ['d' => ['results' => []]];
@@ -235,6 +306,37 @@ class FakeParliament
 
         if (isset($this->transforms[$entity])) {
             $body = ($this->transforms[$entity])($body);
+        }
+
+        return Http::response($body);
+    }
+
+    /**
+     * Lobbywatch dataIF (D-100): fixtures per list; `respond('Lobbywatch…')`
+     * overrides one (e.g. `Lobbywatch:interessenbindung_liste`) or all.
+     */
+    private function lobbywatch(string $url): PromiseInterface
+    {
+        $lists = [
+            'parlamentarier' => 'parlamentarier-ids',
+            'interessenbindung_liste' => 'interessenbindungen',
+            'zutrittsberechtigung_mit_mandaten' => 'zutrittsberechtigte',
+        ];
+
+        if (preg_match('#/json/(?:table|relation)/(\w+)/flat/list\?#', $url, $match) !== 1 || ! isset($lists[$match[1]])) {
+            throw new RuntimeException("FakeParliament: unexpected Lobbywatch request {$url}");
+        }
+
+        $override = $this->responses['Lobbywatch:'.$match[1]] ?? $this->responses['Lobbywatch'] ?? null;
+
+        if ($override !== null) {
+            return $override;
+        }
+
+        $body = json_decode((string) file_get_contents(base_path("tests/Fixtures/lobbywatch/{$lists[$match[1]]}.json")), true);
+
+        if (isset($this->transforms['Lobbywatch:'.$match[1]])) {
+            $body = ($this->transforms['Lobbywatch:'.$match[1]])($body);
         }
 
         return Http::response($body);

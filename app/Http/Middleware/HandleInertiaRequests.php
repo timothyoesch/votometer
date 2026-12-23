@@ -51,6 +51,8 @@ class HandleInertiaRequests extends Middleware
             'currentWorkspace' => fn () => $this->currentWorkspace($request),
             // Set by ResolveGuest on the pages of an invite-link guest.
             'guest' => fn () => $this->guest($request),
+            // The bell (D-107).
+            'notifications' => fn () => $request->user() instanceof User ? ['unread' => $request->user()->unreadNotifications()->count()] : null,
             'sidebarOpen' => ! $request->hasCookie('sidebar_state') || $request->cookie('sidebar_state') === 'true',
         ];
     }
@@ -97,7 +99,7 @@ class HandleInertiaRequests extends Middleware
     }
 
     /**
-     * @return array{id: string, name: string, slug: string, role: string, can: array<string, bool>}|null
+     * @return array{id: string, name: string, slug: string, role: string, committeeWork: bool, can: array<string, bool>}|null
      */
     private function currentWorkspace(Request $request): ?array
     {
@@ -113,6 +115,7 @@ class HandleInertiaRequests extends Middleware
             'name' => $workspace->name,
             'slug' => $workspace->slug,
             'role' => ($user->roleIn($workspace) ?? WorkspaceRole::Viewer)->value,
+            'committeeWork' => $workspace->committee_work,
             'can' => [
                 'update' => $user->can('update', $workspace),
                 'inviteMembers' => $user->can('inviteMembers', $workspace),

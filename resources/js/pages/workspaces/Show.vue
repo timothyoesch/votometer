@@ -6,6 +6,8 @@ import LabelBadge from '@/components/LabelBadge.vue';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { formatDate } from '@/composables/useFormat';
+import { show as committeeAgreement } from '@/routes/committee-agreement';
+import { edit as security } from '@/routes/security';
 import { show } from '@/routes/workspaces';
 import {
     create,
@@ -27,6 +29,8 @@ const props = defineProps<{
         affairShortNumber: string | null;
     })[];
     recentAffairs: AffairListItem[];
+    /** A Kreis member who lacks the Vereinbarung or 2FA (D-102). */
+    committeeAccess: { agreement: boolean; twoFactor: boolean } | null;
     affairsCount: number;
     can: { createAffairs: boolean };
 }>();
@@ -60,6 +64,38 @@ setLayoutProps({
                 }}
             </p>
         </div>
+
+        <section
+            v-if="committeeAccess"
+            class="space-y-3 rounded-lg border border-amber-300 p-4 dark:border-amber-800"
+            data-test="committee-access"
+        >
+            <div class="space-y-1">
+                <h2 class="font-medium">
+                    {{ $t('workspaces.committeeAccess.title') }}
+                </h2>
+                <p class="text-sm text-muted-foreground">
+                    {{ $t('workspaces.committeeAccess.description') }}
+                </p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+                <Button v-if="!committeeAccess.agreement" size="sm" as-child>
+                    <Link :href="committeeAgreement()">{{
+                        $t('workspaces.committeeAccess.agreement')
+                    }}</Link>
+                </Button>
+                <Button
+                    v-if="!committeeAccess.twoFactor"
+                    size="sm"
+                    variant="secondary"
+                    as-child
+                >
+                    <Link :href="security()">{{
+                        $t('workspaces.committeeAccess.twoFactor')
+                    }}</Link>
+                </Button>
+            </div>
+        </section>
 
         <div
             v-if="affairsCount === 0"

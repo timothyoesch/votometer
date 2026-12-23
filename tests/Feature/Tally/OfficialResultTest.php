@@ -6,7 +6,6 @@ use App\Enums\OfficialDecision;
 use App\Enums\Stance;
 use App\Enums\WorkspaceRole;
 use App\Guests\GuestSession;
-use App\Jobs\Parliament\SyncParliamentMembersJob;
 use App\Models\Affair;
 use App\Models\Assessment;
 use App\Models\Guest;
@@ -38,8 +37,7 @@ uses(RefreshDatabase::class);
 
 beforeEach(function () {
     $this->travelTo(CarbonImmutable::parse(FakeParliament::FIXTURE_DAY.' 10:00'));
-    $this->parliament = FakeParliament::make()->withFormerMembers()->fake();
-    SyncParliamentMembersJob::dispatchSync();
+    $this->parliament = FakeParliament::make()->withFormerMembers()->fake()->syncMembers();
 
     $this->workspace = Workspace::factory()->create();
     $this->editor = memberOf($this->workspace, WorkspaceRole::Editor);
@@ -193,13 +191,19 @@ describe('importing', function () {
         'contested' => ['Council_2_8751', 'votes-of-voting-119688', [28, 11, 0, 6]],
     ]);
 
-    it('is idempotent and follows corrections', function () {
+    it('is idempotent and follows corrections once the stored result is older than a day', function () {
         linkResult($this->nr, '33896');
         $this->parliament->transform('Voting', function (array $body) {
             $rows = array_is_list($body['d']) ? $body['d'] : $body['d']['results'];
 
             return ['d' => ['results' => array_slice($rows, 1)]];
         });
+
+        // Within the reuse window the stored result is used (D-094).
+        linkResult($this->nr, '33896')->assertSessionHasNoErrors();
+        expect(OfficialVote::query()->count())->toBe(1)->and(OfficialVoting::query()->count())->toBe(200);
+
+        $this->travel(25)->hours();
         linkResult($this->nr, '33896')->assertSessionHasNoErrors();
 
         expect(OfficialVote::query()->count())->toBe(1)->and(OfficialVoting::query()->count())->toBe(199);
@@ -308,6 +312,43 @@ describe('comparison', function () {
         // Nobody assessed this member, but the result tells how they voted.
         $this->get(route('workspaces.people.show', [$this->workspace, personId(4055)]))
             ->assertInertia(fn ($page) => $page->where('assessments.0.stance', 'unknown')->where('assessments.0.decision', 'yes')->where('accuracy.open', 1));
+    });
+
+    it('shows results without an Entscheid on the person page, without rating them (D-105)', function () {
+        $this->actingAs($this->editor)->post(route('workspaces.affairs.results.store', [$this->workspace, $this->sr->affair_id]), [
+            'council' => 'SR', 'source_id' => 'Council_2_8755', 'title' => 'Gesamtabstimmung', 'majority_rule' => 'simple',
+        ])->assertSessionHasNoErrors();
+        $result = Result::query()->sole();
+
+        $this->get(route('workspaces.people.show', [$this->workspace, personId(4055)]))
+            ->assertInertia(fn ($page) => $page
+                ->has('assessments', 0)
+                ->has('unlinkedResults', 1)
+                ->where('unlinkedResults.0.id', $result->id)
+                ->where('unlinkedResults.0.title', 'Gesamtabstimmung')
+                ->where('unlinkedResults.0.council', 'SR')
+                ->where('unlinkedResults.0.decision', 'yes')
+                ->where('unlinkedResults.0.affair.id', $this->sr->affair_id)
+                ->where('accuracy.rated', 0)
+                ->where('accuracy.accuracy', null));
+
+        // Linked, it moves to the Haltungen and is rated as usual.
+        assess(resultScenario($this->sr), [personId(4055) => Stance::Yes]);
+        $this->put(route('workspaces.affairs.votes.result.update', [$this->workspace, $this->sr->affair_id, $this->sr]), ['result_id' => $result->id])
+            ->assertSessionHasNoErrors();
+
+        $this->get(route('workspaces.people.show', [$this->workspace, personId(4055)]))
+            ->assertInertia(fn ($page) => $page
+                ->has('unlinkedResults', 0)
+                ->where('assessments.0.decision', 'yes')
+                ->where('accuracy.hits', 1)
+                ->where('accuracy.accuracy', 100));
+
+        // Another workspace sees none of it.
+        $foreign = Workspace::factory()->create();
+        $this->actingAs(memberOf($foreign, WorkspaceRole::Editor))
+            ->get(route('workspaces.people.show', [$foreign, personId(4055)]))
+            ->assertInertia(fn ($page) => $page->has('unlinkedResults', 0));
     });
 
     it('keeps results in their workspace', function () {

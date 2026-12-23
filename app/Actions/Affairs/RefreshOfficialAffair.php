@@ -25,7 +25,8 @@ class RefreshOfficialAffair
      */
     public function handle(OfficialAffair $official): int
     {
-        $official = $this->importer->import($official->short_number);
+        // Always asks the source, even within the reuse window (D-094).
+        $official = $this->importer->import($official->short_number, force: true);
 
         $affairs = Affair::query()
             ->withoutGlobalScope(WorkspaceScope::class)

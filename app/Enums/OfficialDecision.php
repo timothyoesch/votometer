@@ -16,6 +16,23 @@ enum OfficialDecision: string
     case President = 'president';
     case Resigned = 'resigned';
 
+    /**
+     * The stance whose colour and column the decision takes in the views
+     * (D-097): not voted, excused and present count as absent; the president
+     * who doesn't vote and members who had resigned as not rated. Shared with
+     * resources/js/lib/results.ts through tests/Fixtures/tally/decisions.json.
+     */
+    public function stance(): Stance
+    {
+        return match ($this) {
+            self::Yes => Stance::Yes,
+            self::No => Stance::No,
+            self::Abstain => Stance::Abstain,
+            self::Present, self::Absent, self::Excused => Stance::Absent,
+            self::President, self::Resigned => Stance::Unknown,
+        };
+    }
+
     public static function fromODataCode(int $code): self
     {
         return match ($code) {

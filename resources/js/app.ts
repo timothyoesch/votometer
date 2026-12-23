@@ -3,6 +3,7 @@ import { initializeTheme } from '@/composables/useAppearance';
 import { i18n } from '@/i18n';
 import AppLayout from '@/layouts/AppLayout.vue';
 import AuthLayout from '@/layouts/AuthLayout.vue';
+import PublicLayout from '@/layouts/PublicLayout.vue';
 import SettingsLayout from '@/layouts/settings/Layout.vue';
 import { initializeFlashToast } from '@/lib/flashToast';
 import { configureEcho } from '@laravel/echo-vue';
@@ -31,11 +32,15 @@ void createInertiaApp({
     layout: (name) => {
         switch (true) {
             case name === 'Welcome':
+            case name === 'agreements/Terms':
+            case name === 'notifications/Manage':
                 return null;
             case name.startsWith('auth/'):
             case name.startsWith('invitations/'):
             case name.startsWith('guests/'):
                 return AuthLayout;
+            case name.startsWith('public/'):
+                return PublicLayout;
             case name.startsWith('settings/'):
                 return [AppLayout, SettingsLayout];
             default:

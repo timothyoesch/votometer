@@ -1,0 +1,17 @@
+# PDFs from finished HTML (D-099, D-108). Reachable from the web container as
+# http://gotenberg:3000; Chromium may load nothing but the files it is sent.
+services:
+  gotenberg:
+    container_name: ddev-${DDEV_SITENAME}-gotenberg
+    image: gotenberg/gotenberg:8
+    labels:
+      com.ddev.site-name: ${DDEV_SITENAME}
+      com.ddev.approot: ${DDEV_APPROOT}
+    restart: "no"
+    expose:
+      - 3000
+    command:
+      - gotenberg
+      - --chromium-allow-list=^file:///tmp/.*
+      - --api-timeout=60s
+      - --log-level=warn

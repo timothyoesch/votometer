@@ -2,14 +2,21 @@
 import { Head, Link, setLayoutProps, usePage } from '@inertiajs/vue3';
 import { computed, ref } from 'vue';
 import CommentSection from '@/components/comments/CommentSection.vue';
-import NativeSelect from '@/components/NativeSelect.vue';
+import InterestsPanel from '@/components/people/InterestsPanel.vue';
+import TaskList from '@/components/tasks/TaskList.vue';
+import SearchableSelect from '@/components/SearchableSelect.vue';
+import type { SearchableOption } from '@/lib/search';
 import { Badge } from '@/components/ui/badge';
 import { Label } from '@/components/ui/label';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { formatDate, formatDateTime } from '@/composables/useFormat';
 import { useTabQuery } from '@/composables/useTabQuery';
 import { t } from '@/i18n';
-import { show as showAffair } from '@/routes/workspaces/affairs';
+import {
+    options as affairOptions,
+    show as showAffair,
+} from '@/routes/workspaces/affairs';
+import { show as showResult } from '@/routes/workspaces/affairs/results';
 import { show as showVote } from '@/routes/workspaces/affairs/votes';
 import { show } from '@/routes/workspaces/people';
 import type {
@@ -17,8 +24,10 @@ import type {
     MatchSummary,
     Mentionable,
     OfficialDecision,
+    PersonInterests,
     ResultMatch,
     Stance,
+    TaskItem,
 } from '@/types';
 
 type Hint = {
@@ -67,9 +76,24 @@ const props = defineProps<{
         } | null;
     }[];
     assessments: Hint[];
+    /** Tasks about this member, never Kommission content (D-108). */
+    tasks: TaskItem[];
+    canCreateTasks: boolean;
+    /** Official results without an Entscheid; never rated (D-105). */
+    unlinkedResults: {
+        id: string;
+        title: string;
+        council: string;
+        votedAt: string | null;
+        affair: { id: string; title: string; shortNumber: string | null };
+        decision: OfficialDecision;
+    }[];
+    /** Register and Lobbywatch (D-100). */
+    interests: PersonInterests;
     accuracy: MatchSummary;
     owners: { affairId: string; affair: string; name: string }[];
-    affairs: { id: string; label: string }[];
+    /** The newest affairs; the select searches the rest on the server. */
+    affairs: SearchableOption[];
     mentionable: Mentionable[];
     canComment: boolean;
 }>();
@@ -86,7 +110,13 @@ setLayoutProps({
     ],
 });
 
-const tab = useTabQuery(['kommentare', 'haltungen', 'verlauf'] as const);
+const tab = useTabQuery([
+    'kommentare',
+    'haltungen',
+    'aufgaben',
+    'interessen',
+    'verlauf',
+] as const);
 
 // '' = general note about the person, without an affair (D-058).
 const affairForComment = ref('');
@@ -187,7 +217,19 @@ const channels = computed(() => ({
                 <TabsTrigger value="haltungen">
                     {{ $t('people.tabs.assessments') }}
                     <span class="text-xs text-muted-foreground tabular-nums">{{
-                        assessments.length
+                        assessments.length + unlinkedResults.length
+                    }}</span>
+                </TabsTrigger>
+                <TabsTrigger value="aufgaben" data-test="tab-tasks">
+                    {{ $t('tasks.tab') }}
+                    <span class="text-xs text-muted-foreground tabular-nums">{{
+                        tasks.filter((t) => !t.done).length
+                    }}</span>
+                </TabsTrigger>
+                <TabsTrigger value="interessen">
+                    {{ $t('people.tabs.interests') }}
+                    <span class="text-xs text-muted-foreground tabular-nums">{{
+                        interests.register.items.length
                     }}</span>
                 </TabsTrigger>
                 <TabsTrigger value="verlauf">
@@ -219,19 +261,42 @@ const channels = computed(() => ({
                             <Label for="comment-affair">{{
                                 $t('people.commentAffair')
                             }}</Label>
-                            <NativeSelect
+                            <SearchableSelect
                                 id="comment-affair"
                                 v-model="affairForComment"
-                                :options="{
-                                    '': $t('people.generalNote'),
-                                    ...Object.fromEntries(
-                                        affairs.map((a) => [a.id, a.label]),
-                                    ),
-                                }"
+                                :options="[
+                                    {
+                                        value: '',
+                                        label: $t('people.generalNote'),
+                                    },
+                                    ...affairs,
+                                ]"
+                                :search-url="
+                                    (q) =>
+                                        affairOptions.url(slug, {
+                                            query: { q },
+                                        })
+                                "
                             />
                         </div>
                     </template>
                 </CommentSection>
+            </TabsContent>
+
+            <TabsContent value="aufgaben">
+                <TaskList
+                    :workspace="slug"
+                    :tasks="tasks"
+                    :assignees="mentionable"
+                    :can-create="canCreateTasks"
+                    :context="{ person: { id: person.id, label: person.name } }"
+                    :hide="['person']"
+                    :reload-only="['tasks']"
+                />
+            </TabsContent>
+
+            <TabsContent value="interessen">
+                <InterestsPanel :interests="interests" />
             </TabsContent>
 
             <TabsContent value="haltungen" class="space-y-3">
@@ -335,6 +400,61 @@ const channels = computed(() => ({
                         >
                     </li>
                 </ul>
+
+                <section
+                    v-if="unlinkedResults.length"
+                    class="space-y-2 pt-3"
+                    data-test="unlinked-results"
+                >
+                    <h3 class="text-sm font-medium">
+                        {{ $t('people.unlinkedResults') }}
+                    </h3>
+                    <p class="text-sm text-muted-foreground">
+                        {{ $t('people.unlinkedResultsHelp') }}
+                    </p>
+                    <ul class="divide-y rounded-lg border text-sm">
+                        <li
+                            v-for="result in unlinkedResults"
+                            :key="result.id"
+                            class="flex flex-wrap items-center gap-2 p-3"
+                        >
+                            <Link
+                                :href="
+                                    showResult({
+                                        workspace: slug,
+                                        affair: result.affair.id,
+                                        result: result.id,
+                                    })
+                                "
+                                class="min-w-0 flex-1 hover:underline"
+                            >
+                                <span
+                                    v-if="result.affair.shortNumber"
+                                    class="font-mono text-muted-foreground"
+                                    >{{ result.affair.shortNumber }}</span
+                                >
+                                {{ result.affair.title }}
+                                <span class="text-muted-foreground"
+                                    >· {{ result.council }} – {{ result.title
+                                    }}<template v-if="result.votedAt"
+                                        >,
+                                        {{
+                                            formatDate(result.votedAt)
+                                        }}</template
+                                    ></span
+                                >
+                            </Link>
+                            <span
+                                class="rounded-full border px-2 py-0.5 text-xs"
+                                data-test="decision"
+                                >{{ $t('results.voted') }}:
+                                {{
+                                    $t(`results.decisions.${result.decision}`)
+                                }}</span
+                            >
+                        </li>
+                    </ul>
+                </section>
             </TabsContent>
 
             <TabsContent value="verlauf" class="space-y-3">

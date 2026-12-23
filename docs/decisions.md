@@ -1,6 +1,6 @@
 # Decisions
 
-Short decision records. **Accepted** = follows PLAN.md or was agreed with the maintainer. **Accepted** = needs the maintainer's OK before the phase that depends on it. **Open** = a question we can't answer yet.
+Short decision records. **Accepted** = follows PLAN.md or was agreed with the maintainer. **Proposed** = needs the maintainer's OK before the phase that depends on it. **Open** = a question we can't answer yet.
 
 Decisions D-002 and D-014 to D-023 were reviewed by the maintainer on 11.12.2026.
 
@@ -532,3 +532,397 @@ The Bulletin links each roll call as «namentlich - nominatif: 25.059/31147». P
 
 - A result appears once, whether votes are linked to it or not.
 - **Direction:** Votometer suggests swapping Ja and Nein from our position (D-079). A result without a vote, or with votes of different positions, has none. Then the page shows what Ja and Nein meant, and people have to choose. A wrong default would turn a whole count around.
+
+---
+
+## v1.0.0 – Phase 0 (preparation)
+
+### D-085 Where the v1.0.0 plan lives (Accepted)
+
+The plan is copied unchanged to `docs/V1_IMPLEMENTATION_PLAN.md`. The scope notes from the planning chat stay private (`docs/v1.0.0/`, ignored by git), and the plan alone is the reference. `docs/PLAN.md` points to it, and the v1.0.0 plan applies where the two disagree.
+
+### D-086 E-mails may contain content (Accepted)
+
+Replaces the «nur ein Link» rule in D-030 (invitations) and D-056 (mentions), and the last bullet of PLAN §7.5.
+
+- From v1.0.0 Phase 11 on, e-mails say what changed and include the comment text, rendered from the Tiptap JSON on the server.
+- **Link only, always:** contact logs and all Kommission content.
+- **Subject lines stay neutral**, e.g. «Votometer: Neue Erwähnung». No affair, person or stance in a subject.
+- Invitation e-mails still name the inviting person and not the workspace (D-030). The scope doesn't change them.
+- Until Phase 11, today's link-only e-mails stay. The Handbuch («Keine Inhalte in E-Mails» in `kommentare.md`, `arbeitsbereiche.md`, `datenschutz.md`) changes in Phase 11, together with the code.
+
+### D-087 Text documents replace the wiki (Accepted)
+
+PLAN §7.3 and its Phase 10 are dropped. Instead, an affair gets text documents (v1.0.0 Phase 5): a new document kind «Text» in `affair_documents`, written in Tiptap, with a version on every save, optimistic locking and restore. One text document can be pinned as the affair's briefing. It replaces `affairs.summary`, which is migrated and later dropped.
+
+- Unlike the wiki plan, there is **no diff** between versions, only view and restore.
+- Real-time co-editing stays in the backlog.
+
+### D-088 `Vote` stays the internal name for «Entscheid» (Accepted)
+
+The UI's umbrella term becomes «Entscheid», with the types «Abstimmung» and «Antrag». Code, tables, routes, policies and events keep `Vote` / `votes`. A rename would touch every layer (`votes`, `vote_id` in five tables, broadcasts, Wayfinder routes, the Handbuch's URLs) and buy nothing. `votes.kind` (what is decided) stays next to the new `type`. Glossary: Entscheid = `Vote`.
+
+### D-089 v1.0.0 changes PLAN.md's limits (Accepted)
+
+- **Public pages** (v1.0.0 Phase 13): PLAN §1 said «Not a public site». From v1.0.0 on, official data (affairs and results) has public pages and e-mail subscriptions. Workspace data stays private, and a test makes sure the public code can't read it.
+- **Lobbying at committee stage** moves from the backlog into v1.0.0 as Kommissions-Entscheide in Kreise, with only own expectations and official totals (v1.0.0 plan, «Rules for Kommission content»).
+- **Notifications** (PLAN §7.5, Phase 11) shrink to what v1.0.0 Phase 11 describes: mentions, replies, an opt-in daily digest and an in-app bell. No web push. No events for stance changes, verifications or locks.
+- **Interest ties:** official parlament.ch data plus a link to Lobbywatch. Lobbywatch data waits until its licence is cleared.
+- **Export: PDF briefing per vote** from the backlog becomes the print view (v1.0.0 Phase 12).
+
+### D-090 Where the v1.0.0 plan doesn't fit the code (Accepted)
+
+Found while reading the code paths of every phase in `f274373`. Each point needs either a «so machen» or another answer before its phase starts. Points marked **decide** need your answer.
+
+**Phase 1 – Searchable selects**
+
+- Fits. 37 `<NativeSelect>`/`<select>` in 16 files (one is `NativeSelect.vue` itself). reka-ui 2.9.8 has `Combobox`. There is no combobox in `components/ui` yet.
+
+**Phase 2 – Invitation and activation links**
+
+- The `verified` middleware guards the whole signed-in app (`routes/web.php`, `routes/settings.php`), and `User` implements `MustVerifyEmail`. An unverified account can't open any page today. Phase 2 needs a narrower gate: the inviting workspace and the settings stay open, everything else needs verification. A banner alone is not enough.
+- «Must verify before they can be invited to other workspaces»: invitations go to an address, and accepting through an e-mailed token proves it. Proposal: accepting an e-mailed invitation verifies the address instead of being refused.
+- «Or become owner»: any user may create a workspace (`WorkspacePolicy::create`) and becomes its owner. Creating a workspace and being promoted to owner both need the verified check.
+- «Never activated» can't be told today. Filament `CreateUser` and `votometer:user:create` mark the address verified at creation and set a random password, and no login time is stored. A new `activated_at` column is needed. Existing users are backfilled as activated, which is the safe direction: the action doesn't exist for them.
+- Queuing `WorkspaceInvitationNotification` would put the plaintext token into the queue payload (Redis, Horizon, `failed_jobs`). Proposal: the notification implements `ShouldBeEncrypted`.
+- With a queue, the request doesn't learn whether sending failed. The copy option is therefore always offered on open invitations, not only after a failure (the plan's dialog already works that way).
+
+**Phase 3 – Shared data, change log, result without affair**
+
+- Only `official_affairs` has `synced_at`. `official_votes` has none, and a roll call doesn't change after the session. Proposal: a stored result is reused whenever it exists, with no 24-hour window. The finder still asks the sources for the list of roll calls, so reuse only saves the votings request.
+- The nightly sync refreshes affairs only (`SyncAffairsJob`). New results are never found automatically. The change kind «new result» and the sessions-day sync of «new results» need a new step: per tracked affair and council, ask the finder (OData for the NR, OpenParlData for the SR). **Decide:** new official votes are stored globally and logged, but not added to workspaces as `results`. Each workspace still decides which results it adds.
+    - **Answer (22.12.):** yes. New official votes are stored globally and logged. People add them to a workspace by hand.
+- **«Behandlung»** isn't stored anywhere. No such entity is synced. **Decide:** limit the change kinds to status, title, texts, bills and new result, or add an entity for Behandlungen (new spike).
+    - **Answer (22.12.):** a Behandlung is one step in the affair's chronology (a Vorberatung in a Kommission, a Beschluss of a council), with date, body and decision text. Phase 3 starts with a check whether OData's `Resolution` and `Preconsultation` deliver them reliably. If they do, they are synced and logged as the change kind «Beschluss / Vorberatung». If not, the change kinds stay at status, title, texts, bills and new result, and the check result is recorded.
+- Workspace `affairs` copy title, status and dates from the official affair (`ApplyOfficialAffair`). Changes must be detected in the importer, before it overwrites the official row.
+- The timestamp leak is in the props, not only the UI: `AffairPresenter` sends `official.syncedAt`, also to guests. It is removed from the props.
+
+**Phase 4 – Seat history, results in all views**
+
+- `syncSeats` already runs inside `MemberSync`'s transaction. The gap is the history, not the transaction.
+- The plan says a result is «only a list (`ResultView`)». In fact the results page (`results/Show.vue`) has its own list, and `ResultView` is the expected-vs-actual view on the vote page. A result without a linked vote has no «our position» (D-084), so the new views colour by decision, not by match.
+
+**Phase 5 – Comments, text documents, briefing**
+
+- `TiptapRenderer` allows no headings and no tables, and caps text at 20’000 characters (D-055). Text documents need their own allow-list and limits. Tables need `@tiptap/extension-table`, a new package (to be recorded per PLAN §12). The Markdown download needs a new JSON-to-Markdown renderer.
+- `affair_documents` holds uploads and URLs (media library). The text body and its versions need new columns or a version table.
+- `affairs.summary` is plain text from a textarea. The migration wraps its paragraphs into Tiptap JSON.
+
+**Phase 7 – Entscheid types**
+
+- `VoteKind` already has `minderheit` (Minderheitsantrag). **Decide** how it relates to the type «Antrag». Proposal: the type says whether we track a proposal (author, text, submitted on) or a vote. The kind still says what is decided, so a Minderheitsantrag can be an Antrag of kind `minderheit`.
+    - **Answer (22.12.):** «Antrag» is the broader term: any proposal someone submits for a decision (Einzelantrag, Antrag in a Kommission, Minderheitsantrag, Ordnungsantrag). «Abstimmung» is a vote we count without tracking a proposal. A minority only exists after a Kommission has prepared the Vorlage, so the kind `minderheit` is only allowed when a council decides. The same applies to `schluss`. An Antrag that fails in a Kommission and comes back as a Minderheitsantrag in the council is two Entscheide. Linking them is in the backlog.
+- `committees.council` is nullable. Joint committees and delegations have no single council, and the list also holds bureaus and subcommittees (182 rows). **Decide** which committees can decide an Entscheid. Accepted: only committees with a council, without bureaus. Still open: may Subkommissionen decide an Entscheid?
+    - **Answer (22.12.):** A Subkommission should be able to decide an Entscheid. Unfortunately, it seems like most Subkommissionen don't derive from the ODATA source. To be decided at a later date.
+
+**Phase 8 – Kreise and agreements**
+
+- The 2FA enforcement (`EnsureTwoFactorIsEnabled`) is a global redirect for owners and super admins, and `votometer.require_two_factor` can turn it off. Proposal: for Kreis members, 2FA is checked when Kommission content is accessed, not as a global redirect, and this check ignores the config switch.
+- Workspaces have no settings column yet. «Kommissionsarbeit» needs one.
+- **Decide:** do guests accept the Nutzungsbedingungen? They have no account. Proposal: a short notice with a link on the join page, without a stored acceptance.
+    - **Answer (22.12.):** as proposed.
+
+**Phase 9 – Visibility**
+
+- Rule 2 misses **broadcasts**. `AssessmentsChanged` goes to `scenario.{id}` and to every `guest.{id}` channel of the affair, and the presence channel lists viewers. The channel auth uses `ScenarioPolicy`, and the guest channels need their own exclusion. Both go into the Phase 9 scope and tests.
+- Guests have their own code path (`GuestController`), which lists every vote, scenario and result of their affair (D-071). Kommission content must be excluded there too.
+- A contact log about a person stores the person as its subject and `resulting_vote_id` only when a stance results. «Created in a Kommission context» needs a new column (e.g. `context_vote_id`) on comments, and later on tasks.
+- There is no global search (it is in the backlog). Rule 2's «search results» means `ScenarioSourceSearch`, the hints and the people and affair lists.
+- Super admins see audit properties in Filament (`ActivityResource`). The «IDs only» rule covers that.
+
+**Phase 10 – Kommission count**
+
+- The synced committee memberships mark the chair: `function_code` 2 «Präsident/in», the same code used for council presidents (D-033). They also contain 6 «Vizepräsident/in» and 12 «Stellvertreter/in». Picking the chair by hand is then only a fallback. The legal checks (GRN/GRS) stay in Phase 10.
+- `TallyCalculator` and `Roster` take the council size and the council presidency. A committee needs its roster size and its chair. The majority of all members (`absolute_members`) doesn't apply.
+
+**Phase 11 – Notifications**
+
+- There is no `notifications` table yet. `MentionedInComment` is queued, mail only and link only.
+- A Pat\*in is per affair and person (`affair_member_owners`). **Decide:** does the digest's «new comments on Ratsmitglieder I'm Pat\*in of» cover every comment about that person in the workspace, or only in the affairs where I'm Pat\*in? Proposal: every comment in the workspace. Contact logs are link-only anyway.
+    - **Answer (22.12.):** as proposed.
+
+**Phase 12 – Tasks**
+
+- There is no «Nachfassen bis» date in the code (only a heading «Nachfassen» on the landing page). Tasks are new, and there is nothing to replace or migrate.
+
+**Phase 13 – Public pages**
+
+- Portraits are served only to signed-in users (`PortraitController`) and guests. Public pages need a public, rate-limited portrait route.
+
+**Phase 14 – Trash, export, deletion**
+
+- `affairs`, `votes`, `scenarios`, `results` and `comments` already use soft deletes. Deleting an affair doesn't soft-delete its children, because the parent hides them. «Restore what was deleted with it» therefore needs a deletion batch, or restoring would also bring back things that were deleted separately before. There is no purge job yet.
+
+**Phase 15 – Operations**
+
+- Uploading to S3 needs `league/flysystem-aws-s3-v3`, which isn't installed (to be recorded per PLAN §12). `votometer:backup` writes to a local path and prunes by `keep_days`.
+
+---
+
+## v1.0.0 – Phase 1 (searchable selects)
+
+### D-091 Searchable selects (Accepted)
+
+`SearchableSelect` replaces native selects whose options are workspace or parliament data. No new package: reka-ui's `Popover` with its `Combobox` inside.
+
+- **Structure:** the field is a real button in a popover, and the search field and list sit in the popup. reka's `ComboboxTrigger` is meant as a helper next to an input: it can't be focused with the keyboard and carries an English label.
+- **Same use as `NativeSelect`:** `v-model` (a string) and `options` as an object. The option with the value `''` is the empty choice and always comes first. An array of `{ value, label, group?, description? }` keeps its order. An object with numeric keys is sorted by key in JavaScript. That broke the order of topics, business types, bills, parl groups and committees, with «Alle» at the end. Those now pass arrays, sorted by name.
+- **Matching** (`resources/js/lib/search.ts`): case- and accent-insensitive, every word must occur. «ue», «oe» and «ae» also stand for the umlauts («zuerich» → «Zürich»), but only in query words that contain them, so a plain «e» doesn't find every «ü». The description is searched too (committees: «Bildung» finds «WBK-N»).
+- **Keyboard:** typing on the closed field opens it and starts the search; arrows, Enter, Escape. Escape needs to be forwarded, because the list is a layer of its own and gets it first.
+- **Server search** (`searchUrl`): for lists without limit. The page passes the newest 20, and once something is typed the server answers, debounced by 250 ms, only the latest answer counts. Used for the affair on the person page, which used to load only the newest 200, so older affairs couldn't be chosen. Endpoint `GET /w/{workspace}/affairs/options?q=` (20 at most, newest first, throttled). `App\Support\TextSearch` matches like the browser, folding accents with PostgreSQL's `translate()`, so no `unaccent` extension is needed. It is not yet used for the affair list's own search field.
+
+**Switched (15):**
+
+| Where                             | Select                               | Options                                                       |
+| --------------------------------- | ------------------------------------ | ------------------------------------------------------------- |
+| Geschäfte list                    | Thema, Label, Geschäftstyp, Status   | parliament topics, workspace labels, business types, statuses |
+| Geschäft form                     | Geschäftstyp                         | business types                                                |
+| Abstimmung form                   | Vorlage                              | bills of the affair                                           |
+| Abstimmung page, filters          | Fraktion, Partei, Kanton, Kommission | from the roster                                               |
+| Abstimmung page, «Fraktionslinie» | Fraktion                             | from the roster                                               |
+| Ratsmitglieder list               | Fraktion, Kanton                     | from the members                                              |
+| Person page, comment              | Geschäft                             | workspace affairs, server search                              |
+| Szenario bar                      | Szenario                             | scenarios of the vote                                         |
+
+**Kept native (21):** short fixed lists.
+
+- Rat: Geschäfte list, Ratsmitglieder list, Abstimmung form, Resultat erfassen.
+- Art, Mehr: Abstimmung form. Mehr also on Resultat erfassen and the Resultat page.
+- Sprache, Geschlecht, Haltung (filter and «Fraktionslinie»): Abstimmung page.
+- Haltung per Fraktion: new scenario.
+- Dokumentart: Geschäft page.
+- Rolle: members (twice), invite links.
+- Kanal, resulting Haltung: comment composer.
+- Sicherheit, Quelle: member dialog.
+
+Later phases follow the same rule.
+
+### D-092 Copied invitation links and unconfirmed addresses (Accepted)
+
+Some organisations filter mail from unknown senders. Whoever may invite can now pass the link on themselves.
+
+- **Two tokens per invitation:** the e-mailed one (`token_hash`) and a copy token (`copy_token_hash`). «Link kopieren» makes a new copy token and replaces the earlier one; the e-mailed link stays valid. Both end with the invitation (expiry, revoke, accept). The link is shown once, only hashes are stored.
+- **Who:** owners and editors, as for inviting. No copy link for owner invitations, since owners need a confirmed address.
+- **Audit:** `workspace.invitation_link_copied` with the invitation ID only, never the token. `workspace.invitation_accepted` records `via` (`email` or `copied_link`).
+- **Mail:** the invitation is queued and encrypted. If sending fails, it is reported, the invitation stays and the dialog after inviting offers the link anyway.
+- **Verification per path:** an account made through the e-mailed link is confirmed; through a copied link it is not, and a confirmation mail (queued) goes out. Accepting any invitation through its e-mailed link confirms the address.
+- **Unconfirmed accounts:** the global `verified` middleware is gone. They work in their workspaces and see a banner with «E-Mail erneut senden». A confirmed address is needed to create a workspace, to become owner, and to join a further workspace through a copied link (page status `verify_first`). Side effect: someone who changes their e-mail address is no longer locked out until they confirm it; they see the banner.
+
+### D-093 Activation links for unused accounts (Accepted)
+
+For accounts a super admin created whose password mail didn't arrive.
+
+- **Activated:** new column `users.activated_at`, set at the first login or the first password set (reset or activation link). Existing accounts were backfilled. Accounts from the CLI or Filament start without it; accounts from an invitation are activated at once.
+- **Filament:** «Aktivierungslink kopieren» on the list and edit page, only for accounts never activated and not deactivated; checked again when run. The link is shown once in a notification that stays open, with a copy button. Audit `user.activation_link_copied` without the token. The list shows «Nie angemeldet».
+- **Own broker** `activation` (table `user_activation_tokens`, 7 days), so password-reset tokens and activation tokens don't mix. A new link replaces the earlier one.
+- **No takeover:** `/activate` refuses once the account is activated or deactivated and deletes any open token. Activating deletes the token too.
+
+## v1.0.0 – Phase 3 (shared data, change log, result without affair)
+
+### D-094 Shared parliament data, change log, session days (Accepted)
+
+- **Reuse:** the affair and vote importers reuse official data synced within `parliament.reuse_hours` (24). «Aus Curia Vista aktualisieren» and the sync always fetch. Votes got `synced_at` too: D-090 proposed reusing a stored vote forever, but D-078 promises that adding it again takes over corrections, so votes use the same 24-hour window.
+- **No timestamp leak:** `official.syncedAt` is gone from the props. The page says «jede Nacht, an Sessionstagen alle zwei Stunden» instead, with the refresh link. The Verlauf only shows changes found after the workspace started tracking the affair: older entries would show that another workspace tracked it.
+- **Change log:** global table `official_changes` (public data only): affair, kind, subject (vote or resolution), old and new value, the source's date, found at. Written by the affair importer, comparing with the stored row before it is overwritten, and by the sync. Kinds: status, title, texts (only the names of the changed fields), bills (added, removed, renamed), resolution, result. The first import logs nothing.
+- **Check «Behandlung» (22.12.2026):** OData `Resolution`, queried per bill (`IdBill`, bill 0 included), gives the decisions with date, council or committee and text, e.g. «Folge geben (Erstrat)» (WBK-N), «Zustimmung», «Annahme in der Schlussabstimmung». It is synced (`official_resolutions`) and logged as kind «Beschluss». `Preconsultation` only names the committees an affair is assigned to, all with the assignment date, and some rows have no committee, so it isn't used. A decision dated more than 14 days before the previous sync is stored silently, so affairs imported before this release don't log their whole history at once.
+- **New results:** the sync asks the finder per tracked affair and council for votes newer than the affair's first import, stores them globally and logs them. They are added to no workspace (D-090). At most 30 per affair and run.
+- **Check «sessions» (22.12.2026):** OData `Session` has start and end dates, but lists no session after the Wintersession 2026, although the Frühjahrssession 2027 starts on 1 March. Coming sessions aren't published there ahead of time. `Session` is synced nightly with the topics, and `parliament.session_dates` holds the 2027 and 2028 dates from parlament.ch's session schedule. A day counts as a session day if either source covers it. Replaced by sessions entered by hand (D-096).
+- **Session sync:** `SyncAffairsJob` runs nightly as before, and on session days at 8, 10, … 20 h Zurich time.
+
+### D-095 «Resultat importieren» and the «Resultate» list (Accepted)
+
+- **Entry points:** «Resultat importieren» on the Geschäfte list and on a new page «Resultate» in the sidebar (asked 22.12.2026; the list answers «what was decided?» after a session day). The list shows all results of the workspace, newest vote first, with outcome, and filters by council and text.
+- **Lookup:** the reference is read as on the affair page (D-083). With an affair number (in the text or typed in), the affair is imported globally and its votes are searched. Without one (a link to a record PDF), the National Council is searched by vote number in OData (`Vote`, `RegistrationNumber`); numbers restart with each legislature, so all matches are offered, newest first. The Council of States can't be searched that way, so the page asks for the affair number.
+- **Import:** the official affair and vote are stored globally first (public data). Then the workspace affair, if needed, and the result are created in one transaction: both or neither. A workspace affair entered by hand with that number is refused. An existing result is kept, not duplicated.
+- **Reuse:** `ImportAffair::track()` and `OfficialResultService::attach()` are the pieces of the existing imports, called inside the transaction. No parsing is duplicated.
+
+### D-096 Sessions entered by hand (Accepted)
+
+- **Why:** OData lists a session only once it has begun (D-094), and special sessions are called at short notice. A config file can't be changed without a deploy.
+- **Admin page:** «Sessionen» under «Parlamentsdaten» (super admins only). Sessions from Curia Vista are read-only. Sessions entered by hand (name, first and last day) can be added, edited and deleted. The audit log records `parliament.session_created/updated/deleted` with `via admin`.
+- **Source:** `parliament_sessions.source` is `odata` or `manual`; `parl_id` is null for manual rows. The nightly sync upserts on `parl_id` and never touches manual rows. A session may then exist twice (by hand and from OData). That does no harm, as a day only has to be covered by one.
+- **Migration:** the 2027 and 2028 dates move from `parliament.session_dates` into the table as manual rows, and the config key is gone. There is one place to look.
+
+## v1.0.0 – Phase 4 (seat history, Resultate in all views)
+
+### D-097 Seat history and a result in the views of a vote (Accepted)
+
+- **Check «seats» (23.12.2026):** `SeatOrganisationNr/Sr` have no dates and there is no other seat entity in the metadata (`ID` is the seat number + 999). The Gaillard/Molina swap (D-049) shows only as today's state: seat 105 Gaillard, 127 Molina. A change can only be seen by comparing nights.
+- **History:** table `seat_assignments` (person, council, seat, start and end date, both inclusive like the memberships). The nightly sync, in its transaction, leaves an unchanged seat alone. A changed or vacated seat ends yesterday, and the new one starts today. A seat seen and changed on the same day is deleted. A member's first seat in a mandate starts with the mandate.
+- **Backfill:** the migration and the first sync take today's seats back to the start of each mandate, flagged `backfilled`. Older votes of former members have no seat; they are listed below the plan. `council_memberships.seat_number` stays as today's seat for the health check and Filament.
+- **Which day:** `SeatHistory::on(council, day)`. Scenarios use the roster day, results the day of the vote. Filament shows the history per person (read-only).
+- **Result views:** the result page offers Liste, Fraktionen, Kantone, Kommissionen and Sitzplan (`ResultViews.vue`), with parl group, canton, committees and seat of the vote day. The components only take props, so Phase 13 can reuse them. The vote page's «Resultat» tab stays the comparison list and links to the result page.
+- **Mapping:** Ja, Nein and Enthaltung keep their colour. Nicht teilgenommen, Entschuldigt and «Anwesend, nicht gestimmt» count as absent (grey). Präsidium and Zurückgetreten count as not rated (dashed, ★ for the president). One table, `tests/Fixtures/tally/decisions.json`, runs against `OfficialDecision::stance()` (Pest) and `decisionStance()` (Vitest). `ResultComparison` uses the same mapping. With no position to compare against, Ja is green and Nein red, and the columns count Ja, Nein and Enthaltung.
+- **Kommissionen:** the council's main permanent committees (`CommitteeTypeName` «Ständig», no `MainCommitteeNumber`). Subcommittees and delegations would only repeat their members. A member appears in every committee they sit in. The sync now stores `is_subcommittee` and takes `Abbreviation1` («WAK-N») where `Abbreviation` is empty, which it is for most committees.
+
+## v1.0.0 – Phase 5 (comments about a Ratsmitglied, text documents, Briefing)
+
+### D-098 «Betrifft Ratsmitglied», text documents and the Briefing (Accepted)
+
+- **Diskussion:** the affair's composer has an optional «Betrifft Ratsmitglied» (today's members of both councils, searchable, also for guests: public data). With a member chosen, the comment's subject is the person, as from the member dialog (`StoresAffairComments` was unchanged). It can be a Notiz or a Kontaktprotokoll, and a resulting Haltung goes into the main scenario of a chosen vote. Only votes without a result (frozen otherwise) where the author may assess are offered. A filter «Ratsmitglied» narrows the Diskussion to one person.
+- **Kind «Text»:** `DocumentKind::Text`. «Text» is how the document is made, so the kind select stays for links and files. Tiptap JSON in `affair_documents.body_json`, rendered on the server by `TiptapRenderer::forDocuments()`. That mode adds headings (three levels, shown as h2–h4), tables (colspan/rowspan only) and longer texts; it allows an empty text and no mentions, so a document notifies nobody. Comments still refuse headings and tables.
+- **Versions:** every save writes `affair_document_versions` (author, time, title, JSON). A save that changes nothing writes none. Restoring is a new save that notes where it came from (`restored_from`) and is audited. Saves themselves are not audited: the versions are the record.
+- **Conflicts:** the client sends the version it started from. The server locks the row and refuses a save based on an older one with a validation error naming who saved when. The editor keeps the text, so the author can copy it and load the new version. No live co-editing.
+- **Markdown:** `TiptapMarkdown` writes headings, lists, quotes, marks, links and GitHub tables (header from the first row; merged cells written once). Members and guests can download.
+- **Briefing:** `is_briefing`, at most one per affair (partial unique index). Pinning another replaces it. It shows on the Übersicht. The migration turns every non-empty `affairs.summary` into a pinned «Briefing» (blank lines become paragraphs, single line breaks stay). The summary field is gone from the form and the page; the column stays until Phase 15.
+- **Guests:** same as other documents. They read the current text and download it, but don't see older versions or who saved.
+
+### D-099 PDFs through Gotenberg, from Phase 12 on (Accepted)
+
+- **Why:** printable pages (the print view per Entscheid, text documents) should look the same in every browser and on phones. Browser printing differs in page breaks, headers and footers. Instead, a PDF is made on the server.
+- **How:** Gotenberg (headless Chromium behind an HTTP API) as one more container in `deploy/docker-compose.yml`. It sits on the internal network only, with no published port. It gets the finished HTML (never a URL), and outside requests are blocked, so nothing in a document can load anything else. Memory limit about 1 GB, one or two conversions at a time. Fonts are embedded and the app's print CSS is reused.
+- **Scope:** built in Phase 12, for the print view and for text documents («Als PDF herunterladen»). If Gotenberg is unreachable, the download fails with a clear message, and a print stylesheet remains for browser printing.
+- **Not chosen:** dompdf/mPDF (weak modern CSS, so prints would look different from the app); Browsershot/Puppeteer in the web image (same Chromium, but a bigger app image and mixed concerns).
+- **Check in Phase 12:** memory at rest and per conversion on the production server, and the deploy guide's update routine for the image.
+
+## v1.0.0 – Phase 6 (Interessenbindungen)
+
+### D-100 Interessenbindungen from the register and from Lobbywatch (Accepted)
+
+- **Check «register» (22.12.2026):** OData `PersonInterest`: one row per tie and language, today's ties only (no end date). 1’999 DE rows, paged by 1’000. `Agency` is «F» or «T» and undocumented, so it is stored but not shown. Details in `docs/parliament-api.md` §11.
+- **Check «Lobbywatch»:** the dataIF (`cms.lobbywatch.ch/…/v1/json`, spec in `docs/api/`) is licensed CC BY-SA 4.0, which allows showing the data with attribution. `parlamentarier.parlament_biografie_id` is our person number: 243 of 245 current members match. Lists default to 10 rows; `limit=none` and `select_fields` fetch everything in one request (ties: 17’492 rows, 8 MB).
+- **Scope change:** the plan said «no Lobbywatch data in this release». The licence is now clear, so v1.0.0 shows Lobbywatch's ties and access-badge holders.
+- **Storage:** global tables `person_interests` (register), `lobbywatch_interests` and `lobbywatch_guests`, plus `people.lobbywatch_id`. The nightly members sync replaces them. The register runs in the members transaction. Lobbywatch runs afterwards: if it is down, the sync still succeeds, yesterday's data stays, and the error is in the stats. Pruning stops if a response looks incomplete (below half).
+- **Shown:** a tab «Interessenbindungen» on the person page with two separate sections and no merging by name, which would be fuzzy. (1) The register, in its order, with paid/unpaid and the source «Register der Interessenbindungen, parlament.ch». (2) Lobbywatch: current ties (no `bis`, or one in the future), ordered by Wirksamkeit, with Branche › Lobbygruppe, compensation (`verguetung`: 0 ehrenamtlich, 1 bezahlt, more is CHF per year, null or negative unknown) and a filter by Branche, plus the badge holders. Each section carries its own source line; Lobbywatch's names the licence and links the profile, or a search for members Lobbywatch does not list. The member dialog shows the first five register ties, the total, Lobbywatch's counts by Wirksamkeit and its top three Branchen, loaded on demand. Guests get the dialog version: it is public data.
+- **Badge holders:** the public dataIF cannot tell current from former holders. `zutrittsberechtigung_mit_mandaten` joins the mandate's columns over the badge's (`id`, `bis`, `aktiv`); `includeInactive` changes nothing; the badge table is not public; GraphQL is gone. Parliament's `PersonEmployee` lists personal staff only. So the list is labelled «inkl. frühere». Follow-up with Lobbywatch in GitHub issue #8.
+- **Names:** `organisation_name` joins the DE, FR and IT names with «; ». The sync takes `organisation_name_de`.
+
+## v1.0.0 – Phase 7 (Entscheid: types and status)
+
+### D-101 Abstimmung and Antrag, with a status (Accepted)
+
+- **Model:** `votes.type` (`abstimmung`, `antrag`) and `votes.status`. An Abstimmung is `geplant` or `entschieden`. An Antrag can also be `eingereicht` or `zurueckgezogen`. Only an Antrag has an author (`author_person_id`), a submission date and a text. The migration sets `entschieden` where a result is linked, else `geplant`. `kind` stays («Was entschieden wird»). The model refuses inconsistent rows (`Vote::assertConsistent`).
+- **Status and results:** linking a result sets `entschieden` (the model does so for any row with `result_id`). Unlinking goes back to `eingereicht` for an Antrag with a submission date, else `geplant`. `entschieden` can also be set by hand without a result, e.g. for an Antrag accepted without a vote. A withdrawn Antrag stays countable and is not frozen. With a result, type and status are fixed like the other count-relevant fields, but the Antrag's author, date and text stay editable.
+- **Author:** optional, offered from today's members of the chosen council. It must have been a member on the roster day; otherwise the form shows an error.
+- **Text:** Tiptap JSON, rendered by the comment renderer without mentions. An empty text is stored as none. A request without `text` keeps the stored text.
+- **Open and closed:** `entschieden` and `zurueckgezogen` are closed. Closed Entscheide are neither «Nächster Entscheid» in the Geschäfte list nor in «Nächste Entscheide» on the dashboard.
+- **Filter:** the plan's «Geschäft overview» is the list of Entscheide on the affair page. It shows a type badge for an Antrag, a status badge unless `geplant`, and status filters (Alle, Offen, Entschieden, Zurückgezogen) once there is more than one kind of status. Moving is disabled while a filter is active.
+- **Decider:** `committee_id` (nullable) with a model guard: the Kommission belongs to the Entscheid's council, and `minderheit`/`schluss` are council-only. There is no input in the UI or the controller until Phase 9.
+- **Wording:** «Entscheid» wherever the generic thing is meant, in the UI and the Handbuch. «Abstimmung» stays for the type, the official votes (results, Amtliches Bulletin) and the welcome page. Routes, the `Vote` class and the Handbuch URL `/abstimmungen` stay.
+
+## v1.0.0 – Phase 8 (Kreise, agreements, terms of use)
+
+### D-102 Kreise, Kommissions-Vereinbarung and Nutzungsbedingungen (Accepted)
+
+- **Setting:** `workspaces.committee_work` (boolean, off). Only owners switch it. Switching it off hides the Kreise (the page returns 404 and the sidebar hides the link) but keeps them. A boolean column, not a JSON settings column: it is the only setting so far.
+- **Kreise:** `circles` (per workspace, unique name), `circle_user` (with `added_by`) and `circle_committee`. Owners create, rename and delete them, tick Kommissionen and add members. Workspace members see only the Kreise they belong to. Leaving the workspace removes someone from its Kreise. Deleting is final; Phase 14's trash doesn't cover Kreise.
+- **Kommissionen offered:** `Committee::deciding()` returns committees with a council, no bureau or presidency (abbreviations `Bü-` and `Präs-`) and with members today: 13 Kommissionen per council and 24 Subkommissionen (December 2026). Phase 9 uses the same scope. «All» is a button that ticks every Kommission of a council that is currently shown, not a stored flag.
+- **Subkommissionen (settles D-090's open point):** OData does deliver the current Subkommissionen with council and members (FK, GPK, APK, and special ones such as SGK-N Cannabisregulierung). Those of the Vereinigte Bundesversammlung (Gerichts- and Redaktionskommission) have no council and stay out, like joint committees. The sync now stores `committees.main_committee_number` (`MainCommitteeNumber`), so the dialog lists each Subkommission under its main committee. Ticking a Kommission doesn't include its Subkommissionen: each is ticked on its own. The dialog's search matches abbreviation and name (accent-insensitive, `lib/search`). Groups created by hand (bodies not in OData, informal groups) are GitHub issue #9.
+- **Bodies that disappear:** the nightly members sync (02:45) adds new committees and never deletes any. A disbanded Subkommission's memberships get an end date (or are pruned), so it leaves `deciding()` and is no longer offered. A Kreis keeps it, so Phase 9 can still show its past Entscheide. The dialog lists it under «Nicht mehr bestehend», where it can be unticked, and the Kreis list strikes its badge through. Saving keeps already-linked bodies valid; only a new link needs a body that still decides.
+- **Access:** `User::hasCommitteeAccess()` requires 2FA and the current Kommissions-Vereinbarung. Owners are not exempt, and `votometer.require_two_factor` doesn't apply (D-090). There is no global redirect: Phase 9 checks it when Kommission content is opened. Until then, the Kreis list shows each member's status, and the dashboard reminds Kreis members what is missing.
+- **Owner adds themselves:** the other Kreis members get a queued e-mail with a link to the Kreise page only. It contains no Kreis, Kommission, workspace or owner name. There is no e-mail when an owner adds someone else, or when they join an empty Kreis.
+- **Agreements:** Markdown in `resources/agreements/{key}.md` with a small front matter (`version`, `title`, `draft`), parsed without YAML because symfony/yaml is a dev dependency only. Rendered with CommonMark with HTML stripped and unsafe links dropped. The Kommissions-Vereinbarung's statements and cases are in `kommissions-vereinbarung.quiz.php`, which belongs to the same version. Acceptances: `agreement_acceptances` (user, agreement, version, time), audited as `agreement.accepted`. A submission naming an older version is refused, so nobody accepts a text they haven't seen.
+- **Nutzungsbedingungen:** the `terms.accepted` middleware runs before the 2FA check, on every page in the app. The settings stay open, so someone who declines can still delete their account. JSON requests get 403. After accepting, the user returns to the page they wanted. The text is public at `/nutzungsbedingungen`. The join page links it for guests, without a stored acceptance (D-090). The Filament panel is not gated: super admins are operators. Test users accept by default (`UserFactory`, `withoutTerms()`).
+- **Kommissions-Vereinbarung:** one per account at `/kommissions-vereinbarung`, for all Kreise. Five statements confirmed one by one, then three cases. Each answer is checked on the server (`check`), so the answers never reach the browser. A wrong answer shows the explanation and the question again. The final submission checks everything again.
+- **Texts:** both are drafted from the plan's rules and marked «Entwurf – rechtliche Prüfung ausstehend». The Vereinbarung cites Art. 47 ParlG (Kommission deliberations are confidential).
+- **Audit:** `workspace.committee_work_enabled/disabled`, `circle.created/renamed/committees_changed/deleted`, `circle.member_added/member_removed`, `agreement.accepted`. Properties hold IDs only (no names), following rule 2.
+
+## v1.0.0 – Phase 9 (Kommissions-Entscheide: visibility)
+
+### D-103 Visibility of Kommission content (Accepted)
+
+- **Two layers.** Rule 1 (who may see it) is a global scope, `CommitteeScope`, on Vote, Scenario, Assessment, AssessmentEvent and Comment. During web requests it hides every Entscheid of a Kommission that the actor can't see (`CommitteeVisibility::hiddenVotesFor`). The `RestrictCommitteeContent` middleware turns the scope on per request: it runs first in the web group, so route model binding is covered too. Console and queue are unrestricted. Rule 2 (never outside the Entscheid) is the explicit `outsideCommittees()` scope in each listed place. It applies to everyone, including Kreis members. As a second line, a policy `before()` hook (`ChecksCommitteeVisibility`) on votes, scenarios and comments refuses any ability on content the actor can't see.
+- **Who sees it:** a member of a Kreis of the same workspace that includes the Kommission, with `hasCommitteeAccess()` (2FA and the current Kommissions-Vereinbarung), while `committee_work` is on. Guests (an actor of null) never. Switching Kommissionsarbeit off hides the content but keeps it.
+- **Comments:** new `comments.context_vote_id` (cascade on delete), backfilled for comments on votes and scenarios. It is set from the subject (vote, or the scenario's vote), from the parent (replies inherit it), or from the page the comment was written on: `votes/Show` provides `{voteId, committee}` and the composer sends `context_vote_id`, which must be an Entscheid of the affair the actor can see. A Haltung for a Kommissions-Entscheid can only be taken on its own page, and a contact log written there can't send a Haltung anywhere else. General notes (no affair) never get a context, so the member dialog shows them read-only on a Kommissions-Entscheid.
+- **Feeds:** the Geschäft's Diskussion, the person page, general notes and the people list's comment counts exclude Kommission context. `forVote` of a council Entscheid excludes it too. `forVote` of a Kommissions-Entscheid shows its own context and comments about members from outside any Kommission.
+- **Rule 2 places:** `PersonHints`, the person page's Haltungen and Verlauf, `ScenarioSourceSearch` (a Kommission scenario is a source only within its own Entscheid), the dashboard's «Nächste Entscheide», the Geschäfte list's «Nächster Entscheid», and the Diskussion's choice of Entscheid for a Haltung.
+- **Broadcasts:** `AssessmentsChanged` for a Kommission scenario goes only to `scenario.{id}`, never to guest channels. Channel auth runs in the web group, so the scope and policies refuse the scenario and presence channels to outsiders.
+- **Audit:** for a Kommission subject (vote, scenario, comment in context), `Audit::log` keeps only `via` and keys ending in `_id`/`_ids`. Titles and names are dropped (super admins see properties in Filament). `vote.created` now logs `committee_id`.
+- **Mails:** mention mails were already link-only; a test pins this for Kommission content.
+- **Results:** `VotePolicy::linkResult` is false for a Kommissions-Entscheid, and `OfficialResultService::link` throws. Phase 10 adds the official totals.
+- **Creating:** «Wer entscheidet?» (Rat/Kommission) appears for a new Entscheid only when `committeeIdsFor` returns something: Kommissionen of the user's Kreise that still decide (`deciding()`), with Kommissionsarbeit on and access. The council comes from the Kommission. `minderheit`/`schluss` give a validation error, and the form hides them. Who decides is fixed after creation, so the update ignores `decider`/`committee_id`.
+- **UI:** `vote.committee` (`abbreviation`, `name`, `circles`) in `AffairPresenter::vote`. `VoteBadges` shows the Kommission and a lock badge «Sichtbar für Kreis …» on the Geschäft's list and the Entscheid page. The form shows the lock for the chosen Kommission. Every composer on a Kommissions-Entscheid shows «Nur eigene Einschätzungen – nichts aus der Sitzung.»
+- **Not yet:** the vote page still counts the council roster; Phase 10 brings the Kommission roster. Workspace exports and public pages don't exist yet; Phases 13 and 14 must use `outsideCommittees()`.
+- **Tests:** `CommitteeVisibilityTest` checks every route with a vote, scenario or comment parameter against six outsiders (member and owner not in a Kreis, Kreis member without agreement, without 2FA, with Kommissionsarbeit off, other workspace), every guest route, and every listing. Its first test fails when a new route with such a parameter is missing from its list.
+
+## v1.0.0 – after Phase 9
+
+### D-104 Comments about members belong to the Geschäft or to one Entscheid (Accepted)
+
+- **Before:** an Entscheid's Diskussion and member dialog showed every comment about a member in the Geschäft (D-098), so a note about one Entscheid showed up on all the others.
+- **Now:** a comment about a member belongs to one Entscheid when `context_vote_id` is set (D-103), and to the whole Geschäft otherwise. `CommentFeed::forVote` shows member comments without a context and those of this Entscheid, never those of another one. This also covers D-103's exclusion of Kommission content.
+- **Where the context comes from:** written on an Entscheid's page, including the member dialog → that Entscheid. A contact log with a Haltung → the Entscheid of the Haltung, wherever it was written (refinement; the Haltung says what it's about). Written in the Geschäft's Diskussion or on the person page without a Haltung → the whole Geschäft. Replies keep their thread's context.
+- **Unchanged:** the Geschäft's Diskussion and the person page show all of them (except Kommission content).
+- **Existing data:** contact logs with a Haltung get the Haltung's Entscheid (migration `backfill_comment_context_from_stance`). Other member comments written on Entscheid pages before Phase 9 have no context and stay Geschäft-wide; they can't be told apart.
+
+### D-105 Results without an Entscheid on the person page (Accepted)
+
+- **What:** the person page's «Haltungen» tab lists, below the Haltungen, «Resultate ohne Entscheid»: the workspace's official results (`results`) that no Entscheid is linked to, and in which the member voted. Each row shows the Geschäft, the council, the result's title, the date, and the member's decision, and links to the result page. The tab count includes them.
+- **Trefferquote unchanged:** it still comes only from the Haltungen of main scenarios of Entscheide with a linked result, and only from rated matches: a Haltung other than «Offen» against a real vote (D-077). Results without an Entscheid have no expectation, so they never count. Once a result is linked, it moves into the Haltungen and is rated as usual.
+- **Where:** `PersonHints::unlinkedResults`, a separate prop `unlinkedResults`. The hints in the member dialog stay as they are: without an Entscheid there is no Haltung to hint at.
+- **Edge:** a result whose only linked Entscheid was deleted counts as unlinked.
+
+## v1.0.0 – Phase 10 (Kommissions-Entscheide: roster, count, result)
+
+### D-106 Kommission roster, count and result (Accepted)
+
+- **Check: the rules (GRN, GRS, read 22.12.2026 on droit-bilingue.ch).** Both chambers say the same about chairs: «Die Präsidentin oder der Präsident stimmt in der Kommission mit. Bei Stimmengleichheit fällt sie oder er den Stichentscheid» (GRN Art. 16 Abs. 3, GRS Art. 12 Abs. 3). Substitution: a member may be represented for a sitting (NR: «für eine einzelne Sitzung», the Fraktion names the substitute; SR: «für eine Sitzung oder einzelne Sitzungstage»), and the secretariat is told (GRN Art. 18 Abs. 1–3, GRS Art. 14 Abs. 1–3). There is no substitution in the GPK, a PUK and their Subkommissionen (GRN Art. 18 Abs. 4, GRS Art. 14 Abs. 4). In a Subkommission only another member of its Kommission may substitute, in the NR except in the Finanzkommission (GRN Art. 18 Abs. 3bis, GRS Art. 14 Abs. 5). A member who leaves the council may be replaced by the Fraktion until the Büro fills the seat (Abs. 2); Votometer doesn't model that separately, since a substitute does the same.
+- **Check: the memberships.** The synced memberships mark the chair (function 2) and vice chair (6) in all deciding Kommissionen except the LPK and one Subkommission (December 2026). Function 12 «Stellvertreter/in» appears only in delegations, the Redaktionskommission and the IK-N (standing substitutes); they are not members of the roster.
+- **Roster** (`App\Tally\VoteRosters`, value `VoteRoster`): for a council as before. For a Kommission: its memberships on the roster day without function 12, minus those substituted, plus their substitutes, as council memberships of that day (so canton, Fraktion and party work). Size = the regular members. Every place that used the council roster for a vote now uses it: scenario sync, vote page, scenario list and comparison, new scenario, Fraktion lines, scenario sources.
+- **Substitutes:** `vote_substitutions` (vote, person, substitute; both unique per vote). Candidates: council members of that day who aren't in the Kommission and don't substitute already; in a Subkommission only members of its Kommission (except FK-N); none in GPK/PUK (by abbreviation of the body or its main committee). The Fraktion isn't enforced; options show it. Every change syncs all scenarios of the Entscheid: the absent member's row goes off roster, the substitute gets one.
+- **Presiding:** `votes.presiding_person_id` if chosen and on the roster, else the chair, else the vice chair, as long as they take part themselves (a substitute never presides). Without anyone, a tie stays «Stichentscheid offen».
+- **Count:** new mode `chair_votes` in `TallyCalculator` and `lib/tally.ts` (three new shared vectors, `docs/tally.md`). The presiding member is in the counts and breaks a tie with their own stance; `members` has no extra seat for them. A Kommission always decides by the simple majority: the controller forces it, the form hides «Mehr».
+- **Views:** list, Fraktion, stance and canton; no seating chart (`seatMap` null). The ★ tooltip and the headline say that the chair votes. A substitute's row says «vertritt …».
+- **Result:** `votes.committee_yes/no/abstain/outcome`; no table of individual votes (D-090 rule 3). The outcome is derived from the totals and asked for only on a tie. Totals can't exceed the size. Entering it syncs the scenarios once more and freezes them (`hasResult()` covers both kinds of result), together with substitutes and presiding; status becomes «Entschieden». Removing it unfreezes and resets the status like unlinking a council result. The page shows the totals against the main scenario's expected outcome; there is no per-member comparison or Trefferquote. A council result can't be linked to a Kommissions-Entscheid (model guard and policy).
+- **Permissions:** `manageCommittee` (substitutes, presiding: editors, without a result) and `enterCommitteeResult` (editors). Both also go through D-103's visibility hook. Audit events `vote.substitution_added/removed`, `vote.presiding_changed`, `vote.committee_result_entered/removed` carry IDs only.
+- **Routes:** `affairs.votes.substitutions.store/destroy` (the member in the body, so scoped bindings stay on), `affairs.votes.presiding.update`, `affairs.votes.committee-result.update/destroy`; in the isolation and visibility route lists.
+- **Phase 12:** the print view must take the roster from `VoteRosters` and respect D-103.
+
+## v1.0.0 – Phase 11 (Notifications)
+
+### D-107 Notifications: bell, e-mails, preferences, digest (Accepted)
+
+- **Bell:** Laravel's database notifications (`notifications` table). A notification stores IDs only (kind, comment, workspace, author name, URL). The bell reads the comment when it shows the list, through the visibility scopes, so an edited, deleted or no longer visible comment never lingers there; it shows «nicht mehr verfügbar» instead. Routes `notifications.index` (JSON, the last 30), `notifications.read`, `notifications.read-all`. The unread count is a shared prop for users (not guests). Broadcast on `App.Models.User.{id}` (Reverb, channel auth: only that user); the event carries only the kind, and the bell fetches the rest.
+- **Immediate:** mentions and replies to one's own comment, in the bell always, by e-mail per preference (both on by default). A reply notifies the author of the comment replied to, unless they wrote it or were mentioned in it; guests neither get nor cause reply notifications to themselves. Nobody is notified about Kommission content they may not see (D-103). Notifications are queued after commit and dropped if the comment is gone.
+- **E-mail content:** author, Geschäft and the comment's text, as escaped plain text (Markdown in the comment stays literal, so no links can be smuggled in). Link only for contact logs and Kommission content (`CommentText::mayQuote`). Neutral subjects («Votometer: Neue Erwähnung», «… Neue Antwort», «… Ihre Tageszusammenfassung»). The link goes to the Entscheid page for Kommission comments (they show only there; this fixes the Phase 9 mention link) and otherwise to the Geschäft or person page as before.
+- **Preferences:** `notification_preferences` per user and workspace (`mentions`, `replies`, `digest_changes`, `digest_people`, `digest_followed`); without a row the defaults apply. Settings → Benachrichtigungen saves on every change. Every e-mail links to a signed page (`notifications.manage`, no expiry, no login) with the same form, posting to a signed URL for that user only. Leaving a workspace deletes its preferences and follows.
+- **Follow:** `affair_followers`; «Folgen» on the Geschäft page for members (`affairs.follow.store/destroy`).
+- **Digest:** `votometer:digest`, scheduled daily at 07:00 Europe/Zurich, one e-mail per user and workspace with at least one digest line on, only if there is something. Window: since the last run for that preference (`digest_sent_at`), else the last 24 hours. Content: official changes of kind status and result for the workspace's Geschäfte; new comments about members one is Pat\*in of, in the whole workspace (D-090 answer); new comments in followed Geschäfte (without those already listed). Never one's own comments, never Kommission content (rule 2), contact logs only as «… hat einen Kontakt protokolliert». At most 20 items per section, then «… und N weitere».
+- **Guests** receive no notifications.
+- **Test speed (noted):** about two thirds of the 5–6 minutes of `composer test` go to ~200 tests that run the fake parliament member sync in `beforeEach`. A shared snapshot of the synced fixtures, or a working parallel run (Postgres `max_locks_per_transaction`), would cut that; not part of this phase.
+
+## v1.0.0 – Phase 12 (Tasks, «Meine Gespräche», print view)
+
+### D-108 Tasks, «Meine Gespräche», print view and PDFs (Accepted)
+
+- **Tasks:** `tasks` (title, optional plain text, assignee, due date, done, links to a Geschäft, an Entscheid and/or a Ratsmitglied). An Entscheid brings its Geschäft along. Links are checked through the scopes, so only what the workspace has and the actor may see. No boards, projects, subtasks or recurrence; deleting is final and audited. Editors and owners create, change and delete; the assignee may tick off (`complete`), even as a viewer. Guests have none.
+- **Where:** created and listed on the Geschäft (tab «Aufgaben»), the Entscheid (panel «Aufgaben»: its own and the Geschäft's without an Entscheid), the member dialog (the member's tasks there) and the person page (tab). The page «Aufgaben»: mine (assigned to me) or all, open or done; open ones overdue first, then by due date, none last (ordering uses the app's date, not the database's). The dialog defaults the assignee to oneself; on «Aufgaben» a Geschäft can be searched.
+- **Kommission tasks:** a task with a Kommissions-Entscheid is Kommission content (D-103): `CommitteeScope`, `outsideCommittees()`, the policy hook and the audit filter know `Task`. Shown on its Entscheid and on «Aufgaben» to those who may see it, never on the Geschäft or the person page (rule 2).
+- **Digest:** new preference `digest_tasks` (opt-in, like the others). Not windowed: every open task assigned to me and due by today, each morning until done. A Kommission task appears as «Eine Aufgabe zu einem Kommissions-Entscheid» with a link only.
+- **«Meine Gespräche»:** the members I am Pat\*in of in this workspace. Per member: the Haltung in the main scenario of each open Entscheid of those Geschäfte in their council (no result, status open, never Kommission Entscheide), the last contact (date of the latest contact log, never its content, never Kommission context), the next Entscheid and the open tasks about them. Order: the earliest upcoming Entscheid with a Haltung that isn't firm (offen, eher Ja, eher Nein), then the next Entscheid, then the name.
+- **Print view:** `affairs.votes.print` (`?scenario=`), a Blade page with its own inline CSS, no Vite, no outside resources. Header, the count of the chosen scenario (expected, firm, best, worst), members by Fraktion with Haltung, Pat\*innen and last contact; open and leaning members highlighted. No comment content. The roster comes from `VoteRosters` (Kommission members, substitutes, presiding), so D-106 and D-103 apply; a Kommissions-Entscheid prints a confidentiality footer on every page (Art. 47 ParlG, the Kreise). Members only.
+- **PDFs (settles D-099):** `App\Pdf\Gotenberg` posts the finished HTML as `index.html` to `/forms/chromium/convert/html`, A4 with the page's own `@page` margins. `GOTENBERG_URL` (DDEV: `.ddev/docker-compose.gotenberg.yaml`, production: `deploy/docker-compose.yml`, internal network, no port, `--chromium-allow-list=^file:///tmp/.*`, 1 GB). Without a URL there is no PDF link; on failure the print view says so and browser printing remains. PDFs for the print view (`affairs.votes.print.pdf`) and text documents (`affairs.documents.pdf`, `guest.documents.pdf`), throttled to 10 per minute.
+- **Open check (D-099):** memory at rest and per conversion on the production server can only be measured there; the deploy guide now covers the image, its updates and the troubleshooting.
+
+## v1.0.0 – Test speed
+
+### D-109 Member sync once per test process, parallel Pest (Accepted)
+
+- **Problem (noted in D-107):** about 200 tests ran the fake parliament member sync in `beforeEach`, at about 1 s each; `--parallel` failed now and then with «out of shared memory».
+- **Snapshot:** `FakeParliament::syncMembers()` runs `SyncParliamentMembersJob` once per test process and key (with or without former members, and the frozen time), takes the rows it wrote with `COPY` inside the test transaction (`Tests\Support\MemberSyncSnapshot`), and copies them back on later calls, parents before children, sequences moved forward, never back. Only without `transform()`, `respond()` or `portraits()`; otherwise it runs the job. It refuses to cache a sync that changed tables that already had rows, and to restore into tables that are not empty. The sync has no side effects outside the database (no cache, files, events). Chosen over a template database: it stays inside `RefreshDatabase`, needs no second schema to keep in step, and works per parallel process.
+- **Who uses it:** `beforeEach` setups that need a synced parliament as a starting point (results, Tally, admin, result import and views, seat history, portraits). Tests of the sync itself (`MemberSyncTest`, `InterestSyncTest`, the re-syncs in `SeatHistoryTest`, `OfficialChangesTest`, `AffairImportTest`) still dispatch the job, and the first call in each process is a real sync.
+- **Parallel:** each process's `migrate:fresh` locks about 280 tables, indexes and sequences in one transaction; 14 processes ran out of the shared lock table (64 × 100 connections). `.ddev/postgres/conf.d/votometer.conf` sets `max_locks_per_transaction = 256`, mounted by `.ddev/docker-compose.postgres-conf.yaml` (DDEV's generated `postgresql.conf` includes `conf.d`); `ddev restart` once. `composer test` runs `artisan test --parallel`. CI keeps the image default: with 4 processes it needs about a quarter of the lock table.
+- **Also:** «keeps the old history when the sync fails» fakes `Sleep`, like the other tests that serve a 500 (it waited 6 s for retries).
+- **Effect (Pest, 1317 tests, same 28348 assertions):** 143 s → 81 s in one process, 20–30 s in parallel; `composer test` as a whole about 165 s → 46 s.
+
+## v1.0.0 – Phase 13 (Public pages and subscriptions)
+
+### D-109 Public pages, member pages and subscriptions (Accepted)
+
+- **Separation:** controllers in `App\Http\Controllers\Public`, presenters in `App\Http\Presenters\Public`, services in `App\Parliament\Public`, jobs in `App\Jobs\Public`. An architecture test (`tests/Unit/PublicArchitectureTest.php`) fails if any of them uses a model directly in `App\Models` (all workspace data), the workspace scope, or the workspace-side presenters, tally, comments or Kommission code. Official data lives in `App\Models\Parliament`, subscriptions in `App\Models\Public`. Feature tests check the rendered pages for workspace names, slugs, IDs and comment text. The result views (`ResultViews`, D-097) moved to the public namespace; the workspace result page uses them from there.
+- **Any Geschäft** (`/geschaeft/{nummer}`): read from `official_affairs` if stored, else loaded on demand by `LoadPublicAffairJob` (import with the 24-hour reuse, D-094) with a loading state that polls every two seconds. A stale or result-less Geschäft is shown at once and refreshed in the background. Unknown numbers get a 404 page for an hour. **Known limit:** a Geschäft loaded in the last 24 hours (by a workspace or a visitor) appears without the loading state; the timing can tell that someone looked it up recently, not who or why.
+- **Content:** title, type, status, dates, the Verlauf (stored resolutions, newest first), the texts (sanitised on import, D-061), rapporteurs, and the results of both councils (`OfficialVoteFinder`, cached an hour), each with a page `/geschaeft/{nummer}/resultat/{nr|sr-…}` loaded on demand (`LoadPublicVoteJob`) in all views of D-097. Members in the views link to their public page (`personNumber`). Sources and «© ParlCH» as in the app; public portraits at `/portraets/{personNumber}`.
+- **Check: which votes on member pages.** Measured 23.12.2026: the NR held 4649 votes in the 52nd legislature (930 000 individual votes); one member's are 4649 rows from OData `Voting` in 0.4 s, the vote metadata 4649 rows in 0.7 s. SR: OpenParlData has 7503 SR votings in all, without a date filter; one member has 5000+ votes in all (2307 in this legislature), 11 pages, about 10 s on the first call. Storing everything isn't worth it, and listing what workspaces imported would reveal what they track. **Decision:** on demand, cached for a day (`MemberVotes`, `LoadMemberVotesJob`): the legislature's vote list per council (shared) and each member's decisions. The legislature comes from OData `LegislativePeriod`. The page shows 50 per page, newest first, filterable by decision. NR rows link straight to the result page; SR rows (OpenParlData has no Geschäft number on votings) go through `/resultat/{key}`, which finds the Geschäft once (cached a month) and redirects.
+- **Rate limits:** page views 120 per minute per address (`throttle:public`); portraits 1000 per minute per address on a limit of their own (`throttle:public-portraits`), because the members list loads about 250 at once and used up the page limit in testing; loading from the sources 20 per minute per address and 300 per minute overall (`PublicLoads`); beyond that the page says so instead of loading. Subscribing: 5 per minute per address, one confirmation per address and Geschäft every ten minutes.
+- **Subscriptions:** `public_subscriptions` (address, Geschäft, token hash, confirmed at, last change sent). Double opt-in: the link opens a page with a button (mail scanners open links, they don't press buttons). The form always answers the same; a hidden honeypot field silently drops bots; no captcha. Changes of kind status, title, resolution and result from `official_changes`, sent by `votometer:notify-subscribers` hourly at :40, only those after the confirmation. Every mail has a signed unsubscribe link (also as `List-Unsubscribe`), valid as long as the subscription; unsubscribing deletes the row. Unconfirmed rows are deleted after seven days. The nightly and session syncs also refresh Geschäfte with confirmed subscriptions.
+- **Search engines:** indexing allowed (`robots.txt` unchanged); public pages set a server-side title, description, `og:` tags and canonical URL (`publicMeta`), since crawlers may not run JavaScript. A short call to action about Votometer on every public page; the landing page has the lookup field and a link to the members. `/geschaeft` without a number is a search page of its own: a large field, three example numbers, «Alle Ratsmitglieder» and the call to action; there the header leaves out its small lookup field.
+
+### D-110 Informal «du» throughout (Accepted)
+
+- **Decision (23.12.2026):** Votometer addresses people with «du», no longer with «Sie». Asked around, the formal address felt out of place for the people who use Votometer.
+- **Scope:** every German text: the app (`resources/js/locales/de.json`), server messages and e-mails (`lang/de/*.php`, `lang/de.json` incl. the framework's mail and passkey texts), the Filament admin texts, the Nutzungsbedingungen and the Kommissions-Vereinbarung with its quiz, the public pages, and the whole Handbuch. Comments in code that described the old convention now point here (`i18n.ts`, `validation.php`, README).
+- **Style:** «du», «dein», «dich», «dir» in lower case (current Swiss/German rules). Short imperatives where natural («Gib», «Klick», «Leg», «Wähle», «Bestätige»). Where a text speaks to a team, «ihr/eure» («eure gemeinsame, beste Einschätzung»). Swiss spelling and the gender star stay as before.
+- **Unchanged on purpose:** «Sie/Ihre» where it means «they/their» (guests, the person, a task, an e-mail), e.g. «Ihre Beiträge bleiben erhalten» about guests.
+- **Agreements:** the wording of the Nutzungsbedingungen and the Kommissions-Vereinbarung changed only in the form of address, not in content, so their versions stay and earlier acceptances remain valid.
+- **Handbuch anchors:** headings that changed («Dein Konto absichern», «Wo du Kommentare findest», «Was du selbst tun kannst», «So fängst du an») got new anchors; the one link that used an old anchor is updated.
+- **Supersedes** the «formal Sie» rule from the v1.0.0 plan for all new texts; the plan file itself stays as it is.

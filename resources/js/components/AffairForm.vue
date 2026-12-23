@@ -2,11 +2,11 @@
 import { useForm } from '@inertiajs/vue3';
 import InputError from '@/components/InputError.vue';
 import LabelBadge from '@/components/LabelBadge.vue';
-import NativeSelect from '@/components/NativeSelect.vue';
-import TextArea from '@/components/TextArea.vue';
+import SearchableSelect from '@/components/SearchableSelect.vue';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
+import { sortedOptions } from '@/lib/search';
 import type { AffairFormOptions } from '@/types';
 
 type Values = {
@@ -15,19 +15,17 @@ type Values = {
     status: string;
     status_date: string;
     submission_date: string;
-    summary: string;
     topics: number[];
     labels: string[];
 };
 
 type Initial = Omit<
     Partial<Values>,
-    'status' | 'status_date' | 'submission_date' | 'summary'
+    'status' | 'status_date' | 'submission_date'
 > & {
     status?: string | null;
     status_date?: string | null;
     submission_date?: string | null;
-    summary?: string | null;
 };
 
 const props = defineProps<{
@@ -45,12 +43,14 @@ const form = useForm<Values>({
     status: props.initial?.status ?? '',
     status_date: props.initial?.status_date ?? '',
     submission_date: props.initial?.submission_date ?? '',
-    summary: props.initial?.summary ?? '',
     topics: props.initial?.topics ?? [],
     labels: props.initial?.labels ?? [],
 });
 
-const typeOptions = { '': '–', ...props.options.types };
+const typeOptions = [
+    { value: '', label: '–' },
+    ...sortedOptions(props.options.types),
+];
 
 const submit = () => {
     form.transform((data) => ({
@@ -85,7 +85,7 @@ const submit = () => {
             <div class="grid gap-4 sm:grid-cols-2">
                 <div class="grid gap-2">
                     <Label for="type">{{ $t('affairs.fields.type') }}</Label>
-                    <NativeSelect
+                    <SearchableSelect
                         id="type"
                         :model-value="String(form.business_type_id ?? '')"
                         :options="typeOptions"
@@ -148,20 +148,6 @@ const submit = () => {
                 <InputError :message="form.errors.topics" />
             </fieldset>
         </template>
-
-        <div class="grid gap-2">
-            <Label for="summary">{{ $t('affairs.fields.summary') }}</Label>
-            <TextArea
-                id="summary"
-                v-model="form.summary"
-                maxlength="5000"
-                rows="5"
-            />
-            <p class="text-xs text-muted-foreground">
-                {{ $t('affairs.fields.summaryHelp') }}
-            </p>
-            <InputError :message="form.errors.summary" />
-        </div>
 
         <fieldset v-if="options.labels.length > 0" class="grid gap-2">
             <legend class="mb-2 text-sm font-medium">

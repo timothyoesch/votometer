@@ -25,6 +25,10 @@ const props = defineProps<{
     /** Kanban: dropping a member on a column sets that column's stance. */
     droppable?: boolean;
     columns?: string;
+    /** Instead of the stance, e.g. the official decision (D-097). */
+    labelOf?: (id: number) => string;
+    /** Subtotals as Ja, Nein and Enthaltung, not for or against us. */
+    plain?: boolean;
 }>();
 const emit = defineEmits<{
     cycle: [id: number];
@@ -39,6 +43,14 @@ const pointer = useMemberPointer({
     toggle: (id) => emit('toggle', id),
     open: (id) => emit('open', id),
 });
+
+// Plain subtotals: Ja / Nein / Enthaltung / rest.
+const plainSummary = (members: Member[]) => {
+    const count = (stance: Stance) =>
+        members.filter((m) => props.stanceOf(m.id) === stance).length;
+    const [yes, no, abstain] = [count('yes'), count('no'), count('abstain')];
+    return { yes, no, abstain, other: members.length - yes - no - abstain };
+};
 
 // Subtotals per group: for us / against us / rest.
 const summary = (members: Member[]) => {
@@ -104,7 +116,13 @@ const onDrop = (event: DragEvent, group: Group) => {
                         {{ group.subtitle }}
                     </p>
                 </div>
+                <span
+                    v-if="plain"
+                    class="text-xs text-muted-foreground tabular-nums"
+                    >{{ group.members.length }}</span
+                >
                 <button
+                    v-else
                     type="button"
                     class="text-xs text-muted-foreground hover:text-foreground"
                     :title="$t('tally.selectGroup')"
@@ -119,7 +137,33 @@ const onDrop = (event: DragEvent, group: Group) => {
                 </button>
             </header>
             <p
-                v-if="!droppable"
+                v-if="plain"
+                class="flex gap-2 px-2 pt-1 text-[11px] text-muted-foreground tabular-nums"
+                data-test="plain-summary"
+            >
+                <span class="text-emerald-700 dark:text-emerald-400">{{
+                    $t('tally.yesCount', {
+                        count: plainSummary(group.members).yes,
+                    })
+                }}</span>
+                <span class="text-rose-700 dark:text-rose-400">{{
+                    $t('tally.noCount', {
+                        count: plainSummary(group.members).no,
+                    })
+                }}</span>
+                <span v-if="plainSummary(group.members).abstain">{{
+                    $t('tally.abstainCount', {
+                        count: plainSummary(group.members).abstain,
+                    })
+                }}</span>
+                <span>{{
+                    $t('tally.other', {
+                        count: plainSummary(group.members).other,
+                    })
+                }}</span>
+            </p>
+            <p
+                v-else-if="!droppable"
                 class="flex gap-2 px-2 pt-1 text-[11px] text-muted-foreground tabular-nums"
             >
                 <span class="text-emerald-700 dark:text-emerald-400">{{
@@ -143,6 +187,7 @@ const onDrop = (event: DragEvent, group: Group) => {
                     :our-position="ourPosition"
                     :selected="selected.has(member.id)"
                     :has-note="!!assessmentOf(member.id)?.note"
+                    :label="labelOf?.(member.id)"
                     :draggable="droppable && canAssess"
                     @click="pointer.onClick($event, member.id)"
                     @contextmenu="pointer.onContextMenu($event, member.id)"

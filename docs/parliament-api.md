@@ -11,6 +11,8 @@ Spike date: **11.12.2026**. Everything below was checked against the live servic
 
 OpenParlData licence: CC BY 4.0, attribution «Quelle: OpenParlData.ch».
 
+Lobbywatch.ch (Phase 6, see [§11](#11-lobbywatch-phase-6-22122026)): `https://cms.lobbywatch.ch/de/data/interface/v1/json/`, licence CC BY-SA 4.0. OpenAPI spec: [`docs/api/lobbywatch-dataif-openapi.json`](api/lobbywatch-dataif-openapi.json).
+
 ## 2. OData: protocol and quirks
 
 - **OData v2** (`DataServiceVersion 1.0`, `MaxDataServiceVersion 2.0`). JSON via `$format=json`. `$filter`, `$select`, `$orderby`, `$top`, `$skip` and `$inlinecount=allpages` work.
@@ -191,4 +193,15 @@ Recorded with `node scripts/fixtures/record-parliament.mjs` (calls the live API;
 
 `tests/Fixtures/openparldata/`: `voting-119690.json`, `votes-of-voting-119690.json` (SR Gesamtabstimmung, 46 rows), `persons-active-che.json` (active federal members, trimmed to the fields we use; recorder section `openparldata`).
 
+Interessenbindungen (Phase 6 of v1.0.0, recorded by hand on 22.12.2026): `parlament/person-interests-de.json` (all 45 `PersonInterest` rows of Graf 806, Jositsch 3891 and Christ 4252, `Persons` links removed). `tests/Fixtures/lobbywatch/`: `parlamentarier-ids.json` (4 mappings), `interessenbindungen.json` (Jositsch's 80 current ties, 6 each of Christ and Graf, 2 ended ones), `zutrittsberechtigte.json` (all badge-holder rows of Jositsch and Christ, former ones included), each with the sync's `select_fields`.
+
 Recorder section `results` (Phase 6): the affairs 26.042 and 21.426 with their votings, the contested SR vote 119688 (28 Ja, 11 Nein), and `parlament/former-*-de.json`: the five NR members who voted on 33896 but left the council before the roster fixtures begin.
+
+## 11. Lobbywatch (Phase 6, 22.12.2026)
+
+- **OData `PersonInterest`** holds the parliament's register of interests: one row per tie and language, today's ties only (no end date). Fields used: `InterestName`, `InterestTypeText` (legal form), `OrganizationTypeText` (body), `FunctionInAgencyText`, `Paid`, `DateFrom`, `SortOrder`. `Agency` is «F» (977 rows) or «T» (23); «T» rows look like mandates for a public body, but the meaning is not documented. 1’999 DE rows, paged by 1’000. See D-100.
+- **Lobbywatch dataIF** (spec above; the spec lists endpoints, not fields): responses are `{success, count, message, sql, source, build secs, data}`; `success: false` with `data: null` when nothing is found. `limit` defaults to 10, `limit=none` returns everything; `select_fields` trims the payload. Former members need `includeInactive=1` (permission required), so only published, current records come back.
+- **Mapping:** `table/parlamentarier/flat/list?select_fields=id,parlament_biografie_id&limit=none` (512 rows, 65 KB). `parlament_biografie_id` is our `person_number`: 243 of 245 current members match; new members appear once Lobbywatch has entered them.
+- **Ties:** `relation/interessenbindung_liste/flat/list?limit=none` returns all direct ties at once (17’492 rows, 2.7 MB, 0.6 s; 11’186 without `bis`). Per row: `organisation_name`, `rechtsform`, `art`, `funktion_im_gremium`, `von`/`bis`, `verguetung`, `wirksamkeit` (tief/mittel/hoch), `interessengruppe` and `interessengruppe_branche` (Lobbywatch's own classification), `quelle`. `relation/interessenbindung_liste_indirekt` adds indirect ties (`beziehung` = direkt/indirekt). Lobbywatch lists more than the official register (Jositsch: 80 vs. 18, incl. parliamentary groups).
+- **Access badges:** `relation/zutrittsberechtigung_mit_mandaten/flat/list?filter_parlamentarier_id=…` lists the two badge holders per member (`zutrittsberechtigung_name`, `funktion`) with their mandates.
+- **Profile URL:** `https://daten.lobbywatch.ch/de/parlamentarier/{id}`; search: `https://daten.lobbywatch.ch/de/search?term=…`.

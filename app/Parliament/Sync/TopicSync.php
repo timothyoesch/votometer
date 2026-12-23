@@ -3,6 +3,7 @@
 namespace App\Parliament\Sync;
 
 use App\Models\Parliament\BusinessType;
+use App\Models\Parliament\ParliamentSession;
 use App\Models\Parliament\Topic;
 use App\Parliament\Data\BusinessTypeData;
 use App\Parliament\Data\TopicData;
@@ -10,7 +11,8 @@ use App\Parliament\ODataClient;
 use Illuminate\Database\Eloquent\Model;
 
 /**
- * Official topics (OData `Tags`) and affair types (`BusinessType`), DE + FR.
+ * Official topics (OData `Tags`) and affair types (`BusinessType`), DE + FR,
+ * and the sessions of the last two years (`Session`, D-094).
  */
 class TopicSync
 {
@@ -24,7 +26,36 @@ class TopicSync
         return [
             'topics' => $this->sync('Tags', Topic::class, 'parl_tag_id', TopicData::fromOData(...)),
             'business_types' => $this->sync('BusinessType', BusinessType::class, 'parl_id', BusinessTypeData::fromOData(...)),
+            'sessions' => $this->sessions(),
         ];
+    }
+
+    /**
+     * @return array<string, int>
+     */
+    private function sessions(): array
+    {
+        $since = now()->subYears(2)->format('Y-m-d\TH:i:s');
+        $rows = [];
+
+        foreach ($this->odata->rowsIn('Session', 'DE', "StartDate gt datetime'{$since}'") as $row) {
+            $start = ODataClient::date($row['StartDate'] ?? null);
+            $end = ODataClient::date($row['EndDate'] ?? null);
+
+            if ($start === null || $end === null) {
+                continue;
+            }
+
+            $rows[] = [
+                'parl_id' => (int) $row['ID'],
+                'source' => ParliamentSession::SOURCE_ODATA,
+                'name' => (string) ODataClient::text($row['SessionName'] ?? $row['ID']),
+                'start_date' => $start->toDateString(),
+                'end_date' => $end->toDateString(),
+            ];
+        }
+
+        return ['fetched' => count($rows), 'upserted' => Upserter::upsert(ParliamentSession::class, $rows, ['parl_id'])];
     }
 
     /**

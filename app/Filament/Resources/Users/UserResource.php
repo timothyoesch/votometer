@@ -24,6 +24,8 @@ use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Password;
+use Illuminate\Support\HtmlString;
+use Illuminate\Support\Js;
 
 class UserResource extends Resource
 {
@@ -98,9 +100,17 @@ class UserResource extends Resource
                     ->boolean(),
                 TextColumn::make('deactivated_at')
                     ->label(__('admin.users.fields.status'))
-                    ->state(fn (User $record) => $record->isDeactivated() ? __('admin.users.status.deactivated') : __('admin.users.status.active'))
+                    ->state(fn (User $record) => match (true) {
+                        $record->isDeactivated() => __('admin.users.status.deactivated'),
+                        ! $record->isActivated() => __('admin.users.status.not_activated'),
+                        default => __('admin.users.status.active'),
+                    })
                     ->badge()
-                    ->color(fn (User $record) => $record->isDeactivated() ? 'danger' : 'success'),
+                    ->color(fn (User $record) => match (true) {
+                        $record->isDeactivated() => 'danger',
+                        ! $record->isActivated() => 'warning',
+                        default => 'success',
+                    }),
                 TextColumn::make('created_at')
                     ->label(__('admin.users.fields.created_at'))
                     ->date('d.m.Y')
@@ -116,6 +126,7 @@ class UserResource extends Resource
             ->recordActions([
                 EditAction::make(),
                 static::sendPasswordResetAction(),
+                static::copyActivationLinkAction(),
                 Action::make('deactivate')
                     ->label(__('admin.users.actions.deactivate'))
                     ->icon(Heroicon::OutlinedNoSymbol)
@@ -150,6 +161,52 @@ class UserResource extends Resource
             ->action(function (User $record): void {
                 $status = Password::sendResetLink(['email' => $record->email]);
                 Notification::make()->title(__($status))->info()->send();
+            });
+    }
+
+    /**
+     * «Aktivierungslink kopieren» (D-093): only for accounts never used, or
+     * the link would let whoever holds it take over the account. The link is
+     * shown once, in a notification that stays until it is closed.
+     */
+    public static function copyActivationLinkAction(): Action
+    {
+        return Action::make('copyActivationLink')
+            ->label(__('admin.users.actions.copy_activation_link'))
+            ->icon(Heroicon::OutlinedLink)
+            ->requiresConfirmation()
+            ->modalDescription(__('admin.users.actions.copy_activation_link_description'))
+            ->visible(fn (User $record) => ! $record->isActivated() && ! $record->isDeactivated())
+            ->action(function (User $record): void {
+                // Checked again: the account may have been used since the page loaded.
+                $record->refresh();
+
+                if ($record->isActivated() || $record->isDeactivated()) {
+                    Notification::make()->title(__('admin.users.notifications.already_activated'))->danger()->send();
+
+                    return;
+                }
+
+                $url = route('activation.show', ['token' => Password::broker('activation')->createToken($record), 'email' => $record->email]);
+                $expires = now()->addMinutes((int) config('auth.passwords.activation.expire'));
+
+                Audit::log('user.activation_link_copied', $record, ['via' => 'admin']);
+
+                Notification::make()
+                    ->title(__('admin.users.notifications.activation_link', ['email' => $record->email]))
+                    ->body(new HtmlString(
+                        '<p>'.e(__('admin.users.notifications.activation_link_body', ['date' => $expires->isoFormat('L LT')])).'</p>'
+                        .'<p class="mt-2 break-all font-mono text-xs" data-test="activation-link">'.e($url).'</p>'
+                    ))
+                    ->persistent()
+                    ->actions([
+                        Action::make('copy')
+                            ->label(__('admin.users.notifications.activation_link_copy'))
+                            ->icon(Heroicon::OutlinedClipboard)
+                            ->alpineClickHandler('window.navigator.clipboard.writeText('.Js::from($url).')'),
+                    ])
+                    ->success()
+                    ->send();
             });
     }
 

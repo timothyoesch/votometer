@@ -7,6 +7,7 @@ use App\Enums\Confidence;
 use App\Enums\Stance;
 use App\Models\Concerns\BelongsToWorkspace;
 use App\Models\Concerns\HasActors;
+use App\Models\Concerns\HasCommitteeVisibility;
 use App\Models\Parliament\Person;
 use Carbon\CarbonImmutable;
 use Illuminate\Database\Eloquent\Model;
@@ -35,7 +36,7 @@ use Illuminate\Database\Eloquent\Relations\MorphTo;
  */
 class Assessment extends Model
 {
-    use BelongsToWorkspace, HasActors;
+    use BelongsToWorkspace, HasActors, HasCommitteeVisibility;
 
     protected $guarded = ['id'];
 

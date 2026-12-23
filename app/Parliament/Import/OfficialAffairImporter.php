@@ -3,14 +3,17 @@
 namespace App\Parliament\Import;
 
 use App\Enums\Council;
+use App\Enums\OfficialChangeKind;
 use App\Models\Parliament\BusinessType;
 use App\Models\Parliament\Committee;
 use App\Models\Parliament\OfficialAffair;
 use App\Models\Parliament\OfficialAffairRelation;
 use App\Models\Parliament\OfficialBill;
+use App\Models\Parliament\OfficialResolution;
 use App\Models\Parliament\Person;
 use App\Models\Parliament\Rapporteur;
 use App\Models\Parliament\Topic;
+use App\Parliament\Changes;
 use App\Parliament\ODataClient as O;
 use App\Parliament\ParliamentHtml;
 use App\Parliament\Sync\Upserter;
@@ -19,8 +22,11 @@ use Illuminate\Support\Facades\DB;
 
 /**
  * Imports one affair (Geschäft) into the global parliament tables:
- * Business (DE + FR), Bills, topics from Business.Tags, RelatedBusiness and
- * Rapporteur (PLAN.md §5 "ImportAffairJob"). Idempotent.
+ * Business (DE + FR), Bills, topics from Business.Tags, RelatedBusiness,
+ * Rapporteur and Resolution (PLAN.md §5 "ImportAffairJob"). Idempotent.
+ *
+ * Data synced within `reuse_hours` is reused unless forced, and what changed
+ * since the last import goes into the change log (D-094).
  */
 class OfficialAffairImporter
 {
@@ -29,12 +35,20 @@ class OfficialAffairImporter
     public function __construct(private readonly O $odata) {}
 
     /**
+     * @param  bool  $force  fetch even if the stored data is recent
+     *
      * @throws AffairNotFoundException
      * @throws \RuntimeException when the parliament API can't be reached
      */
-    public function import(string $shortNumber): OfficialAffair
+    public function import(string $shortNumber, bool $force = false): OfficialAffair
     {
         $shortNumber = trim($shortNumber);
+        $stored = OfficialAffair::query()->where('short_number', $shortNumber)->first();
+
+        if (! $force && $stored?->synced_at !== null && $stored->synced_at->gt(now()->subHours((int) config('votometer.parliament.reuse_hours')))) {
+            return $stored;
+        }
+
         $filter = "BusinessShortNumber eq '{$shortNumber}'";
 
         $de = $this->odata->rowsIn('Business', 'DE', $filter)->first();
@@ -49,16 +63,142 @@ class OfficialAffairImporter
         $billsFr = $this->odata->rowsIn('Bill', 'FR', "BusinessNumber eq {$id}")->keyBy('BillNumber')->all();
         $related = $this->odata->rowsIn('RelatedBusiness', 'DE', "BusinessNumber eq {$id}")->values()->all();
         $rapporteurs = $this->odata->rowsIn('Rapporteur', 'DE', "BusinessNumber eq {$id}")->values()->all();
+        $resolutions = $this->resolutions($billsDe);
 
-        return DB::transaction(function () use ($de, $fr, $billsDe, $billsFr, $related, $rapporteurs) {
+        return DB::transaction(function () use ($id, $de, $fr, $billsDe, $billsFr, $related, $rapporteurs, $resolutions) {
+            $before = OfficialAffair::query()->where('parl_business_id', $id)->with('bills')->lockForUpdate()->first();
+            $snapshot = $before === null ? null : [
+                'affair' => $before,
+                'bills' => $before->bills->pluck('title_de', 'number')->all(),
+                'resolutions' => $before->resolutions()->pluck('parl_id')->all(),
+            ];
+
             $affair = $this->saveAffair($de, $fr);
             $this->saveTopics($affair, $de);
             $bills = $this->saveBills($affair, $billsDe, $billsFr);
             $this->saveRelations($affair, $related);
             $this->saveRapporteurs($affair, $rapporteurs, $bills);
+            $this->saveResolutions($affair, $resolutions, $bills);
+
+            // The first import is no change.
+            if ($snapshot !== null) {
+                $this->logChanges($affair->refresh(), $snapshot);
+            }
 
             return $affair->refresh();
         });
+    }
+
+    /**
+     * Decisions on all bills, bill 0 (the affair itself) included.
+     *
+     * @param  array<int, array<string, mixed>>  $bills
+     * @return list<array<string, mixed>>
+     */
+    private function resolutions(array $bills): array
+    {
+        $ids = array_values(array_filter(array_map(fn (array $bill) => O::text($bill['ID'] ?? null), $bills)));
+
+        if ($ids === []) {
+            return [];
+        }
+
+        $filter = implode(' or ', array_map(fn (string $guid) => "IdBill eq guid'{$guid}'", $ids));
+
+        return array_values($this->odata->rowsIn('Resolution', 'DE', $filter)->all());
+    }
+
+    /**
+     * @param  list<array<string, mixed>>  $resolutions
+     * @param  array<string, int>  $bills  bill GUID => our id
+     */
+    private function saveResolutions(OfficialAffair $affair, array $resolutions, array $bills): void
+    {
+        $rows = [];
+
+        foreach ($resolutions as $row) {
+            $date = O::date($row['ResolutionDate'] ?? null);
+
+            if ($date === null) {
+                continue;
+            }
+
+            $rows[] = [
+                'parl_id' => (string) $row['ID'],
+                'official_affair_id' => $affair->id,
+                'official_bill_id' => $bills[(string) ($row['IdBill'] ?? '')] ?? null,
+                'resolution_date' => $date->toDateString(),
+                'council' => Council::fromODataCode($row['Council'] ?? null)?->value,
+                'committee' => O::text($row['CommitteeAbbreviation1'] ?? null) ?? O::text($row['CommitteeAbbreviation'] ?? null),
+                'text' => O::text($row['ResolutionText'] ?? null),
+                'raw' => json_encode($row, JSON_THROW_ON_ERROR),
+            ];
+        }
+
+        Upserter::upsert(OfficialResolution::class, $rows, ['parl_id']);
+        $affair->resolutions()->whereNotIn('parl_id', array_column($rows, 'parl_id'))->delete();
+    }
+
+    /**
+     * Compares with the data before this import (D-094).
+     *
+     * @param  array{affair: OfficialAffair, bills: array<mixed>, resolutions: array<mixed>}  $before
+     */
+    private function logChanges(OfficialAffair $affair, array $before): void
+    {
+        $old = $before['affair'];
+        $lastSync = $old->synced_at;
+
+        if ($old->status !== $affair->status) {
+            Changes::record($affair, OfficialChangeKind::Status, ['status' => $old->status], ['status' => $affair->status], $affair->status_date);
+        }
+
+        if ($old->title_de !== $affair->title_de) {
+            Changes::record($affair, OfficialChangeKind::Title, ['title' => $old->title_de], ['title' => $affair->title_de]);
+        }
+
+        $texts = array_values(array_filter(array_keys(ParliamentHtml::FIELDS), fn (string $field) => $old->{$field} !== $affair->{$field}));
+
+        if ($texts !== []) {
+            Changes::record($affair, OfficialChangeKind::Texts, null, ['fields' => $texts]);
+        }
+
+        $this->logBills($affair, $before['bills']);
+
+        // Decisions dated well before the last sync were not new, only not
+        // stored yet (e.g. affairs imported before decisions were synced).
+        $since = ($lastSync ?? now())->copy()->subDays(14)->startOfDay();
+
+        $affair->resolutions()->with('bill')
+            ->whereNotIn('parl_id', $before['resolutions'])
+            ->where('resolution_date', '>=', $since->toDateString())
+            ->orderBy('resolution_date')
+            ->each(fn (OfficialResolution $resolution) => Changes::record(
+                $affair,
+                OfficialChangeKind::Resolution,
+                null,
+                ['body' => $resolution->body(), 'bill' => $resolution->bill?->number, 'text' => $resolution->text],
+                $resolution->resolution_date,
+                $resolution,
+            ));
+    }
+
+    /**
+     * @param  array<mixed>  $before  number => title
+     */
+    private function logBills(OfficialAffair $affair, array $before): void
+    {
+        /** @var array<string, string|null> $after */
+        $after = $affair->bills()->pluck('title_de', 'number')->all();
+        $list = fn (array $numbers, array $titles) => array_values(array_map(fn ($number) => ['number' => (string) $number, 'title' => (string) ($titles[$number] ?? '')], $numbers));
+
+        $added = $list(array_keys(array_diff_key($after, $before)), $after);
+        $removed = $list(array_keys(array_diff_key($before, $after)), $before);
+        $renamed = $list(array_keys(array_filter(array_intersect_key($after, $before), fn ($title, $number) => $before[$number] !== $title, ARRAY_FILTER_USE_BOTH)), $after);
+
+        if ($added !== [] || $removed !== [] || $renamed !== []) {
+            Changes::record($affair, OfficialChangeKind::Bills, null, ['added' => $added, 'removed' => $removed, 'renamed' => $renamed]);
+        }
     }
 
     /**

@@ -7,6 +7,7 @@ use Illuminate\Http\Client\ConnectionException;
 use Illuminate\Http\Client\Factory as HttpFactory;
 use Illuminate\Http\Client\PendingRequest;
 use Illuminate\Http\Client\RequestException;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\LazyCollection;
 use RuntimeException;
 use Throwable;
@@ -115,6 +116,9 @@ class ODataClient
      */
     private function fetch(string $url): array
     {
+        // One line per request, to see what the reuse window saves (D-094).
+        Log::debug('Parliament API request', ['source' => 'odata', 'url' => $url]);
+
         try {
             /** @var array<string, mixed> $json */
             $json = $this->request()->get($url)->throw()->json() ?? [];

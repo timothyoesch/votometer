@@ -4,6 +4,7 @@ namespace App\Models;
 
 use App\Models\Concerns\BelongsToWorkspace;
 use App\Models\Concerns\HasActors;
+use App\Models\Concerns\HasCommitteeVisibility;
 use App\Models\Parliament\Person;
 use Carbon\CarbonImmutable;
 use Illuminate\Database\Eloquent\Model;
@@ -34,7 +35,7 @@ use Illuminate\Database\Eloquent\Relations\MorphTo;
  */
 class AssessmentEvent extends Model
 {
-    use BelongsToWorkspace, HasActors;
+    use BelongsToWorkspace, HasActors, HasCommitteeVisibility;
 
     public const UPDATED_AT = null;
 

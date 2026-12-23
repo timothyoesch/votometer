@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Enums\VoteStatus;
 use App\Models\Concerns\BelongsToWorkspace;
 use App\Models\Parliament\BusinessType;
 use App\Models\Parliament\OfficialAffair;
@@ -22,7 +23,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  * (official_affair_id set) or entered by hand.
  *
  * For imported affairs, title, type, status and dates come from the official
- * affair and are refreshed on every re-sync; summary, labels, documents and
+ * affair and are refreshed on every re-sync; labels, documents (with the Briefing) and
  * votes belong to the workspace (D-042).
  *
  * @property string $id
@@ -34,7 +35,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  * @property string|null $status
  * @property CarbonImmutable|null $status_date
  * @property CarbonImmutable|null $submission_date
- * @property string|null $summary
+ * @property string|null $summary Replaced by the Briefing (D-098); dropped in Phase 15.
  * @property array<string, mixed>|null $extra
  * @property int|null $created_by
  * @property CarbonImmutable|null $created_at
@@ -48,7 +49,7 @@ class Affair extends Model
     /** @use HasFactory<AffairFactory> */
     use BelongsToWorkspace, HasFactory, HasUuids, SoftDeletes;
 
-    protected $fillable = ['title', 'business_type_id', 'status', 'status_date', 'submission_date', 'summary'];
+    protected $fillable = ['title', 'business_type_id', 'status', 'status_date', 'submission_date'];
 
     protected function casts(): array
     {
@@ -160,9 +161,11 @@ class Affair extends Model
      */
     public function scopeWithNextVoteId(Builder $query): void
     {
-        $query->addSelect(['next_vote_id' => Vote::query()
+        // Kommissions-Entscheide stay out of the lists (D-103).
+        $query->addSelect(['next_vote_id' => Vote::query()->outsideCommittees()
             ->select('votes.id')
             ->whereColumn('votes.affair_id', 'affairs.id')
+            ->whereIn('votes.status', VoteStatus::openValues())
             ->whereDate('planned_date', '>=', CarbonImmutable::today())
             ->orderBy('planned_date')
             ->orderBy('created_at')

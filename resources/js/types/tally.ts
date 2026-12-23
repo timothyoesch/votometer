@@ -1,3 +1,4 @@
+import type { SearchableOption } from '@/lib/search';
 import type { MajorityRule, Outcome, Stance, Tally } from '@/lib/tally';
 
 export type { Stance, Tally };
@@ -19,6 +20,8 @@ export type Member = {
     language: string | null;
     seat: number | null;
     isPresident: boolean;
+    /** Kommission: the member this one stands in for (D-106). */
+    standsInFor?: string | null;
     portrait: string | null;
     portraitSource: string | null;
     committees: number[];
@@ -107,6 +110,10 @@ export type ScenarioPermissions = ScenarioActions & {
     comment: boolean;
     assignOwners: boolean;
     linkResult: boolean;
+    /** A Kommissions-Entscheid: its official totals (D-106). */
+    enterCommitteeResult?: boolean;
+    /** Tasks (D-108). */
+    createTasks?: boolean;
 };
 
 export type HistoryEvent = {
@@ -213,8 +220,10 @@ export type ResultDetail = ResultItem & {
     source: 'odata' | 'openparldata';
     abstain: number;
     absent: number;
-    rows: DecisionRow[];
 };
+
+/** A member who took part, as on the day of the vote (D-097). */
+export type ResultMember = Member & { decision: OfficialDecision };
 
 /** A vote of the council that can be added as a result (ResultController). */
 export type ResultCandidate = {
@@ -231,6 +240,18 @@ export type ResultCandidate = {
     majorityRule: MajorityRule;
     /** Already added to the affair. */
     resultId: string | null;
+};
+
+/** «Resultat importieren» (D-095): a vote with the affair it belongs to. */
+export type ImportCandidate = ResultCandidate & {
+    affair: {
+        /** In this workspace; null if it gets imported with the result. */
+        id: string | null;
+        shortNumber: string;
+        title: string | null;
+        /** Entered by hand here: can't have results. */
+        manual: boolean;
+    };
 };
 
 /** Something a new scenario can start from (CreateScenarioPage.php). */
@@ -255,4 +276,37 @@ export type ScenarioSourceItem = {
      */
     swap: boolean | null;
     counts: Partial<Record<Stance, number>>;
+};
+
+/** Who takes part in a Kommissions-Entscheid (D-106). */
+export type CommitteeRoster = {
+    size: number;
+    presidingId: number | null;
+    chosenPresidingId: number | null;
+    substitutions: {
+        id: string;
+        person: { id: number; name: string };
+        substitute: { id: number; name: string };
+    }[];
+    allowsSubstitutes: boolean;
+    canManage: boolean;
+    options: {
+        presiding: SearchableOption[];
+        absent: SearchableOption[];
+        substitutes: SearchableOption[];
+    } | null;
+};
+
+/** The official totals of a Kommission; never individual votes (D-106). */
+export type CommitteeResult = {
+    yes: number;
+    no: number;
+    abstain: number;
+    outcome: 'accepted' | 'rejected';
+    forUs: boolean;
+    expected: {
+        yes: number;
+        no: number;
+        result: 'accepted' | 'rejected' | 'tie';
+    };
 };

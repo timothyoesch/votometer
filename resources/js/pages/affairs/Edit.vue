@@ -12,7 +12,6 @@ const props = defineProps<{
         businessTypeId: number | null;
         statusDate: string | null;
         submissionDate: string | null;
-        summary: string | null;
     };
     options: AffairFormOptions;
 }>();
@@ -52,7 +51,6 @@ setLayoutProps({
                 status: affair.status,
                 status_date: affair.statusDate,
                 submission_date: affair.submissionDate,
-                summary: affair.summary,
                 topics: affair.topics.map((topic) => topic.id),
                 labels: affair.labels.map((label) => label.id),
             }"

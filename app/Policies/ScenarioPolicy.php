@@ -7,6 +7,7 @@ use App\Enums\WorkspaceRole;
 use App\Models\Guest;
 use App\Models\Scenario;
 use App\Models\Vote;
+use App\Policies\Concerns\ChecksCommitteeVisibility;
 use App\Policies\Concerns\ChecksWorkspaceRole;
 use Illuminate\Auth\Access\Response;
 
@@ -20,7 +21,7 @@ use Illuminate\Auth\Access\Response;
  */
 class ScenarioPolicy
 {
-    use ChecksWorkspaceRole;
+    use ChecksCommitteeVisibility, ChecksWorkspaceRole;
 
     public function view(Actor $actor, Scenario $scenario): bool
     {

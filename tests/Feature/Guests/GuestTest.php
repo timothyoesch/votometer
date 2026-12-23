@@ -368,7 +368,8 @@ describe('what a guest never sees', function () {
 
         $children = ['vote' => $vote->id, 'scenario' => $scenario->id, 'comment' => $comment->id, 'document' => $document->id, 'person' => $this->person->id, 'result' => $result->id];
         $routes = collect(Route::getRoutes()->getRoutes())->filter(fn ($r) => in_array('guest-of-affair', $r->gatherMiddleware(), true));
-        expect($routes)->toHaveCount(18);
+        // 21 with the PDF of a text document (D-108).
+        expect($routes)->toHaveCount(21);
 
         foreach ($routes as $route) {
             $method = strtolower(collect($route->methods())->first());

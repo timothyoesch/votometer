@@ -15,6 +15,8 @@ class CommitteeData extends Data
         public ?string $nameFr,
         public ?Council $council,
         public ?string $type,
+        public bool $isSubcommittee = false,
+        public ?int $mainCommitteeNumber = null,
     ) {}
 
     /**
@@ -25,11 +27,14 @@ class CommitteeData extends Data
     {
         return new self(
             parlNumber: (int) $de['CommitteeNumber'],
-            abbreviation: O::text($de['Abbreviation'] ?? null),
+            // `Abbreviation` is empty for most committees, `Abbreviation1` («WAK-N») is not (D-097).
+            abbreviation: O::text($de['Abbreviation1'] ?? null) ?? O::text($de['Abbreviation'] ?? null),
             nameDe: (string) O::text($de['CommitteeName']),
             nameFr: O::text($fr['CommitteeName'] ?? null),
             council: Council::fromODataCode($de['Council'] ?? null),
             type: O::text($de['CommitteeTypeName'] ?? null),
+            isSubcommittee: ! empty($de['MainCommitteeNumber']),
+            mainCommitteeNumber: empty($de['MainCommitteeNumber']) ? null : (int) $de['MainCommitteeNumber'],
         );
     }
 
@@ -45,6 +50,8 @@ class CommitteeData extends Data
             'name_fr' => $this->nameFr,
             'council' => $this->council?->value,
             'type' => $this->type,
+            'is_subcommittee' => $this->isSubcommittee,
+            'main_committee_number' => $this->mainCommitteeNumber,
         ];
     }
 }

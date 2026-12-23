@@ -2,6 +2,7 @@
 
 namespace App\Support;
 
+use App\Committees\CommitteeVisibility;
 use Illuminate\Database\Eloquent\Model;
 
 /**
@@ -18,6 +19,15 @@ class Audit
      */
     public static function log(string $event, ?Model $subject = null, array $properties = [], ?Model $causer = null): void
     {
+        // Kommission content: IDs only, never titles or names (rule 2, D-103).
+        if (CommitteeVisibility::isCommitteeContent($subject)) {
+            $properties = array_filter(
+                $properties,
+                fn (mixed $value, string $key) => $key === 'via' || str_ends_with($key, '_id') || str_ends_with($key, '_ids'),
+                ARRAY_FILTER_USE_BOTH,
+            );
+        }
+
         $logger = activity('audit')
             ->event($event)
             ->withProperties(['via' => 'web', ...$properties]);

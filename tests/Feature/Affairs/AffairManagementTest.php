@@ -85,13 +85,11 @@ it('keeps official fields of imported affairs read-only', function () {
 
     $this->actingAs($this->editor)->patch(route('workspaces.affairs.update', [$this->workspace, $affair]), [
         'title' => 'Geändert',
-        'summary' => 'Unsere Notiz',
         'topics' => [$this->finanzen->id],
     ])->assertSessionHasNoErrors();
 
     $affair->refresh();
     expect($affair->title)->toBe('Offizieller Titel')
-        ->and($affair->summary)->toBe('Unsere Notiz')
         ->and($affair->topics->pluck('id')->all())->toBe([$this->umwelt->id]);
 });
 

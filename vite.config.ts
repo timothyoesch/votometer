@@ -100,6 +100,7 @@ export default defineConfig({
             '.github/**',
             'PLAN.md',
             'IMPLEMENTATION_PLAN.md',
+            'V1_IMPLEMENTATION_PLAN.md',
             'composer.json',
             'tests/Fixtures/**',
             'resources/js/components/ui/*',

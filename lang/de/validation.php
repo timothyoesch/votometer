@@ -7,7 +7,7 @@ return [
     | Validation Language Lines
     |--------------------------------------------------------------------------
     |
-    | Swiss Standard German: formal address («Sie»), «ss» instead of sharp s.
+    | Swiss Standard German: informal address («du», D-110), «ss» instead of sharp s.
     |
     */
 
@@ -126,7 +126,7 @@ return [
         'mixed' => ':attribute muss mindestens einen Gross- und einen Kleinbuchstaben enthalten.',
         'numbers' => ':attribute muss mindestens eine Zahl enthalten.',
         'symbols' => ':attribute muss mindestens ein Sonderzeichen enthalten.',
-        'uncompromised' => ':attribute ist in einem Datenleck aufgetaucht. Bitte wählen Sie ein anderes :attribute.',
+        'uncompromised' => ':attribute ist in einem Datenleck aufgetaucht. Bitte wähle ein anderes :attribute.',
     ],
     'present' => ':attribute muss vorhanden sein.',
     'present_if' => ':attribute muss vorhanden sein, wenn :other :value ist.',

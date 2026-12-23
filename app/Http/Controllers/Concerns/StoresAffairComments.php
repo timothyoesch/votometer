@@ -38,6 +38,8 @@ trait StoresAffairComments
             'contact_channel' => ['nullable', 'required_if:kind,contact_log', Rule::enum(ContactChannel::class)],
             'resulting_stance' => ['nullable', Rule::enum(Stance::class)],
             'resulting_vote_id' => ['nullable', 'required_with:resulting_stance', 'uuid'],
+            // The Entscheid whose page the comment was written on (D-103).
+            'context_vote_id' => ['nullable', 'uuid'],
         ]);
 
         $kind = CommentKind::from($validated['kind']);
@@ -64,6 +66,8 @@ trait StoresAffairComments
             }
         }
 
+        $context = $this->commentContext($affair, $validated, $parent, $vote);
+
         app(CommentService::class)->create(
             $workspace,
             $affair,
@@ -79,9 +83,54 @@ trait StoresAffairComments
                 'stance' => isset($validated['resulting_stance']) ? Stance::from($validated['resulting_stance']) : null,
                 'vote' => $vote,
             ],
+            $context,
         );
 
         return back();
+    }
+
+    /**
+     * The Entscheid a comment belongs to (D-103, D-104): the one it is about,
+     * the one of its scenario or thread, the one its Haltung goes to, or the
+     * page it was written on. Content of a Kommissions-Entscheid stays in its
+     * context: a Haltung for it is only taken from its own page, and nothing
+     * from its page goes elsewhere.
+     *
+     * @param  array<string, mixed>  $validated
+     */
+    private function commentContext(Affair $affair, array $validated, ?Comment $parent, ?Vote $resulting): ?string
+    {
+        if ($parent !== null) {
+            $context = $parent->context_vote_id;
+        } else {
+            $context = match ($validated['subject_type']) {
+                'vote' => $validated['subject_id'],
+                'scenario' => Scenario::query()->whereKey($validated['subject_id'])->value('vote_id'),
+                default => null,
+            };
+
+            if ($context === null && ! empty($validated['context_vote_id'])) {
+                $context = $affair->votes()->whereKey($validated['context_vote_id'])->value('id');
+                if ($context === null) {
+                    throw ValidationException::withMessages(['context_vote_id' => __('comments.invalid_vote')]);
+                }
+            }
+        }
+
+        $contextVote = $context === null ? null : Vote::withTrashed()->whereKey($context)->first();
+        $inCommittee = $contextVote?->isCommitteeDecided() ?? false;
+
+        if ($resulting !== null && ($resulting->isCommitteeDecided() || $inCommittee) && $resulting->id !== $context) {
+            throw ValidationException::withMessages(['resulting_vote_id' => __('comments.committee_stance_elsewhere')]);
+        }
+
+        // A contact log with a Haltung belongs to that Entscheid, wherever
+        // it was written (D-104). Replies keep their thread's context.
+        if ($resulting !== null && $parent === null) {
+            return $resulting->id;
+        }
+
+        return $context;
     }
 
     /**

@@ -1,7 +1,9 @@
 // @vitest-environment happy-dom
 import { describe, expect, it } from 'vite-plus/test';
 import { HttpError } from './http';
-import { pastedReference, sourceError } from './results';
+import decisions from '../../../tests/Fixtures/tally/decisions.json';
+import type { OfficialDecision } from '@/types';
+import { decisionStance, pastedReference, sourceError } from './results';
 
 const clipboard = (plain: string, html = '') =>
     ({
@@ -49,9 +51,22 @@ describe('sourceError', () => {
         ).toContain('nicht erreichbar');
         expect(
             sourceError(new HttpError(429, { message: 'Too Many Attempts.' })),
-        ).toContain('Warten Sie eine Minute');
+        ).toContain('Wart eine Minute');
         expect(sourceError(new TypeError('Failed to fetch'))).toContain(
             'nicht erreichbar',
         );
+    });
+});
+
+// The same table runs in Pest against OfficialDecision::stance() (D-097).
+describe('decisionStance', () => {
+    it('maps every official decision as the server does', () => {
+        const { _comment, ...table } = decisions as Record<string, string>;
+        expect(_comment).toBeTruthy();
+        for (const [decision, stance] of Object.entries(table)) {
+            expect(decisionStance(decision as OfficialDecision), decision).toBe(
+                stance,
+            );
+        }
     });
 });

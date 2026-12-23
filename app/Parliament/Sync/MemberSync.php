@@ -13,6 +13,7 @@ use App\Models\Parliament\ParlGroupMembership;
 use App\Models\Parliament\Party;
 use App\Models\Parliament\PartyMembership;
 use App\Models\Parliament\Person;
+use App\Models\Parliament\PersonInterest;
 use App\Parliament\Data\CantonData;
 use App\Parliament\Data\CommitteeData;
 use App\Parliament\Data\MembershipData;
@@ -20,6 +21,7 @@ use App\Parliament\Data\ParlGroupData;
 use App\Parliament\Data\PartyData;
 use App\Parliament\Data\PersonData;
 use App\Parliament\ODataClient;
+use App\Parliament\SeatHistory;
 use Carbon\CarbonImmutable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Collection;
@@ -39,6 +41,7 @@ class MemberSync
     public function __construct(
         private readonly ODataClient $odata,
         private readonly LanguageSync $languages,
+        private readonly SeatHistory $seats,
     ) {}
 
     /**
@@ -63,6 +66,7 @@ class MemberSync
             $this->syncPartyMemberships($people, $parties);
             $this->syncCommitteeMemberships($people, $committees);
             $this->syncSeats($people, $today);
+            $this->syncInterests($people);
         });
 
         $this->stats['languages'] = $this->languages->run($today);
@@ -328,7 +332,9 @@ class MemberSync
     }
 
     /**
-     * Seat numbers of today's members (OData `SeatOrganisationNr/Sr`).
+     * Seat numbers of today's members (OData `SeatOrganisationNr/Sr`), and
+     * the seat history (D-097): OData has no dates, so a change is recorded
+     * on the day the sync sees it. Runs in the sync's transaction.
      *
      * @param  array<int, int>  $people
      */
@@ -337,22 +343,72 @@ class MemberSync
         CouncilMembership::query()->whereNotNull('seat_number')->update(['seat_number' => null]);
 
         foreach (Council::cases() as $council) {
-            $assigned = 0;
+            /** @var array<int, CouncilMembership> $mandates person id => today's mandate */
+            $mandates = CouncilMembership::query()->where('council', $council)->activeOn($today)
+                ->orderBy('start_date')->get()->keyBy('person_id')->all();
+            $seats = [];
             $unmatched = 0;
 
             foreach ($this->odata->rowsIn('SeatOrganisation'.ucfirst(strtolower($council->value)), 'DE') as $row) {
-                $personId = $people[(int) $row['PersonNumber']] ?? null;
+                $mandate = $mandates[$people[(int) $row['PersonNumber']] ?? 0] ?? null;
 
-                $updated = $personId === null ? 0 : CouncilMembership::query()
-                    ->where('person_id', $personId)
-                    ->where('council', $council)
-                    ->activeOn($today)
-                    ->update(['seat_number' => (int) $row['SeatNumber']]);
+                if ($mandate === null) {
+                    $unmatched++;
 
-                $updated > 0 ? $assigned++ : $unmatched++;
+                    continue;
+                }
+
+                $mandate->update(['seat_number' => (int) $row['SeatNumber']]);
+                $seats[$mandate->person_id] = ['seat' => (int) $row['SeatNumber'], 'mandate_start' => $mandate->start_date];
             }
 
-            $this->stats['seats_'.strtolower($council->value)] = ['assigned' => $assigned, 'unmatched' => $unmatched];
+            $this->stats['seats_'.strtolower($council->value)] = [
+                'assigned' => count($seats),
+                'unmatched' => $unmatched,
+                ...$this->seats->record($council, $seats, $today),
+            ];
         }
+    }
+
+    /**
+     * Interessenbindungen from the register (OData `PersonInterest`, D-100).
+     * The register has no end dates: what is no longer listed is deleted.
+     * German rows only; the organisation names are the same in French.
+     *
+     * @param  array<int, int>  $people
+     */
+    private function syncInterests(array $people): void
+    {
+        $rows = [];
+        $fetched = 0;
+
+        foreach ($this->odata->rowsIn('PersonInterest', 'DE') as $row) {
+            $fetched++;
+            $person = $people[(int) $row['PersonNumber']] ?? null;
+            $organisation = ODataClient::text($row['InterestName'] ?? null);
+
+            if ($person === null || $organisation === null) {
+                continue;
+            }
+
+            $rows[(string) $row['ID']] = [
+                'parl_id' => (string) $row['ID'],
+                'person_id' => $person,
+                'organisation' => mb_substr($organisation, 0, 500),
+                'legal_form' => ODataClient::text($row['InterestTypeText'] ?? null),
+                'body' => ODataClient::text($row['OrganizationTypeText'] ?? null),
+                'function' => ODataClient::text($row['FunctionInAgencyText'] ?? null),
+                'paid' => (bool) ($row['Paid'] ?? false),
+                'date_from' => ODataClient::date($row['DateFrom'] ?? null)?->toDateString(),
+                'sort_order' => (int) ($row['SortOrder'] ?? 0),
+                'agency' => ODataClient::text($row['Agency'] ?? null),
+            ];
+        }
+
+        $this->stats['person_interests'] = [
+            'fetched' => $fetched,
+            'upserted' => Upserter::upsert(PersonInterest::class, array_values($rows), ['parl_id']),
+            'deleted' => Upserter::prune(PersonInterest::class, 'parl_id', array_keys($rows)),
+        ];
     }
 }

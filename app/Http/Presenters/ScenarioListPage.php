@@ -11,9 +11,9 @@ use App\Models\Parliament\CouncilMembership;
 use App\Models\Scenario;
 use App\Models\User;
 use App\Models\Vote;
-use App\Parliament\Roster;
 use App\Tally\ScenarioRoster;
 use App\Tally\TallyCalculator;
+use App\Tally\VoteRosters;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Gate;
@@ -28,7 +28,7 @@ class ScenarioListPage
     public const int MAX_COMPARED = 4;
 
     public function __construct(
-        private readonly Roster $roster,
+        private readonly VoteRosters $rosters,
         private readonly ScenarioRoster $scenarioRoster,
         private readonly ScenarioPresenter $presenter,
         private readonly TallyCalculator $calculator,
@@ -42,8 +42,7 @@ class ScenarioListPage
     {
         $this->scenarioRoster->mainScenario($vote, $actor instanceof User ? $actor : null);
 
-        $members = $this->roster->members($vote->council, $vote->roster_date);
-        $presidentId = $this->roster->president($vote->council, $vote->roster_date)?->person_id;
+        $roster = $this->rosters->for($vote);
         $scenarios = $vote->scenarios()->orderByDesc('is_main')->orderBy('created_at')->get()
             ->each(fn (Scenario $s) => $s->setRelation('vote', $vote));
         $ids = $scenarios->pluck('id');
@@ -63,8 +62,8 @@ class ScenarioListPage
         return [
             'affair' => ['id' => $affair->id, 'title' => $affair->title, 'shortNumber' => $affair->short_number],
             'vote' => AffairPresenter::vote($vote),
-            'scenarios' => $scenarios->map(function (Scenario $s) use ($vote, $actor, $members, $presidentId, $stances, $none, $last) {
-                $tally = $this->calculator->forRoster($vote, $members, $presidentId, $stances[$s->id] ?? $none);
+            'scenarios' => $scenarios->map(function (Scenario $s) use ($vote, $actor, $roster, $stances, $none, $last) {
+                $tally = $this->calculator->forRoster($vote, $roster, $stances[$s->id] ?? $none);
                 $event = $last[$s->id] ?? null;
                 $by = $event?->actor;
 
@@ -80,7 +79,7 @@ class ScenarioListPage
                 ];
             }),
             'compare' => array_map(fn (Scenario $s) => $s->id, $compared),
-            'differences' => count($compared) < 2 ? [] : $this->differences($members, $compared, $stances),
+            'differences' => count($compared) < 2 ? [] : $this->differences($roster->members, $compared, $stances),
             'maxCompared' => self::MAX_COMPARED,
             'canCreate' => Gate::forUser($actor)->allows('create', [Scenario::class, $vote]),
         ];

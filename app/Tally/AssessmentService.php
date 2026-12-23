@@ -175,7 +175,8 @@ class AssessmentService
      */
     private function broadcast(Scenario $scenario, string $batchId, array $changed, Actor $actor, bool $undo): void
     {
-        $guestIds = array_values(Guest::query()->active()->where('affair_id', $scenario->vote->affair_id)
+        // Guests never see Kommission content, not even live (D-103).
+        $guestIds = $scenario->vote->isCommitteeDecided() ? [] : array_values(Guest::query()->active()->where('affair_id', $scenario->vote->affair_id)
             ->where('last_seen_at', '>', now()->subDay())->pluck('id')->all());
 
         foreach (self::chunks($changed) as $chunk) {

@@ -13,4 +13,12 @@ class WorkspaceInvitationPolicy
         return $actor instanceof User
             && ($actor->roleIn($invitation->workspace)?->canInviteMembers() ?? false);
     }
+
+    /**
+     * Whoever may invite may copy the link of an open invitation (D-092).
+     */
+    public function copyLink(Actor $actor, WorkspaceInvitation $invitation): bool
+    {
+        return $this->delete($actor, $invitation);
+    }
 }

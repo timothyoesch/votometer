@@ -10,6 +10,8 @@ enum DocumentKind: string
     case Bericht = 'bericht';
     case Faktenblatt = 'faktenblatt';
     case Other = 'other';
+    // Written in Votometer, with versions (D-098).
+    case Text = 'text';
 
     public function label(): string
     {

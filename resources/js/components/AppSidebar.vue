@@ -6,9 +6,13 @@ import {
     Settings,
     ShieldCheck,
     Book,
+    ChartColumn,
+    CircleDot,
     Tags,
     UserRound,
     Users,
+    ListTodo,
+    MessagesSquare,
 } from '@lucide/vue';
 import { computed } from 'vue';
 import AppLogo from '@/components/AppLogo.vue';
@@ -29,9 +33,13 @@ import { t } from '@/i18n';
 import { dashboard } from '@/routes';
 import { edit, show } from '@/routes/workspaces';
 import { index as affairs } from '@/routes/workspaces/affairs';
+import { index as circles } from '@/routes/workspaces/circles';
 import { index as labels } from '@/routes/workspaces/labels';
 import { index as members } from '@/routes/workspaces/members';
 import { index as people } from '@/routes/workspaces/people';
+import { index as results } from '@/routes/workspaces/results';
+import { index as tasks } from '@/routes/workspaces/tasks';
+import { index as conversations } from '@/routes/workspaces/conversations';
 import type { NavItem } from '@/types';
 
 const page = usePage();
@@ -50,6 +58,17 @@ const mainNavItems = computed<NavItem[]>(() => {
             href: affairs(workspace.slug),
             icon: Landmark,
         },
+        {
+            title: t('nav.results'),
+            href: results(workspace.slug),
+            icon: ChartColumn,
+        },
+        { title: t('nav.tasks'), href: tasks(workspace.slug), icon: ListTodo },
+        {
+            title: t('nav.conversations'),
+            href: conversations(workspace.slug),
+            icon: MessagesSquare,
+        },
         { title: t('nav.labels'), href: labels(workspace.slug), icon: Tags },
         {
             title: t('nav.people'),
@@ -58,6 +77,15 @@ const mainNavItems = computed<NavItem[]>(() => {
         },
         { title: t('nav.members'), href: members(workspace.slug), icon: Users },
     ];
+
+    // Kommissionsarbeit (D-102): only when the workspace has it on.
+    if (workspace.committeeWork) {
+        items.push({
+            title: t('nav.circles'),
+            href: circles(workspace.slug),
+            icon: CircleDot,
+        });
+    }
 
     if (workspace.can.update) {
         items.push({

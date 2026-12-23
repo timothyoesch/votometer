@@ -19,15 +19,25 @@ import type { ResultCandidate } from '@/types';
  * pasting searches at once, typing waits for Enter or the button.
  */
 const props = defineProps<{
-    params: { workspace: string; affair: string };
+    /** Without an affair: «Resultat importieren» (D-095), with `lookupUrl`. */
+    params: { workspace: string; affair?: string };
     /** Carried over from the page of another affair. */
     initial?: string | null;
+    /** Ask here instead of the affair's lookup. */
+    lookupUrl?: string;
+    /** Sent along, e.g. the affair number typed in. */
+    extra?: Record<string, string | null>;
 }>();
 /** The votes found; empty once the text no longer stands for them. */
-const emit = defineEmits<{ found: [candidates: ResultCandidate[]] }>();
+const emit = defineEmits<{
+    found: [candidates: ResultCandidate[]];
+    /** Why nothing was found, e.g. «affair_needed»; null once it's reset. */
+    mistake: [reason: string | null];
+}>();
 
 type Mistake = {
     message: string;
+    reason: string | null;
     /** Where the pasted number belongs. */
     reference: string | null;
     otherNumber: string | null;
@@ -46,6 +56,7 @@ const forget = () => {
     searching.value = false;
     mistake.value = null;
     emit('found', []);
+    emit('mistake', null);
 };
 watch(text, forget, { flush: 'sync' });
 
@@ -56,7 +67,14 @@ const search = async () => {
     try {
         const { candidates } = await postJson<{
             candidates: ResultCandidate[];
-        }>(lookup(props.params).url, { reference: text.value });
+        }>(
+            props.lookupUrl ??
+                lookup({
+                    workspace: props.params.workspace,
+                    affair: props.params.affair ?? '',
+                }).url,
+            { reference: text.value, ...props.extra },
+        );
         if (mine === current) emit('found', candidates);
     } catch (error) {
         if (mine !== current) return;
@@ -65,10 +83,12 @@ const search = async () => {
         ) as Partial<Mistake>;
         mistake.value = {
             message: sourceError(error),
+            reason: data.reason ?? null,
             reference: data.reference ?? null,
             otherNumber: data.otherNumber ?? null,
             affair: data.affair ?? null,
         };
+        emit('mistake', mistake.value.reason);
     } finally {
         if (mine === current) searching.value = false;
     }
@@ -83,6 +103,8 @@ const take = (data: DataTransfer | null) => {
 onMounted(() => {
     if (props.initial) void search();
 });
+
+defineExpose({ search });
 </script>
 
 <template>

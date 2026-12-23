@@ -1,18 +1,22 @@
 <script setup lang="ts">
 import { Head, Link, router, setLayoutProps, usePage } from '@inertiajs/vue3';
-import { Plus, Search, SlidersHorizontal, X } from '@lucide/vue';
+import { FileInput, Plus, Search, SlidersHorizontal, X } from '@lucide/vue';
 import { computed, reactive, ref, watch } from 'vue';
 import Heading from '@/components/Heading.vue';
 import LabelBadge from '@/components/LabelBadge.vue';
 import LabelPicker from '@/components/LabelPicker.vue';
 import NativeSelect from '@/components/NativeSelect.vue';
+import SearchableSelect from '@/components/SearchableSelect.vue';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { formatDate } from '@/composables/useFormat';
 import { t } from '@/i18n';
+import { labelOf, sortedOptions } from '@/lib/search';
+import type { SearchableOption } from '@/lib/search';
 import { create, index, show } from '@/routes/workspaces/affairs';
+import { create as importResult } from '@/routes/workspaces/results';
 import type { AffairListItem, LabelChip, TopicChip } from '@/types';
 
 type Filters = {
@@ -64,27 +68,32 @@ const withAll = (options: Record<string, string>): Record<string, string> => ({
     '': t('common.all'),
     ...options,
 });
-const topicOptions = computed(() =>
-    withAll(
-        Object.fromEntries(
-            props.options.topics.map((topic) => [String(topic.id), topic.name]),
-        ),
-    ),
-);
-const labelOptions = computed(() =>
-    withAll(
-        Object.fromEntries(
-            props.options.labels.map((label) => [label.id, label.name]),
-        ),
-    ),
-);
-const statusOptions = computed(() =>
-    withAll(
-        Object.fromEntries(
-            props.options.statuses.map((status) => [status, status]),
-        ),
-    ),
-);
+const all = (): SearchableOption => ({ value: '', label: t('common.all') });
+const topicOptions = computed(() => [
+    all(),
+    ...props.options.topics.map((topic) => ({
+        value: String(topic.id),
+        label: topic.name,
+    })),
+]);
+const labelOptions = computed(() => [
+    all(),
+    ...props.options.labels.map((label) => ({
+        value: label.id,
+        label: label.name,
+    })),
+]);
+const typeOptions = computed(() => [
+    all(),
+    ...sortedOptions(props.options.types),
+]);
+const statusOptions = computed(() => [
+    all(),
+    ...props.options.statuses.map((status) => ({
+        value: status,
+        label: status,
+    })),
+]);
 
 const hasFilters = computed(() => Object.values(state).some((value) => value));
 
@@ -94,9 +103,9 @@ type FilterKey = 'topic' | 'label' | 'type' | 'council' | 'status';
 const filtersOpen = ref(false);
 const activeFilters = computed(() => {
     const labelFor: Record<FilterKey, (value: string) => string> = {
-        topic: (value) => topicOptions.value[value] ?? value,
-        label: (value) => labelOptions.value[value] ?? value,
-        type: (value) => props.options.types[value] ?? value,
+        topic: (value) => labelOf(topicOptions.value, value),
+        label: (value) => labelOf(labelOptions.value, value),
+        type: (value) => labelOf(typeOptions.value, value),
         council: (value) => props.options.councils[value] ?? value,
         status: (value) => value,
     };
@@ -151,12 +160,20 @@ const reset = () => {
                 :title="$t('affairs.index.heading')"
                 :description="$t('affairs.index.description')"
             />
-            <Button v-if="can.create" as-child>
-                <Link :href="create(slug)" data-test="new-affair">
-                    <Plus class="size-4" />
-                    {{ $t('affairs.index.new') }}
-                </Link>
-            </Button>
+            <div v-if="can.create" class="flex flex-wrap gap-2">
+                <Button variant="outline" as-child>
+                    <Link :href="importResult(slug)" data-test="import-result">
+                        <FileInput class="size-4" />
+                        {{ $t('results.import.button') }}
+                    </Link>
+                </Button>
+                <Button as-child>
+                    <Link :href="create(slug)" data-test="new-affair">
+                        <Plus class="size-4" />
+                        {{ $t('affairs.index.new') }}
+                    </Link>
+                </Button>
+            </div>
         </div>
 
         <div class="space-y-3">
@@ -199,7 +216,7 @@ const reset = () => {
             >
                 <div class="grid gap-1">
                     <Label for="topic">{{ $t('affairs.filters.topic') }}</Label>
-                    <NativeSelect
+                    <SearchableSelect
                         id="topic"
                         v-model="state.topic"
                         :options="topicOptions"
@@ -207,7 +224,7 @@ const reset = () => {
                 </div>
                 <div class="grid gap-1">
                     <Label for="label">{{ $t('affairs.filters.label') }}</Label>
-                    <NativeSelect
+                    <SearchableSelect
                         id="label"
                         v-model="state.label"
                         :options="labelOptions"
@@ -215,10 +232,10 @@ const reset = () => {
                 </div>
                 <div class="grid gap-1">
                     <Label for="type">{{ $t('affairs.filters.type') }}</Label>
-                    <NativeSelect
+                    <SearchableSelect
                         id="type"
                         v-model="state.type"
-                        :options="withAll(options.types)"
+                        :options="typeOptions"
                     />
                 </div>
                 <div class="grid gap-1">
@@ -235,7 +252,7 @@ const reset = () => {
                     <Label for="status">{{
                         $t('affairs.filters.status')
                     }}</Label>
-                    <NativeSelect
+                    <SearchableSelect
                         id="status"
                         v-model="state.status"
                         :options="statusOptions"

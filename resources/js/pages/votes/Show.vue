@@ -1,8 +1,18 @@
 <script setup lang="ts">
 import { Head, Link, router, setLayoutProps, usePage } from '@inertiajs/vue3';
-import { MessageSquare, Pencil, Undo2, Users } from '@lucide/vue';
+import {
+    ListTodo,
+    MessageSquare,
+    Pencil,
+    Printer,
+    Undo2,
+    Users,
+} from '@lucide/vue';
 import { computed, nextTick, onMounted, reactive, ref, watch } from 'vue';
 import NativeSelect from '@/components/NativeSelect.vue';
+import SearchableSelect from '@/components/SearchableSelect.vue';
+import { labelOf } from '@/lib/search';
+import type { SearchableOption } from '@/lib/search';
 import GroupedView from '@/components/tally/GroupedView.vue';
 import type { Group } from '@/components/tally/GroupedView.vue';
 import HemicycleView from '@/components/tally/HemicycleView.vue';
@@ -33,7 +43,13 @@ import {
 import { Label } from '@/components/ui/label';
 import { useAffairRoutes } from '@/composables/useAffairRoutes';
 import { formatDate } from '@/composables/useFormat';
+import { provideCommentContext } from '@/composables/useCommentContext';
 import { useMemberFilter } from '@/composables/useMemberFilter';
+import VoteBadges from '@/components/tally/VoteBadges.vue';
+import CommitteePanel from '@/components/tally/CommitteePanel.vue';
+import TaskList from '@/components/tasks/TaskList.vue';
+import { print as printRoute } from '@/routes/workspaces/affairs/votes';
+import { provideChairVotes } from '@/composables/useTallyMode';
 import { useScenario } from '@/composables/useScenario';
 import { STANCE_KEYS, nextStance } from '@/composables/useStanceStyle';
 import { t } from '@/i18n';
@@ -52,6 +68,9 @@ import type {
     Member,
     Mentionable,
     OfficialResult,
+    CommitteeResult,
+    CommitteeRoster,
+    TaskItem,
     ResultItem,
     ScenarioDetail,
     ScenarioPermissions,
@@ -74,6 +93,10 @@ const props = defineProps<{
     /** Results of the affair in this council, to link one. */
     results: ResultItem[];
     seatMap: SeatMap | null;
+    /** A Kommissions-Entscheid (D-106); null for a council and for guests. */
+    committeeRoster: CommitteeRoster | null;
+    /** Its official totals: the scenarios are frozen then. */
+    committeeResult: CommitteeResult | null;
     committees: { id: number; name: string; title: string }[];
     options: TallyOptions;
     can: ScenarioPermissions;
@@ -84,6 +107,8 @@ const props = defineProps<{
     workspaceMembers: Mentionable[];
     /** null: a guest */
     me: number | null;
+    /** Tasks of this Entscheid and of the Geschäft without one (D-108). */
+    tasks: TaskItem[];
 }>();
 
 const page = usePage();
@@ -115,6 +140,18 @@ setLayoutProps({
     ],
 });
 
+// Comments written here belong to this Entscheid (D-103).
+provideCommentContext({
+    voteId: props.vote.id,
+    committee: props.vote.committee !== null,
+});
+
+// A Kommission: the chair votes and breaks a tie (D-106).
+provideChairVotes(props.tally.chair_votes);
+const frozen = computed(
+    () => props.result !== null || props.committeeResult !== null,
+);
+
 const scenario = useScenario({
     scenarioId: props.scenario.id,
     members: props.members,
@@ -122,6 +159,7 @@ const scenario = useScenario({
     size: props.tally.size,
     rule: props.vote.majorityRule,
     ourPosition: props.vote.ourPosition,
+    chairVotes: props.tally.chair_votes,
     updateUrl: routes.assess({ ...params.value, scenario: props.scenario.id }),
     undoUrl: routes.undo({ ...params.value, scenario: props.scenario.id }),
     guestId: page.props.guest?.id ?? null,
@@ -137,7 +175,11 @@ const canAssess = computed(() => props.can.assess && !props.scenario.locked);
 
 // --- Views (remembered per browser) ---------------------------------------
 type View = 'result' | 'list' | 'groups' | 'stance' | 'cantons' | 'hemicycle';
-const VIEWS: View[] = ['list', 'groups', 'stance', 'cantons', 'hemicycle'];
+const ALL_VIEWS: View[] = ['list', 'groups', 'stance', 'cantons', 'hemicycle'];
+// No seating chart for a Kommission (D-106).
+const VIEWS = props.seatMap
+    ? ALL_VIEWS
+    : ALL_VIEWS.filter((v) => v !== 'hemicycle');
 const views = computed<View[]>(() =>
     props.result ? ['result', ...VIEWS] : VIEWS,
 );
@@ -195,26 +237,24 @@ const clearSelection = () => selected.clear();
 const uniq = <T>(values: (T | null)[]) => [
     ...new Set(values.filter((v): v is T => v !== null)),
 ];
+// Arrays keep their order; objects with numeric keys would be sorted by key.
+const byLabel = (a: SearchableOption, b: SearchableOption) =>
+    a.label.localeCompare(b.label, 'de-CH');
 const filterOptions = computed(() => ({
-    parlGroups: Object.fromEntries(
-        uniq(props.members.map((m) => m.parlGroup)).map((g) => [
-            String(g.id),
-            g.abbreviation,
-        ]),
-    ),
-    parties: Object.fromEntries(
-        uniq(props.members.map((m) => m.party))
-            .sort()
-            .map((p) => [p, p]),
-    ),
-    cantons: Object.fromEntries(
-        uniq(props.members.map((m) => m.canton))
-            .sort()
-            .map((c) => [c, c]),
-    ),
-    committees: Object.fromEntries(
-        props.committees.map((c) => [String(c.id), c.name]),
-    ),
+    parlGroups: uniq(props.members.map((m) => m.parlGroup))
+        .map((g) => ({ value: String(g.id), label: g.abbreviation }))
+        .sort(byLabel),
+    parties: uniq(props.members.map((m) => m.party))
+        .map((p) => ({ value: p, label: p }))
+        .sort(byLabel),
+    cantons: uniq(props.members.map((m) => m.canton))
+        .map((c) => ({ value: c, label: c }))
+        .sort(byLabel),
+    committees: props.committees.map((c) => ({
+        value: String(c.id),
+        label: c.name,
+        description: c.title !== c.name ? c.title : undefined,
+    })),
     languages: {
         ...props.options.languages,
         '-': t('tally.filters.languageUnknown'),
@@ -226,6 +266,10 @@ const all = (options: Record<string, string>) => ({
     '': t('common.all'),
     ...options,
 });
+const allOf = (options: SearchableOption[]): SearchableOption[] => [
+    { value: '', label: t('common.all') },
+    ...options,
+];
 
 // --- Changes -----------------------------------------------------------------
 const cycle = (id: number) =>
@@ -269,7 +313,7 @@ const applyLine = async () => {
                 (!line.onlyUnknown || scenario.stanceOf(m.id) === 'unknown'),
         )
         .map((m) => m.id);
-    const group = filterOptions.value.parlGroups[line.parlGroup];
+    const group = labelOf(filterOptions.value.parlGroups, line.parlGroup);
     if (
         await scenario.apply(
             ids.map((id) => ({
@@ -292,6 +336,18 @@ const commentSection = ref<InstanceType<typeof CommentSection> | null>(null);
 // Side panel (D-062): the tally stays visible and usable next to it. Its
 // state lives in the URL hash, so #diskussion opens it.
 const discussionOpen = ref(false);
+const tasksOpen = ref(false);
+// The Entscheid as a link for new tasks (D-108).
+const taskContext = computed(() => ({
+    affair: {
+        id: props.affair.id,
+        label: `${props.affair.shortNumber ?? ''} ${props.affair.title}`.trim(),
+    },
+    vote: {
+        id: props.vote.id,
+        label: `${props.vote.council} – ${props.vote.title}`,
+    },
+}));
 onMounted(() => {
     if (window.location.hash === '#diskussion') discussionOpen.value = true;
 });
@@ -411,7 +467,28 @@ const cantonColumns = computed<Group[]>(() =>
                     class="flex flex-wrap items-center gap-2 text-xl font-semibold tracking-tight"
                 >
                     <Badge>{{ vote.council }}</Badge> {{ vote.title }}
+                    <VoteBadges :vote="vote" />
                 </h1>
+                <p
+                    v-if="vote.type === 'antrag'"
+                    class="text-sm"
+                    data-test="antrag-info"
+                >
+                    <template v-if="vote.author">{{
+                        $t('affairs.votes.antragBy', {
+                            author: vote.author.name,
+                        })
+                    }}</template
+                    ><template v-else>{{ vote.typeLabel }}</template
+                    ><template v-if="vote.submittedOn"
+                        >,
+                        {{
+                            $t('affairs.votes.submittedOn', {
+                                date: formatDate(vote.submittedOn),
+                            })
+                        }}</template
+                    >
+                </p>
                 <p class="text-sm text-muted-foreground">
                     {{
                         $t('tally.header.position', {
@@ -423,9 +500,12 @@ const cantonColumns = computed<Group[]>(() =>
                         >{{ formatDate(vote.plannedDate) }} ·
                     </template>
                     {{
-                        $t('tally.header.roster', {
-                            date: formatDate(vote.rosterDate),
-                        })
+                        $t(
+                            vote.committee
+                                ? 'tally.header.committeeRoster'
+                                : 'tally.header.roster',
+                            { date: formatDate(vote.rosterDate) },
+                        )
                     }}
                 </p>
             </div>
@@ -457,6 +537,40 @@ const cantonColumns = computed<Group[]>(() =>
                     <Undo2 class="size-4" />{{ $t('tally.undo') }}
                 </Button>
                 <Button
+                    v-if="!routes.isGuest"
+                    variant="outline"
+                    size="sm"
+                    :aria-pressed="tasksOpen"
+                    data-test="open-tasks"
+                    @click="tasksOpen = !tasksOpen"
+                >
+                    <ListTodo class="size-4" />
+                    {{ $t('tasks.tab') }}
+                    <span class="text-xs text-muted-foreground tabular-nums">{{
+                        tasks.filter((t) => !t.done).length
+                    }}</span>
+                </Button>
+                <Button
+                    v-if="!routes.isGuest"
+                    variant="ghost"
+                    size="icon"
+                    as-child
+                    :aria-label="$t('print.button')"
+                    :title="$t('print.button')"
+                >
+                    <a
+                        :href="
+                            printRoute(params, {
+                                query: { scenario: props.scenario.id },
+                            }).url
+                        "
+                        target="_blank"
+                        rel="noopener"
+                        data-test="print"
+                        ><Printer class="size-4"
+                    /></a>
+                </Button>
+                <Button
                     variant="outline"
                     size="sm"
                     :aria-pressed="discussionOpen"
@@ -485,6 +599,26 @@ const cantonColumns = computed<Group[]>(() =>
         </header>
 
         <p
+            v-if="vote.status === 'zurueckgezogen'"
+            class="rounded-lg border bg-muted/50 p-3 text-sm"
+            data-test="vote-withdrawn"
+        >
+            {{ $t('affairs.votes.withdrawnHelp') }}
+        </p>
+
+        <details
+            v-if="vote.textHtml"
+            class="rounded-lg border p-3 text-sm"
+            data-test="antrag-text"
+        >
+            <summary class="cursor-pointer font-medium">
+                {{ $t('affairs.votes.antragText') }}
+            </summary>
+            <!-- eslint-disable-next-line vue/no-v-html -- rendered on the server from checked JSON (D-055) -->
+            <div class="prose-comment mt-2" v-html="vote.textHtml" />
+        </details>
+
+        <p
             v-if="scenario.lastRemoteChange.value"
             class="sr-only"
             aria-live="polite"
@@ -502,11 +636,21 @@ const cantonColumns = computed<Group[]>(() =>
             :scenario="props.scenario"
             :scenarios="scenarios"
             :can="can"
-            :frozen="result !== null"
+            :frozen="frozen"
             @comment="commentOn('scenario')"
         />
 
+        <CommitteePanel
+            v-if="committeeRoster"
+            :params="params"
+            :vote="vote"
+            :roster="committeeRoster"
+            :members="members"
+            :result="committeeResult"
+            :can-enter-result="can.enterCommitteeResult ?? false"
+        />
         <ResultPanel
+            v-else
             :params="params"
             :vote="vote"
             :result="result"
@@ -575,38 +719,38 @@ const cantonColumns = computed<Group[]>(() =>
                     <Label for="f-group">{{
                         $t('tally.filters.parlGroup')
                     }}</Label
-                    ><NativeSelect
+                    ><SearchableSelect
                         id="f-group"
                         v-model="filter.parlGroup"
-                        :options="all(filterOptions.parlGroups)"
+                        :options="allOf(filterOptions.parlGroups)"
                     />
                 </div>
                 <div class="grid gap-1">
                     <Label for="f-party">{{ $t('tally.filters.party') }}</Label
-                    ><NativeSelect
+                    ><SearchableSelect
                         id="f-party"
                         v-model="filter.party"
-                        :options="all(filterOptions.parties)"
+                        :options="allOf(filterOptions.parties)"
                     />
                 </div>
                 <div class="grid gap-1">
                     <Label for="f-canton">{{
                         $t('tally.filters.canton')
                     }}</Label
-                    ><NativeSelect
+                    ><SearchableSelect
                         id="f-canton"
                         v-model="filter.canton"
-                        :options="all(filterOptions.cantons)"
+                        :options="allOf(filterOptions.cantons)"
                     />
                 </div>
                 <div class="grid gap-1">
                     <Label for="f-committee">{{
                         $t('tally.filters.committee')
                     }}</Label
-                    ><NativeSelect
+                    ><SearchableSelect
                         id="f-committee"
                         v-model="filter.committee"
-                        :options="all(filterOptions.committees)"
+                        :options="allOf(filterOptions.committees)"
                     />
                 </div>
                 <div class="grid gap-1">
@@ -801,6 +945,30 @@ const cantonColumns = computed<Group[]>(() =>
         </p>
     </div>
 
+    <!-- Tasks of this Entscheid (D-108). -->
+    <Sheet v-model:open="tasksOpen">
+        <SheetContent
+            side="right"
+            class="w-full gap-0 overflow-y-auto sm:max-w-lg"
+            data-test="tasks-panel"
+        >
+            <SheetHeader class="border-b">
+                <SheetTitle>{{ $t('tasks.tab') }}</SheetTitle>
+            </SheetHeader>
+            <div class="p-4">
+                <TaskList
+                    :workspace="slug"
+                    :tasks="tasks"
+                    :assignees="mentionable"
+                    :can-create="can.createTasks ?? false"
+                    :context="taskContext"
+                    :hide="['affair']"
+                    :reload-only="['tasks']"
+                />
+            </div>
+        </SheetContent>
+    </Sheet>
+
     <!-- Discussion: comments on the vote, its scenarios and on members of this
          affair (PLAN.md §4.2), in a non-modal side panel (D-062). -->
     <Sheet v-model:open="discussionOpen" :modal="false">
@@ -932,10 +1100,20 @@ const cantonColumns = computed<Group[]>(() =>
             hintsUrl: routes.isGuest
                 ? null
                 : hintsRoute({ workspace: slug, affair: affair.id }).url,
+            interestsUrl: routes.interests({
+                workspace: slug,
+                affair: affair.id,
+            }),
             personUrl:
                 openId !== null && !routes.isGuest
                     ? personRoute({ workspace: slug, person: openId }).url
                     : null,
+            tasks:
+                openId !== null
+                    ? tasks.filter((t) => t.person?.id === openId)
+                    : [],
+            canCreateTasks: can.createTasks ?? false,
+            taskContext,
         }"
         :history-url="
             routes.history({ ...params, scenario: props.scenario.id })
@@ -961,11 +1139,13 @@ const cantonColumns = computed<Group[]>(() =>
                     <Label for="l-group">{{
                         $t('tally.filters.parlGroup')
                     }}</Label
-                    ><NativeSelect
+                    ><SearchableSelect
                         id="l-group"
                         v-model="line.parlGroup"
-                        :options="{ '': '–', ...filterOptions.parlGroups }"
-                        required
+                        :options="[
+                            { value: '', label: '–' },
+                            ...filterOptions.parlGroups,
+                        ]"
                     />
                 </div>
                 <div class="grid gap-1">

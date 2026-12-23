@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { useChairVotes } from '@/composables/useTallyMode';
 import { computed, nextTick, ref } from 'vue';
 import StanceBadge from '@/components/tally/StanceBadge.vue';
 import { useMemberPointer } from '@/composables/useMemberPointer';
@@ -78,6 +79,7 @@ const onKey = (event: KeyboardEvent) => {
         emit('open', member.id);
     }
 };
+const chairVotes = useChairVotes();
 </script>
 
 <template>
@@ -173,8 +175,23 @@ const onKey = (event: KeyboardEvent) => {
                                     }}<span
                                         v-if="member.isPresident"
                                         class="ml-1 text-muted-foreground"
-                                        :title="$t('tally.president')"
+                                        :title="
+                                            $t(
+                                                chairVotes
+                                                    ? 'tally.presidentVotes'
+                                                    : 'tally.president',
+                                            )
+                                        "
                                         >★</span
+                                    ><span
+                                        v-if="member.standsInFor"
+                                        class="ml-1 text-xs text-muted-foreground"
+                                        data-test="stands-in-for"
+                                        >{{
+                                            $t('tally.standsInFor', {
+                                                name: member.standsInFor,
+                                            })
+                                        }}</span
                                     ></span
                                 >
                             </button>

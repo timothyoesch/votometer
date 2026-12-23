@@ -2,24 +2,30 @@
 
 namespace App\Providers;
 
+use App\Committees\CommitteeVisibility;
 use App\Guests\GuestService;
 use App\Guests\GuestSession;
 use App\Models\Affair;
 use App\Models\AffairDocument;
 use App\Models\Assessment;
+use App\Models\Circle;
 use App\Models\Comment;
 use App\Models\Guest;
 use App\Models\InviteLink;
 use App\Models\Label;
 use App\Models\Organisation;
+use App\Models\Parliament\OfficialResolution;
+use App\Models\Parliament\OfficialVote;
 use App\Models\Parliament\ParlGroup;
 use App\Models\Parliament\Person;
 use App\Models\Result;
 use App\Models\Scenario;
 use App\Models\ScenarioVerification;
 use App\Models\SyncRun;
+use App\Models\Task;
 use App\Models\User;
 use App\Models\Vote;
+use App\Models\VoteSubstitution;
 use App\Models\Workspace;
 use App\Models\WorkspaceInvitation;
 use App\Support\CurrentActor;
@@ -28,6 +34,7 @@ use App\Support\Translation\SwissOrthographyLoader;
 use App\Support\UserSessionHandler;
 use Carbon\CarbonImmutable;
 use Illuminate\Auth\Events\Login;
+use Illuminate\Auth\Events\PasswordReset;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Contracts\Foundation\Application;
 use Illuminate\Contracts\Translation\Loader;
@@ -51,6 +58,7 @@ class AppServiceProvider extends ServiceProvider
     public function register(): void
     {
         $this->app->scoped(CurrentWorkspace::class);
+        $this->app->scoped(CommitteeVisibility::class);
         $this->app->scoped(CurrentActor::class);
 
         // «ss» instead of «ß» in all German translations, including vendor packages.
@@ -87,10 +95,21 @@ class AppServiceProvider extends ServiceProvider
         ));
 
         Event::listen(function (Login $event): void {
+            if ($event->user instanceof User) {
+                $event->user->markActivated();
+            }
+
             $token = GuestSession::token(request());
 
             if ($token !== null && $event->user instanceof User) {
                 app(GuestService::class)->claim($event->user, $token);
+            }
+        });
+
+        // A password of one's own is the other first use (D-093).
+        Event::listen(function (PasswordReset $event): void {
+            if ($event->user instanceof User) {
+                $event->user->markActivated();
             }
         });
     }
@@ -100,6 +119,10 @@ class AppServiceProvider extends ServiceProvider
      */
     protected function configureRateLimiting(): void
     {
+        // Public pages (D-109): per address; loading from the sources has its own limits.
+        RateLimiter::for('public', fn (Request $request) => Limit::perMinute(120)->by('public:'.sha1((string) $request->ip())));
+        // Portraits: a members list loads them all; browsers cache them for a week.
+        RateLimiter::for('public-portraits', fn (Request $request) => Limit::perMinute(1000)->by('public-portraits:'.sha1((string) $request->ip())));
         RateLimiter::for('assessments', fn (Request $request) => Limit::perMinute(180)->by(match (true) {
             $request->user() !== null => 'user:'.$request->user()->getAuthIdentifier(),
             // Runs before ResolveGuest; several guests may share one address.
@@ -125,13 +148,19 @@ class AppServiceProvider extends ServiceProvider
             'affair_document' => AffairDocument::class,
             'label' => Label::class,
             'vote' => Vote::class,
+            'vote_substitution' => VoteSubstitution::class,
             'result' => Result::class,
             'scenario' => Scenario::class,
             'assessment' => Assessment::class,
             'scenario_verification' => ScenarioVerification::class,
             'comment' => Comment::class,
+            'task' => Task::class,
             'invite_link' => InviteLink::class,
             'guest' => Guest::class,
+            'circle' => Circle::class,
+            // Subjects of the official change log (D-094).
+            'official_vote' => OfficialVote::class,
+            'official_resolution' => OfficialResolution::class,
         ]);
     }
 

@@ -4,7 +4,6 @@ use App\Enums\Council;
 use App\Enums\MajorityRule;
 use App\Enums\WorkspaceRole;
 use App\Guests\GuestSession;
-use App\Jobs\Parliament\SyncParliamentMembersJob;
 use App\Models\Affair;
 use App\Models\Guest;
 use App\Models\InviteLink;
@@ -28,8 +27,7 @@ uses(RefreshDatabase::class);
 
 beforeEach(function () {
     $this->travelTo(CarbonImmutable::parse(FakeParliament::FIXTURE_DAY.' 10:00'));
-    $this->parliament = FakeParliament::make()->withFormerMembers()->fake();
-    SyncParliamentMembersJob::dispatchSync();
+    $this->parliament = FakeParliament::make()->withFormerMembers()->fake()->syncMembers();
 
     $this->workspace = Workspace::factory()->create();
     $this->editor = memberOf($this->workspace, WorkspaceRole::Editor);
@@ -107,11 +105,11 @@ describe('looking up by what the Bulletin shows', function () {
     it('explains mistakes', function (?string $pasted, string $reason, string $message) {
         paste($this->nr, $pasted)->assertStatus(422)->assertJsonPath('reason', $reason)->assertJsonPath('message', $message);
     })->with([
-        'nothing' => [null, 'empty', 'Fügen Sie den Verweis aus dem Amtlichen Bulletin ein, zum Beispiel «25.059/31147».'],
+        'nothing' => [null, 'empty', 'Füg den Verweis aus dem Amtlichen Bulletin ein, zum Beispiel «25.059/31147».'],
         'only the affair' => ['21.426', 'number_missing', '«21.426» ist nur die Nummer des Geschäfts. Es fehlt die Nummer der Abstimmung nach dem Schrägstrich, zum Beispiel «21.426/31147».'],
-        'unknown number' => ['21.426/99', 'not_found', 'Im Geschäft 21.426 gibt es keine Abstimmung mit der Nummer 99. Prüfen Sie die Nummer. Resultate des Ständerates erscheinen meist erst am Morgen nach der Abstimmung.'],
-        'another affair' => ['26.042/8755', 'other_affair', '«26.042/8755» gehört zum Geschäft 26.042, nicht zu 21.426. Fügen Sie das Resultat dort hinzu.'],
-        'an affair nobody tracks' => ['25.059/31147', 'unknown_affair', '«25.059/31147» gehört zum Geschäft 25.059, nicht zu 21.426. Erfassen Sie zuerst das Geschäft 25.059 und fügen Sie das Resultat dort hinzu.'],
+        'unknown number' => ['21.426/99', 'not_found', 'Im Geschäft 21.426 gibt es keine Abstimmung mit der Nummer 99. Prüf die Nummer. Resultate des Ständerates erscheinen meist erst am Morgen nach der Abstimmung.'],
+        'another affair' => ['26.042/8755', 'other_affair', '«26.042/8755» gehört zum Geschäft 26.042, nicht zu 21.426. Füg das Resultat dort hinzu.'],
+        'an affair nobody tracks' => ['25.059/31147', 'unknown_affair', '«25.059/31147» gehört zum Geschäft 25.059, nicht zu 21.426. Erfasse zuerst das Geschäft 25.059 und füg das Resultat dort hinzu.'],
     ]);
 
     it('asks no source before the text makes sense, and never opens a pasted address', function () {
@@ -193,7 +191,7 @@ describe('pages', function () {
         $result = Result::query()->sole();
         $check = fn (bool $edit) => fn ($page) => $page->component('results/Show')
             ->where('result.yes', 41)->where('result.no', 0)->where('result.outcome', 'accepted')->where('result.reference', '26.042/8755')
-            ->has('result.rows', 46)->has('votes', 0)->where('can.update', $edit);
+            ->has('members', 46)->has('votes', 0)->where('can.update', $edit);
 
         $url = route('workspaces.affairs.results.show', [$this->workspace, $this->sr, $result]);
         $this->get($url)->assertOk()->assertInertia($check(true));

@@ -7,6 +7,9 @@ namespace App\Support\RichText;
  * HTML that we store: only the JSON, checked against a whitelist here.
  * Everything not on the list is refused; all text is escaped; links are
  * limited to http(s) and mailto; mentions only resolve to known users.
+ *
+ * Text documents (D-098) also allow headings and tables, may be empty and
+ * may be longer.
  */
 class TiptapRenderer
 {
@@ -28,11 +31,23 @@ class TiptapRenderer
         'link' => 'a',
     ];
 
+    /** Only in text documents. Level 1 becomes <h2>: the page has the <h1>. */
+    private const DOCUMENT_BLOCKS = [
+        'table' => 'table',
+        'tableRow' => 'tr',
+        'tableHeader' => 'th',
+        'tableCell' => 'td',
+    ];
+
     private const MAX_DEPTH = 12;
 
     private const MAX_NODES = 5000;
 
     private const MAX_TEXT = 20000;
+
+    private const DOCUMENT_MAX_NODES = 50000;
+
+    private const DOCUMENT_MAX_TEXT = 300000;
 
     private int $nodes = 0;
 
@@ -41,7 +56,18 @@ class TiptapRenderer
     /**
      * @param  array<int|string, string>  $mentionable  user id => name; mentions of others are plain text
      */
-    public function __construct(private readonly array $mentionable = []) {}
+    public function __construct(
+        private readonly array $mentionable = [],
+        private readonly bool $document = false,
+    ) {}
+
+    /**
+     * For text documents (D-098): headings and tables, no mentions.
+     */
+    public static function forDocuments(): self
+    {
+        return new self([], document: true);
+    }
 
     /**
      * Checks a document; throws InvalidRichTextException if anything is off.
@@ -60,7 +86,7 @@ class TiptapRenderer
         $html = $this->node($document, 0, $mentions);
         $text = trim((string) preg_replace('/\s+/u', ' ', $this->plain($document)));
 
-        if ($text === '') {
+        if ($text === '' && ! $this->document) {
             throw new InvalidRichTextException('The comment is empty.');
         }
 
@@ -73,7 +99,7 @@ class TiptapRenderer
      */
     private function node(array $node, int $depth, array &$mentions): string
     {
-        if (++$this->nodes > self::MAX_NODES || $depth > self::MAX_DEPTH) {
+        if (++$this->nodes > ($this->document ? self::DOCUMENT_MAX_NODES : self::MAX_NODES) || $depth > self::MAX_DEPTH) {
             throw new InvalidRichTextException('The comment is too large or too deeply nested.');
         }
 
@@ -100,7 +126,17 @@ class TiptapRenderer
             return e('@'.$label);
         }
 
-        if (! is_string($type) || ! array_key_exists($type, self::BLOCKS)) {
+        $blocks = $this->document ? [...self::BLOCKS, ...self::DOCUMENT_BLOCKS] : self::BLOCKS;
+
+        if ($this->document && $type === 'heading') {
+            $level = $node['attrs']['level'] ?? null;
+            if (! in_array($level, [1, 2, 3], true)) {
+                throw new InvalidRichTextException('Unsupported heading level.');
+            }
+            $blocks['heading'] = 'h'.($level + 1);
+        }
+
+        if (! is_string($type) || ! array_key_exists($type, $blocks)) {
             throw new InvalidRichTextException('Unsupported content: '.(is_string($type) ? $type : '?'));
         }
 
@@ -117,9 +153,31 @@ class TiptapRenderer
             $inner .= $this->node($child, $depth + 1, $mentions);
         }
 
-        $tag = self::BLOCKS[$type];
+        $tag = $blocks[$type];
+
+        if ($tag === 'td' || $tag === 'th') {
+            return '<'.$tag.self::span($node).'>'.$inner.'</'.$tag.'>';
+        }
 
         return $tag === null ? $inner : "<{$tag}>{$inner}</{$tag}>";
+    }
+
+    /**
+     * Merged table cells: only whole numbers.
+     *
+     * @param  array<mixed>  $node
+     */
+    private static function span(array $node): string
+    {
+        $attrs = '';
+        foreach (['colspan', 'rowspan'] as $name) {
+            $value = $node['attrs'][$name] ?? 1;
+            if (is_int($value) && $value > 1 && $value <= 50) {
+                $attrs .= " {$name}=\"{$value}\"";
+            }
+        }
+
+        return $attrs;
     }
 
     /**
@@ -133,7 +191,7 @@ class TiptapRenderer
         }
 
         $this->textLength += mb_strlen($text);
-        if ($this->textLength > self::MAX_TEXT) {
+        if ($this->textLength > ($this->document ? self::DOCUMENT_MAX_TEXT : self::MAX_TEXT)) {
             throw new InvalidRichTextException('The comment is too long.');
         }
 

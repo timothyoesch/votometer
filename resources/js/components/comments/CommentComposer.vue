@@ -4,10 +4,14 @@ import { computed, reactive, ref } from 'vue';
 import RichTextEditor from '@/components/comments/RichTextEditor.vue';
 import InputError from '@/components/InputError.vue';
 import NativeSelect from '@/components/NativeSelect.vue';
+import SearchableSelect from '@/components/SearchableSelect.vue';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { useAffairRoutes } from '@/composables/useAffairRoutes';
+import { useCommentContext } from '@/composables/useCommentContext';
+import { t } from '@/i18n';
+import type { SearchableOption } from '@/lib/search';
 import { store as storeForPerson } from '@/routes/workspaces/people/comments';
 import type { Mentionable } from '@/types';
 
@@ -24,6 +28,13 @@ const props = defineProps<{
     /** Resulting stance: written into the main scenario of this vote. */
     resultingVote?: { id: string; label: string } | null;
     stances?: Record<string, string>;
+    /**
+     * «Betrifft Ratsmitglied» (D-098): with a member chosen, the comment is
+     * about them, may be a contact log, and its Haltung may go to one of
+     * these votes.
+     */
+    people?: SearchableOption[];
+    resultingVotes?: { id: string; label: string }[];
     reloadOnly?: string[];
     placeholder?: string;
     autofocus?: boolean;
@@ -33,6 +44,7 @@ const props = defineProps<{
 const emit = defineEmits<{ done: []; cancel: [] }>();
 
 const routes = useAffairRoutes();
+const context = useCommentContext();
 const editor = ref<InstanceType<typeof RichTextEditor> | null>(null);
 defineExpose({ isEmpty: () => editor.value?.isEmpty() ?? true });
 const today = new Date().toISOString().slice(0, 10);
@@ -41,12 +53,36 @@ const state = reactive({
     contactDate: today,
     channel: 'conversation',
     stance: '',
+    person: '',
+    voteId: props.resultingVotes?.[0]?.id ?? '',
     processing: false,
     errors: {} as Record<string, string>,
 });
-const isContact = computed(
-    () => props.allowContactLog && state.kind === 'contact_log',
+// About a member chosen here, or the subject given.
+const aboutPerson = computed(
+    () => !!props.people && !props.parentId && state.person !== '',
 );
+const subject = computed(() =>
+    aboutPerson.value
+        ? { type: 'person' as const, id: state.person }
+        : props.subject,
+);
+const canLogContact = computed(
+    () => (props.allowContactLog && !props.parentId) || aboutPerson.value,
+);
+const isContact = computed(
+    () => canLogContact.value && state.kind === 'contact_log',
+);
+// The vote the resulting Haltung goes to.
+const stanceVote = computed(() =>
+    aboutPerson.value
+        ? (props.resultingVotes?.find((v) => v.id === state.voteId) ?? null)
+        : (props.resultingVote ?? null),
+);
+const personOptions = computed<SearchableOption[]>(() => [
+    { value: '', label: t('comments.aboutAffair') },
+    ...(props.people ?? []),
+]);
 
 const submit = () => {
     const body = editor.value?.json();
@@ -66,21 +102,23 @@ const submit = () => {
     router.post(
         url,
         {
-            subject_type: props.subject.type,
-            subject_id: props.subject.id,
+            subject_type: subject.value.type,
+            subject_id: subject.value.id,
             parent_id: props.parentId ?? null,
             kind: isContact.value ? 'contact_log' : 'note',
             body,
             contact_date: isContact.value ? state.contactDate : null,
             contact_channel: isContact.value ? state.channel : null,
             resulting_stance:
-                isContact.value && state.stance && props.resultingVote
+                isContact.value && state.stance && stanceVote.value
                     ? state.stance
                     : null,
             resulting_vote_id:
-                isContact.value && state.stance && props.resultingVote
-                    ? props.resultingVote.id
+                isContact.value && state.stance && stanceVote.value
+                    ? stanceVote.value.id
                     : null,
+            context_vote_id:
+                props.affairId === null ? null : (context?.voteId ?? null),
         },
         {
             preserveScroll: true,
@@ -91,6 +129,8 @@ const submit = () => {
             onSuccess: () => {
                 editor.value?.clear();
                 state.stance = '';
+                state.person = '';
+                state.kind = 'note';
                 emit('done');
             },
         },
@@ -104,7 +144,24 @@ const submit = () => {
         data-test="comment-composer"
         @submit.prevent="submit"
     >
-        <div v-if="allowContactLog && !parentId" class="flex gap-4 text-sm">
+        <p
+            v-if="context?.committee"
+            class="text-xs text-muted-foreground"
+            data-test="committee-reminder"
+        >
+            {{ $t('comments.committeeReminder') }}
+        </p>
+        <div v-if="people && !parentId" class="grid gap-1">
+            <Label for="comment-person">{{ $t('comments.aboutPerson') }}</Label>
+            <SearchableSelect
+                id="comment-person"
+                v-model="state.person"
+                :options="personOptions"
+                data-test="comment-person"
+            />
+        </div>
+
+        <div v-if="canLogContact" class="flex gap-4 text-sm">
             <label class="flex items-center gap-1.5"
                 ><input v-model="state.kind" type="radio" value="note" />
                 {{ $t('comments.kinds.note') }}</label
@@ -144,7 +201,13 @@ const submit = () => {
                     :options="channels ?? {}"
                 />
             </div>
-            <div v-if="resultingVote && stances" class="grid gap-1">
+            <div
+                v-if="
+                    stances &&
+                    (aboutPerson ? resultingVotes?.length : resultingVote)
+                "
+                class="grid gap-1"
+            >
                 <Label for="contact-stance">{{
                     $t('comments.resultingStance')
                 }}</Label>
@@ -154,6 +217,24 @@ const submit = () => {
                     :options="{ '': $t('comments.noStanceChange'), ...stances }"
                 />
                 <InputError :message="state.errors.resulting_stance" />
+            </div>
+            <div
+                v-if="aboutPerson && state.stance && resultingVotes?.length"
+                class="grid gap-1 sm:col-span-3"
+            >
+                <Label for="contact-vote">{{
+                    $t('comments.resultingVote')
+                }}</Label>
+                <NativeSelect
+                    id="contact-vote"
+                    v-model="state.voteId"
+                    :options="
+                        Object.fromEntries(
+                            resultingVotes.map((v) => [v.id, v.label]),
+                        )
+                    "
+                />
+                <InputError :message="state.errors.resulting_vote_id" />
             </div>
         </div>
 

@@ -1,6 +1,9 @@
 <script setup lang="ts">
 import { Form, Head, router, setLayoutProps } from '@inertiajs/vue3';
+import type { Page } from '@inertiajs/core';
+import { Check, Copy, Link2 } from '@lucide/vue';
 import { computed, ref } from 'vue';
+import { toast } from 'vue-sonner';
 import Heading from '@/components/Heading.vue';
 import InputError from '@/components/InputError.vue';
 import NativeSelect from '@/components/NativeSelect.vue';
@@ -22,6 +25,7 @@ import { t } from '@/i18n';
 import { show } from '@/routes/workspaces';
 import {
     destroy as revokeInvitation,
+    link as invitationLink,
     store as storeInvitation,
 } from '@/routes/workspaces/invitations';
 import {
@@ -39,6 +43,7 @@ type Member = {
     role: WorkspaceRole;
     joinedAt: string;
     isSelf: boolean;
+    verified: boolean;
 };
 
 type Invitation = {
@@ -47,6 +52,16 @@ type Invitation = {
     role: WorkspaceRole;
     invitedBy: string | null;
     expiresAt: string;
+    canCopyLink: boolean;
+};
+
+/** Flashed after inviting, and with a copied link (D-092). */
+type InvitationFlash = {
+    id: string;
+    email: string;
+    role: WorkspaceRole;
+    expiresAt: string;
+    url?: string;
 };
 
 const props = defineProps<{
@@ -77,6 +92,14 @@ const defaultInviteRole = computed<WorkspaceRole>(() =>
         : (props.assignableRoles[0] ?? 'viewer'),
 );
 
+// Owners need a confirmed address (D-092).
+const rolesFor = (member: Member) =>
+    member.verified || member.role === 'owner'
+        ? props.roles
+        : Object.fromEntries(
+              Object.entries(props.roles).filter(([role]) => role !== 'owner'),
+          );
+
 const changeRole = (member: Member, role: string | undefined) => {
     if (!role || role === member.role) {
         return;
@@ -86,8 +109,62 @@ const changeRole = (member: Member, role: string | undefined) => {
         updateMember({ workspace: props.workspace.slug, member: member.id })
             .url,
         { role },
-        { preserveScroll: true },
+        {
+            preserveScroll: true,
+            onError: (errors) => errors.role && toast.error(errors.role),
+        },
     );
+};
+
+// --- Copied invitation links (D-092) -------------------------------------------
+/** The invitation just sent: offer its link in case the e-mail doesn't arrive. */
+const sent = ref<InvitationFlash | null>(null);
+/** A copied link, shown once. */
+const copiedLink = ref<InvitationFlash | null>(null);
+const copied = ref(false);
+const linkDialogOpen = computed({
+    get: () => sent.value !== null || copiedLink.value !== null,
+    set: (open: boolean) => {
+        if (!open) {
+            sent.value = null;
+            copiedLink.value = null;
+        }
+    },
+});
+
+const onInvited = (page: Page) => {
+    sent.value = (page.flash?.invitationSent as InvitationFlash) ?? null;
+};
+
+const requestLink = (invitationId: string) => {
+    router.post(
+        invitationLink({
+            workspace: props.workspace.slug,
+            invitation: invitationId,
+        }).url,
+        {},
+        {
+            preserveScroll: true,
+            onSuccess: (page) => {
+                copied.value = false;
+                sent.value = null;
+                copiedLink.value =
+                    (page.flash?.invitationLink as InvitationFlash) ?? null;
+            },
+            onError: (errors) =>
+                errors.invitation && toast.error(errors.invitation),
+        },
+    );
+};
+
+const copyLink = async () => {
+    if (!copiedLink.value?.url) return;
+    try {
+        await navigator.clipboard.writeText(copiedLink.value.url);
+        copied.value = true;
+    } catch {
+        // No clipboard access: the field is selectable.
+    }
 };
 
 const memberToRemove = ref<Member | null>(null);
@@ -154,6 +231,15 @@ const revoke = (invitation: Invitation) => {
                             >
                                 {{ $t('workspaces.members.you') }}
                             </Badge>
+                            <Badge
+                                v-if="!member.verified"
+                                variant="outline"
+                                class="ml-1 text-amber-700 dark:text-amber-400"
+                                :title="$t('workspaces.members.unverifiedHelp')"
+                                data-test="member-unverified"
+                            >
+                                {{ $t('workspaces.members.unverified') }}
+                            </Badge>
                         </p>
                         <p class="truncate text-sm text-muted-foreground">
                             {{ member.email
@@ -182,7 +268,7 @@ const revoke = (invitation: Invitation) => {
                             <NativeSelect
                                 :id="`role-${member.id}`"
                                 class="w-40"
-                                :options="roles"
+                                :options="rolesFor(member)"
                                 :model-value="member.role"
                                 @update:model-value="
                                     (role) => changeRole(member, role)
@@ -222,6 +308,7 @@ const revoke = (invitation: Invitation) => {
                 v-bind="storeInvitation.form(workspace.slug)"
                 reset-on-success
                 :options="{ preserveScroll: true }"
+                @success="onInvited"
                 class="flex flex-col gap-4 sm:flex-row sm:items-start"
                 v-slot="{ errors, processing }"
             >
@@ -297,17 +384,128 @@ const revoke = (invitation: Invitation) => {
                                 </template>
                             </p>
                         </div>
-                        <Button
-                            variant="ghost"
-                            size="sm"
-                            @click="revoke(invitation)"
-                        >
-                            {{ $t('workspaces.pending.revoke') }}
-                        </Button>
+                        <div class="flex items-center gap-1">
+                            <Button
+                                v-if="invitation.canCopyLink"
+                                variant="ghost"
+                                size="sm"
+                                :data-test="`copy-invitation-link-${invitation.id}`"
+                                @click="requestLink(invitation.id)"
+                            >
+                                <Link2 class="size-4" />
+                                {{ $t('workspaces.link.copy') }}
+                            </Button>
+                            <Button
+                                variant="ghost"
+                                size="sm"
+                                @click="revoke(invitation)"
+                            >
+                                {{ $t('workspaces.pending.revoke') }}
+                            </Button>
+                        </div>
                     </li>
                 </ul>
             </div>
         </section>
+
+        <Dialog v-model:open="linkDialogOpen">
+            <DialogContent>
+                <div
+                    v-if="copiedLink?.url"
+                    class="space-y-4"
+                    data-test="invitation-link"
+                >
+                    <DialogHeader class="space-y-3">
+                        <DialogTitle>{{
+                            $t('workspaces.link.title')
+                        }}</DialogTitle>
+                        <DialogDescription>{{
+                            $t('workspaces.link.description', {
+                                email: copiedLink.email,
+                                date: formatDate(copiedLink.expiresAt),
+                            })
+                        }}</DialogDescription>
+                    </DialogHeader>
+                    <div class="flex gap-2">
+                        <Input
+                            :model-value="copiedLink.url"
+                            readonly
+                            class="font-mono text-xs"
+                            :aria-label="$t('workspaces.link.title')"
+                            @focus="
+                                (event: FocusEvent) =>
+                                    (event.target as HTMLInputElement).select()
+                            "
+                        />
+                        <Button
+                            type="button"
+                            data-test="copy-link"
+                            @click="copyLink"
+                        >
+                            <component
+                                :is="copied ? Check : Copy"
+                                class="size-4"
+                            />
+                            {{
+                                $t(
+                                    copied
+                                        ? 'workspaces.link.copied'
+                                        : 'workspaces.link.copyButton',
+                                )
+                            }}
+                        </Button>
+                    </div>
+                    <p class="text-sm text-muted-foreground">
+                        {{ $t('workspaces.link.warning') }}
+                    </p>
+                    <DialogFooter>
+                        <DialogClose as-child>
+                            <Button variant="secondary">{{
+                                $t('common.close')
+                            }}</Button>
+                        </DialogClose>
+                    </DialogFooter>
+                </div>
+
+                <div
+                    v-else-if="sent"
+                    class="space-y-4"
+                    data-test="invitation-sent"
+                >
+                    <DialogHeader class="space-y-3">
+                        <DialogTitle>{{
+                            $t('workspaces.link.sentTitle')
+                        }}</DialogTitle>
+                        <DialogDescription>{{
+                            $t('workspaces.link.sentDescription', {
+                                email: sent.email,
+                            })
+                        }}</DialogDescription>
+                    </DialogHeader>
+                    <p
+                        v-if="sent.role === 'owner'"
+                        class="text-sm text-muted-foreground"
+                    >
+                        {{ $t('workspaces.link.noLinkForOwners') }}
+                    </p>
+                    <DialogFooter class="gap-2">
+                        <DialogClose as-child>
+                            <Button variant="secondary">{{
+                                $t('common.close')
+                            }}</Button>
+                        </DialogClose>
+                        <Button
+                            v-if="sent.role !== 'owner'"
+                            data-test="sent-copy-link"
+                            @click="requestLink(sent.id)"
+                        >
+                            <Link2 class="size-4" />
+                            {{ $t('workspaces.link.copy') }}
+                        </Button>
+                    </DialogFooter>
+                </div>
+            </DialogContent>
+        </Dialog>
 
         <Dialog v-model:open="removeOpen">
             <DialogContent v-if="memberToRemove">

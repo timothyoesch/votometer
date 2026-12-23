@@ -48,9 +48,9 @@ export default defineConfig({
                 ],
             },
             {
-                text: 'Abstimmungen',
+                text: 'Entscheide',
                 items: [
-                    { text: 'Abstimmung anlegen', link: '/abstimmungen' },
+                    { text: 'Entscheid erfassen', link: '/abstimmungen' },
                     { text: 'Einschätzungen erfassen', link: '/einschaetzen' },
                     { text: 'Ansichten', link: '/ansichten' },
                     { text: 'Szenarien', link: '/szenarien' },
@@ -63,11 +63,15 @@ export default defineConfig({
                     { text: 'Kommentare und Kontakte', link: '/kommentare' },
                     { text: 'Ratsmitglieder', link: '/ratsmitglieder' },
                     { text: 'Gäste einladen', link: '/gaeste' },
+                    { text: 'Kreise und Kommissionsarbeit', link: '/kreise' },
+                    { text: 'Aufgaben und Meine Gespräche', link: '/aufgaben' },
+                    { text: 'Benachrichtigungen', link: '/benachrichtigungen' },
                 ],
             },
             {
                 text: 'Weiteres',
                 items: [
+                    { text: 'Öffentliche Seiten', link: '/oeffentlich' },
                     { text: 'Datenschutz', link: '/datenschutz' },
                     { text: 'Häufige Fragen', link: '/fragen' },
                 ],

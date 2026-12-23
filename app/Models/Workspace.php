@@ -21,6 +21,7 @@ use Illuminate\Support\Str;
  * @property string $id
  * @property string $name
  * @property string $slug
+ * @property bool $committee_work Kommissionsarbeit with Kreise (D-102).
  * @property int|null $created_by
  * @property CarbonImmutable|null $created_at
  * @property CarbonImmutable|null $updated_at
@@ -28,11 +29,16 @@ use Illuminate\Support\Str;
  * @property-read Collection<int, WorkspaceInvitation> $invitations
  * @property-read WorkspaceMembership $membership
  */
-#[Fillable(['name', 'slug', 'created_by'])]
+#[Fillable(['name', 'slug', 'created_by', 'committee_work'])]
 class Workspace extends Model
 {
     /** @use HasFactory<WorkspaceFactory> */
     use HasFactory, HasUuids;
+
+    protected function casts(): array
+    {
+        return ['committee_work' => 'boolean'];
+    }
 
     protected static function booted(): void
     {
@@ -86,6 +92,14 @@ class Workspace extends Model
     }
 
     /**
+     * @return HasMany<Task, $this>
+     */
+    public function tasks(): HasMany
+    {
+        return $this->hasMany(Task::class);
+    }
+
+    /**
      * @return HasMany<Comment, $this>
      */
     public function comments(): HasMany
@@ -99,6 +113,16 @@ class Workspace extends Model
     public function labels(): HasMany
     {
         return $this->hasMany(Label::class)->orderBy('name');
+    }
+
+    /**
+     * Without the workspace scope: also when this is not the current workspace.
+     *
+     * @return HasMany<Circle, $this>
+     */
+    public function circles(): HasMany
+    {
+        return $this->hasMany(Circle::class)->withoutGlobalScopes()->orderBy('name');
     }
 
     /**

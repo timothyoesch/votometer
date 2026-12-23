@@ -200,6 +200,62 @@
     .prose-official a {
         @apply underline underline-offset-2;
     }
+    /* Text documents (D-098): editor and rendered HTML. */
+    .prose-document {
+        @apply text-sm leading-relaxed;
+    }
+    .prose-document p {
+        @apply my-2;
+    }
+    .prose-document h2 {
+        @apply mt-5 mb-2 text-lg font-semibold;
+    }
+    .prose-document h3 {
+        @apply mt-4 mb-1.5 text-base font-semibold;
+    }
+    .prose-document h4 {
+        @apply mt-3 mb-1 font-medium;
+    }
+    .prose-document ul {
+        @apply my-2 list-disc pl-5;
+    }
+    .prose-document ol {
+        @apply my-2 list-decimal pl-5;
+    }
+    .prose-document blockquote {
+        @apply my-2 border-l-2 pl-3 text-muted-foreground;
+    }
+    .prose-document a {
+        @apply underline underline-offset-2;
+    }
+    .prose-document code {
+        @apply rounded bg-muted px-1 text-xs;
+    }
+    .prose-document table {
+        @apply my-3 w-full table-fixed border-collapse;
+    }
+    .prose-document th,
+    .prose-document td {
+        @apply relative border px-2 py-1 text-left align-top;
+    }
+    .prose-document th {
+        @apply bg-muted/50 font-medium;
+    }
+    .prose-document td p,
+    .prose-document th p {
+        @apply my-0;
+    }
+    .prose-document .tableWrapper {
+        @apply overflow-x-auto;
+    }
+    .prose-document .selectedCell::after {
+        content: '';
+        @apply pointer-events-none absolute inset-0 bg-accent/60;
+    }
+    .prose-document p.is-editor-empty:first-child::before {
+        content: attr(data-placeholder);
+        @apply pointer-events-none float-left h-0 text-muted-foreground;
+    }
     .prose-comment p.is-editor-empty:first-child::before {
         content: attr(data-placeholder);
         @apply pointer-events-none float-left h-0 text-muted-foreground;

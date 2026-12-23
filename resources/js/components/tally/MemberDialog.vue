@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import TaskList from '@/components/tasks/TaskList.vue';
+import { useCommentContext } from '@/composables/useCommentContext';
 import { router } from '@inertiajs/vue3';
 import { computed, ref, watch } from 'vue';
 import CommentSection from '@/components/comments/CommentSection.vue';
@@ -17,6 +19,7 @@ import {
 import { Label } from '@/components/ui/label';
 import { STANCE_KEYS, stanceStyle } from '@/composables/useStanceStyle';
 import { formatDateTime } from '@/composables/useFormat';
+import InterestSummary from '@/components/people/InterestSummary.vue';
 import { getJson } from '@/lib/http';
 import type { OurPosition, Stance } from '@/lib/tally';
 import type {
@@ -28,7 +31,13 @@ import type {
     Member,
     Mentionable,
     TallyOptions,
+    TaskContext,
+    TaskItem,
 } from '@/types';
+
+// On a Kommissions-Entscheid, general notes are only read (D-103): they
+// show everywhere, so nothing written here may go into them.
+const commentContext = useCommentContext();
 
 const props = defineProps<{
     member: Member | null;
@@ -53,7 +62,13 @@ const props = defineProps<{
         /** null for guests: these lead outside their affair. */
         ownersUrl: string | null;
         hintsUrl: string | null;
+        /** Interessenbindungen, also for guests (D-100). */
+        interestsUrl: string | null;
         personUrl: string | null;
+        /** Tasks about this member here (D-108); none for guests. */
+        tasks?: TaskItem[];
+        canCreateTasks?: boolean;
+        taskContext?: TaskContext;
     };
 }>();
 const emit = defineEmits<{ save: [patch: AssessmentPatch]; close: [] }>();
@@ -374,6 +389,13 @@ const save = () => {
                     </p>
                 </section>
 
+                <InterestSummary
+                    v-if="context.interestsUrl"
+                    :url="context.interestsUrl"
+                    :person-id="member.id"
+                    :person-url="context.personUrl"
+                />
+
                 <details
                     v-if="context.hintsUrl"
                     class="group space-y-2"
@@ -452,9 +474,18 @@ const save = () => {
                         :comments="memberNotes"
                         :workspace="context.workspace"
                         :mentionable="context.mentionable"
-                        :can-comment="context.canComment"
+                        :can-comment="
+                            context.canComment && !commentContext?.committee
+                        "
                         :reload-only="['personNotes']"
                     />
+                    <p
+                        v-if="commentContext?.committee"
+                        class="text-xs text-muted-foreground"
+                        data-test="general-notes-read-only"
+                    >
+                        {{ $t('comments.generalNotesReadOnly') }}
+                    </p>
                 </details>
 
                 <CommentSection
@@ -474,6 +505,27 @@ const save = () => {
                     :stances="options.stances"
                     :reload-only="['comments', 'assessments']"
                 />
+
+                <section
+                    v-if="context.canCreateTasks || context.tasks?.length"
+                    class="space-y-2"
+                    data-test="member-tasks"
+                >
+                    <h3 class="text-sm font-medium">{{ $t('tasks.tab') }}</h3>
+                    <TaskList
+                        :key="`tasks-${member.id}`"
+                        :workspace="context.workspace"
+                        :tasks="context.tasks ?? []"
+                        :assignees="context.workspaceMembers"
+                        :can-create="context.canCreateTasks ?? false"
+                        :context="{
+                            ...context.taskContext,
+                            person: { id: member.id, label: member.name },
+                        }"
+                        :hide="['affair', 'vote', 'person']"
+                        :reload-only="['tasks']"
+                    />
+                </section>
             </div>
         </DialogContent>
     </Dialog>

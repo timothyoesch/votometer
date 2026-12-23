@@ -6,9 +6,16 @@ import * as guestDocuments from '@/routes/guest/documents';
 import * as guestResults from '@/routes/guest/results';
 import * as guestScenarios from '@/routes/guest/scenarios';
 import * as guestVotes from '@/routes/guest/votes';
-import { show as showAffair } from '@/routes/workspaces/affairs';
+import {
+    interests as affairInterests,
+    show as showAffair,
+} from '@/routes/workspaces/affairs';
 import { store as storeComment } from '@/routes/workspaces/affairs/comments';
-import { show as showDocument } from '@/routes/workspaces/affairs/documents';
+import {
+    markdown as documentMarkdown,
+    pdf as documentPdf,
+    show as showDocument,
+} from '@/routes/workspaces/affairs/documents';
 import { show as showResult } from '@/routes/workspaces/affairs/results';
 import { show as showVote } from '@/routes/workspaces/affairs/votes';
 import * as scenarios from '@/routes/workspaces/affairs/votes/scenarios';
@@ -52,6 +59,27 @@ export function useAffairRoutes() {
                       document: p.document,
                   }).url
                 : showDocument(p).url,
+        /** A text document as Markdown (D-098). */
+        documentMarkdown: (p: AffairParams & { document: string }) =>
+            guest
+                ? guestDocuments.markdown({
+                      affair: p.affair,
+                      document: p.document,
+                  }).url
+                : documentMarkdown(p).url,
+        /** A text document as PDF (D-108). */
+        documentPdf: (p: AffairParams & { document: string }) =>
+            guest
+                ? guestDocuments.pdf({
+                      affair: p.affair,
+                      document: p.document,
+                  }).url
+                : documentPdf(p).url,
+        /** Interessenbindungen for the member dialog (D-100). */
+        interests: (p: AffairParams) =>
+            guest
+                ? guestRoutes.interests(p.affair).url
+                : affairInterests(p).url,
         storeComment: (p: AffairParams) =>
             guest ? guestComments.store(p.affair).url : storeComment(p).url,
         updateComment: (p: { workspace: string; comment: string }) =>

@@ -6,3 +6,7 @@ export * from './affair';
 export * from './tally';
 export * from './comments';
 export * from './guest';
+export * from './interests';
+export * from './circles';
+export * from './notifications';
+export * from './tasks';

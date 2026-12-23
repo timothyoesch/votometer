@@ -22,6 +22,11 @@ class ChangeMemberRole
             throw ValidationException::withMessages(['role' => __('workspaces.members.last_owner')]);
         }
 
+        // Owners must have a confirmed address (D-092).
+        if ($role === WorkspaceRole::Owner && ! $member->hasVerifiedEmail()) {
+            throw ValidationException::withMessages(['role' => __('workspaces.members.owner_needs_verified_email')]);
+        }
+
         $workspace->members()->updateExistingPivot($member->id, ['role' => $role->value]);
 
         Audit::log('workspace.member_role_changed', $workspace, [

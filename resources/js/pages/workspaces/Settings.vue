@@ -9,7 +9,7 @@ import { t } from '@/i18n';
 import { edit, show, update } from '@/routes/workspaces';
 
 const props = defineProps<{
-    workspace: { name: string; slug: string };
+    workspace: { name: string; slug: string; committeeWork: boolean };
 }>();
 
 setLayoutProps({
@@ -60,6 +60,29 @@ setLayoutProps({
                     disabled
                 />
             </div>
+
+            <fieldset class="space-y-2 border-t pt-6">
+                <legend class="mb-2 text-base font-medium">
+                    {{ $t('workspaces.settings.committeeWork.heading') }}
+                </legend>
+                <!-- Unchecked boxes send nothing: the hidden field sends «off». -->
+                <input type="hidden" name="committee_work" value="0" />
+                <label class="flex items-center gap-2 text-sm">
+                    <input
+                        type="checkbox"
+                        name="committee_work"
+                        value="1"
+                        class="size-4"
+                        :checked="workspace.committeeWork"
+                        data-test="committee-work"
+                    />
+                    {{ $t('workspaces.settings.committeeWork.label') }}
+                </label>
+                <p class="text-sm text-muted-foreground">
+                    {{ $t('workspaces.settings.committeeWork.description') }}
+                </p>
+                <InputError :message="errors.committee_work" />
+            </fieldset>
 
             <Button
                 type="submit"

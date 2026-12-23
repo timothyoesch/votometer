@@ -26,7 +26,8 @@ class CommentFeed
      */
     public static function forAffair(Affair $affair): Builder
     {
-        return self::base()->where('affair_id', $affair->id);
+        // The Diskussion never shows Kommission content (rule 2, D-103).
+        return self::base()->outsideCommittees()->where('affair_id', $affair->id);
     }
 
     /**
@@ -36,12 +37,18 @@ class CommentFeed
     {
         $scenarioIds = Scenario::withTrashed()->where('vote_id', $vote->id)->pluck('id');
 
+        // Comments about members: those for the whole Geschäft (no
+        // Entscheid) and those belonging to this Entscheid, never those of
+        // another one (D-104). This also keeps out every Kommission (D-103).
+        $aboutMembers = fn (Builder $q) => $q->where('commentable_type', 'person')
+            ->where(fn (Builder $q) => $q->whereNull('context_vote_id')->orWhere('context_vote_id', $vote->id));
+
         return self::base()
             ->where('affair_id', $vote->affair_id)
             ->where(fn (Builder $q) => $q
                 ->where(fn (Builder $q) => $q->where('commentable_type', 'vote')->where('commentable_id', $vote->id))
                 ->orWhere(fn (Builder $q) => $q->where('commentable_type', 'scenario')->whereIn('commentable_id', $scenarioIds))
-                ->orWhere('commentable_type', 'person'));
+                ->orWhere($aboutMembers));
     }
 
     /**
@@ -49,7 +56,7 @@ class CommentFeed
      */
     public static function forPerson(Person $person, string $workspaceId): Builder
     {
-        return self::base()
+        return self::base()->outsideCommittees()
             ->where('workspace_id', $workspaceId)
             ->where('commentable_type', 'person')
             ->where('commentable_id', (string) $person->id);
@@ -64,7 +71,7 @@ class CommentFeed
      */
     public static function generalNotes(array $personIds, string $workspaceId): Builder
     {
-        return self::base()
+        return self::base()->outsideCommittees()
             ->where('workspace_id', $workspaceId)
             ->whereNull('affair_id')
             ->where('commentable_type', 'person')

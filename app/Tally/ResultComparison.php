@@ -29,13 +29,7 @@ class ResultComparison
 
     public static function match(Stance $stance, OfficialDecision $decision): string
     {
-        $cast = match ($decision) {
-            OfficialDecision::Yes => 'yes',
-            OfficialDecision::No => 'no',
-            OfficialDecision::Abstain => 'abstain',
-            OfficialDecision::Absent, OfficialDecision::Excused, OfficialDecision::Present => 'absent',
-            OfficialDecision::President, OfficialDecision::Resigned => null,
-        };
+        $cast = $decision->stance() === Stance::Unknown ? null : $decision->stance()->value;
 
         $expected = match ($stance) {
             Stance::Yes, Stance::LeanYes => 'yes',

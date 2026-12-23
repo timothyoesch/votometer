@@ -1,8 +1,11 @@
 <?php
 
+use App\Documents\TextDocuments;
 use App\Enums\WorkspaceRole;
 use App\Models\Affair;
 use App\Models\AffairDocument;
+use App\Models\AffairDocumentVersion;
+use App\Models\Circle;
 use App\Models\Comment;
 use App\Models\Guest;
 use App\Models\InviteLink;
@@ -11,6 +14,7 @@ use App\Models\Parliament\OfficialVote;
 use App\Models\Parliament\Person;
 use App\Models\Result;
 use App\Models\Scenario;
+use App\Models\Task;
 use App\Models\User;
 use App\Models\Vote;
 use App\Models\Workspace;
@@ -82,8 +86,14 @@ const WORKSPACE_ROUTES = [
     'workspaces.members.destroy',
     'workspaces.invitations.store',
     'workspaces.invitations.destroy',
+    'workspaces.invitations.link',
     'workspaces.affairs.index',
+    'workspaces.results.index',
+    'workspaces.results.create',
+    'workspaces.results.lookup',
+    'workspaces.results.store',
     'workspaces.affairs.create',
+    'workspaces.affairs.options',
     'workspaces.affairs.store',
     'workspaces.affairs.import',
     'workspaces.affairs.show',
@@ -116,6 +126,11 @@ const WORKSPACE_ROUTES = [
     'workspaces.affairs.results.destroy',
     'workspaces.affairs.votes.result.update',
     'workspaces.affairs.votes.result.destroy',
+    'workspaces.affairs.votes.substitutions.store',
+    'workspaces.affairs.votes.substitutions.destroy',
+    'workspaces.affairs.votes.presiding.update',
+    'workspaces.affairs.votes.committee-result.update',
+    'workspaces.affairs.votes.committee-result.destroy',
     'workspaces.affairs.votes.store',
     'workspaces.affairs.votes.edit',
     'workspaces.affairs.votes.update',
@@ -124,6 +139,13 @@ const WORKSPACE_ROUTES = [
     'workspaces.affairs.documents.store',
     'workspaces.affairs.documents.show',
     'workspaces.affairs.documents.destroy',
+    'workspaces.affairs.documents.update',
+    'workspaces.affairs.documents.restore',
+    'workspaces.affairs.documents.briefing',
+    'workspaces.affairs.documents.markdown',
+    'workspaces.affairs.documents.pdf',
+    'workspaces.affairs.votes.print',
+    'workspaces.affairs.votes.print.pdf',
     'workspaces.affairs.invite-links.store',
     'workspaces.affairs.invite-links.destroy',
     'workspaces.affairs.guests.ban',
@@ -133,7 +155,15 @@ const WORKSPACE_ROUTES = [
     'workspaces.comments.destroy',
     'workspaces.affairs.owners.update',
     'workspaces.affairs.labels.update',
+    'workspaces.affairs.follow.store',
+    'workspaces.affairs.follow.destroy',
+    'workspaces.tasks.index',
+    'workspaces.tasks.store',
+    'workspaces.tasks.update',
+    'workspaces.tasks.destroy',
+    'workspaces.conversations.index',
     'workspaces.affairs.hints',
+    'workspaces.affairs.interests',
     'workspaces.people.index',
     'workspaces.people.show',
     'workspaces.people.comments.store',
@@ -141,6 +171,12 @@ const WORKSPACE_ROUTES = [
     'workspaces.labels.store',
     'workspaces.labels.update',
     'workspaces.labels.destroy',
+    'workspaces.circles.index',
+    'workspaces.circles.store',
+    'workspaces.circles.update',
+    'workspaces.circles.destroy',
+    'workspaces.circles.members.store',
+    'workspaces.circles.members.destroy',
 ];
 
 dataset('workspace routes', WORKSPACE_ROUTES);
@@ -151,13 +187,21 @@ dataset('workspace routes', WORKSPACE_ROUTES);
 function childModelsOf(Workspace $workspace): array
 {
     $member = memberOf($workspace, WorkspaceRole::Viewer);
+    // Kreise exist only with Kommissionsarbeit on (D-102).
+    $workspace->update(['committee_work' => true]);
+    $circle = new Circle(['name' => 'Gesundheit']);
+    $circle->workspace_id = $workspace->id;
+    $circle->save();
+    $circle->members()->attach($member->id);
     $invitation = WorkspaceInvitation::factory()->for($workspace)->create();
     $affair = Affair::factory()->create(['workspace_id' => $workspace->id]);
     $vote = Vote::factory()->for_($affair)->create();
-    $document = new AffairDocument(['kind' => 'other', 'title' => 'Link', 'url' => 'https://example.ch']);
-    $document->workspace_id = $workspace->id;
-    $document->affair_id = $affair->id;
-    $document->save();
+    // A text document: some routes are for texts only (D-098).
+    $document = new AffairDocument(['kind' => 'text', 'title' => 'Briefing']);
+    $document->forceFill(['workspace_id' => $workspace->id, 'affair_id' => $affair->id, 'body_json' => TextDocuments::EMPTY, 'body_html' => '<p></p>', 'version' => 1])->save();
+    $version = new AffairDocumentVersion(['affair_document_id' => $document->id, 'version' => 1, 'title' => 'Briefing', 'body_json' => TextDocuments::EMPTY]);
+    $version->workspace_id = $workspace->id;
+    $version->save();
     $label = Label::factory()->create(['workspace_id' => $workspace->id]);
     $scenario = new Scenario(['name' => 'Variante', 'is_main' => false]);
     $scenario->workspace_id = $workspace->id;
@@ -177,6 +221,10 @@ function childModelsOf(Workspace $workspace): array
         'official_vote_id' => OfficialVote::query()->create(['council' => 'NR', 'source' => 'odata', 'source_id' => (string) Str::uuid()])->id,
     ])->save();
 
+    $task = new Task(['title' => 'Nachfragen', 'affair_id' => $affair->id]);
+    $task->workspace_id = $workspace->id;
+    $task->save();
+
     $link = InviteLink::factory()->forAffair($affair)->create();
     $guest = Guest::factory()->through($link)->create();
 
@@ -185,13 +233,16 @@ function childModelsOf(Workspace $workspace): array
         'inviteLink' => $link->id,
         'guest' => $guest->id,
         'member' => $member->id,
+        'circle' => $circle->id,
         'invitation' => $invitation->id,
         'affair' => $affair->id,
         'vote' => $vote->id,
         'document' => $document->id,
+        'version' => 1,
         'label' => $label->id,
         'scenario' => $scenario->id,
         'comment' => $comment->id,
+        'task' => $task->id,
         // Global parliament data, not owned by a workspace.
         'person' => Person::factory()->create()->id,
     ];

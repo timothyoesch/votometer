@@ -84,6 +84,32 @@ return [
         ],
     ],
 
+    // Seat history (D-097).
+    'seats' => [
+        'title' => 'Sitze',
+        'description' => 'Curia Vista kennt nur die heutige Sitzordnung. Votometer hält jede Änderung an dem Tag fest, an dem die nächtliche Synchronisation sie sieht.',
+        'backfilled' => 'Ab Mandatsbeginn angenommen',
+        'backfilled_help' => 'Die Sitzgeschichte beginnt mit Votometer 1.0. Für frühere Tage wird der damalige Sitz ab Beginn des Mandats angenommen.',
+    ],
+
+    // «Sessionen» (D-096).
+    'sessions' => [
+        'singular' => 'Session',
+        'plural' => 'Sessionen',
+        'description' => 'An Sessionstagen werden die verfolgten Geschäfte und neue Resultate zwischen 8 und 20 Uhr alle zwei Stunden aktualisiert. Curia Vista nennt eine Session erst, wenn sie begonnen hat: Trag kommende Sessionen und kurzfristig einberufene Sondersessionen hier selbst ein.',
+        'name_placeholder' => 'z. B. Sondersession 2027',
+        'fields' => [
+            'name' => 'Name',
+            'start_date' => 'Erster Tag',
+            'end_date' => 'Letzter Tag',
+            'source' => 'Quelle',
+        ],
+        'sources' => [
+            'odata' => 'Curia Vista',
+            'manual' => 'Von Hand',
+        ],
+    ],
+
     'topics' => [
         'singular' => 'Thema',
         'plural' => 'Themen',
@@ -166,6 +192,37 @@ return [
         'in_both_councils' => ':person ist in beiden Räten.',
         'no_president' => ':council: Kein Präsidium gefunden.',
         'vacancies_unexplained' => ':council: :open freie Sitze, aber nur :explained erklärbare Vakanzen.',
+    ],
+
+    // «Verlauf (offizielle Daten)» on the affair page (D-094).
+    'changes' => [
+        'kinds' => [
+            'status' => 'Status',
+            'title' => 'Titel',
+            'texts' => 'Texte',
+            'bills' => 'Vorlagen',
+            'resolution' => 'Beschluss',
+            'result' => 'Resultat',
+        ],
+        'summaries' => [
+            'status' => 'Status geändert: «:old» → «:new»',
+            'title' => 'Titel geändert: «:old» → «:new»',
+            'texts' => 'Texte geändert: :fields',
+            'resolution' => ':body:bill: :text',
+            'result' => 'Neues Resultat im :council: :subject (:yes Ja, :no Nein)',
+        ],
+        'texts' => [
+            'submitted_text' => 'Eingereichter Text',
+            'reason_text' => 'Begründung',
+            'federal_council_response_text' => 'Stellungnahme des Bundesrates',
+            'federal_council_proposal_text' => 'Antrag des Bundesrates',
+            'initial_situation' => 'Ausgangslage',
+        ],
+        'bills' => [
+            'added' => 'Neue Vorlage: :bills.',
+            'removed' => 'Vorlage entfernt: :bills.',
+            'renamed' => 'Vorlage umbenannt: :bills.',
+        ],
     ],
 
 ];

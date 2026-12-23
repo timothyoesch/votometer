@@ -1,9 +1,17 @@
 <?php
 
+use App\Agreements\Agreement;
+use App\Enums\Council;
 use App\Enums\WorkspaceRole;
+use App\Models\AgreementAcceptance;
+use App\Models\Circle;
+use App\Models\Parliament\Committee;
+use App\Models\Parliament\CommitteeMembership;
+use App\Models\Parliament\Person;
 use App\Models\User;
 use App\Models\Workspace;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Str;
 use Tests\TestCase;
 
 /*
@@ -63,4 +71,43 @@ function memberOf(Workspace $workspace, WorkspaceRole $role = WorkspaceRole::Edi
     $workspace->addMember($user, $role);
 
     return $user;
+}
+
+/**
+ * The user has accepted the current Kommissions-Vereinbarung (D-102).
+ */
+function acceptCommitteeAgreement(User $user): void
+{
+    AgreementAcceptance::query()->create([
+        'user_id' => $user->id,
+        'agreement' => Agreement::Committee,
+        'version' => Agreement::Committee->version(),
+        'accepted_at' => now(),
+    ]);
+}
+
+/**
+ * A Kommission with one current member, so it decides (D-102).
+ */
+function kommission(string $abbreviation, ?Council $council, array $data = [], ?string $memberUntil = null): Committee
+{
+    static $number = 100;
+    $committee = Committee::query()->create(['parl_number' => ++$number, 'abbreviation' => $abbreviation, 'name_de' => "Kommission {$abbreviation}", 'council' => $council, ...$data]);
+    CommitteeMembership::query()->create([
+        'parl_id' => (string) Str::uuid(), 'person_id' => Person::factory()->create()->id, 'committee_id' => $committee->id,
+        'function_code' => 1, 'start_date' => '2023-12-04', 'end_date' => $memberUntil,
+    ]);
+
+    return $committee;
+}
+
+function circleIn(Workspace $workspace, string $name, array $committees = [], array $members = []): Circle
+{
+    $circle = new Circle(['name' => $name]);
+    $circle->workspace_id = $workspace->id;
+    $circle->save();
+    $circle->committees()->sync(array_map(fn (Committee $c) => $c->id, $committees));
+    $circle->members()->attach(array_map(fn (User $u) => $u->id, $members));
+
+    return $circle;
 }

@@ -2,6 +2,7 @@
 
 namespace App\Http\Presenters;
 
+use App\Committees\CommitteeVisibility;
 use App\Models\Affair;
 use App\Models\AffairDocument;
 use App\Models\Label;
@@ -54,14 +55,19 @@ class AffairPresenter
             'businessTypeId' => $affair->business_type_id,
             'statusDate' => $affair->status_date?->toDateString(),
             'submissionDate' => $affair->submission_date?->toDateString(),
-            'summary' => $affair->summary,
+            // The pinned text document (D-098).
+            'briefing' => ($briefing = $affair->documents->first(fn (AffairDocument $d) => $d->is_briefing)) === null ? null : [
+                'id' => $briefing->id,
+                'title' => $briefing->title,
+                'html' => $briefing->body_html ?? '',
+            ],
             'curiaVistaUrl' => $affair->curiaVistaUrl(),
             'official' => $official === null ? null : [
                 'submittedBy' => $official->submitted_by,
                 'submissionCouncil' => $official->submission_council?->value,
                 'firstCouncil' => $official->first_council?->value,
                 'department' => $official->responsible_department,
-                'syncedAt' => $official->synced_at?->toIso8601String(),
+                // No «synced at»: it would show that another workspace tracks the affair (D-094).
                 'texts' => [
                     'submitted' => $official->submitted_text,
                     'reason' => $official->reason_text,
@@ -113,8 +119,17 @@ class AffairPresenter
         return [
             'id' => $vote->id,
             'council' => $vote->council->value,
+            'type' => $vote->type->value,
+            'typeLabel' => $vote->type->label(),
+            'status' => $vote->status->value,
+            'statusLabel' => $vote->status->label(),
             'title' => $vote->title,
             'description' => $vote->description,
+            // Antrag (D-101)
+            'author' => $vote->author === null ? null : ['id' => $vote->author->id, 'name' => $vote->author->full_name],
+            'submittedOn' => $vote->submitted_on?->toDateString(),
+            'textJson' => $vote->text_json,
+            'textHtml' => $vote->text_html,
             'kind' => $vote->kind->value,
             'kindLabel' => $vote->kind->label(),
             'officialBillId' => $vote->official_bill_id,
@@ -126,6 +141,13 @@ class AffairPresenter
             'majorityRuleLabel' => $vote->majority_rule->label(),
             'position' => $vote->position,
             'result' => $vote->result === null ? null : ResultPresenter::summary($vote, $vote->result->officialVote),
+            // Kommissions-Entscheid (D-103): who decides and who sees it.
+            'committee' => $vote->committee === null ? null : [
+                'id' => $vote->committee->id,
+                'abbreviation' => $vote->committee->abbreviation ?? $vote->committee->name_de,
+                'name' => $vote->committee->name_de,
+                'circles' => CommitteeVisibility::circleNames($vote),
+            ],
         ];
     }
 
@@ -143,6 +165,8 @@ class AffairPresenter
             'title' => $document->title,
             'url' => $document->url,
             'file' => $file === null ? null : ['name' => $file->file_name, 'size' => $file->size],
+            'isText' => $document->isText(),
+            'isBriefing' => $document->is_briefing,
             'createdAt' => $document->created_at?->toIso8601String(),
         ];
     }
@@ -161,5 +185,15 @@ class AffairPresenter
     public static function topic(Topic $topic): array
     {
         return ['id' => $topic->id, 'name' => $topic->name_de];
+    }
+
+    /**
+     * An affair as an option of a searchable select: «21.426 Title».
+     *
+     * @return array{value: string, label: string}
+     */
+    public static function option(Affair $affair): array
+    {
+        return ['value' => $affair->id, 'label' => trim(($affair->short_number ?? '').' '.$affair->title)];
     }
 }

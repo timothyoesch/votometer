@@ -1,0 +1,69 @@
+{
+    "d": {
+        "results": [
+            {
+                "ID": "e888ec02-d680-466f-9689-adda0172801b",
+                "Language": "DE",
+                "ResolutionNumber": 1,
+                "ResolutionDate": "/Date(1635984000000)/",
+                "ResolutionId": 16,
+                "ResolutionText": "Folge geben (Erstrat)",
+                "Council": null,
+                "CouncilName": null,
+                "Category": 3,
+                "CategoryName": "Normal",
+                "CommitteeType": 1,
+                "CommitteeName": "Kommission für Wissenschaft, Bildung und Kultur Nationalrat",
+                "Modified": "/Date(1796398934143)/",
+                "IdBill": "c8db7206-2caf-48e6-ae72-acef010795a6",
+                "CouncilAbbreviation": null,
+                "CommitteeAbbreviation": null,
+                "CommitteeAbbreviation1": "WBK-N",
+                "CommitteeAbbreviation2": null,
+                "Committee": 5
+            },
+            {
+                "ID": "d08aac0c-0224-4742-b333-af3400921d51",
+                "Language": "DE",
+                "ResolutionNumber": 2,
+                "ResolutionDate": "/Date(1665964800000)/",
+                "ResolutionId": 3,
+                "ResolutionText": "Zustimmung",
+                "Council": null,
+                "CouncilName": null,
+                "Category": 3,
+                "CategoryName": "Normal",
+                "CommitteeType": 1,
+                "CommitteeName": "Kommission für Wissenschaft, Bildung und Kultur Ständerat",
+                "Modified": "/Date(1796398934143)/",
+                "IdBill": "c8db7206-2caf-48e6-ae72-acef010795a6",
+                "CouncilAbbreviation": null,
+                "CommitteeAbbreviation": null,
+                "CommitteeAbbreviation1": "WBK-S",
+                "CommitteeAbbreviation2": null,
+                "Committee": 18
+            },
+            {
+                "ID": "f820fd50-a2ff-448d-9339-9e7289fdce1a",
+                "Language": "DE",
+                "ResolutionNumber": 5,
+                "ResolutionDate": "/Date(1734652800000)/",
+                "ResolutionId": null,
+                "ResolutionText": "Fristverlängerung bis zur Wintersession 2026",
+                "Council": 1,
+                "CouncilName": "Nationalrat",
+                "Category": 3,
+                "CategoryName": "Normal",
+                "CommitteeType": null,
+                "CommitteeName": null,
+                "Modified": "/Date(1796398934160)/",
+                "IdBill": "df3237ae-6775-4cf2-8221-af3400921d38",
+                "CouncilAbbreviation": "NR",
+                "CommitteeAbbreviation": null,
+                "CommitteeAbbreviation1": null,
+                "CommitteeAbbreviation2": null,
+                "Committee": null
+            }
+        ]
+    }
+}

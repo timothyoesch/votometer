@@ -10,6 +10,7 @@ use App\Enums\ContactChannel;
 use App\Enums\Council;
 use App\Enums\Stance;
 use App\Http\Controllers\Comments\PersonController;
+use App\Http\Presenters\Public\ResultViews;
 use App\Models\Affair;
 use App\Models\Assessment;
 use App\Models\Comment;
@@ -19,13 +20,18 @@ use App\Models\Parliament\CouncilMembership;
 use App\Models\Parliament\Person;
 use App\Models\Result;
 use App\Models\Scenario;
+use App\Models\Task;
 use App\Models\User;
 use App\Models\Vote;
+use App\Models\VoteSubstitution;
 use App\Models\Workspace;
-use App\Parliament\Roster;
+use App\Parliament\SeatHistory;
 use App\Tally\AssessmentService;
 use App\Tally\ScenarioRoster;
 use App\Tally\TallyCalculator;
+use App\Tally\VoteRoster;
+use App\Tally\VoteRosters;
+use Illuminate\Database\Eloquent\Collection as EloquentCollection;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Gate;
@@ -39,9 +45,10 @@ class VotePage
     public function __construct(
         private readonly ScenarioRoster $scenarioRoster,
         private readonly ScenarioPresenter $scenarios,
-        private readonly Roster $roster,
+        private readonly VoteRosters $rosters,
         private readonly TallyCalculator $calculator,
         private readonly ResultPresenter $results,
+        private readonly SeatHistory $seatHistory,
     ) {}
 
     /**
@@ -62,11 +69,14 @@ class VotePage
 
         $day = $vote->roster_date;
 
-        $members = $this->roster->members($vote->council, $day)->load('person.committeeMemberships');
-        $president = $this->roster->president($vote->council, $day);
+        $roster = $this->rosters->for($vote);
+        $members = $roster->members->load('person.committeeMemberships');
+        $standIns = Person::query()->whereIn('id', array_values($roster->substitutes))->get()->keyBy('id');
+        // On the roster day (D-097).
+        $seats = $this->seatHistory->on($vote->council, $day);
         $assessments = Assessment::query()->where('scenario_id', $scenario->id)->get()->keyBy('person_id');
 
-        $memberRows = $members->map(function (CouncilMembership $membership) use ($president, $day, $affair, $guest) {
+        $memberRows = $members->map(function (CouncilMembership $membership) use ($roster, $standIns, $day, $affair, $guest, $seats) {
             $person = $membership->person;
             $group = $person->parlGroupMemberships->first()?->parlGroup;
 
@@ -80,9 +90,11 @@ class VotePage
                 'party' => $person->partyMemberships->first()?->party->abbreviation,
                 'gender' => $person->gender,
                 'language' => $person->language,
-                'seat' => $membership->seat_number,
-                'isPresident' => $president?->person_id === $person->id,
-                'portrait' => $this->portrait($person, $affair, $guest),
+                'seat' => $seats[$person->id] ?? null,
+                'isPresident' => $roster->presidingId === $person->id,
+                // Kommission: whom they stand in for (D-106).
+                'standsInFor' => isset($roster->substitutes[$person->id]) ? $standIns->get($roster->substitutes[$person->id])?->full_name : null,
+                'portrait' => self::portrait($person, $affair, $guest),
                 'portraitSource' => $person->portrait_source_url,
                 'committees' => $person->committeeMemberships
                     ->filter(fn (CommitteeMembership $m) => $m->isActiveOn($day))
@@ -90,7 +102,7 @@ class VotePage
             ];
         })->values();
 
-        $tally = fn (Collection $stances): array => $this->calculator->forRoster($vote, $members, $president?->person_id, $stances);
+        $tally = fn (Collection $stances): array => $this->calculator->forRoster($vote, $roster, $stances);
 
         $scenarios = $vote->scenarios()->orderByDesc('is_main')->orderBy('created_at')->get()
             ->each(fn (Scenario $s) => $s->setRelation('vote', $vote));
@@ -109,7 +121,10 @@ class VotePage
             ),
             // To choose from when linking one.
             'results' => $gate->allows('linkResult', $vote) ? $this->availableResults($affair, $vote->council) : [],
-            'seatMap' => $this->seatMap($vote->council),
+            // No seating chart for a Kommission (D-106).
+            'seatMap' => $vote->isCommitteeDecided() ? null : self::seatMap($vote->council),
+            'committeeRoster' => $vote->isCommitteeDecided() && ! $guest ? $this->committeeRoster($vote, $roster, $members, $gate->allows('manageCommittee', $vote)) : null,
+            'committeeResult' => $vote->committee_outcome === null ? null : $this->committeeResult($vote, $main, $tally),
             // Phase 8: comments on the vote, its scenarios and on persons in this affair.
             'comments' => CommentPresenter::threads(CommentFeed::forVote($vote)->get(), $actor, $role),
             // Guests can't mention people (D-071).
@@ -123,6 +138,9 @@ class VotePage
             // Guests get the names of the Pat*innen in this affair, not all members.
             'workspaceMembers' => $guest ? $this->ownerNames($affair) : PersonController::mentionable($workspace),
             'me' => $actor instanceof User ? $actor->id : null,
+            // Tasks of this Entscheid, and those of the Geschäft without one (D-108).
+            'tasks' => $guest ? [] : TaskPresenter::list(Task::query()->where('affair_id', $affair->id)
+                ->where(fn ($q) => $q->where('vote_id', $vote->id)->orWhereNull('vote_id')), $actor),
             'committees' => CommitteeMembership::query()
                 ->whereIn('person_id', $members->pluck('person_id'))
                 ->with('committee:id,abbreviation,name_de')
@@ -144,8 +162,68 @@ class VotePage
                 ...ScenarioPresenter::permissions($scenario, $actor),
                 'comment' => $gate->allows('create', [Comment::class, $affair]),
                 'linkResult' => $gate->allows('linkResult', $vote),
+                'enterCommitteeResult' => $gate->allows('enterCommitteeResult', $vote),
                 'assignOwners' => $gate->allows('update', $affair),
+                'createTasks' => ! $guest && $gate->allows('create', Task::class),
             ],
+        ];
+    }
+
+    /**
+     * Who takes part in a Kommissions-Entscheid and who stands in for whom
+     * (D-106), with the choices for changing it.
+     *
+     * @param  EloquentCollection<int, CouncilMembership>  $members
+     * @return array<string, mixed>
+     */
+    private function committeeRoster(Vote $vote, VoteRoster $roster, EloquentCollection $members, bool $canManage): array
+    {
+        $option = fn (CouncilMembership $m) => [
+            'value' => (string) $m->person_id,
+            'label' => trim($m->person->last_name.' '.$m->person->first_name),
+            'description' => collect([$m->person->parlGroupMemberships->first()?->parlGroup->abbreviation, $m->canton?->abbreviation])->filter()->implode(' · '),
+        ];
+        $substitutions = $vote->substitutions()->with(['person', 'substitute'])->get();
+        $absent = array_flip($substitutions->pluck('person_id')->all());
+        $committee = $vote->committee;
+
+        return [
+            'size' => $roster->size,
+            'presidingId' => $roster->presidingId,
+            'chosenPresidingId' => $vote->presiding_person_id,
+            'substitutions' => $substitutions->map(fn (VoteSubstitution $s) => [
+                'id' => $s->id,
+                'person' => ['id' => $s->person_id, 'name' => $s->person->full_name],
+                'substitute' => ['id' => $s->substitute_person_id, 'name' => $s->substitute->full_name],
+            ])->values(),
+            'allowsSubstitutes' => $committee !== null && VoteRosters::allowsSubstitutes($committee),
+            'canManage' => $canManage,
+            'options' => $canManage ? [
+                'presiding' => array_values($members->map($option)->sortBy('label')->values()->all()),
+                'absent' => array_values($members->reject(fn (CouncilMembership $m) => isset($roster->substitutes[$m->person_id]) || isset($absent[$m->person_id]))
+                    ->map($option)->sortBy('label')->values()->all()),
+                'substitutes' => array_values($this->rosters->substituteCandidates($vote)->map($option)->sortBy('label')->values()->all()),
+            ] : null,
+        ];
+    }
+
+    /**
+     * The official totals of a Kommission, against the main scenario (D-106).
+     *
+     * @param  callable(Collection<int, Stance>): array<string, mixed>  $tally
+     * @return array<string, mixed>
+     */
+    private function committeeResult(Vote $vote, Scenario $main, callable $tally): array
+    {
+        $expected = $tally(Assessment::query()->where('scenario_id', $main->id)->pluck('stance', 'person_id'))['expected'];
+
+        return [
+            'yes' => $vote->committee_yes,
+            'no' => $vote->committee_no,
+            'abstain' => $vote->committee_abstain,
+            'outcome' => $vote->committee_outcome,
+            'forUs' => ($vote->committee_outcome === 'accepted') === ($vote->our_position->value === 'yes'),
+            'expected' => ['yes' => $expected['yes'], 'no' => $expected['no'], 'result' => $expected['result']],
         ];
     }
 
@@ -162,7 +240,7 @@ class VotePage
             ->map(fn (Result $r) => ResultPresenter::item($r, $affair))->all());
     }
 
-    private function portrait(Person $person, Affair $affair, bool $guest): ?string
+    public static function portrait(Person $person, Affair $affair, bool $guest): ?string
     {
         if ($person->portrait_path === null) {
             return null;
@@ -183,21 +261,12 @@ class VotePage
     }
 
     /**
-     * The static seat skeleton (D-017), filled in the browser.
+     * The static seat skeleton (D-017).
      *
      * @return array<string, mixed>|null
      */
-    private function seatMap(Council $council): ?array
+    public static function seatMap(Council $council): ?array
     {
-        $path = resource_path('seat-maps/'.strtolower($council->value).'.json');
-
-        if (! is_file($path)) {
-            return null;
-        }
-
-        /** @var array<string, mixed> $map */
-        $map = json_decode((string) file_get_contents($path), true, flags: JSON_THROW_ON_ERROR);
-
-        return ['viewBox' => $map['viewBox'], 'seats' => $map['seats']];
+        return ResultViews::seatMap($council);
     }
 }

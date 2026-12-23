@@ -1,0 +1,273 @@
+{
+ "data": [
+  {
+   "id": 119690,
+   "body_id": 42,
+   "body_key": "CHE",
+   "external_id": "Council_2_8755",
+   "date": "2026-12-08T12:56:09.557000",
+   "external_alternative_id": "8755",
+   "affair_id": 280490,
+   "results_yes": 41,
+   "results_no": 0,
+   "results_abstention": 1,
+   "results_absent": 4,
+   "results_string": null,
+   "decision": "ja",
+   "meeting_id": 34065,
+   "group_id": 1664,
+   "group_external_id": "Council_2",
+   "title": {
+    "de": "Gesamtabstimmung",
+    "fr": "Gesamtabstimmung",
+    "it": "Gesamtabstimmung"
+   },
+   "url_external": {
+    "de": "https://www.parlament.ch/centers/documents/de/Abstimmungen_SR_2026WS_DE.xlsx",
+    "fr": "https://www.parlament.ch/centers/documents/fr/Abstimmungen_SR_2026WS_FR.xlsx",
+    "it": "https://www.parlament.ch/centers/documents/it/Abstimmungen_SR_2026WS_IT.xlsx"
+   },
+   "type": {},
+   "meaning_of_yes": {
+    "de": "Annahme des Bundesbeschlusses",
+    "fr": "Annahme des Bundesbeschlusses",
+    "it": "Annahme des Bundesbeschlusses"
+   },
+   "meaning_of_no": {
+    "de": "Ablehnung",
+    "fr": "Ablehnung",
+    "it": "Ablehnung"
+   },
+   "affair_title": {
+    "de": "Voranschlag 2026. Nachtrag II",
+    "fr": "Budget 2026. Supplément II",
+    "it": "Preventivo 2026. Aggiunta II"
+   }
+  },
+  {
+   "id": 119689,
+   "body_id": 42,
+   "body_key": "CHE",
+   "external_id": "Council_2_8754",
+   "date": "2026-12-08T12:55:21.519000",
+   "external_alternative_id": "8754",
+   "affair_id": 280490,
+   "results_yes": 42,
+   "results_no": 0,
+   "results_abstention": 1,
+   "results_absent": 3,
+   "results_string": null,
+   "decision": "ja",
+   "meeting_id": 34065,
+   "group_id": 1664,
+   "group_external_id": "Council_2",
+   "title": {
+    "de": "Gesamtabstimmung",
+    "fr": "Gesamtabstimmung",
+    "it": "Gesamtabstimmung"
+   },
+   "url_external": {
+    "de": "https://www.parlament.ch/centers/documents/de/Abstimmungen_SR_2026WS_DE.xlsx",
+    "fr": "https://www.parlament.ch/centers/documents/fr/Abstimmungen_SR_2026WS_FR.xlsx",
+    "it": "https://www.parlament.ch/centers/documents/it/Abstimmungen_SR_2026WS_IT.xlsx"
+   },
+   "type": {},
+   "meaning_of_yes": {
+    "de": "Annahme des Bundesbeschlusses",
+    "fr": "Annahme des Bundesbeschlusses",
+    "it": "Annahme des Bundesbeschlusses"
+   },
+   "meaning_of_no": {
+    "de": "Ablehnung",
+    "fr": "Ablehnung",
+    "it": "Ablehnung"
+   },
+   "affair_title": {
+    "de": "Voranschlag 2026. Nachtrag II",
+    "fr": "Budget 2026. Supplément II",
+    "it": "Preventivo 2026. Aggiunta II"
+   }
+  },
+  {
+   "id": 119688,
+   "body_id": 42,
+   "body_key": "CHE",
+   "external_id": "Council_2_8751",
+   "date": "2026-12-08T12:51:27.931000",
+   "external_alternative_id": "8751",
+   "affair_id": 280490,
+   "results_yes": 28,
+   "results_no": 11,
+   "results_abstention": 1,
+   "results_absent": 6,
+   "results_string": null,
+   "decision": "ja",
+   "meeting_id": 34065,
+   "group_id": 1664,
+   "group_external_id": "Council_2",
+   "title": {
+    "de": "Bundesamt für Verkehr (BAV) Position A236.0110",
+    "fr": "Bundesamt für Verkehr (BAV) Position A236.0110",
+    "it": "Bundesamt für Verkehr (BAV) Position A236.0110"
+   },
+   "url_external": {
+    "de": "https://www.parlament.ch/centers/documents/de/Abstimmungen_SR_2026WS_DE.xlsx",
+    "fr": "https://www.parlament.ch/centers/documents/fr/Abstimmungen_SR_2026WS_FR.xlsx",
+    "it": "https://www.parlament.ch/centers/documents/it/Abstimmungen_SR_2026WS_IT.xlsx"
+   },
+   "type": {},
+   "meaning_of_yes": {
+    "de": "Antrag der Mehrheit (streichen)",
+    "fr": "Antrag der Mehrheit (streichen)",
+    "it": "Antrag der Mehrheit (streichen)"
+   },
+   "meaning_of_no": {
+    "de": "Antrag der Minderheit Herzog",
+    "fr": "Antrag der Minderheit Herzog",
+    "it": "Antrag der Minderheit Herzog"
+   },
+   "affair_title": {
+    "de": "Voranschlag 2026. Nachtrag II",
+    "fr": "Budget 2026. Supplément II",
+    "it": "Preventivo 2026. Aggiunta II"
+   }
+  },
+  {
+   "id": 119687,
+   "body_id": 42,
+   "body_key": "CHE",
+   "external_id": "Council_2_8753",
+   "date": "2026-12-08T12:54:26.635000",
+   "external_alternative_id": "8753",
+   "affair_id": 280490,
+   "results_yes": 37,
+   "results_no": 0,
+   "results_abstention": 7,
+   "results_absent": 2,
+   "results_string": null,
+   "decision": "ja",
+   "meeting_id": 34065,
+   "group_id": 1664,
+   "group_external_id": "Council_2",
+   "title": {
+    "de": "Gesamtabstimmung",
+    "fr": "Gesamtabstimmung",
+    "it": "Gesamtabstimmung"
+   },
+   "url_external": {
+    "de": "https://www.parlament.ch/centers/documents/de/Abstimmungen_SR_2026WS_DE.xlsx",
+    "fr": "https://www.parlament.ch/centers/documents/fr/Abstimmungen_SR_2026WS_FR.xlsx",
+    "it": "https://www.parlament.ch/centers/documents/it/Abstimmungen_SR_2026WS_IT.xlsx"
+   },
+   "type": {},
+   "meaning_of_yes": {
+    "de": "Annahme des Bundesbeschlusses",
+    "fr": "Annahme des Bundesbeschlusses",
+    "it": "Annahme des Bundesbeschlusses"
+   },
+   "meaning_of_no": {
+    "de": "Ablehnung",
+    "fr": "Ablehnung",
+    "it": "Ablehnung"
+   },
+   "affair_title": {
+    "de": "Voranschlag 2026. Nachtrag II",
+    "fr": "Budget 2026. Supplément II",
+    "it": "Preventivo 2026. Aggiunta II"
+   }
+  },
+  {
+   "id": 119686,
+   "body_id": 42,
+   "body_key": "CHE",
+   "external_id": "Council_2_8752",
+   "date": "2026-12-08T12:53:53.448000",
+   "external_alternative_id": "8752",
+   "affair_id": 280490,
+   "results_yes": 44,
+   "results_no": 0,
+   "results_abstention": 0,
+   "results_absent": 2,
+   "results_string": null,
+   "decision": "ja",
+   "meeting_id": 34065,
+   "group_id": 1664,
+   "group_external_id": "Council_2",
+   "title": {
+    "de": "Art. 2 Abstimmunge nach der Regel der Ausgabenbremse",
+    "fr": "Art. 2 Abstimmunge nach der Regel der Ausgabenbremse",
+    "it": "Art. 2 Abstimmunge nach der Regel der Ausgabenbremse"
+   },
+   "url_external": {
+    "de": "https://www.parlament.ch/centers/documents/de/Abstimmungen_SR_2026WS_DE.xlsx",
+    "fr": "https://www.parlament.ch/centers/documents/fr/Abstimmungen_SR_2026WS_FR.xlsx",
+    "it": "https://www.parlament.ch/centers/documents/it/Abstimmungen_SR_2026WS_IT.xlsx"
+   },
+   "type": {},
+   "meaning_of_yes": {
+    "de": "Lösen der Ausgabenbremse",
+    "fr": "Lösen der Ausgabenbremse",
+    "it": "Lösen der Ausgabenbremse"
+   },
+   "meaning_of_no": {
+    "de": "Ablehung",
+    "fr": "Ablehung",
+    "it": "Ablehung"
+   },
+   "affair_title": {
+    "de": "Voranschlag 2026. Nachtrag II",
+    "fr": "Budget 2026. Supplément II",
+    "it": "Preventivo 2026. Aggiunta II"
+   }
+  },
+  {
+   "id": 119685,
+   "body_id": 42,
+   "body_key": "CHE",
+   "external_id": "Council_2_8750",
+   "date": "2026-12-08T12:48:28.487000",
+   "external_alternative_id": "8750",
+   "affair_id": 280490,
+   "results_yes": 33,
+   "results_no": 6,
+   "results_abstention": 2,
+   "results_absent": 5,
+   "results_string": null,
+   "decision": "ja",
+   "meeting_id": 34065,
+   "group_id": 1664,
+   "group_external_id": "Council_2",
+   "title": {
+    "de": "Verteidigung Position A202.0101",
+    "fr": "Verteidigung Position A202.0101",
+    "it": "Verteidigung Position A202.0101"
+   },
+   "url_external": {
+    "de": "https://www.parlament.ch/centers/documents/de/Abstimmungen_SR_2026WS_DE.xlsx",
+    "fr": "https://www.parlament.ch/centers/documents/fr/Abstimmungen_SR_2026WS_FR.xlsx",
+    "it": "https://www.parlament.ch/centers/documents/it/Abstimmungen_SR_2026WS_IT.xlsx"
+   },
+   "type": {},
+   "meaning_of_yes": {
+    "de": "Antrag der Mehrheit",
+    "fr": "Antrag der Mehrheit",
+    "it": "Antrag der Mehrheit"
+   },
+   "meaning_of_no": {
+    "de": "Antrag der Minderheit Hurni (streichen)",
+    "fr": "Antrag der Minderheit Hurni (streichen)",
+    "it": "Antrag der Minderheit Hurni (streichen)"
+   },
+   "affair_title": {
+    "de": "Voranschlag 2026. Nachtrag II",
+    "fr": "Budget 2026. Supplément II",
+    "it": "Preventivo 2026. Aggiunta II"
+   }
+  }
+ ],
+ "meta": {
+  "total_records": 6,
+  "has_more": false,
+  "next_page": null
+ }
+}

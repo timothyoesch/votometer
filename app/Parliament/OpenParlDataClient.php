@@ -5,6 +5,7 @@ namespace App\Parliament;
 use Illuminate\Http\Client\ConnectionException;
 use Illuminate\Http\Client\Factory as HttpFactory;
 use Illuminate\Http\Client\RequestException;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\LazyCollection;
 use RuntimeException;
 
@@ -52,6 +53,57 @@ class OpenParlDataClient
     }
 
     /**
+     * OpenParlData's ID of a federal member (external_id = PersonNumber).
+     */
+    public function federalPersonId(int $personNumber): ?int
+    {
+        $person = $this->paginate('/persons/', ['body_key' => 'CHE', 'external_id' => $personNumber, 'limit' => 1])->first();
+
+        return isset($person['id']) ? (int) $person['id'] : null;
+    }
+
+    /**
+     * Every vote one member cast, all years (public member pages, D-109).
+     *
+     * @return LazyCollection<int, array<string, mixed>>
+     */
+    public function votesOfPerson(int $personId): LazyCollection
+    {
+        return $this->paginate("/persons/{$personId}/votes", ['limit' => 500]);
+    }
+
+    /**
+     * Every vote of the Council of States, newest first (D-109).
+     *
+     * @return LazyCollection<int, array<string, mixed>>
+     */
+    public function councilOfStatesVotings(): LazyCollection
+    {
+        return $this->paginate('/votings/', ['body_key' => 'CHE', 'group_external_id' => 'Council_2', 'limit' => 500]);
+    }
+
+    /**
+     * One voting by its external ID, e.g. «Council_2_8859».
+     *
+     * @return array<string, mixed>|null
+     */
+    public function voting(string $externalId): ?array
+    {
+        return $this->paginate('/votings/', ['body_key' => 'CHE', 'external_id' => $externalId, 'limit' => 1])->first();
+    }
+
+    /**
+     * The Geschäft number of an OpenParlData affair, e.g. «26.424».
+     */
+    public function shortNumberOfAffair(int $affairId): ?string
+    {
+        $affair = $this->paginate('/affairs/', ['body_key' => 'CHE', 'id' => $affairId, 'limit' => 1])->first();
+        $number = $affair['number'] ?? null;
+
+        return is_string($number) && preg_match('/^\d{2}\.\d{3,4}$/', $number) === 1 ? $number : null;
+    }
+
+    /**
      * One row per member.
      *
      * @return LazyCollection<int, array<string, mixed>>
@@ -73,6 +125,8 @@ class OpenParlDataClient
             $next = $url;
 
             while ($next !== null) {
+                Log::debug('Parliament API request', ['source' => 'openparldata', 'url' => $next]);
+
                 try {
                     /** @var array{data?: list<array<string, mixed>>, meta?: array<string, mixed>} $body */
                     $body = $this->http

@@ -12,6 +12,7 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Notification;
 use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
+use Throwable;
 
 class InviteToWorkspace
 {
@@ -44,7 +45,12 @@ class InviteToWorkspace
             ]);
         });
 
-        Notification::route('mail', $email)->notify(new WorkspaceInvitationNotification($invitation, $token));
+        // Queued. If even that fails, the invitation stays: its link can be copied (D-092).
+        try {
+            Notification::route('mail', $email)->notify(new WorkspaceInvitationNotification($invitation, $token));
+        } catch (Throwable $e) {
+            report($e);
+        }
 
         Audit::log('workspace.invitation_created', $workspace, [
             'invitation_id' => $invitation->id,

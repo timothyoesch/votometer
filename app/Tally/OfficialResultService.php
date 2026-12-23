@@ -4,7 +4,9 @@ namespace App\Tally;
 
 use App\Enums\Council;
 use App\Enums\MajorityRule;
+use App\Enums\VoteStatus;
 use App\Models\Affair;
+use App\Models\Parliament\OfficialVote;
 use App\Models\Result;
 use App\Models\Scenario;
 use App\Models\User;
@@ -17,6 +19,7 @@ use App\Support\Audit;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
+use LogicException;
 
 /**
  * Official results of an affair (D-082): add from the source, edit, delete,
@@ -53,26 +56,33 @@ class OfficialResultService
 
         $imported = $this->importer->import($candidate, $official);
 
-        return DB::transaction(function () use ($affair, $candidate, $imported, $by, $title, $rule) {
-            // Two people adding the same result at once get the same one.
-            Affair::query()->whereKey($affair->id)->lockForUpdate()->firstOrFail();
-            $existing = $affair->results()->where('official_vote_id', $imported->id)->first();
+        return DB::transaction(fn () => $this->attach($affair, $candidate, $imported, $by, $title, $rule));
+    }
 
-            if ($existing !== null) {
-                return $existing;
-            }
+    /**
+     * Adds a stored official vote to the affair. Runs inside the caller's
+     * transaction; an affair that has it already keeps its result.
+     */
+    public function attach(Affair $affair, OfficialVoteCandidate $candidate, OfficialVote $imported, User $by, ?string $title = null, MajorityRule $rule = MajorityRule::Simple): Result
+    {
+        // Two people adding the same result at once get the same one.
+        Affair::query()->whereKey($affair->id)->lockForUpdate()->firstOrFail();
+        $existing = $affair->results()->where('official_vote_id', $imported->id)->first();
 
-            $result = new Result(['title' => $title ?? self::defaultTitle($candidate), 'majority_rule' => $rule]);
-            $result->workspace_id = $affair->workspace_id;
-            $result->affair_id = $affair->id;
-            $result->official_vote_id = $imported->id;
-            $result->created_by = $by->id;
-            $result->save();
+        if ($existing !== null) {
+            return $existing;
+        }
 
-            Audit::log('result.added', $result, ['affair_id' => $affair->id, 'source' => $imported->source, 'source_id' => $imported->source_id], $by);
+        $result = new Result(['title' => $title ?? self::defaultTitle($candidate), 'majority_rule' => $rule]);
+        $result->workspace_id = $affair->workspace_id;
+        $result->affair_id = $affair->id;
+        $result->official_vote_id = $imported->id;
+        $result->created_by = $by->id;
+        $result->save();
 
-            return $result;
-        });
+        Audit::log('result.added', $result, ['affair_id' => $affair->id, 'source' => $imported->source, 'source_id' => $imported->source_id], $by);
+
+        return $result;
     }
 
     /**
@@ -133,6 +143,11 @@ class OfficialResultService
      */
     public function link(Vote $vote, Result $result, User $by): void
     {
+        // A roll call of a council never belongs to a Kommissions-Entscheid (D-103).
+        if ($vote->isCommitteeDecided()) {
+            throw new LogicException('A Kommissions-Entscheid has no roll call.');
+        }
+
         // Bring all scenarios up to date once more; from now on they stay as they are.
         $this->roster->mainScenario($vote, $by);
         foreach ($vote->scenarios()->get() as $scenario) {
@@ -150,7 +165,8 @@ class OfficialResultService
                 throw ValidationException::withMessages(['result_id' => __('results.errors.not_found')]);
             }
 
-            $locked->forceFill(['result_id' => $available->id])->save();
+            // A result means the Entscheid was taken (D-101).
+            $locked->forceFill(['result_id' => $available->id, 'status' => VoteStatus::Entschieden])->save();
         });
         $vote->refresh();
 
@@ -163,7 +179,9 @@ class OfficialResultService
     public function unlink(Vote $vote, User $by): void
     {
         $previous = $vote->result_id;
-        Vote::query()->whereKey($vote->id)->update(['result_id' => null]);
+        // Back to where it stood before the decision (D-101).
+        $status = $vote->isAntrag() && $vote->submitted_on !== null ? VoteStatus::Eingereicht : VoteStatus::Geplant;
+        Vote::query()->whereKey($vote->id)->update(['result_id' => null, 'status' => $status->value]);
         $vote->refresh();
 
         Audit::log('vote.result_unlinked', $vote, ['result_id' => $previous], $by);

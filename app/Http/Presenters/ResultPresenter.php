@@ -4,12 +4,14 @@ namespace App\Http\Presenters;
 
 use App\Enums\Council;
 use App\Enums\Stance;
+use App\Http\Presenters\Public\ResultViews;
 use App\Models\Affair;
 use App\Models\Assessment;
 use App\Models\AssessmentEvent;
 use App\Models\Parliament\CouncilMembership;
 use App\Models\Parliament\OfficialVote;
 use App\Models\Parliament\OfficialVoting;
+use App\Models\Parliament\Person;
 use App\Models\Result;
 use App\Models\Scenario;
 use App\Models\Vote;
@@ -24,7 +26,10 @@ use Illuminate\Support\Collection;
  */
 class ResultPresenter
 {
-    public function __construct(private readonly Roster $roster) {}
+    public function __construct(
+        private readonly Roster $roster,
+        private readonly ResultViews $resultViews,
+    ) {}
 
     /**
      * @param  Collection<int, Scenario>  $scenarios  all scenarios of the vote
@@ -104,6 +109,17 @@ class ResultPresenter
                 'decision' => $v->decision->value,
             ];
         })->sortBy('name', SORT_LOCALE_STRING)->values();
+    }
+
+    /**
+     * The views of a result (D-097); shared with the public pages (D-109).
+     *
+     * @param  callable(Person): (string|null)  $portrait
+     * @return array{members: list<array<string, mixed>>, committees: list<array{id: int, name: string, title: string}>, seatMap: array<string, mixed>|null}
+     */
+    public function views(OfficialVote $official, callable $portrait): array
+    {
+        return $this->resultViews->views($official, $portrait);
     }
 
     /**

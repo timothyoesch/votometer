@@ -17,6 +17,9 @@ use UnexpectedValueException;
  * Stores an official vote with every member's decision in the global
  * parliament tables. Idempotent. An unknown code or person stops the import:
  * a comparison with silently missing members would be wrong.
+ *
+ * A vote stored within `reuse_hours` is reused; older ones are fetched again
+ * and take over corrections of the source (D-078, D-094).
  */
 class OfficialVoteImporter
 {
@@ -29,8 +32,14 @@ class OfficialVoteImporter
      * @throws OfficialVoteImportException when the result can't be used
      * @throws \RuntimeException when the source can't be reached
      */
-    public function import(OfficialVoteCandidate $candidate, OfficialAffair $affair): OfficialVote
+    public function import(OfficialVoteCandidate $candidate, OfficialAffair $affair, bool $force = false): OfficialVote
     {
+        $stored = OfficialVote::query()->where('source', $candidate->source)->where('source_id', $candidate->sourceId)->first();
+
+        if (! $force && $stored?->synced_at !== null && $stored->synced_at->gt(now()->subHours((int) config('votometer.parliament.reuse_hours')))) {
+            return $stored;
+        }
+
         $decisions = $candidate->source === 'odata' ? $this->fromOData($candidate) : $this->fromOpenParlData($candidate);
 
         if ($decisions === []) {
@@ -64,6 +73,7 @@ class OfficialVoteImporter
                     'abstain_count' => $count(OfficialDecision::Abstain),
                     'absent_count' => $count(OfficialDecision::Absent, OfficialDecision::Excused, OfficialDecision::Present),
                     'raw' => $candidate->raw,
+                    'synced_at' => now(),
                 ],
             );
 

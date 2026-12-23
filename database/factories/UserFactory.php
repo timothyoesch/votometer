@@ -2,6 +2,8 @@
 
 namespace Database\Factories;
 
+use App\Agreements\Agreement;
+use App\Models\AgreementAcceptance;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Support\Facades\Hash;
@@ -28,6 +30,7 @@ class UserFactory extends Factory
             'name' => fake()->name(),
             'email' => fake()->unique()->safeEmail(),
             'email_verified_at' => now(),
+            'activated_at' => now(),
             'password' => static::$password ??= Hash::make('password'),
             'remember_token' => Str::random(10),
             'two_factor_secret' => null,
@@ -37,12 +40,53 @@ class UserFactory extends Factory
     }
 
     /**
+     * Test users have accepted the current Nutzungsbedingungen, as everyone
+     * who uses the app has (D-102). Without an audit entry.
+     */
+    public function configure(): static
+    {
+        return $this->afterCreating(function (User $user) {
+            AgreementAcceptance::query()->create([
+                'user_id' => $user->id, 'agreement' => Agreement::Terms, 'version' => Agreement::Terms->version(), 'accepted_at' => now(),
+            ]);
+        });
+    }
+
+    /**
+     * Has not accepted the current Nutzungsbedingungen yet.
+     */
+    public function withoutTerms(): static
+    {
+        return $this->afterCreating(fn (User $user) => AgreementAcceptance::query()->where('user_id', $user->id)->delete());
+    }
+
+    /**
+     * Has accepted the current Kommissions-Vereinbarung.
+     */
+    public function withCommitteeAgreement(): static
+    {
+        return $this->afterCreating(fn (User $user) => AgreementAcceptance::query()->create([
+            'user_id' => $user->id, 'agreement' => Agreement::Committee, 'version' => Agreement::Committee->version(), 'accepted_at' => now(),
+        ]));
+    }
+
+    /**
      * Indicate that the model's email address should be unverified.
      */
     public function unverified(): static
     {
         return $this->state(fn (array $attributes) => [
             'email_verified_at' => null,
+        ]);
+    }
+
+    /**
+     * Created by an admin and never used (no sign-in, no own password).
+     */
+    public function notActivated(): static
+    {
+        return $this->state(fn (array $attributes) => [
+            'activated_at' => null,
         ]);
     }
 

@@ -8,6 +8,8 @@ export type WorkspaceSummary = {
 };
 
 export type CurrentWorkspace = WorkspaceSummary & {
+    /** Kommissionsarbeit with Kreise (D-102). */
+    committeeWork: boolean;
     can: {
         update: boolean;
         inviteMembers: boolean;

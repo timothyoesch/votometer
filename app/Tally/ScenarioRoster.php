@@ -11,13 +11,14 @@ use App\Parliament\Roster;
 use Illuminate\Support\Facades\DB;
 
 /**
- * Keeps scenarios in line with the vote's roster (PLAN.md §3.2): one row per
- * member of the council on the roster day. Members who left keep their row,
+ * Keeps scenarios in line with the vote's roster (PLAN.md §3.2, D-106): one
+ * row per member of the council, or of the Kommission with its substitutes,
+ * on the roster day. Members who left keep their row,
  * flagged off_roster and not counted; new members start as "unknown".
  */
 class ScenarioRoster
 {
-    public function __construct(private readonly Roster $roster) {}
+    public function __construct(private readonly VoteRosters $rosters) {}
 
     /**
      * The vote's main scenario, created on first use.
@@ -55,7 +56,7 @@ class ScenarioRoster
             return ['added' => 0, 'off_roster' => 0, 'back_on_roster' => 0];
         }
 
-        $members = $this->roster->members($vote->council, $vote->roster_date)->pluck('person_id')->all();
+        $members = $this->rosters->for($vote)->personIds();
         $memberSet = array_flip($members);
 
         return DB::transaction(function () use ($scenario, $members, $memberSet) {
