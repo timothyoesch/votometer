@@ -16,6 +16,7 @@ use App\Parliament\SeatHistory;
 use Carbon\CarbonImmutable;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Sleep;
 use Livewire\Livewire;
 use Tests\Support\FakeParliament;
 
@@ -25,8 +26,7 @@ uses(RefreshDatabase::class);
 
 beforeEach(function () {
     $this->travelTo(CarbonImmutable::parse(FakeParliament::FIXTURE_DAY.' 03:00'));
-    $this->parliament = FakeParliament::make()->fake();
-    SyncParliamentMembersJob::dispatchSync();
+    $this->parliament = FakeParliament::make()->fake()->syncMembers();
     $this->christ = Person::query()->where('person_number', 4252)->sole();   // NR seat 1
     $this->buechel = Person::query()->where('person_number', 4025)->sole();  // NR seat 4
 });
@@ -132,6 +132,7 @@ it('keeps the old history when the sync fails', function () {
     $this->travel(1)->day();
     seatsChanged([4252 => 4, 4025 => 1]);
     $this->parliament->respond('SeatOrganisationSr', Http::response('down', 500))->fake();
+    Sleep::fake(); // no real retry backoff
 
     try {
         SyncParliamentMembersJob::dispatchSync();

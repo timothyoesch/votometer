@@ -20,8 +20,7 @@ uses(RefreshDatabase::class);
 
 beforeEach(function () {
     $this->travelTo(CarbonImmutable::parse(FakeParliament::FIXTURE_DAY.' 10:00'));
-    $this->parliament = FakeParliament::make()->withFormerMembers()->fake();
-    SyncParliamentMembersJob::dispatchSync();
+    $this->parliament = FakeParliament::make()->withFormerMembers()->fake()->syncMembers();
 
     $this->workspace = Workspace::factory()->create();
     $this->editor = memberOf($this->workspace, WorkspaceRole::Editor);

@@ -2,7 +2,6 @@
 
 use App\Enums\SyncStatus;
 use App\Enums\SyncType;
-use App\Jobs\Parliament\SyncParliamentMembersJob;
 use App\Jobs\Parliament\SyncPortraitsJob;
 use App\Jobs\Parliament\SyncTopicsJob;
 use App\Models\Parliament\BusinessType;
@@ -44,8 +43,7 @@ it('syncs the 28 topics and the business types in German and French', function (
 
 describe('portraits', function () {
     beforeEach(function () {
-        FakeParliament::make()->fake();
-        SyncParliamentMembersJob::dispatchSync();
+        FakeParliament::make()->fake()->syncMembers();
     });
 
     it('downloads portraits of current and recent members into private storage', function () {

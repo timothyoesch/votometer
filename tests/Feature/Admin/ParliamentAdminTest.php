@@ -24,8 +24,7 @@ uses(RefreshDatabase::class);
 
 beforeEach(function () {
     $this->travelTo(CarbonImmutable::parse(FakeParliament::FIXTURE_DAY.' 09:00'));
-    FakeParliament::make()->fake();
-    SyncParliamentMembersJob::dispatchSync();
+    FakeParliament::make()->fake()->syncMembers();
     $this->actingAs(User::factory()->superAdmin()->withTwoFactor()->create());
 });
 

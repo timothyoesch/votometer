@@ -2,6 +2,7 @@
 
 namespace Tests\Support;
 
+use App\Jobs\Parliament\SyncParliamentMembersJob;
 use Closure;
 use GuzzleHttp\Promise\PromiseInterface;
 use Illuminate\Http\Client\Request;
@@ -132,6 +133,32 @@ class FakeParliament
     {
         self::$current = $this;
         Http::fake(fn (Request $request) => self::$current?->handle($request));
+
+        return $this;
+    }
+
+    /**
+     * The members sync as a starting point for tests (D-109). Without
+     * transforms or fixed responses its outcome depends only on the fixtures
+     * and the clock, so it runs once per test process, former members and
+     * time; later calls restore the rows it wrote. Tests of the sync itself
+     * dispatch SyncParliamentMembersJob directly.
+     */
+    public function syncMembers(): self
+    {
+        if (self::$current !== $this) {
+            throw new RuntimeException('FakeParliament: call fake() before syncMembers()');
+        }
+
+        $sync = fn () => SyncParliamentMembersJob::dispatchSync();
+
+        if ($this->transforms !== [] || $this->responses !== [] || $this->portraits !== null) {
+            $sync();
+
+            return $this;
+        }
+
+        MemberSyncSnapshot::run(($this->former ? 'former' : 'current').'@'.now()->format('Y-m-d H:i:s.u'), $sync);
 
         return $this;
     }

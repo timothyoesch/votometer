@@ -4,7 +4,6 @@ use App\Enums\Council;
 use App\Enums\MajorityRule;
 use App\Enums\WorkspaceRole;
 use App\Guests\GuestSession;
-use App\Jobs\Parliament\SyncParliamentMembersJob;
 use App\Models\Affair;
 use App\Models\Guest;
 use App\Models\InviteLink;
@@ -28,8 +27,7 @@ uses(RefreshDatabase::class);
 
 beforeEach(function () {
     $this->travelTo(CarbonImmutable::parse(FakeParliament::FIXTURE_DAY.' 10:00'));
-    $this->parliament = FakeParliament::make()->withFormerMembers()->fake();
-    SyncParliamentMembersJob::dispatchSync();
+    $this->parliament = FakeParliament::make()->withFormerMembers()->fake()->syncMembers();
 
     $this->workspace = Workspace::factory()->create();
     $this->editor = memberOf($this->workspace, WorkspaceRole::Editor);
