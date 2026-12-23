@@ -2,7 +2,7 @@
 
 return [
     'lookup' => [
-        'invalid' => 'Geben Sie eine Geschäftsnummer ein, z. B. 21.426.',
+        'invalid' => 'Gib eine Geschäftsnummer ein, z. B. 21.426.',
     ],
     'result' => [
         'title' => 'Resultat',
@@ -21,14 +21,14 @@ return [
         'person' => ':name, :council: Abstimmungsverhalten in dieser Legislatur und Interessenbindungen.',
     ],
     'subscribe' => [
-        'sent' => 'Wir haben Ihnen eine E-Mail geschickt. Bestätigen Sie darin das Abonnement.',
+        'sent' => 'Wir haben dir eine E-Mail geschickt. Bestätige darin das Abonnement.',
     ],
     'mail' => [
         'confirm' => [
             'subject' => 'Votometer: Abonnement bestätigen',
-            'intro' => 'Sie möchten über Änderungen am Geschäft :affair informiert werden.',
+            'intro' => 'Du möchtest über Änderungen am Geschäft :affair informiert werden.',
             'action' => 'Abonnement bestätigen',
-            'ignore' => 'Wenn Sie das nicht waren, ignorieren Sie diese E-Mail. Ohne Bestätigung löschen wir Ihre Adresse nach sieben Tagen.',
+            'ignore' => 'Wenn du das nicht warst, ignorier diese E-Mail. Ohne Bestätigung löschen wir deine Adresse nach sieben Tagen.',
         ],
         'changed' => [
             'subject' => 'Votometer: Neues zum Geschäft :number',

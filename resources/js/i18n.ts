@@ -4,7 +4,7 @@ import de from '@/locales/de.json';
 export type MessageSchema = typeof de;
 
 /**
- * UI translations. German (Swiss orthography, formal «Sie») is the only
+ * UI translations. German (Swiss orthography, informal «du», D-110) is the only
  * locale in v1; every user-facing string still goes through here so that
  * French can be added later without touching components.
  */

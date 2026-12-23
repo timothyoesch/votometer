@@ -1,12 +1,12 @@
 <?php
 
 return [
-    'outdated' => 'Inzwischen gibt es eine neue Fassung. Bitte lesen Sie sie und bestätigen Sie dann.',
+    'outdated' => 'Inzwischen gibt es eine neue Fassung. Bitte lies sie und bestätige dann.',
     'terms' => [
-        'required' => 'Bitte bestätigen Sie zuerst die Nutzungsbedingungen.',
+        'required' => 'Bitte bestätige zuerst die Nutzungsbedingungen.',
     ],
     'committee' => [
-        'confirm_all' => 'Bitte bestätigen Sie alle Aussagen.',
+        'confirm_all' => 'Bitte bestätige alle Aussagen.',
         'answers_wrong' => 'Nicht alle Fragen sind richtig beantwortet.',
         'accepted' => 'Die Kommissions-Vereinbarung ist bestätigt.',
     ],

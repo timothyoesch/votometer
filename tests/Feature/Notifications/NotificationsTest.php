@@ -99,7 +99,7 @@ describe('mentions and replies', function () {
         Notification::assertSentTo($this->reader, MentionedInComment::class, function ($n) {
             $html = ntMail($n, $this->reader);
 
-            return ! str_contains($html, 'Vertrauliches') && ! str_contains($html, 'Pelzimport') && str_contains($html, 'Den Inhalt sehen Sie in Votometer');
+            return ! str_contains($html, 'Vertrauliches') && ! str_contains($html, 'Pelzimport') && str_contains($html, 'Den Inhalt siehst du in Votometer');
         });
     });
 
@@ -331,7 +331,7 @@ describe('the daily digest', function () {
                 && count($digest->sections['followed']) === 1
                 && str_contains($html, 'Zum Geschäft')
                 && ! str_contains($html, 'Von mir')
-                && $digest->toMail($this->reader)->subject === 'Votometer: Ihre Tageszusammenfassung';
+                && $digest->toMail($this->reader)->subject === 'Votometer: Deine Tageszusammenfassung';
         });
         Notification::assertNotSentTo($this->author, DailyDigest::class);
 

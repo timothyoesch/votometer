@@ -3,12 +3,12 @@
 return [
 
     'created' => 'Das Szenario wurde erstellt.',
-    'source_unavailable' => 'Aus dieser Quelle lassen sich keine Haltungen übernehmen. Wählen Sie eine andere.',
+    'source_unavailable' => 'Aus dieser Quelle lassen sich keine Haltungen übernehmen. Wähle eine andere.',
     'main_set' => 'Das Szenario ist jetzt das Hauptszenario.',
     'locked' => 'Das Szenario ist gesperrt.',
     'unlocked' => 'Das Szenario ist entsperrt.',
     'verified' => 'Das Szenario wurde verifiziert.',
     'deleted' => 'Das Szenario wurde gelöscht.',
-    'cannot_delete_main' => 'Das Hauptszenario kann nicht gelöscht werden. Bestimmen Sie zuerst ein anderes Hauptszenario.',
+    'cannot_delete_main' => 'Das Hauptszenario kann nicht gelöscht werden. Bestimme zuerst ein anderes Hauptszenario.',
 
 ];

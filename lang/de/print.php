@@ -3,7 +3,7 @@
 return [
     'print' => 'Drucken',
     'pdf' => 'Als PDF herunterladen',
-    'pdf_unavailable' => 'Das PDF lässt sich gerade nicht erstellen. Drucken Sie die Seite über den Browser.',
+    'pdf_unavailable' => 'Das PDF lässt sich gerade nicht erstellen. Druck die Seite über den Browser.',
     'scenario' => 'Szenario',
     'show' => 'Anzeigen',
     'printed' => 'Gedruckt am :date von :name',

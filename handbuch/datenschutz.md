@@ -4,7 +4,7 @@ title: Datenschutz
 
 # Datenschutz
 
-Einschätzungen darüber, wie Ratsmitglieder abstimmen, und Notizen zu vertraulichen Gesprächen sind heikel. Nach dem Schweizer Datenschutzgesetz gelten Angaben über politische Ansichten als **besonders schützenswerte Personendaten**. Würden sie bekannt, schadete das Ihrer Allianz und den Ratsmitgliedern. Votometer ist darum auf Vertraulichkeit ausgelegt.
+Einschätzungen darüber, wie Ratsmitglieder abstimmen, und Notizen zu vertraulichen Gesprächen sind heikel. Nach dem Schweizer Datenschutzgesetz gelten Angaben über politische Ansichten als **besonders schützenswerte Personendaten**. Würden sie bekannt, schadete das deiner Allianz und den Ratsmitgliedern. Votometer ist darum auf Vertraulichkeit ausgelegt.
 
 ## Was Votometer dafür tut
 
@@ -12,7 +12,7 @@ Einschätzungen darüber, wie Ratsmitglieder abstimmen, und Notizen zu vertrauli
 - **Zugang nur per Einladung.** Es gibt keine öffentliche Registrierung.
 - **Zwei-Faktor-Anmeldung** ist für Inhaber\*innen Pflicht, für den Zugang zu Kommissionsinhalten in einem [Kreis](./kreise.md) ebenfalls, und für alle anderen möglich.
 - **Kommissionsinhalte** sehen nur Mitglieder eines [Kreises](./kreise.md#wer-ihn-sieht) mit aktivem Zugang, und auch sie nur beim Kommissions-Entscheid selbst. Das Protokoll hält dazu nur Kennungen fest, keine Titel oder Namen.
-- **Sparsame E-Mails.** Einladungen enthalten nur einen Link. [Benachrichtigungen](./benachrichtigungen.md) zu Erwähnungen und Antworten enthalten den Kommentar, bei Kontaktprotokollen und Kommissionsinhalten aber nur einen Link; die Betreffzeilen verraten nichts. Die Tageszusammenfassung ist freiwillig und enthält nie Kommissionsinhalte. Jede E-Mail führt zu den Einstellungen, wo Sie sie abbestellen können.
+- **Sparsame E-Mails.** Einladungen enthalten nur einen Link. [Benachrichtigungen](./benachrichtigungen.md) zu Erwähnungen und Antworten enthalten den Kommentar, bei Kontaktprotokollen und Kommissionsinhalten aber nur einen Link; die Betreffzeilen verraten nichts. Die Tageszusammenfassung ist freiwillig und enthält nie Kommissionsinhalte. Jede E-Mail führt zu den Einstellungen, wo du sie abbestellen kannst.
 - **Kein Tracking.** Keine Werbung, keine Analyse-Dienste, keine Schriften oder Skripte von fremden Servern. Auch dieses Handbuch lädt nichts von aussen.
 - **Dokumente** liegen nicht öffentlich auf dem Server, sondern werden nur Mitgliedern des Arbeitsbereichs und den Gästen des jeweiligen Geschäfts ausgeliefert.
 - **Nachvollziehbar.** Jede Änderung einer Haltung wird mit Person und Zeitpunkt festgehalten. Wichtige Vorgänge wie Einladungen, Rollenwechsel, Sperren und Löschungen werden protokolliert.
@@ -20,19 +20,19 @@ Einschätzungen darüber, wie Ratsmitglieder abstimmen, und Notizen zu vertrauli
 
 ## Was Gäste sehen
 
-[Gäste](./gaeste.md) haben kein Konto. Sie erhalten ihren Zugang über einen Link, den jemand aus Ihrem Arbeitsbereich erstellt. Sie sehen alles zu diesem einen Geschäft, auch Notizen und Kontaktprotokolle, und alle Szenarien, aber nichts von anderen Geschäften, keine allgemeinen Notizen zu Ratsmitgliedern und keine Kommissions-Entscheide.
+[Gäste](./gaeste.md) haben kein Konto. Sie erhalten ihren Zugang über einen Link, den jemand aus deinem Arbeitsbereich erstellt. Sie sehen alles zu diesem einen Geschäft, auch Notizen und Kontaktprotokolle, und alle Szenarien, aber nichts von anderen Geschäften, keine allgemeinen Notizen zu Ratsmitgliedern und keine Kommissions-Entscheide.
 
 Votometer speichert von Gästen den Namen, den sie angeben, ihre Beiträge und wann sie zuletzt aktiv waren. Ein Cookie im Browser hält den Zugang offen. Es dient keinem anderen Zweck.
 
-Wer den Link hat, kann beitreten. Behandeln Sie ihn darum wie einen Schlüssel: Geben Sie ihn gezielt weiter, setzen Sie ein Ablaufdatum oder eine Höchstzahl, und ziehen Sie ihn zurück, wenn Sie ihn nicht mehr brauchen.
+Wer den Link hat, kann beitreten. Behandle ihn darum wie einen Schlüssel: Gib ihn gezielt weiter, setz ein Ablaufdatum oder eine Höchstzahl, und zieh ihn zurück, wenn du ihn nicht mehr brauchst.
 
-## Was Sie selbst tun können
+## Was du selbst tun kannst
 
-- **Schreiben Sie sachlich.** Halten Sie fest, was für die Arbeit nötig ist, und vermeiden Sie persönliche Wertungen über Ratsmitglieder.
-- **Laden Sie gezielt ein.** Geben Sie Personen, die nur mitlesen sollen, die Rolle Leser\*in.
-- **Räumen Sie auf.** Entfernen Sie Personen, die nicht mehr zur Allianz gehören, über die Seite **Mitglieder**.
-- **Richten Sie die Zwei-Faktor-Anmeldung ein**, auch wenn sie für Ihre Rolle nicht Pflicht ist.
-- **Teilen Sie keine Bildschirmfotos** der Zählung ausserhalb der Allianz.
+- **Schreib sachlich.** Halte fest, was für die Arbeit nötig ist, und vermeide persönliche Wertungen über Ratsmitglieder.
+- **Lade gezielt ein.** Gib Personen, die nur mitlesen sollen, die Rolle Leser\*in.
+- **Räum auf.** Entferne Personen, die nicht mehr zur Allianz gehören, über die Seite **Mitglieder**.
+- **Richte die Zwei-Faktor-Anmeldung ein**, auch wenn sie für deine Rolle nicht Pflicht ist.
+- **Teile keine Bildschirmfotos** der Zählung ausserhalb der Allianz.
 
 ## Öffentliche Abonnements
 

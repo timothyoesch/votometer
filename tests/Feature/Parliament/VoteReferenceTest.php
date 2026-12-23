@@ -48,8 +48,8 @@ it('reads affair and number', function (string $pasted, ?string $affair = '25.05
 it('says what is wrong', function (string $pasted, string $message) {
     expect(fn () => VoteReference::parse($pasted))->toThrow(VoteReferenceException::class, $message);
 })->with([
-    'nothing' => ['', 'Fügen Sie den Verweis aus dem Amtlichen Bulletin ein, zum Beispiel «25.059/31147».'],
-    'only invisible characters' => [" \u{200B}\u{00A0}", 'Fügen Sie den Verweis aus dem Amtlichen Bulletin ein'],
+    'nothing' => ['', 'Füg den Verweis aus dem Amtlichen Bulletin ein, zum Beispiel «25.059/31147».'],
+    'only invisible characters' => [" \u{200B}\u{00A0}", 'Füg den Verweis aus dem Amtlichen Bulletin ein'],
     'words' => ['Gesamtabstimmung', 'Darin ist keine Abstimmungsnummer zu erkennen. Sie steht im Amtlichen Bulletin beim Wort «namentlich» und sieht so aus: «25.059/31147».'],
     'a passage without the link' => ['Für den Antrag der Minderheit ... 127 Stimmen', 'Darin ist keine Abstimmungsnummer zu erkennen'],
     'a date' => ['17.09.2025', 'Darin ist keine Abstimmungsnummer zu erkennen'],
@@ -59,10 +59,10 @@ it('says what is wrong', function (string $pasted, string $message) {
     'only the affair' => ['25.059', '«25.059» ist nur die Nummer des Geschäfts. Es fehlt die Nummer der Abstimmung nach dem Schrägstrich, zum Beispiel «25.059/31147».'],
     'copied up to the slash' => ['namentlich - nominatif: 25.059/', 'Es fehlt die Nummer der Abstimmung'],
     'the next affair is no number' => ['25.059/ 25.058/', '«25.059» ist nur die Nummer des Geschäfts.'],
-    'two votes' => ['25.059/31147 und 25.059/31148', 'Der Text enthält mehrere Abstimmungen: 25.059/31147, 25.059/31148. Fügen Sie nur eine davon ein.'],
+    'two votes' => ['25.059/31147 und 25.059/31148', 'Der Text enthält mehrere Abstimmungen: 25.059/31147, 25.059/31148. Füg nur eine davon ein.'],
     'two affairs' => ['25.059/31147, 25.058/31147', 'Der Text enthält mehrere Abstimmungen: 25.059/31147, 25.058/31147.'],
     'text and address of different votes' => ['25.059/31148 '.NR_RECORD, 'Der Text enthält mehrere Abstimmungen: 25.059/31148, 31147.'],
-    'page of the affair' => ['https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20250059', 'Dieser Link führt nicht zu einem Abstimmungsprotokoll. Kopieren Sie im Amtlichen Bulletin den Link, der mit «namentlich» beginnt.'],
+    'page of the affair' => ['https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20250059', 'Dieser Link führt nicht zu einem Abstimmungsprotokoll. Kopiere im Amtlichen Bulletin den Link, der mit «namentlich» beginnt.'],
     'page of the Bulletin' => ['https://www.parlament.ch/de/ratsbetrieb/amtliches-bulletin/amtliches-bulletin-die-verhandlungen?SubjectId=69108#votum21', 'Dieser Link führt nicht zu einem Abstimmungsprotokoll'],
     'another site with the same path' => ['https://parlament.ch.example.com/poly/Abstimmung/52/out/vote_52_31147.pdf', 'Dieser Link führt nicht zu einem Abstimmungsprotokoll'],
 ]);

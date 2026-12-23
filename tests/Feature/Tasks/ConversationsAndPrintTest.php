@@ -180,7 +180,7 @@ describe('the print view', function () {
 
         $this->actingAs($this->me)->get(route('workspaces.affairs.votes.print.pdf', [$this->workspace, $this->affair, $this->soon]))
             ->assertRedirect($this->url);
-        $this->get($this->url)->assertSee('Drucken Sie die Seite über den Browser');
+        $this->get($this->url)->assertSee('Druck die Seite über den Browser');
 
         // Without Gotenberg, no PDF link at all.
         config(['votometer.gotenberg.url' => null]);

@@ -6,10 +6,10 @@ draft: Entwurf – rechtliche Prüfung ausstehend
 
 Die Beratungen der Kommissionen sind vertraulich. Insbesondere wird nicht bekannt gegeben, wie einzelne Mitglieder Stellung genommen oder abgestimmt haben (Art. 47 Parlamentsgesetz).
 
-In Votometer können Sie verfolgen, wie eine Kommission voraussichtlich entscheidet. Das funktioniert nur, wenn alle im Kreis dieselben Regeln einhalten:
+In Votometer kannst du verfolgen, wie eine Kommission voraussichtlich entscheidet. Das funktioniert nur, wenn alle im Kreis dieselben Regeln einhalten:
 
 - Votometer enthält **Erwartungen**, nie Inhalte aus der Sitzung.
-- Nach dem Entscheid erfassen Sie nur das **offizielle Gesamtergebnis**, nie einzelne Stimmen.
-- Was Sie in einem Kreis sehen, bleibt im Kreis.
+- Nach dem Entscheid erfasst du nur das **offizielle Gesamtergebnis**, nie einzelne Stimmen.
+- Was du in einem Kreis siehst, bleibt im Kreis.
 
-Lesen Sie die folgenden Aussagen und bestätigen Sie sie. Danach beantworten Sie drei Fragen aus der Praxis.
+Lies die folgenden Aussagen und bestätige sie. Danach beantwortest du drei Fragen aus der Praxis.

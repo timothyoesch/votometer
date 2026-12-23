@@ -29,7 +29,7 @@
         "search": "Suchen",
         "searchPlaceholder": "Suchen …",
         "searching": "Wird gesucht …",
-        "searchFailed": "Die Suche hat nicht geklappt. Bitte versuchen Sie es noch einmal.",
+        "searchFailed": "Die Suche hat nicht geklappt. Bitte versuch es noch einmal.",
         "noMatches": "Keine Treffer",
         "all": "Alle",
         "none": "Keine",
@@ -77,8 +77,8 @@
         "handbook": "Handbuch",
         "readHandbook": "Handbuch lesen",
         "hero": {
-            "title": "Die Stimmenzählung Ihrer Allianz – gemeinsam statt in Excel",
-            "lead": "Votometer zeigt für jede Abstimmung im National- und Ständerat, wie die Ratsmitglieder voraussichtlich stimmen, wer schon kontaktiert wurde und wo die Mehrheit noch fehlt. Alle in Ihrer Allianz arbeiten an derselben Liste, und jede Änderung ist sofort bei allen sichtbar.",
+            "title": "Die Stimmenzählung deiner Allianz – gemeinsam statt in Excel",
+            "lead": "Votometer zeigt für jede Abstimmung im National- und Ständerat, wie die Ratsmitglieder voraussichtlich stimmen, wer schon kontaktiert wurde und wo die Mehrheit noch fehlt. Alle in deiner Allianz arbeiten an derselben Liste, und jede Änderung ist sofort bei allen sichtbar.",
             "exampleLabel": "Beispiel einer Stimmenzählung im Nationalrat",
             "exampleTitle": "Nationalrat, 200 Sitze",
             "exampleNote": "Beispiel",
@@ -99,13 +99,13 @@
             "count": {
                 "tab": "Zählung",
                 "title": "Wissen, ob es reicht",
-                "text": "Die Zählung zeigt, welches Ergebnis Sie erwarten und wie viele Stimmen noch fehlen. Sie rechnet bei jeder Änderung neu.",
+                "text": "Die Zählung zeigt, welches Ergebnis du erwartest und wie viele Stimmen noch fehlen. Sie rechnet bei jeder Änderung neu.",
                 "alt": "Zählung einer Abstimmung: 86 Ja zu 90 Nein, es fehlen 5 Stimmen. Darunter die Liste der Ratsmitglieder mit ihrer Haltung."
             },
             "seats": {
                 "tab": "Sitzplan",
                 "title": "Der ganze Saal auf einen Blick",
-                "text": "Im Sitzplan sehen Sie, wer wo sitzt und wie die Person voraussichtlich stimmt. Ein Klick ändert die Haltung.",
+                "text": "Im Sitzplan siehst du, wer wo sitzt und wie die Person voraussichtlich stimmt. Ein Klick ändert die Haltung.",
                 "alt": "Sitzplan des Nationalrats. Jeder Sitz ist nach der erwarteten Haltung eingefärbt."
             },
             "contacts": {
@@ -117,35 +117,35 @@
             "scenarios": {
                 "tab": "Szenarien",
                 "title": "Durchspielen, was wäre, wenn",
-                "text": "Legen Sie Varianten der Zählung an und vergleichen Sie bis zu vier davon. Sie sehen sofort, auf wen es ankommt.",
+                "text": "Leg Varianten der Zählung an und vergleiche bis zu vier davon. Du siehst sofort, auf wen es ankommt.",
                 "alt": "Vergleich der Szenarien «Hauptszenario» und «Pessimistisch» mit den Ratsmitgliedern, die unterschiedlich eingeschätzt sind."
             },
             "result": {
                 "tab": "Resultat",
-                "title": "Sehen, wie gut Sie lagen",
-                "text": "Verknüpfen Sie nach der Abstimmung das offizielle Resultat. Votometer zeigt Ihre Trefferquote und wer überrascht hat.",
+                "title": "Sehen, wie gut du lagst",
+                "text": "Verknüpfe nach der Abstimmung das offizielle Resultat. Votometer zeigt deine Trefferquote und wer überrascht hat.",
                 "alt": "Offizielles Resultat mit 101 Ja zu 79 Nein. Das Hauptszenario hat eine Trefferquote von 85 Prozent."
             },
             "guests": {
                 "tab": "Gäste",
                 "title": "Andere mitarbeiten lassen, ohne Konto",
-                "text": "Mit einem Einladungslink helfen Partner*innen bei einem einzelnen Geschäft mit. Sie behalten den Überblick und können den Zugang jederzeit beenden.",
+                "text": "Mit einem Einladungslink helfen Partner*innen bei einem einzelnen Geschäft mit. Du behältst den Überblick und kannst den Zugang jederzeit beenden.",
                 "alt": "Bereich «Gäste» eines Geschäfts mit zwei Einladungslinks und den beigetretenen Personen."
             }
         },
         "compare": {
-            "title": "Kommt Ihnen das bekannt vor?",
+            "title": "Kommt dir das bekannt vor?",
             "beforeTitle": "Bisher",
             "afterTitle": "Mit Votometer",
             "before": {
                 "files": "Eine Excel-Liste pro Abstimmung, per E-Mail hin- und hergeschickt. Welche Version ist die aktuelle?",
                 "contacts": "Wer mit wem gesprochen hat, steht in Notizen, in Mails oder nur im Kopf.",
-                "roster": "Neue Ratsmitglieder, Fraktionswechsel und Sitzplätze tragen Sie von Hand nach.",
-                "majority": "Ob es für eine Mehrheit reicht, rechnen Sie selbst nach."
+                "roster": "Neue Ratsmitglieder, Fraktionswechsel und Sitzplätze trägst du von Hand nach.",
+                "majority": "Ob es für eine Mehrheit reicht, rechnest du selbst nach."
             },
             "after": {
                 "live": "Eine Liste für alle. Änderungen erscheinen sofort bei allen, ohne Speichern und Verschicken.",
-                "contacts": "Gespräche halten Sie direkt beim Ratsmitglied fest, zusammen mit der Einschätzung, die daraus folgt.",
+                "contacts": "Gespräche hältst du direkt beim Ratsmitglied fest, zusammen mit der Einschätzung, die daraus folgt.",
                 "roster": "Ratsmitglieder, Fraktionen, Parteien und Sitzordnung kommen jede Nacht direkt vom Parlament.",
                 "majority": "Dafür, dagegen und offen werden laufend gezählt, auch die Mehrheit, die es braucht."
             }
@@ -154,17 +154,17 @@
             "title": "So funktioniert es",
             "import": {
                 "title": "Geschäft importieren",
-                "text": "Geben Sie die Geschäftsnummer ein, zum Beispiel 21.426. Titel, Texte, Vorlagen und Themen kommen aus Curia Vista."
+                "text": "Gib die Geschäftsnummer ein, zum Beispiel 21.426. Titel, Texte, Vorlagen und Themen kommen aus Curia Vista."
             },
             "assess": {
                 "title": "Einschätzen",
-                "text": "Legen Sie für jedes Ratsmitglied fest, wie es voraussichtlich stimmt: Ja, eher Ja, Enthaltung, eher Nein oder Nein. Eine ganze Fraktion setzen Sie auf einmal."
+                "text": "Leg für jedes Ratsmitglied fest, wie es voraussichtlich stimmt: Ja, eher Ja, Enthaltung, eher Nein oder Nein. Eine ganze Fraktion setzt du auf einmal."
             },
             "follow": {
                 "title": "Nachfassen",
-                "text": "Sehen Sie, wer noch offen ist und wer sich darum kümmert. In Szenarien spielen Sie durch, was passiert, wenn einzelne umschwenken."
+                "text": "Sieh, wer noch offen ist und wer sich darum kümmert. In Szenarien spielst du durch, was passiert, wenn einzelne umschwenken."
             },
-            "views": "Die Zählung sehen Sie als Liste, nach Fraktion, nach Haltung, nach Kanton oder im Sitzplan des Saals – auch auf dem Telefon."
+            "views": "Die Zählung siehst du als Liste, nach Fraktion, nach Haltung, nach Kanton oder im Sitzplan des Saals – auch auf dem Telefon."
         },
         "privacy": {
             "title": "Vertraulich, weil es politisch heikel ist",
@@ -188,7 +188,7 @@
         },
         "access": {
             "title": "Zugang per Einladung",
-            "text": "Eine öffentliche Registrierung gibt es nicht. Sie erhalten eine Einladung per E-Mail von jemandem aus Ihrem Arbeitsbereich und legen dabei Ihr Konto an. Wer nur bei einem einzelnen Geschäft mithilft, braucht kein Konto: Ein Einladungslink genügt."
+            "text": "Eine öffentliche Registrierung gibt es nicht. Du erhältst eine Einladung per E-Mail von jemandem aus deinem Arbeitsbereich und legst dabei dein Konto an. Wer nur bei einem einzelnen Geschäft mithilft, braucht kein Konto: Ein Einladungslink genügt."
         },
         "lookup": {
             "title": "Ein Geschäft nachschlagen",
@@ -199,8 +199,8 @@
     "auth": {
         "login": {
             "pageTitle": "Anmelden",
-            "title": "Bei Ihrem Konto anmelden",
-            "description": "Geben Sie Ihre E-Mail-Adresse und Ihr Passwort ein.",
+            "title": "Bei deinem Konto anmelden",
+            "description": "Gib deine E-Mail-Adresse und dein Passwort ein.",
             "forgotPassword": "Passwort vergessen?",
             "remember": "Angemeldet bleiben",
             "submit": "Anmelden",
@@ -209,32 +209,32 @@
         "forgotPassword": {
             "pageTitle": "Passwort vergessen",
             "title": "Passwort vergessen",
-            "description": "Geben Sie Ihre E-Mail-Adresse ein. Wir senden Ihnen einen Link zum Zurücksetzen des Passworts.",
+            "description": "Gib deine E-Mail-Adresse ein. Wir senden dir einen Link zum Zurücksetzen des Passworts.",
             "submit": "Link zum Zurücksetzen senden",
             "returnTo": "Oder zurück zur",
             "loginLink": "Anmeldung"
         },
         "unverifiedBanner": {
-            "text": "Ihre E-Mail-Adresse ist noch nicht bestätigt. Bitte klicken Sie auf den Link in der E-Mail, die wir Ihnen geschickt haben. Bis dahin können Sie keinen Arbeitsbereich erstellen und nicht Inhaber*in werden.",
+            "text": "Deine E-Mail-Adresse ist noch nicht bestätigt. Bitte klick auf den Link in der E-Mail, die wir dir geschickt haben. Bis dahin kannst du keinen Arbeitsbereich erstellen und nicht Inhaber*in werden.",
             "resend": "E-Mail erneut senden",
-            "sent": "Gesendet. Bitte prüfen Sie Ihr Postfach."
+            "sent": "Gesendet. Bitte prüf dein Postfach."
         },
         "activate": {
             "pageTitle": "Konto aktivieren",
             "title": "Konto aktivieren",
-            "description": "Legen Sie Ihr Passwort fest. Danach melden Sie sich damit an.",
+            "description": "Leg dein Passwort fest. Danach meldest du dich damit an.",
             "submit": "Passwort festlegen"
         },
         "resetPassword": {
             "pageTitle": "Passwort zurücksetzen",
             "title": "Passwort zurücksetzen",
-            "description": "Bitte geben Sie Ihr neues Passwort ein.",
+            "description": "Bitte gib dein neues Passwort ein.",
             "submit": "Passwort zurücksetzen"
         },
         "confirmPassword": {
             "pageTitle": "Passwort bestätigen",
             "title": "Passwort bestätigen",
-            "description": "Dies ist ein geschützter Bereich. Bitte bestätigen Sie Ihr Passwort, bevor Sie fortfahren.",
+            "description": "Dies ist ein geschützter Bereich. Bitte bestätige dein Passwort, bevor du fortfährst.",
             "submit": "Passwort bestätigen",
             "withPasskey": "Mit Passkey bestätigen",
             "withPasskeyLoading": "Wird bestätigt …",
@@ -243,18 +243,18 @@
         "verifyEmail": {
             "pageTitle": "E-Mail-Bestätigung",
             "title": "E-Mail-Adresse bestätigen",
-            "description": "Bitte bestätigen Sie Ihre E-Mail-Adresse über den Link, den wir Ihnen soeben gesendet haben.",
-            "linkSent": "Ein neuer Bestätigungslink wurde an die E-Mail-Adresse gesendet, die Sie bei der Registrierung angegeben haben.",
+            "description": "Bitte bestätige deine E-Mail-Adresse über den Link, den wir dir soeben gesendet haben.",
+            "linkSent": "Ein neuer Bestätigungslink wurde an die E-Mail-Adresse gesendet, die du bei der Registrierung angegeben hast.",
             "resend": "Bestätigungs-E-Mail erneut senden"
         },
         "twoFactorChallenge": {
             "pageTitle": "Zwei-Faktor-Authentifizierung",
             "codeTitle": "Authentifizierungscode",
-            "codeDescription": "Geben Sie den Code aus Ihrer Authenticator-App ein.",
+            "codeDescription": "Gib den Code aus deiner Authenticator-App ein.",
             "recoveryTitle": "Wiederherstellungscode",
-            "recoveryDescription": "Bestätigen Sie den Zugriff auf Ihr Konto mit einem Ihrer Wiederherstellungscodes.",
+            "recoveryDescription": "Bestätige den Zugriff auf dein Konto mit einem deiner Wiederherstellungscodes.",
             "recoveryPlaceholder": "Wiederherstellungscode eingeben",
-            "orYouCan": "oder Sie können",
+            "orYouCan": "oder du kannst",
             "useRecoveryCode": "sich mit einem Wiederherstellungscode anmelden",
             "useAuthCode": "sich mit einem Authentifizierungscode anmelden"
         },
@@ -266,7 +266,7 @@
     },
     "settings": {
         "title": "Einstellungen",
-        "description": "Verwalten Sie Ihr Profil und Ihre Kontoeinstellungen.",
+        "description": "Verwalte dein Profil und deine Kontoeinstellungen.",
         "nav": {
             "profile": "Profil",
             "security": "Sicherheit",
@@ -276,56 +276,56 @@
         "profile": {
             "pageTitle": "Profileinstellungen",
             "heading": "Profil",
-            "description": "Ändern Sie Ihren Namen und Ihre E-Mail-Adresse.",
-            "unverified": "Ihre E-Mail-Adresse ist noch nicht bestätigt.",
-            "resendVerification": "Klicken Sie hier, um die Bestätigungs-E-Mail erneut zu senden.",
-            "verificationSent": "Ein neuer Bestätigungslink wurde an Ihre E-Mail-Adresse gesendet."
+            "description": "Ändere deinen Namen und deine E-Mail-Adresse.",
+            "unverified": "Deine E-Mail-Adresse ist noch nicht bestätigt.",
+            "resendVerification": "Klick hier, um die Bestätigungs-E-Mail erneut zu senden.",
+            "verificationSent": "Ein neuer Bestätigungslink wurde an deine E-Mail-Adresse gesendet."
         },
         "security": {
             "pageTitle": "Sicherheitseinstellungen",
             "passwordHeading": "Passwort ändern",
-            "passwordDescription": "Verwenden Sie ein langes, zufälliges Passwort, damit Ihr Konto sicher bleibt."
+            "passwordDescription": "Verwende ein langes, zufälliges Passwort, damit dein Konto sicher bleibt."
         },
         "appearance": {
             "pageTitle": "Darstellung",
-            "description": "Passen Sie die Darstellung für Ihr Konto an.",
+            "description": "Pass die Darstellung für dein Konto an.",
             "light": "Hell",
             "dark": "Dunkel",
             "system": "System"
         },
         "deleteAccount": {
             "heading": "Konto löschen",
-            "description": "Löschen Sie Ihr Konto und alle zugehörigen Daten.",
-            "warning": "Bitte gehen Sie vorsichtig vor. Dies kann nicht rückgängig gemacht werden.",
+            "description": "Lösche dein Konto und alle zugehörigen Daten.",
+            "warning": "Bitte geh vorsichtig vor. Dies kann nicht rückgängig gemacht werden.",
             "button": "Konto löschen",
-            "confirmTitle": "Möchten Sie Ihr Konto wirklich löschen?",
-            "confirmDescription": "Wenn Ihr Konto gelöscht wird, werden auch alle zugehörigen Daten endgültig gelöscht. Bitte geben Sie Ihr Passwort ein, um zu bestätigen, dass Sie Ihr Konto endgültig löschen möchten."
+            "confirmTitle": "Möchtest du dein Konto wirklich löschen?",
+            "confirmDescription": "Wenn dein Konto gelöscht wird, werden auch alle zugehörigen Daten endgültig gelöscht. Bitte gib dein Passwort ein, um zu bestätigen, dass du dein Konto endgültig löschen möchtest."
         }
     },
     "twoFactor": {
         "heading": "Zwei-Faktor-Authentifizierung",
-        "description": "Verwalten Sie Ihre Einstellungen für die Zwei-Faktor-Authentifizierung.",
-        "disabledText": "Wenn Sie die Zwei-Faktor-Authentifizierung aktivieren, werden Sie bei der Anmeldung nach einem Code gefragt. Diesen Code erhalten Sie von einer TOTP-fähigen App auf Ihrem Telefon.",
-        "enabledText": "Bei der Anmeldung werden Sie nach einem zufälligen Code gefragt, den Sie in der TOTP-fähigen App auf Ihrem Telefon finden.",
+        "description": "Verwalte deine Einstellungen für die Zwei-Faktor-Authentifizierung.",
+        "disabledText": "Wenn du die Zwei-Faktor-Authentifizierung aktivierst, wirst du bei der Anmeldung nach einem Code gefragt. Diesen Code erhältst du von einer TOTP-fähigen App auf deinem Telefon.",
+        "enabledText": "Bei der Anmeldung wirst du nach einem zufälligen Code gefragt, den du in der TOTP-fähigen App auf deinem Telefon findest.",
         "continueSetup": "Einrichtung fortsetzen",
         "enable": "2FA aktivieren",
         "disable": "2FA deaktivieren",
         "setup": {
             "enabledTitle": "Zwei-Faktor-Authentifizierung aktiviert",
-            "enabledDescription": "Die Zwei-Faktor-Authentifizierung ist jetzt aktiviert. Scannen Sie den QR-Code oder geben Sie den Schlüssel in Ihrer Authenticator-App ein.",
+            "enabledDescription": "Die Zwei-Faktor-Authentifizierung ist jetzt aktiviert. Scanne den QR-Code oder gib den Schlüssel in deiner Authenticator-App ein.",
             "verifyTitle": "Authentifizierungscode prüfen",
-            "verifyDescription": "Geben Sie den 6-stelligen Code aus Ihrer Authenticator-App ein.",
+            "verifyDescription": "Gib den 6-stelligen Code aus deiner Authenticator-App ein.",
             "enableTitle": "Zwei-Faktor-Authentifizierung aktivieren",
-            "enableDescription": "Scannen Sie den QR-Code oder geben Sie den Schlüssel in Ihrer Authenticator-App ein, um die Einrichtung abzuschliessen.",
-            "manualEntry": "oder geben Sie den Code manuell ein"
+            "enableDescription": "Scanne den QR-Code oder gib den Schlüssel in deiner Authenticator-App ein, um die Einrichtung abzuschliessen.",
+            "manualEntry": "oder gib den Code manuell ein"
         },
         "recovery": {
             "title": "2FA-Wiederherstellungscodes",
-            "description": "Mit Wiederherstellungscodes erhalten Sie wieder Zugriff, wenn Sie Ihr 2FA-Gerät verlieren. Bewahren Sie sie in einem sicheren Passwortmanager auf.",
+            "description": "Mit Wiederherstellungscodes erhältst du wieder Zugriff, wenn du dein 2FA-Gerät verlierst. Bewahre sie in einem sicheren Passwortmanager auf.",
             "show": "Wiederherstellungscodes anzeigen",
             "hide": "Wiederherstellungscodes verbergen",
             "regenerate": "Codes neu erzeugen",
-            "hint": "Jeder Wiederherstellungscode kann einmal verwendet werden und wird danach entfernt. Wenn Sie weitere benötigen, klicken Sie oben auf «Codes neu erzeugen»."
+            "hint": "Jeder Wiederherstellungscode kann einmal verwendet werden und wird danach entfernt. Wenn du weitere brauchst, klick oben auf «Codes neu erzeugen»."
         },
         "errors": {
             "qrCode": "Der QR-Code konnte nicht geladen werden.",
@@ -335,20 +335,20 @@
     },
     "passkeys": {
         "heading": "Passkeys",
-        "description": "Verwalten Sie Ihre Passkeys für die Anmeldung ohne Passwort.",
+        "description": "Verwalte deine Passkeys für die Anmeldung ohne Passwort.",
         "empty": "Noch keine Passkeys",
-        "emptyHint": "Fügen Sie einen Passkey hinzu, um sich ohne Passwort anzumelden.",
+        "emptyHint": "Füg einen Passkey hinzu, um dich ohne Passwort anzumelden.",
         "added": "Hinzugefügt {when}",
         "lastUsed": "Zuletzt verwendet {when}",
         "removeTitle": "Passkey entfernen",
-        "removeDescription": "Möchten Sie den Passkey «{name}» wirklich entfernen? Sie können sich danach nicht mehr damit anmelden.",
+        "removeDescription": "Möchtest du den Passkey «{name}» wirklich entfernen? Du kannst dich danach nicht mehr damit anmelden.",
         "removing": "Wird entfernt …",
         "remove": "Passkey entfernen",
         "notSupported": "Dieser Browser unterstützt keine Passkeys.",
         "add": "Passkey hinzufügen",
         "name": "Name des Passkeys",
         "namePlaceholder": "z. B. MacBook Pro, iPhone",
-        "nameHint": "Ein Name hilft Ihnen, diesen Passkey später zu erkennen.",
+        "nameHint": "Ein Name hilft dir, diesen Passkey später zu erkennen.",
         "registering": "Wird registriert …",
         "register": "Passkey registrieren",
         "defaultNameJoiner": " auf "
@@ -356,24 +356,24 @@
     "workspaces": {
         "index": {
             "pageTitle": "Arbeitsbereiche",
-            "heading": "Ihre Arbeitsbereiche",
-            "description": "In einem Arbeitsbereich arbeiten Sie mit Ihrer Koalition zusammen. Inhalte sind nur für dessen Mitglieder sichtbar.",
-            "empty": "Sie sind noch in keinem Arbeitsbereich. Erstellen Sie einen oder lassen Sie sich von einer*m Inhaber*in oder Bearbeiter*in einladen.",
+            "heading": "Deine Arbeitsbereiche",
+            "description": "In einem Arbeitsbereich arbeitest du mit deiner Koalition zusammen. Inhalte sind nur für dessen Mitglieder sichtbar.",
+            "empty": "Du bist noch in keinem Arbeitsbereich. Erstelle einen oder lass dich von einer*m Inhaber*in oder Bearbeiter*in einladen.",
             "membersCount": "{count} Mitglied | {count} Mitglieder",
-            "yourRole": "Ihre Rolle: {role}",
+            "yourRole": "Deine Rolle: {role}",
             "open": "Öffnen"
         },
         "create": {
             "heading": "Neuer Arbeitsbereich",
-            "description": "Sie werden Inhaber*in und können danach weitere Personen einladen.",
+            "description": "Du wirst Inhaber*in und kannst danach weitere Personen einladen.",
             "placeholder": "z. B. Allianz Klimaschutz",
             "submit": "Arbeitsbereich erstellen"
         },
         "show": {
-            "yourRole": "Ihre Rolle: {role}",
+            "yourRole": "Deine Rolle: {role}",
             "membersCount": "{count} Mitglied | {count} Mitglieder",
             "emptyTitle": "Noch keine Geschäfte",
-            "emptyText": "Importieren Sie das erste Geschäft mit seiner Nummer (z. B. 21.426) oder erfassen Sie es von Hand. Danach können Sie Entscheide planen.",
+            "emptyText": "Importiere das erste Geschäft mit seiner Nummer (z. B. 21.426) oder erfasse es von Hand. Danach kannst du Entscheide planen.",
             "upcomingVotes": "Nächste Entscheide",
             "noUpcomingVotes": "Keine geplanten Entscheide.",
             "recentAffairs": "Zuletzt geändert",
@@ -387,14 +387,14 @@
             "committeeWork": {
                 "heading": "Kommissionsarbeit",
                 "label": "Kommissionsarbeit einschalten",
-                "description": "Mit Kreisen verfolgen Sie, wie Kommissionen voraussichtlich entscheiden. Wer einem Kreis angehört, braucht die Kommissions-Vereinbarung und die Zwei-Faktor-Anmeldung. Ausschalten blendet die Kreise aus, ohne sie zu löschen."
+                "description": "Mit Kreisen verfolgst du, wie Kommissionen voraussichtlich entscheiden. Wer einem Kreis angehört, braucht die Kommissions-Vereinbarung und die Zwei-Faktor-Anmeldung. Ausschalten blendet die Kreise aus, ohne sie zu löschen."
             }
         },
         "members": {
             "pageTitle": "Mitglieder",
             "heading": "Mitglieder",
             "description": "Alle Personen mit Zugriff auf diesen Arbeitsbereich.",
-            "you": "Sie",
+            "you": "Du",
             "joinedAt": "Beigetreten am {date}",
             "role": "Rolle",
             "changeRole": "Rolle von {name} ändern",
@@ -403,7 +403,7 @@
             "removeDescription": "Die Person verliert sofort den Zugriff auf diesen Arbeitsbereich. Ihre bisherigen Einträge bleiben erhalten.",
             "leave": "Arbeitsbereich verlassen",
             "leaveTitle": "Arbeitsbereich verlassen?",
-            "leaveDescription": "Sie verlieren den Zugriff auf diesen Arbeitsbereich. Um zurückzukehren, brauchen Sie eine neue Einladung.",
+            "leaveDescription": "Du verlierst den Zugriff auf diesen Arbeitsbereich. Um zurückzukehren, brauchst du eine neue Einladung.",
             "unverified": "E-Mail nicht bestätigt",
             "unverifiedHelp": "Diese Person ist über einen kopierten Link beigetreten und hat ihre E-Mail-Adresse noch nicht bestätigt. Inhaber*in kann sie erst danach werden."
         },
@@ -425,14 +425,14 @@
             "copied": "Kopiert",
             "title": "Persönlicher Einladungslink",
             "description": "Nur für {email}, gültig bis {date}. Der Link aus der E-Mail bleibt gültig.",
-            "warning": "Geben Sie den Link nur dieser Person weiter, zum Beispiel per Chat. Wer ihn öffnet, kann mit dieser Adresse ein Konto erstellen. Ein neuer Link ersetzt diesen.",
+            "warning": "Gib den Link nur dieser Person weiter, zum Beispiel per Chat. Wer ihn öffnet, kann mit dieser Adresse ein Konto erstellen. Ein neuer Link ersetzt diesen.",
             "sentTitle": "Einladung gesendet",
-            "sentDescription": "Die E-Mail an {email} ist unterwegs. Falls sie nicht ankommt, können Sie den Link auch selbst weitergeben.",
+            "sentDescription": "Die E-Mail an {email} ist unterwegs. Falls sie nicht ankommt, kannst du den Link auch selbst weitergeben.",
             "noLinkForOwners": "Für Einladungen als Inhaber*in gibt es keinen kopierbaren Link, weil Inhaber*innen eine bestätigte E-Mail-Adresse brauchen."
         },
         "committeeAccess": {
             "title": "Zugang zu Kommissionsinhalten",
-            "description": "Sie gehören einem Kreis an. Bevor Sie Kommissionsinhalte sehen, fehlt noch:",
+            "description": "Du gehörst einem Kreis an. Bevor du Kommissionsinhalte siehst, fehlt noch:",
             "agreement": "Kommissions-Vereinbarung bestätigen",
             "twoFactor": "Zwei-Faktor-Anmeldung einrichten"
         }
@@ -440,30 +440,30 @@
     "invitations": {
         "pageTitle": "Einladung",
         "title": "Einladung zu Votometer",
-        "intro": "{inviter} lädt Sie in den Arbeitsbereich «{workspace}» ein.",
-        "introAnonymous": "Sie wurden in den Arbeitsbereich «{workspace}» eingeladen.",
-        "role": "Ihre Rolle: {role}",
+        "intro": "{inviter} lädt dich in den Arbeitsbereich «{workspace}» ein.",
+        "introAnonymous": "Du wurdest in den Arbeitsbereich «{workspace}» eingeladen.",
+        "role": "Deine Rolle: {role}",
         "invalid": {
             "title": "Einladung nicht gültig",
-            "description": "Diese Einladung ist abgelaufen, wurde zurückgezogen oder bereits verwendet. Bitten Sie die einladende Person um eine neue Einladung."
+            "description": "Diese Einladung ist abgelaufen, wurde zurückgezogen oder bereits verwendet. Bitte die einladende Person um eine neue Einladung."
         },
         "accept": {
             "submit": "Einladung annehmen"
         },
         "wrongAccount": {
-            "description": "Sie sind mit einem anderen Konto angemeldet. Die Einladung gilt für {email}. Melden Sie sich ab und mit dieser Adresse wieder an.",
+            "description": "Du bist mit einem anderen Konto angemeldet. Die Einladung gilt für {email}. Melde dich ab und mit dieser Adresse wieder an.",
             "logout": "Abmelden"
         },
         "login": {
-            "description": "Für {email} besteht bereits ein Konto. Melden Sie sich an, um die Einladung anzunehmen."
+            "description": "Für {email} besteht bereits ein Konto. Melde dich an, um die Einladung anzunehmen."
         },
         "register": {
-            "description": "Erstellen Sie Ihr Konto für {email}, um die Einladung anzunehmen.",
-            "copiedLink": "Danach erhalten Sie eine E-Mail, um Ihre Adresse zu bestätigen. Den Arbeitsbereich können Sie sofort nutzen.",
+            "description": "Erstelle dein Konto für {email}, um die Einladung anzunehmen.",
+            "copiedLink": "Danach erhältst du eine E-Mail, um deine Adresse zu bestätigen. Den Arbeitsbereich kannst du sofort nutzen.",
             "submit": "Konto erstellen und beitreten"
         },
         "verifyFirst": {
-            "description": "Bitte bestätigen Sie zuerst Ihre E-Mail-Adresse. Danach können Sie diese Einladung annehmen. Den Link zum Bestätigen finden Sie in der E-Mail, die wir Ihnen nach der Registrierung geschickt haben.",
+            "description": "Bitte bestätige zuerst deine E-Mail-Adresse. Danach kannst du diese Einladung annehmen. Den Link zum Bestätigen findest du in der E-Mail, die wir dir nach der Registrierung geschickt haben.",
             "resend": "Bestätigungs-E-Mail erneut senden"
         }
     },
@@ -471,8 +471,8 @@
         "index": {
             "pageTitle": "Geschäfte",
             "heading": "Geschäfte",
-            "description": "Die Geschäfte, die Ihr Arbeitsbereich verfolgt.",
-            "empty": "Noch keine Geschäfte. Importieren Sie ein Geschäft mit seiner Nummer oder erfassen Sie eines von Hand.",
+            "description": "Die Geschäfte, die dein Arbeitsbereich verfolgt.",
+            "empty": "Noch keine Geschäfte. Importiere ein Geschäft mit seiner Nummer oder erfasse eines von Hand.",
             "noResults": "Keine Geschäfte passen zu diesen Filtern.",
             "new": "Geschäft hinzufügen",
             "searchPlaceholder": "Titel oder Nummer",
@@ -536,7 +536,7 @@
         },
         "votes": {
             "heading": "Entscheide",
-            "empty": "Noch keine Entscheide erfasst. Ein Entscheid ist eine Abstimmung oder ein Antrag, den Sie verfolgen.",
+            "empty": "Noch keine Entscheide erfasst. Ein Entscheid ist eine Abstimmung oder ein Antrag, den du verfolgst.",
             "new": "Entscheid erfassen",
             "ourPosition": "Unsere Position: {position}",
             "rosterDate": "Ratszusammensetzung vom {date}",
@@ -567,7 +567,7 @@
             "url": "Link",
             "file": "PDF-Datei",
             "fileHelp": "Höchstens 20 MB. Wird nur Mitgliedern des Arbeitsbereichs angezeigt.",
-            "linkOrFile": "Geben Sie einen Link an oder laden Sie eine PDF-Datei hoch.",
+            "linkOrFile": "Gib einen Link an oder lade eine PDF-Datei hoch.",
             "modeText": "Text schreiben",
             "modeLink": "Link",
             "modeFile": "Datei hochladen",
@@ -575,7 +575,7 @@
             "text": {
                 "open": "Öffnen",
                 "briefing": "Briefing",
-                "help": "Ein Text, den Sie hier schreiben und gemeinsam bearbeiten. Jede gespeicherte Fassung bleibt erhalten."
+                "help": "Ein Text, den du hier schreibst und gemeinsam bearbeitest. Jede gespeicherte Fassung bleibt erhalten."
             }
         },
         "tabs": {
@@ -600,7 +600,7 @@
         "form": {
             "createTitle": "Entscheid erfassen",
             "type": "Art des Entscheids",
-            "typeHelp": "Ein Antrag hat eine Urheberin oder einen Urheber, einen Text und ein Einreichungsdatum. Eine Abstimmung zählen Sie, ohne einen Antrag zu verfolgen.",
+            "typeHelp": "Ein Antrag hat eine Urheberin oder einen Urheber, einen Text und ein Einreichungsdatum. Eine Abstimmung zählst du, ohne einen Antrag zu verfolgen.",
             "status": "Status",
             "antrag": "Antrag",
             "author": "Eingereicht von",
@@ -625,7 +625,7 @@
             "majorityRuleHelp": "Bei der Ausgabenbremse braucht es die Mehrheit aller Mitglieder (Nationalrat 101, Ständerat 24).",
             "submitCreate": "Entscheid erfassen",
             "submitEdit": "Speichern",
-            "frozenHelp": "Ein offizielles Resultat ist verknüpft. Deshalb lassen sich nur noch Titel, Beschreibung und die Angaben zum Antrag ändern. Für alles andere entfernen Sie zuerst die Verknüpfung auf der Seite des Entscheids.",
+            "frozenHelp": "Ein offizielles Resultat ist verknüpft. Deshalb lassen sich nur noch Titel, Beschreibung und die Angaben zum Antrag ändern. Für alles andere entferne zuerst die Verknüpfung auf der Seite des Entscheids.",
             "decider": "Wer entscheidet?",
             "deciderCouncil": "Rat",
             "deciderCommittee": "Kommission",
@@ -642,7 +642,7 @@
     "labels": {
         "pageTitle": "Labels",
         "heading": "Labels",
-        "description": "Eigene Stichworte Ihres Arbeitsbereichs, z. B. «Kernanliegen» oder «Allianz Tierwohl». Anders als die Themen kommen Labels nicht aus Curia Vista: Sie vergeben sie selbst, direkt auf dem Geschäft oder in der Liste.",
+        "description": "Eigene Stichworte deines Arbeitsbereichs, z. B. «Kernanliegen» oder «Allianz Tierwohl». Anders als die Themen kommen Labels nicht aus Curia Vista: Du vergibst sie selbst, direkt auf dem Geschäft oder in der Liste.",
         "empty": "Noch keine Labels.",
         "name": "Name",
         "color": "Farbe",
@@ -656,7 +656,7 @@
             "searchOrCreate": "Suchen oder neues Label eingeben",
             "none": "Keine passenden Labels.",
             "create": "Label «{name}» erstellen",
-            "help": "Labels sind eigene Stichworte Ihres Arbeitsbereichs; die Themen kommen aus Curia Vista.",
+            "help": "Labels sind eigene Stichworte deines Arbeitsbereichs; die Themen kommen aus Curia Vista.",
             "manage": "Labels verwalten"
         },
         "colorPicker": {
@@ -853,9 +853,9 @@
                 "label": "Bedeutet ein Ja dort auch hier ein Ja?",
                 "same": "Ja, Haltungen unverändert übernehmen",
                 "swap": "Nein, Ja und Nein vertauschen",
-                "positionsMatch": "Vorschlag: unverändert, weil Ihre Position in beiden Fällen gleich ist.",
-                "positionsDiffer": "Vorschlag: vertauschen, weil Ihre Position in den beiden Fällen verschieden ist.",
-                "undecided": "Zu diesem Resultat ist keine eindeutige Position von Ihnen bekannt. Vergleichen Sie, was ein Ja bedeutete, und wählen Sie."
+                "positionsMatch": "Vorschlag: unverändert, weil deine Position in beiden Fällen gleich ist.",
+                "positionsDiffer": "Vorschlag: vertauschen, weil deine Position in den beiden Fällen verschieden ist.",
+                "undecided": "Zu diesem Resultat ist keine eindeutige Position von dir bekannt. Vergleiche, was ein Ja bedeutete, und wähle."
             },
             "covered": "Haltungen für {covered} von {total} Ratsmitgliedern:",
             "copies": {
@@ -865,8 +865,8 @@
             },
             "searching": "Wird gesucht …",
             "noMatch": "Nichts gefunden.",
-            "failed": "Die Suche hat nicht geklappt. Versuchen Sie es noch einmal.",
-            "more": "Es gibt noch mehr. Suchen Sie, um die Liste einzugrenzen."
+            "failed": "Die Suche hat nicht geklappt. Versuch es noch einmal.",
+            "more": "Es gibt noch mehr. Such, um die Liste einzugrenzen."
         },
         "verifyHelp": "Bestätigt, dass dieses Szenario dem aktuellen Wissensstand entspricht. Jede spätere Änderung einer Haltung macht die Verifizierung «veraltet».",
         "verifyComment": "Kommentar (optional)",
@@ -881,7 +881,7 @@
         "useAsStart": "Als Ausgangspunkt verwenden",
         "list": {
             "title": "Szenarien",
-            "help": "Wählen Sie 2 bis {max} Szenarien aus, um sie zu vergleichen.",
+            "help": "Wähle 2 bis {max} Szenarien aus, um sie zu vergleichen.",
             "expected": "Erwartet",
             "open": "Offen",
             "changed": "Letzte Änderung",
@@ -896,7 +896,7 @@
         "heading": "Kommentare und Kontakte",
         "affairHelp": "Alle Kommentare zu diesem Geschäft, auch zu seinen Entscheiden, Szenarien und Ratsmitgliedern.",
         "voteHelp": "Kommentare zu diesem Entscheid, seinen Szenarien und zu Ratsmitgliedern in diesem Geschäft.",
-        "placeholder": "Kommentar schreiben … mit {'@'} erwähnen Sie Mitglieder des Arbeitsbereichs",
+        "placeholder": "Kommentar schreiben … mit {'@'} erwähnst du Mitglieder des Arbeitsbereichs",
         "help": "Ctrl/⌘ + Enter sendet. Erwähnte Personen erhalten eine E-Mail ohne Inhalt.",
         "send": "Senden",
         "reply": "Antworten",
@@ -948,7 +948,7 @@
         "addNote": "Notiz hinzufügen",
         "discussion": "Diskussion",
         "discardTitle": "Entwurf verwerfen?",
-        "discardDescription": "Der Text, den Sie geschrieben haben, geht verloren.",
+        "discardDescription": "Der Text, den du geschrieben hast, geht verloren.",
         "discard": "Verwerfen",
         "openPanel": "Diskussion öffnen",
         "noneForFilter": "Keine Kommentare für diesen Filter.",
@@ -958,7 +958,7 @@
         "allPeople": "Alle",
         "filterPerson": "Ratsmitglied",
         "committeeReminder": "Nur eigene Einschätzungen – nichts aus der Sitzung.",
-        "generalNotesReadOnly": "Allgemeine Notizen ergänzen Sie auf der Personenseite, nicht in einem Kommissions-Entscheid."
+        "generalNotesReadOnly": "Allgemeine Notizen ergänzt du auf der Personenseite, nicht in einem Kommissions-Entscheid."
     },
     "people": {
         "open": "Personenseite öffnen →",
@@ -968,7 +968,7 @@
         "hints": "Haltung in ähnlichen Geschäften",
         "noHints": "Keine Einschätzungen in Geschäften mit gleichen Labels oder Themen.",
         "commentsHere": "Kommentare und Kontakte in diesem Geschäft",
-        "assessments": "Haltungen in Ihren Geschäften",
+        "assessments": "Haltungen in deinen Geschäften",
         "assessmentsHelp": "Aus den Hauptszenarien dieses Arbeitsbereichs.",
         "noAssessments": "Noch keine Einschätzungen.",
         "forUs": "dafür",
@@ -996,7 +996,7 @@
         },
         "addNote": "Notiz hinzufügen",
         "unlinkedResults": "Resultate ohne Entscheid",
-        "unlinkedResultsHelp": "Wie die Person in offiziellen Resultaten Ihrer Geschäfte gestimmt hat, die noch mit keinem Entscheid verknüpft sind. Ohne Erwartung zählen sie nicht zur Trefferquote."
+        "unlinkedResultsHelp": "Wie die Person in offiziellen Resultaten deiner Geschäfte gestimmt hat, die noch mit keinem Entscheid verknüpft sind. Ohne Erwartung zählen sie nicht zur Trefferquote."
     },
     "guests": {
         "badge": "Gast",
@@ -1027,7 +1027,7 @@
         "ban": "Sperren",
         "unban": "Sperre aufheben",
         "banTitle": "{name} sperren?",
-        "banDescription": "Der Gast verliert sofort den Zugang. Seine Beiträge bleiben erhalten. Wer den Link noch hat, kann mit einem anderen Browser wieder beitreten – ziehen Sie dafür den Link zurück.",
+        "banDescription": "Der Gast verliert sofort den Zugang. Seine Beiträge bleiben erhalten. Wer den Link noch hat, kann mit einem anderen Browser wieder beitreten – zieh dafür den Link zurück.",
         "form": {
             "warning": "Gäste sehen alles zu diesem Geschäft: die Einschätzungen in allen Szenarien mit Notizen, alle Kommentare und Kontaktprotokolle sowie die Dokumente. Andere Geschäfte und allgemeine Notizen zu Ratsmitgliedern sehen sie nicht.",
             "label": "Bezeichnung",
@@ -1044,33 +1044,33 @@
             "submit": "Link erstellen"
         },
         "created": {
-            "title": "Ihr Einladungslink",
-            "description": "Kopieren Sie den Link jetzt. Er wird aus Sicherheitsgründen nur dieses eine Mal angezeigt.",
+            "title": "Dein Einladungslink",
+            "description": "Kopiere den Link jetzt. Er wird aus Sicherheitsgründen nur dieses eine Mal angezeigt.",
             "copy": "Kopieren",
             "copied": "Kopiert"
         },
         "join": {
             "title": "Einladung",
-            "intro": "{name} lädt Sie ein, bei diesem Geschäft mitzuarbeiten:",
-            "introAnonymous": "Sie sind eingeladen, bei diesem Geschäft mitzuarbeiten:",
-            "canEdit": "Sie können Einschätzungen ändern und kommentieren.",
-            "canRead": "Sie können mitlesen und kommentieren.",
-            "name": "Ihr Name",
+            "intro": "{name} lädt dich ein, bei diesem Geschäft mitzuarbeiten:",
+            "introAnonymous": "Du bist eingeladen, bei diesem Geschäft mitzuarbeiten:",
+            "canEdit": "Du kannst Einschätzungen ändern und kommentieren.",
+            "canRead": "Du kannst mitlesen und kommentieren.",
+            "name": "Dein Name",
             "submit": "Beitreten",
-            "confidential": "Ihr Name steht bei allem, was Sie beitragen. Behandeln Sie die Inhalte vertraulich und geben Sie den Link nicht weiter.",
+            "confidential": "Dein Name steht bei allem, was du beiträgst. Behandle die Inhalte vertraulich und gib den Link nicht weiter.",
             "invalidTitle": "Dieser Link ist nicht gültig",
-            "invalidDescription": "Der Link ist abgelaufen, ausgeschöpft oder wurde zurückgezogen. Bitten Sie die Person, die Sie eingeladen hat, um einen neuen.",
-            "terms": "Mit dem Beitritt halten Sie sich an die {link}.",
+            "invalidDescription": "Der Link ist abgelaufen, ausgeschöpft oder wurde zurückgezogen. Bitte die Person, die dich eingeladen hat, um einen neuen.",
+            "terms": "Mit dem Beitritt hältst du dich an die {link}.",
             "termsLink": "Nutzungsbedingungen"
         },
         "ended": {
-            "title": "Ihr Zugang ist beendet",
-            "description": "Sie haben keinen Zugang mehr zu diesem Geschäft. Wenden Sie sich bei Fragen an die Person, die Sie eingeladen hat."
+            "title": "Dein Zugang ist beendet",
+            "description": "Du hast keinen Zugang mehr zu diesem Geschäft. Wende dich bei Fragen an die Person, die dich eingeladen hat."
         }
     },
     "results": {
         "heading": "Offizielles Resultat",
-        "offer": "Hat der Rat schon abgestimmt? Vergleichen Sie Ihre Erwartungen mit dem offiziellen Resultat.",
+        "offer": "Hat der Rat schon abgestimmt? Vergleiche deine Erwartungen mit dem offiziellen Resultat.",
         "rest": "{abstain} Enthaltungen, {absent} nicht teilgenommen",
         "outcomes": {
             "accepted": "angenommen",
@@ -1127,7 +1127,7 @@
         "unlink": {
             "open": "Verknüpfung entfernen",
             "title": "Verknüpfung entfernen?",
-            "description": "Der Vergleich verschwindet, und alle Szenarien lassen sich wieder bearbeiten. Ihre Einschätzungen bleiben erhalten.",
+            "description": "Der Vergleich verschwindet, und alle Szenarien lassen sich wieder bearbeiten. Deine Einschätzungen bleiben erhalten.",
             "confirm": "Entfernen"
         },
         "compact": "Überraschungen: {surprises}, Abweichungen: {deviations}, offen: {open}",
@@ -1137,17 +1137,17 @@
         "section": {
             "heading": "Resultate",
             "new": "Resultat hinzufügen",
-            "empty": "Noch keine Resultate. Fügen Sie das Resultat einer Abstimmung aus dem Amtlichen Bulletin hinzu. Sie brauchen dafür keinen eigenen Entscheid zu erfassen."
+            "empty": "Noch keine Resultate. Füg das Resultat einer Abstimmung aus dem Amtlichen Bulletin hinzu. Du brauchst dafür keinen eigenen Entscheid zu erfassen."
         },
         "create": {
             "title": "Resultat hinzufügen",
             "forVote": "Für den Vergleich mit: {vote}",
             "reference": "Verweis aus dem Amtlichen Bulletin",
-            "referenceHelp": "Kopieren Sie im Amtlichen Bulletin den Text oder den Link, der mit «namentlich» beginnt, und fügen Sie ihn hier ein.",
+            "referenceHelp": "Kopiere im Amtlichen Bulletin den Text oder den Link, der mit «namentlich» beginnt, und füg ihn hier ein.",
             "placeholder": "z. B. namentlich - nominatif: 25.059/31147",
             "searching": "Abstimmung wird gesucht …",
             "found": "Gefunden",
-            "several": "Diese Nummer gibt es in beiden Räten. Welche Abstimmung meinen Sie?",
+            "several": "Diese Nummer gibt es in beiden Räten. Welche Abstimmung meinst du?",
             "goTo": "Im Geschäft {number} hinzufügen",
             "import": "Geschäft {number} erfassen",
             "noReference": "Keinen Verweis zur Hand? Aus der Liste wählen",
@@ -1160,7 +1160,7 @@
             "noMatch": "Keine passende Abstimmung.",
             "added": "Bereits hinzugefügt",
             "addedLink": "Dieses Resultat ist schon in diesem Geschäft.",
-            "wrongCouncil": "Diese Abstimmung fand im {found} statt, Ihr Entscheid ist aber im {expected}. Verknüpfen lässt sie sich nur mit einem Entscheid im selben Rat.",
+            "wrongCouncil": "Diese Abstimmung fand im {found} statt, dein Entscheid ist aber im {expected}. Verknüpfen lässt sie sich nur mit einem Entscheid im selben Rat.",
             "name": "Titel",
             "majorityRule": "Nötiges Mehr",
             "majorityRuleHelp": "Davon hängt ab, ob die Vorlage als angenommen gilt. Die Quellen nennen das Mehr nicht.",
@@ -1168,8 +1168,8 @@
             "submit": "Hinzufügen",
             "submitLink": "Hinzufügen und verknüpfen",
             "submitting": "Resultat wird übernommen …",
-            "unavailable": "Die Resultate sind im Moment nicht erreichbar. Versuchen Sie es später noch einmal.",
-            "tooMany": "Das waren zu viele Anfragen. Warten Sie eine Minute und versuchen Sie es noch einmal.",
+            "unavailable": "Die Resultate sind im Moment nicht erreichbar. Versuch es später noch einmal.",
+            "tooMany": "Das waren zu viele Anfragen. Wart eine Minute und versuch es noch einmal.",
             "slow": "Die Quelle antwortet langsam. Das kann bis zu einer Minute dauern."
         },
         "show": {
@@ -1182,18 +1182,18 @@
             "others": "Nicht gestimmt",
             "editTitle": "Resultat bearbeiten",
             "deleteTitle": "Resultat löschen?",
-            "deleteDescription": "Das Resultat verschwindet aus dem Geschäft. Szenarien, die davon ausgehen, bleiben erhalten. Sie können das Resultat jederzeit wieder hinzufügen.",
-            "inUse": "Löschen geht erst, wenn kein Entscheid mehr damit verglichen wird. Entfernen Sie dort zuerst die Verknüpfung.",
+            "deleteDescription": "Das Resultat verschwindet aus dem Geschäft. Szenarien, die davon ausgehen, bleiben erhalten. Du kannst das Resultat jederzeit wieder hinzufügen.",
+            "inUse": "Löschen geht erst, wenn kein Entscheid mehr damit verglichen wird. Entferne dort zuerst die Verknüpfung.",
             "noCommittee": "Ohne ständige Kommission",
             "seatsOnDay": "Fraktion, Kanton, Kommissionen und Sitz wie am Tag der Abstimmung."
         },
         "assign": {
             "open": "Offizielles Resultat verknüpfen",
             "title": "Offizielles Resultat verknüpfen",
-            "help": "Wählen Sie das Resultat, das zu diesem Entscheid gehört.",
+            "help": "Wähle das Resultat, das zu diesem Entscheid gehört.",
             "new": "Neues Resultat hinzufügen",
-            "freezes": "Danach lassen sich am Entscheid nur noch Titel, Beschreibung und die Angaben zum Antrag ändern, an seinen Szenarien nichts mehr. Sie können die Verknüpfung jederzeit wieder entfernen.",
-            "rule": "Im Vergleich gilt das Mehr, das bei Ihrem Entscheid steht: {rule}.",
+            "freezes": "Danach lassen sich am Entscheid nur noch Titel, Beschreibung und die Angaben zum Antrag ändern, an seinen Szenarien nichts mehr. Du kannst die Verknüpfung jederzeit wieder entfernen.",
+            "rule": "Im Vergleich gilt das Mehr, das bei deinem Entscheid steht: {rule}.",
             "submit": "Verknüpfen"
         },
         "councils": {
@@ -1205,15 +1205,15 @@
             "description": "Alle offiziellen Resultate dieses Arbeitsbereichs, die neusten zuerst.",
             "search": "Suchen nach Titel oder Geschäft",
             "allCouncils": "Alle Räte",
-            "empty": "Noch keine Resultate. Importieren Sie eines aus dem Amtlichen Bulletin.",
-            "noMatch": "Kein Resultat passt zu Ihrer Suche."
+            "empty": "Noch keine Resultate. Importiere eines aus dem Amtlichen Bulletin.",
+            "noMatch": "Kein Resultat passt zu deiner Suche."
         },
         "import": {
             "button": "Resultat importieren",
             "title": "Resultat importieren",
-            "description": "Fügen Sie den Verweis aus dem Amtlichen Bulletin ein. Verfolgt dieser Arbeitsbereich das Geschäft noch nicht, wird es mit importiert.",
+            "description": "Füg den Verweis aus dem Amtlichen Bulletin ein. Verfolgt dieser Arbeitsbereich das Geschäft noch nicht, wird es mit importiert.",
             "affairNumber": "Nummer des Geschäfts",
-            "several": "Welche Abstimmung meinen Sie?",
+            "several": "Welche Abstimmung meinst du?",
             "affair": "Geschäft",
             "affairToo": "Das Geschäft {number} wird ebenfalls importiert.",
             "manual": "Das Geschäft {number} ist in diesem Arbeitsbereich von Hand erfasst. Resultate gibt es nur für Geschäfte aus Curia Vista.",
@@ -1221,15 +1221,15 @@
         }
     },
     "documents": {
-        "placeholder": "Schreiben Sie hier …",
+        "placeholder": "Schreib hier …",
         "help": "Ctrl/⌘ + S speichert. Jede Speicherung ist eine neue Version.",
         "empty": "Dieses Dokument ist noch leer.",
         "saved": "Version {version}, gespeichert am {date}",
         "savedBy": "Version {version}, gespeichert von {name} am {date}",
-        "discard": "Ihre Änderungen sind nicht gespeichert. Trotzdem schliessen?",
-        "conflictHelp": "Ihre Änderungen sind noch im Editor. Kopieren Sie, was Sie behalten möchten, laden Sie die neue Fassung und fügen Sie es dort ein.",
+        "discard": "Deine Änderungen sind nicht gespeichert. Trotzdem schliessen?",
+        "conflictHelp": "Deine Änderungen sind noch im Editor. Kopiere, was du behalten möchtest, lade die neue Fassung und füg es dort ein.",
         "loadLatest": "Neue Fassung laden",
-        "conflictReplace": "Die neue Fassung ersetzt den Text im Editor. Ihre ungespeicherten Änderungen gehen verloren. Fortfahren?",
+        "conflictReplace": "Die neue Fassung ersetzt den Text im Editor. Deine ungespeicherten Änderungen gehen verloren. Fortfahren?",
         "pin": "Als Briefing anheften",
         "unpin": "Nicht mehr als Briefing",
         "markdown": "Markdown herunterladen",
@@ -1237,7 +1237,7 @@
         "version": "Version {version}",
         "current": "aktuell",
         "restoredFrom": "wiederhergestellt aus Version {version}",
-        "viewing": "Sie sehen Version {version}, nicht die aktuelle Fassung.",
+        "viewing": "Du siehst Version {version}, nicht die aktuelle Fassung.",
         "backToCurrent": "Zur aktuellen Fassung",
         "restore": "Diese Version wiederherstellen",
         "restoreConfirm": "Version {version} wird zur neuen aktuellen Fassung. Die bisherige bleibt in den Versionen erhalten.",
@@ -1295,41 +1295,41 @@
     "agreements": {
         "draft": "Entwurf",
         "version": "Version {version}",
-        "acceptedAt": "Sie haben diese Fassung am {date} bestätigt.",
-        "newVersion": "Es gibt eine neue Fassung. Bitte lesen Sie sie und bestätigen Sie erneut.",
+        "acceptedAt": "Du hast diese Fassung am {date} bestätigt.",
+        "newVersion": "Es gibt eine neue Fassung. Bitte lies sie und bestätige erneut.",
         "terms": {
-            "intro": "Bitte lesen Sie die Nutzungsbedingungen. Sie bestätigen sie einmal und bei jeder neuen Fassung wieder.",
+            "intro": "Bitte lies die Nutzungsbedingungen. Du bestätigst sie einmal und bei jeder neuen Fassung wieder.",
             "accept": "Ich akzeptiere die Nutzungsbedingungen",
             "decline": "Nicht jetzt – abmelden",
             "toLogin": "Zur Anmeldung"
         },
         "committee": {
             "statements": "Aussagen",
-            "statementsHelp": "Bestätigen Sie jede Aussage einzeln.",
+            "statementsHelp": "Bestätige jede Aussage einzeln.",
             "cases": "Fragen aus der Praxis",
-            "casesHelp": "Wählen Sie jeweils die richtige Antwort. Ist eine Antwort falsch, sehen Sie die Erklärung und beantworten die Frage nochmals.",
+            "casesHelp": "Wähle jeweils die richtige Antwort. Ist eine Antwort falsch, siehst du die Erklärung und beantwortest die Frage nochmals.",
             "case": "Frage {number} von {total}",
             "check": "Antwort prüfen",
             "correct": "Richtig.",
             "wrong": "Leider falsch.",
             "retry": "Nochmals beantworten",
             "next": "Nächste Frage",
-            "confirmFirst": "Bestätigen Sie zuerst alle Aussagen.",
+            "confirmFirst": "Bestätige zuerst alle Aussagen.",
             "submit": "Vereinbarung bestätigen",
             "done": "Alle Fragen sind richtig beantwortet.",
-            "twoFactorMissing": "Für den Zugang brauchen Sie ausserdem die Zwei-Faktor-Anmeldung.",
+            "twoFactorMissing": "Für den Zugang brauchst du ausserdem die Zwei-Faktor-Anmeldung.",
             "setUpTwoFactor": "Zwei-Faktor-Anmeldung einrichten",
             "reread": "Erneut durchgehen",
-            "checkFailed": "Die Antwort liess sich nicht prüfen. Bitte versuchen Sie es noch einmal."
+            "checkFailed": "Die Antwort liess sich nicht prüfen. Bitte versuch es noch einmal."
         }
     },
     "circles": {
         "pageTitle": "Kreise",
         "heading": "Kreise",
         "description": "Ein Kreis ist eine Gruppe von Personen, die Kommissions-Entscheide bestimmter Kommissionen sehen. Den Zugang erhält nur, wer die Kommissions-Vereinbarung bestätigt und die Zwei-Faktor-Anmeldung eingerichtet hat – auch Inhaber*innen.",
-        "descriptionMember": "Hier sehen Sie die Kreise, denen Sie angehören.",
+        "descriptionMember": "Hier siehst du die Kreise, denen du angehörst.",
         "empty": "Noch keine Kreise.",
-        "emptyMember": "Sie gehören keinem Kreis an.",
+        "emptyMember": "Du gehörst keinem Kreis an.",
         "new": "Kreis erstellen",
         "edit": "Kreis bearbeiten",
         "name": "Name",
@@ -1343,7 +1343,7 @@
         "addMember": "Person hinzufügen",
         "addMemberPlaceholder": "Mitglied des Arbeitsbereichs wählen",
         "add": "Hinzufügen",
-        "selfNotice": "Fügen Sie sich selbst hinzu, erhalten die anderen Mitglieder des Kreises eine E-Mail.",
+        "selfNotice": "Fügst du dich selbst hinzu, erhalten die anderen Mitglieder des Kreises eine E-Mail.",
         "remove": "Aus dem Kreis entfernen",
         "deleteTitle": "Kreis löschen?",
         "deleteDescription": "Der Kreis «{name}» wird gelöscht. Seine Mitglieder verlieren den Zugang zu den Kommissionsinhalten dieses Kreises.",
@@ -1353,8 +1353,8 @@
             "twoFactor": "Zwei-Faktor fehlt"
         },
         "own": {
-            "title": "Ihr Zugang",
-            "active": "Sie haben Zugang zu den Kommissionsinhalten Ihrer Kreise.",
+            "title": "Dein Zugang",
+            "active": "Du hast Zugang zu den Kommissionsinhalten deiner Kreise.",
             "agreement": "Kommissions-Vereinbarung bestätigen",
             "twoFactor": "Zwei-Faktor-Anmeldung einrichten",
             "readAgreement": "Kommissions-Vereinbarung lesen"
@@ -1366,7 +1366,7 @@
             "SR": "Ständerat"
         },
         "former": "Nicht mehr bestehend",
-        "formerHelp": "Diese Kommissionen gibt es nicht mehr, etwa eine aufgelöste Subkommission. Der Kreis sieht ihre früheren Entscheide weiterhin. Entfernen Sie das Häkchen, wenn er das nicht mehr soll.",
+        "formerHelp": "Diese Kommissionen gibt es nicht mehr, etwa eine aufgelöste Subkommission. Der Kreis sieht ihre früheren Entscheide weiterhin. Entferne das Häkchen, wenn er das nicht mehr soll.",
         "formerShort": "besteht nicht mehr"
     },
     "committees": {
@@ -1398,9 +1398,9 @@
     },
     "notifications": {
         "title": "Benachrichtigungen",
-        "description": "Was Sie von welchem Arbeitsbereich hören möchten.",
+        "description": "Was du von welchem Arbeitsbereich hören möchtest.",
         "manageFor": "Für {name}. Änderungen werden sofort gespeichert.",
-        "noWorkspaces": "Sie gehören noch keinem Arbeitsbereich an.",
+        "noWorkspaces": "Du gehörst noch keinem Arbeitsbereich an.",
         "immediately": "Sofort per E-Mail",
         "immediatelyHelp": "In der Glocke oben rechts erscheinen Erwähnungen und Antworten immer.",
         "digest": "Tageszusammenfassung um 7 Uhr",
@@ -1419,12 +1419,12 @@
         "empty": "Noch keine Benachrichtigungen.",
         "gone": "Der Kommentar ist nicht mehr verfügbar.",
         "kinds": {
-            "mention": "{name} hat Sie erwähnt",
-            "reply": "{name} hat Ihnen geantwortet"
+            "mention": "{name} hat dich erwähnt",
+            "reply": "{name} hat dir geantwortet"
         },
         "follow": "Folgen",
         "unfollow": "Nicht mehr folgen",
-        "followHelp": "Neue Kommentare in diesem Geschäft kommen in Ihre Tageszusammenfassung, wenn Sie sie eingeschaltet haben."
+        "followHelp": "Neue Kommentare in diesem Geschäft kommen in deine Tageszusammenfassung, wenn du sie eingeschaltet hast."
     },
     "tasks": {
         "new": "Aufgabe erfassen",
@@ -1460,16 +1460,16 @@
             "done": "Erledigt"
         },
         "emptyFor": {
-            "mine_open": "Sie haben keine offenen Aufgaben.",
-            "mine_done": "Sie haben noch keine Aufgabe erledigt.",
+            "mine_open": "Du hast keine offenen Aufgaben.",
+            "mine_done": "Du hast noch keine Aufgabe erledigt.",
             "all_open": "Keine offenen Aufgaben.",
             "all_done": "Noch keine erledigten Aufgaben."
         },
         "tab": "Aufgaben"
     },
     "conversations": {
-        "help": "Die Ratsmitglieder, deren Pat*in Sie sind. Zuoberst: bald ein Entscheid und noch keine feste Haltung.",
-        "empty": "Sie sind noch bei keinem Ratsmitglied Pat*in. Das legen Sie auf der Seite eines Geschäfts fest.",
+        "help": "Die Ratsmitglieder, deren Pat*in du bist. Zuoberst: bald ein Entscheid und noch keine feste Haltung.",
+        "empty": "Du bist noch bei keinem Ratsmitglied Pat*in. Das legst du auf der Seite eines Geschäfts fest.",
         "lastContact": "Letzter Kontakt",
         "never": "noch keiner",
         "nextDate": "Nächster Entscheid",
@@ -1502,8 +1502,8 @@
         },
         "states": {
             "loading": "Wird aus Curia Vista geladen …",
-            "throttled": "Gerade sind viele Anfragen unterwegs. Versuchen Sie es in einer Minute wieder.",
-            "failed": "Die Daten liessen sich gerade nicht laden. Versuchen Sie es später wieder.",
+            "throttled": "Gerade sind viele Anfragen unterwegs. Versuch es in einer Minute wieder.",
+            "failed": "Die Daten liessen sich gerade nicht laden. Versuch es später wieder.",
             "missing": "Dieses Geschäft gibt es in Curia Vista nicht."
         },
         "affair": {
@@ -1552,31 +1552,31 @@
         },
         "subscribe": {
             "title": "Über Änderungen informiert werden",
-            "help": "Wir schreiben Ihnen, wenn sich der Status ändert, ein Rat entscheidet oder ein neues Resultat vorliegt.",
-            "email": "Ihre E-Mail-Adresse",
+            "help": "Wir schreiben dir, wenn sich der Status ändert, ein Rat entscheidet oder ein neues Resultat vorliegt.",
+            "email": "Deine E-Mail-Adresse",
             "honeypot": "Bitte leer lassen",
             "submit": "Abonnieren",
-            "privacy": "Wir speichern nur Ihre Adresse und das Geschäft. Jede E-Mail enthält einen Link zum Abmelden."
+            "privacy": "Wir speichern nur deine Adresse und das Geschäft. Jede E-Mail enthält einen Link zum Abmelden."
         },
         "subscription": {
             "confirm": {
                 "title": "Abonnement bestätigen",
-                "ask": "Bestätigen Sie, dass Sie E-Mails zu diesem Geschäft erhalten möchten.",
-                "done": "Ihr Abonnement ist bestätigt. Wir schreiben Ihnen, sobald sich etwas ändert.",
+                "ask": "Bestätige, dass du E-Mails zu diesem Geschäft erhalten möchtest.",
+                "done": "Dein Abonnement ist bestätigt. Wir schreiben dir, sobald sich etwas ändert.",
                 "button": "Bestätigen"
             },
             "unsubscribe": {
                 "title": "Abonnement beenden",
-                "ask": "Möchten Sie keine E-Mails mehr zu diesem Geschäft erhalten?",
-                "done": "Sie erhalten keine E-Mails mehr zu diesem Geschäft. Ihre Adresse ist gelöscht.",
+                "ask": "Möchtest du keine E-Mails mehr zu diesem Geschäft erhalten?",
+                "done": "Du erhältst keine E-Mails mehr zu diesem Geschäft. Deine Adresse ist gelöscht.",
                 "button": "Abonnement beenden"
             }
         },
         "search": {
             "title": "Geschäft suchen",
-            "eyebrow": "Bundesparlament",
-            "heading": "Welches Geschäft interessiert Sie?",
-            "lead": "Geben Sie die Geschäftsnummer ein und sehen Sie Texte, Verlauf und jedes Resultat – mit dem Stimmverhalten aller Ratsmitglieder.",
+            "eyebrow": "Die «Curia Vista» durchsuchen",
+            "heading": "Welches Geschäft interessiert dich?",
+            "lead": "Gib die Geschäftsnummer ein und sieh dir Texte, Verlauf und jedes Resultat an – mit dem Stimmverhalten aller Ratsmitglieder.",
             "try": "Zum Beispiel:",
             "people": "Alle Ratsmitglieder",
             "ctaTitle": "Mehr als nachschlagen?"

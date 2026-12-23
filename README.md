@@ -125,7 +125,7 @@ Tests never call the parliament API. They use recorded payloads in [tests/Fixtur
 
 ## Language and wording
 
-The UI is German only (Swiss Standard German, formal «Sie», «ss» instead of «ß»). Every string goes through translations:
+The UI is German only (Swiss Standard German, informal «du» (D-110), «ss» instead of «ß»). Every string goes through translations:
 
 - Laravel: [lang/de/](lang/de/) and [lang/de.json](lang/de.json)
 - Vue: [resources/js/locales/de.json](resources/js/locales/de.json), used via `$t()` in templates and `t` from `@/i18n` in scripts

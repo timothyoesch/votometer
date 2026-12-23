@@ -10,24 +10,24 @@ Votometer ist ein Werkzeug für die gemeinsame Stimmenzählung in der Bundesvers
 
 ## 2. Konto und Zugang
 
-- Ihr Konto ist persönlich. Geben Sie Ihr Passwort und Ihre Wiederherstellungscodes nicht weiter.
-- Zugang erhalten Sie nur über eine Einladung. Wer Sie einlädt, entscheidet über Ihre Rolle im Arbeitsbereich.
-- Melden Sie es den Inhaber\*innen Ihres Arbeitsbereichs, wenn Sie vermuten, dass jemand Ihr Konto missbraucht.
+- Dein Konto ist persönlich. Gib dein Passwort und deine Wiederherstellungscodes nicht weiter.
+- Zugang erhältst du nur über eine Einladung. Wer dich einlädt, entscheidet über deine Rolle im Arbeitsbereich.
+- Melde es den Inhaber\*innen deines Arbeitsbereichs, wenn du vermutest, dass jemand dein Konto missbraucht.
 
-## 3. Was Sie erfassen
+## 3. Was du erfasst
 
-- Sie erfassen Einschätzungen, Notizen und Dokumente, die für die Arbeit Ihrer Allianz nötig sind.
-- Schreiben Sie sachlich. Vermeiden Sie persönliche Wertungen über Ratsmitglieder und Angaben, die mit der politischen Arbeit nichts zu tun haben.
-- Sie erfassen nichts, was Sie nicht weitergeben dürften, insbesondere keine vertraulichen Inhalte aus Kommissionssitzungen.
-- Für das, was Sie erfassen, sind Sie selbst verantwortlich.
+- Du erfasst Einschätzungen, Notizen und Dokumente, die für die Arbeit deiner Allianz nötig sind.
+- Schreib sachlich. Vermeide persönliche Wertungen über Ratsmitglieder und Angaben, die mit der politischen Arbeit nichts zu tun haben.
+- Du erfasst nichts, was du nicht weitergeben dürftest, insbesondere keine vertraulichen Inhalte aus Kommissionssitzungen.
+- Für das, was du erfasst, bist du selbst verantwortlich.
 
 ## 4. Vertraulichkeit
 
-Die Inhalte eines Arbeitsbereichs sind vertraulich. Sie geben sie nur an Personen weiter, die zu Ihrer Allianz gehören, und nicht als Bildschirmfotos oder Exporte an Dritte.
+Die Inhalte eines Arbeitsbereichs sind vertraulich. Du gibst sie nur an Personen weiter, die zu deiner Allianz gehören, und nicht als Bildschirmfotos oder Exporte an Dritte.
 
 ## 5. Datenschutz
 
-Wie Votometer mit Daten umgeht, steht im Handbuch unter «Datenschutz». Angaben über politische Ansichten sind besonders schützenswerte Personendaten. Behandeln Sie sie entsprechend.
+Wie Votometer mit Daten umgeht, steht im Handbuch unter «Datenschutz». Angaben über politische Ansichten sind besonders schützenswerte Personendaten. Behandle sie entsprechend.
 
 ## 6. Verfügbarkeit
 
@@ -39,4 +39,4 @@ Wer gegen diese Bedingungen verstösst, kann aus einem Arbeitsbereich entfernt o
 
 ## 8. Änderungen
 
-Ändern sich diese Bedingungen, bestätigen Sie die neue Fassung bei der nächsten Anmeldung.
+Ändern sich diese Bedingungen, bestätigst du die neue Fassung bei der nächsten Anmeldung.

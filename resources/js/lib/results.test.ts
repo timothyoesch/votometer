@@ -51,7 +51,7 @@ describe('sourceError', () => {
         ).toContain('nicht erreichbar');
         expect(
             sourceError(new HttpError(429, { message: 'Too Many Attempts.' })),
-        ).toContain('Warten Sie eine Minute');
+        ).toContain('Wart eine Minute');
         expect(sourceError(new TypeError('Failed to fetch'))).toContain(
             'nicht erreichbar',
         );

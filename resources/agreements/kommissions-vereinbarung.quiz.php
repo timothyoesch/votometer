@@ -15,27 +15,27 @@ return [
     ],
     'cases' => [
         [
-            'question' => 'Eine Nationalrätin erzählt Ihnen, wie X in der Kommission gestimmt hat. Was erfassen Sie?',
+            'question' => 'Eine Nationalrätin erzählt dir, wie X in der Kommission gestimmt hat. Was erfasst du?',
             'options' => [
                 'Die Haltung von X als «Ja» oder «Nein», mit der Quelle «Indirekt».',
                 'Einen Kommentar: «X hat in der Kommission zugestimmt.»',
                 'Nichts über die Stimme von X.',
             ],
             'correct' => 2,
-            'explanation' => 'Wie einzelne Mitglieder in der Kommission abgestimmt haben, ist vertraulich – auch aus zweiter Hand. Es gehört weder in eine Haltung noch in einen Kommentar. Ihre Einschätzung von X bleibt, wie sie vor der Sitzung war.',
+            'explanation' => 'Wie einzelne Mitglieder in der Kommission abgestimmt haben, ist vertraulich – auch aus zweiter Hand. Es gehört weder in eine Haltung noch in einen Kommentar. Deine Einschätzung von X bleibt, wie sie vor der Sitzung war.',
         ],
         [
-            'question' => 'Eine Woche vor der Sitzung sagt Ihnen ein Kommissionsmitglied im Gespräch, es werde den Antrag unterstützen. Was erfassen Sie?',
+            'question' => 'Eine Woche vor der Sitzung sagt dir ein Kommissionsmitglied im Gespräch, es werde den Antrag unterstützen. Was erfasst du?',
             'options' => [
                 'Die Haltung «eher Ja» oder «Ja», auf Wunsch mit einem Kontaktprotokoll.',
                 'Nichts, weil es um eine Kommission geht.',
                 'Die Haltung und nach der Sitzung, ob es tatsächlich so gestimmt hat.',
             ],
             'correct' => 0,
-            'explanation' => 'Was Ihnen jemand vor der Sitzung sagt, ist eine Erwartung und darf erfasst werden. Wie die Person in der Sitzung tatsächlich gestimmt hat, gehört nicht in Votometer.',
+            'explanation' => 'Was dir jemand vor der Sitzung sagt, ist eine Erwartung und darf erfasst werden. Wie die Person in der Sitzung tatsächlich gestimmt hat, gehört nicht in Votometer.',
         ],
         [
-            'question' => 'Nach der Sitzung teilt die Kommission mit, sie habe den Antrag mit 14 zu 11 Stimmen angenommen. Was erfassen Sie?',
+            'question' => 'Nach der Sitzung teilt die Kommission mit, sie habe den Antrag mit 14 zu 11 Stimmen angenommen. Was erfasst du?',
             'options' => [
                 'Welche Mitglieder vermutlich zugestimmt haben, damit die Zählung aufgeht.',
                 'Das Gesamtergebnis 14 zu 11.',

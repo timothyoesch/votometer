@@ -12,8 +12,8 @@ return [
         'done' => 'Das Geschäft wurde importiert.',
         'already_tracked' => 'Dieses Geschäft wird in diesem Arbeitsbereich bereits verfolgt.',
         'not_found' => 'Kein Geschäft mit der Nummer :number gefunden.',
-        'invalid_number' => 'Geben Sie eine Geschäftsnummer wie 21.426 ein.',
-        'unavailable' => 'Die Parlamentsdaten sind im Moment nicht erreichbar. Versuchen Sie es später noch einmal.',
+        'invalid_number' => 'Gib eine Geschäftsnummer wie 21.426 ein.',
+        'unavailable' => 'Die Parlamentsdaten sind im Moment nicht erreichbar. Versuch es später noch einmal.',
     ],
 
     'votes' => [
@@ -38,7 +38,7 @@ return [
             'text_invalid' => 'Der Text ist ungültig.',
             'kind_council_only' => 'Minderheitsanträge und Schlussabstimmungen gibt es nur im Rat, nicht in einer Kommission.',
             'committee_council' => 'Die Kommission gehört nicht zu diesem Rat.',
-            'committee_not_allowed' => 'Diese Kommission gehört zu keinem Ihrer Kreise oder entscheidet nicht mehr.',
+            'committee_not_allowed' => 'Diese Kommission gehört zu keinem deiner Kreise oder entscheidet nicht mehr.',
         ],
         'kinds' => [
             'eintreten' => 'Eintreten',
@@ -75,7 +75,7 @@ return [
             'restored' => 'Version :version ist wiederhergestellt.',
             'pinned' => 'Das Dokument ist jetzt das Briefing des Geschäfts.',
             'unpinned' => 'Das Dokument ist nicht mehr das Briefing.',
-            'conflict' => ':name hat das Dokument um :time Uhr gespeichert, nachdem Sie mit Bearbeiten begonnen haben. Ihre Fassung wurde nicht gespeichert.',
+            'conflict' => ':name hat das Dokument um :time Uhr gespeichert, nachdem du mit Bearbeiten begonnen hast. Deine Fassung wurde nicht gespeichert.',
             'someone' => 'Jemand',
             'invalid' => 'Der Text enthält eine Formatierung, die Votometer nicht speichern kann.',
         ],
