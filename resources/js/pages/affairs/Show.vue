@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import followRoutes from '@/routes/workspaces/affairs/follow';
 import {
     Head,
     Link,
@@ -17,6 +18,8 @@ import {
     Pin,
     MoreHorizontal,
     Pencil,
+    Bell,
+    BellRing,
     Plus,
     RefreshCw,
     Trash2,
@@ -106,6 +109,8 @@ const props = defineProps<{
         stances: Record<string, string>;
         channels: Record<string, string>;
     };
+    /** Follows it for the digest (D-107); null for guests. */
+    following: boolean | null;
     can: {
         update: boolean;
         delete: boolean;
@@ -347,6 +352,16 @@ const hasDetails = computed(
         props.affair.submissionDate !== null ||
         props.affair.topics.length > 0,
 );
+
+// Follow for the digest (D-107).
+const toggleFollow = () => {
+    const url = followRoutes[props.following ? 'destroy' : 'store']({
+        workspace: page.props.currentWorkspace?.slug ?? '',
+        affair: props.affair.id,
+    }).url;
+    if (props.following) router.delete(url, { preserveScroll: true });
+    else router.post(url, {}, { preserveScroll: true });
+};
 </script>
 
 <template>
@@ -402,6 +417,23 @@ const hasDetails = computed(
                                 $t('affairs.show.curiaVista')
                             }}</span>
                         </a>
+                    </Button>
+                    <Button
+                        v-if="following !== null"
+                        variant="outline"
+                        size="sm"
+                        :aria-pressed="following"
+                        :title="$t('notifications.followHelp')"
+                        data-test="follow"
+                        @click="toggleFollow"
+                    >
+                        <BellRing v-if="following" class="size-4" />
+                        <Bell v-else class="size-4" />
+                        <span class="hidden sm:inline">{{
+                            following
+                                ? $t('notifications.unfollow')
+                                : $t('notifications.follow')
+                        }}</span>
                     </Button>
                     <DropdownMenu v-if="can.update || can.delete">
                         <DropdownMenuTrigger as-child>

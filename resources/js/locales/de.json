@@ -39,7 +39,8 @@
         "open": "Öffnen",
         "previous": "Zurück",
         "next": "Weiter",
-        "optional": "optional"
+        "optional": "optional",
+        "loading": "Wird geladen …"
     },
     "fields": {
         "name": "Name",
@@ -262,7 +263,8 @@
         "nav": {
             "profile": "Profil",
             "security": "Sicherheit",
-            "appearance": "Darstellung"
+            "appearance": "Darstellung",
+            "notifications": "Benachrichtigungen"
         },
         "profile": {
             "pageTitle": "Profileinstellungen",
@@ -1385,5 +1387,34 @@
         "removeResult": "Resultat entfernen",
         "removeResultTitle": "Resultat entfernen?",
         "removeResultDescription": "Die Szenarien sind danach nicht mehr eingefroren."
+    },
+    "notifications": {
+        "title": "Benachrichtigungen",
+        "description": "Was Sie von welchem Arbeitsbereich hören möchten.",
+        "manageFor": "Für {name}. Änderungen werden sofort gespeichert.",
+        "noWorkspaces": "Sie gehören noch keinem Arbeitsbereich an.",
+        "immediately": "Sofort per E-Mail",
+        "immediatelyHelp": "In der Glocke oben rechts erscheinen Erwähnungen und Antworten immer.",
+        "digest": "Tageszusammenfassung um 7 Uhr",
+        "digestHelp": "Nur wenn es etwas Neues gibt. Kommissionsinhalte erscheinen nie darin.",
+        "fields": {
+            "mentions": "Wenn mich jemand erwähnt",
+            "replies": "Wenn jemand auf meinen Kommentar antwortet",
+            "digest_changes": "Neuer Status und neue Resultate der Geschäfte",
+            "digest_people": "Neue Kommentare zu Ratsmitgliedern, deren Pat*in ich bin",
+            "digest_followed": "Neue Kommentare in Geschäften, denen ich folge"
+        },
+        "bell": "Benachrichtigungen | Benachrichtigungen, {count} ungelesen | Benachrichtigungen, {count} ungelesen",
+        "bellTitle": "Benachrichtigungen",
+        "readAll": "Alle als gelesen markieren",
+        "empty": "Noch keine Benachrichtigungen.",
+        "gone": "Der Kommentar ist nicht mehr verfügbar.",
+        "kinds": {
+            "mention": "{name} hat Sie erwähnt",
+            "reply": "{name} hat Ihnen geantwortet"
+        },
+        "follow": "Folgen",
+        "unfollow": "Nicht mehr folgen",
+        "followHelp": "Neue Kommentare in diesem Geschäft kommen in Ihre Tageszusammenfassung, wenn Sie sie eingeschaltet haben."
     }
 }

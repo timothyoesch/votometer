@@ -1,5 +1,8 @@
 <script setup lang="ts">
+import { usePage } from '@inertiajs/vue3';
+import { computed } from 'vue';
 import Breadcrumbs from '@/components/Breadcrumbs.vue';
+import NotificationBell from '@/components/notifications/NotificationBell.vue';
 import { SidebarTrigger } from '@/components/ui/sidebar';
 import type { BreadcrumbItem } from '@/types';
 
@@ -11,6 +14,20 @@ withDefaults(
         breadcrumbs: () => [],
     },
 );
+
+const page = usePage();
+// Signed-in users only; guests get no notifications (D-107).
+const bell = computed(() => {
+    const user = page.props.auth?.user;
+    const notifications = page.props.notifications as
+        | { unread: number }
+        | null
+        | undefined;
+
+    return user && notifications
+        ? { userId: user.id, unread: notifications.unread }
+        : null;
+});
 </script>
 
 <template>
@@ -22,6 +39,13 @@ withDefaults(
             <template v-if="breadcrumbs && breadcrumbs.length > 0">
                 <Breadcrumbs :breadcrumbs="breadcrumbs" />
             </template>
+        </div>
+        <div class="ml-auto">
+            <NotificationBell
+                v-if="bell"
+                :user-id="bell.userId"
+                :unread="bell.unread"
+            />
         </div>
     </header>
 </template>
