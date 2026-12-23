@@ -74,6 +74,23 @@ describe('Geschäft pages', function () {
             ->toContain('<link rel="canonical" href="'.url('/geschaeft/21.426').'"');
     });
 
+    it('brings the workspace copies up to date when it loads a Geschäft anew (D-113)', function () {
+        $official = app(OfficialAffairImporter::class)->import('21.426');
+        $official->forceFill(['synced_at' => now()->subDays(3)])->save();
+        $workspace = Workspace::factory()->create();
+        $affair = Affair::factory()->create(['workspace_id' => $workspace->id, 'official_affair_id' => $official->id, 'short_number' => '21.426', 'status' => $official->status]);
+        $this->parliament->transform('Business', function (array $body) {
+            $body['d']['results'][0]['BusinessStatusText'] = 'Erledigt';
+
+            return $body;
+        });
+
+        $this->get('/geschaeft/21.426')->assertOk();
+
+        expect(OfficialChange::query()->where('kind', 'status')->exists())->toBeTrue()
+            ->and($affair->refresh()->status)->toBe('Erledigt');
+    });
+
     it('stops loading when too many visitors ask', function () {
         foreach (range(1, 20) as $ignored) {
             RateLimiter::hit('public-load:'.sha1('127.0.0.1'), 60);

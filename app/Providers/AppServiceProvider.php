@@ -2,7 +2,9 @@
 
 namespace App\Providers;
 
+use App\Actions\Affairs\RefreshOfficialAffair;
 use App\Committees\CommitteeVisibility;
+use App\Events\OfficialAffairImported;
 use App\Guests\GuestService;
 use App\Guests\GuestSession;
 use App\Models\Affair;
@@ -105,6 +107,9 @@ class AppServiceProvider extends ServiceProvider
                 app(GuestService::class)->claim($event->user, $token);
             }
         });
+
+        // Workspace copies follow every import of an official affair (D-113).
+        Event::listen(OfficialAffairImported::class, [RefreshOfficialAffair::class, 'applyEverywhere']);
 
         // A password of one's own is the other first use (D-093).
         Event::listen(function (PasswordReset $event): void {
