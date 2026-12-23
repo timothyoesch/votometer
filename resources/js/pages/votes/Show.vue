@@ -590,7 +590,7 @@ const cantonColumns = computed<Group[]>(() =>
                     }}</span>
                 </Button>
                 <Button
-                    v-if="!routes.isGuest"
+                    v-if="can.updateVote"
                     variant="ghost"
                     size="icon"
                     as-child

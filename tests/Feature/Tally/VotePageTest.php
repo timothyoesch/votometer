@@ -89,7 +89,11 @@ it('shows the vote to viewers, read-only', function () {
     $this->actingAs(memberOf($this->workspace, WorkspaceRole::Viewer))
         ->get(voteUrl('workspaces.affairs.votes.show'))
         ->assertOk()
-        ->assertInertia(fn ($page) => $page->where('can.assess', false));
+        ->assertInertia(fn ($page) => $page->where('can.assess', false)->where('can.updateVote', false));
+
+    $this->actingAs($this->editor)
+        ->get(voteUrl('workspaces.affairs.votes.show'))
+        ->assertInertia(fn ($page) => $page->where('can.updateVote', true));
 });
 
 describe('changing assessments', function () {

@@ -161,6 +161,7 @@ class VotePage
                 'createScenario' => $gate->allows('create', [Scenario::class, $vote]),
                 ...ScenarioPresenter::permissions($scenario, $actor),
                 'comment' => $gate->allows('create', [Comment::class, $affair]),
+                'updateVote' => ! $guest && $gate->allows('update', $vote),
                 'linkResult' => $gate->allows('linkResult', $vote),
                 'enterCommitteeResult' => $gate->allows('enterCommitteeResult', $vote),
                 'assignOwners' => $gate->allows('update', $affair),

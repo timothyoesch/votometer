@@ -109,6 +109,8 @@ export type ScenarioPermissions = ScenarioActions & {
     createScenario: boolean;
     comment: boolean;
     assignOwners: boolean;
+    /** Edit the Entscheid itself (workspace editors and owners). */
+    updateVote?: boolean;
     linkResult: boolean;
     /** A Kommissions-Entscheid: its official totals (D-106). */
     enterCommitteeResult?: boolean;
