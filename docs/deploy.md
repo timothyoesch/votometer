@@ -99,7 +99,7 @@ docker compose up -d
 
 **From 0.1.0 to 0.1.1:** replace `docker-compose.yml` with the new `deploy/docker-compose.yml` before `docker compose up -d`. The image starts its roles differently, so the old file does not work with it. `.env` and the volumes stay as they are.
 
-**To 1.0.0:** replace `docker-compose.yml` with the new `deploy/docker-compose.yml`. It adds `gotenberg` (PDFs, D-099, D-108) on an internal network of its own. `docker compose pull` also fetches the Gotenberg image; its tag `8` follows minor and patch releases, so every update brings them. Without Gotenberg the app still runs: PDF downloads fail with a message and browser printing remains.
+**To 1.0.0:** replace `docker-compose.yml` with the new `deploy/docker-compose.yml`. It adds `gotenberg` (PDFs, D-099, D-108) on an internal network of its own. `docker compose pull` also fetches the Gotenberg image; its tag `8` follows minor and patch releases, so every update brings them. Without Gotenberg the app still runs: PDF downloads fail with a message and browser printing remains. The update's migrations can't be undone by going back to an older image (among other things, the summaries of Geschäfte become Briefings and the old column is dropped), so take the backup first: rolling back to 0.1.x means restoring it.
 
 **From 0.1.2:** the update moves official results into a table of their own. Linked results, frozen scenarios and their accuracy stay as they are. If the migration finds a vote that would lose its result, it stops and changes nothing.
 
@@ -107,7 +107,7 @@ One-off commands run in the existing containers, with `docker compose exec`. A n
 
 ## Rolling back
 
-Set the previous `VOTOMETER_VERSION` in `.env` and run `docker compose up -d`. To go back to 0.1.0, also restore its `docker-compose.yml`, because the roles were started differently. If the newer version ran migrations that the old one does not understand, restore the backup taken before the update. This applies to going back to 0.1.2 or older: those versions don't know the table `results`.
+Set the previous `VOTOMETER_VERSION` in `.env` and run `docker compose up -d`. To go back to 0.1.0, also restore its `docker-compose.yml`, because the roles were started differently. If the newer version ran migrations that the old one does not understand, restore the backup taken before the update. This applies to going back to 0.1.2 or older: those versions don't know the table `results`. Going back from 1.0.0 to any 0.1.x version always needs the backup taken before the update.
 
 ## Backups
 

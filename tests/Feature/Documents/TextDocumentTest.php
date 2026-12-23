@@ -184,6 +184,9 @@ describe('briefing', function () {
     });
 
     it('turns every non-empty summary into a pinned Briefing', function () {
+        // The column is gone since 1.0.0 (D-112): bring it back for the old migration.
+        $drop = include base_path('database/migrations/2027_01_05_100001_drop_affairs_summary.php');
+        $drop->down();
         $migration = include base_path('database/migrations/2026_12_24_100001_add_text_documents.php');
         $migration->down();
         $this->affair->forceFill(['summary' => "Erster Absatz\nmit Umbruch\n\nZweiter Absatz"])->save();
@@ -196,6 +199,8 @@ describe('briefing', function () {
             ->and($briefing->affair_id)->toBe($this->affair->id)
             ->and($briefing->body_html)->toBe('<p>Erster Absatz<br>mit Umbruch</p><p>Zweiter Absatz</p>')
             ->and(AffairDocumentVersion::query()->sole()->version)->toBe(1);
+
+        $drop->up();
     });
 });
 

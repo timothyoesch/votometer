@@ -35,7 +35,6 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
  * @property string|null $status
  * @property CarbonImmutable|null $status_date
  * @property CarbonImmutable|null $submission_date
- * @property string|null $summary Replaced by the Briefing (D-098); dropped in Phase 15.
  * @property array<string, mixed>|null $extra
  * @property int|null $created_by
  * @property CarbonImmutable|null $created_at

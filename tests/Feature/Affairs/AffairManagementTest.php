@@ -38,7 +38,6 @@ it('creates an affair by hand', function () {
             'business_type_id' => $this->motion->id,
             'status' => 'Eingereicht',
             'submission_date' => '2026-12-01',
-            'summary' => 'Noch nicht in Curia Vista.',
             'topics' => [$this->umwelt->id],
             'labels' => [$label->id],
         ])

@@ -246,7 +246,6 @@ class AffairController extends Controller
         $validated = $this->validateAffair($request, $workspace, manual: ! $affair->isImported());
 
         DB::transaction(function () use ($affair, $validated, $request) {
-            // The summary became the Briefing, a text document (D-098).
             if (! $affair->isImported()) {
                 $affair->fill(Arr::except($validated, ['topics', 'labels']))->save();
             }
