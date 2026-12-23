@@ -237,11 +237,17 @@ const clearSelection = () => selected.clear();
 const uniq = <T>(values: (T | null)[]) => [
     ...new Set(values.filter((v): v is T => v !== null)),
 ];
+/** Every parl group once: each member has its own copy of the object. */
+const uniqueById = <T extends { id: number }>(values: (T | null)[]) => [
+    ...new Map(
+        values.filter((v): v is T => v !== null).map((v) => [v.id, v]),
+    ).values(),
+];
 // Arrays keep their order; objects with numeric keys would be sorted by key.
 const byLabel = (a: SearchableOption, b: SearchableOption) =>
     a.label.localeCompare(b.label, 'de-CH');
 const filterOptions = computed(() => ({
-    parlGroups: uniq(props.members.map((m) => m.parlGroup))
+    parlGroups: uniqueById(props.members.map((m) => m.parlGroup))
         .map((g) => ({ value: String(g.id), label: g.abbreviation }))
         .sort(byLabel),
     parties: uniq(props.members.map((m) => m.party))

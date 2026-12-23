@@ -106,6 +106,21 @@ describe('SearchableSelect (D-091)', () => {
         expect(labels).toContain('Ständerat');
     });
 
+    it('lists each value once', async () => {
+        mountSelect({
+            options: [
+                { value: '', label: 'Alle' },
+                { value: '7', label: 'SP' },
+                { value: '7', label: 'SP' },
+                { value: '3', label: 'GL' },
+                { value: '7', label: 'SP' },
+            ],
+        });
+        await openSelect();
+
+        expect(shown()).toEqual(['Alle', 'SP', 'GL']);
+    });
+
     it.each([
         ['zurich', ['Zürich']],
         ['ZÜRICH', ['Zürich']],

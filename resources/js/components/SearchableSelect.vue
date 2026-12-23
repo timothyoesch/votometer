@@ -55,14 +55,20 @@ const NONE = '\u0000none';
 const toKey = (value: string) => (value === '' ? NONE : value);
 const fromKey = (key: string) => (key === NONE ? '' : key);
 
-const list = computed<SearchableOption[]>(() =>
-    Array.isArray(props.options)
+// Each value once: a repeated value would be listed twice and couldn't be
+// told apart when chosen. The first one wins.
+const list = computed<SearchableOption[]>(() => {
+    const options = Array.isArray(props.options)
         ? props.options
         : Object.entries(props.options).map(([value, label]) => ({
               value,
               label,
-          })),
-);
+          }));
+    const seenValues = new Set<string>();
+    return options.filter(
+        (o) => !seenValues.has(o.value) && !!seenValues.add(o.value),
+    );
+});
 const emptyChoice = computed(() => list.value.find((o) => o.value === ''));
 const choices = computed(() => list.value.filter((o) => o.value !== ''));
 
