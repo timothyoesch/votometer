@@ -2,6 +2,8 @@
 
 Was du löschst, ist nicht sofort weg. Gelöschte Geschäfte, Entscheide, Szenarien und Resultate landen im **Papierkorb** deines Arbeitsbereichs. Dort bleiben sie 30 Tage, dann löscht Votometer sie endgültig.
 
+![Der Papierkorb mit einem Geschäft und einem Szenario](./bilder/papierkorb.png)
+
 Den Papierkorb findest du in der Seitenleiste. Inhaber\*innen und Bearbeiter\*innen sehen ihn; Leser\*innen und Gäste nicht.
 
 ## Etwas wiederherstellen

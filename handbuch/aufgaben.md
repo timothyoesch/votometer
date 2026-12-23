@@ -36,6 +36,8 @@ Setz das Häkchen vor der Aufgabe. Erledigte Aufgaben rücken unter «… erledi
 
 **Aufgaben** in der Navigation zeigt zuerst deine offenen Aufgaben. Oben wechselst du zwischen **Meine** und **Alle** sowie **Offen** und **Erledigt**. Überfällige Aufgaben stehen zuoberst und sind rot markiert, danach folgen die anderen nach Fälligkeit, ganz unten die ohne Datum.
 
+![Die Seite «Aufgaben» mit einer überfälligen Aufgabe](./bilder/aufgaben.png)
+
 Fällige und überfällige Aufgaben können auch in deine [Tageszusammenfassung](./benachrichtigungen.md#die-tageszusammenfassung) kommen.
 
 ### Aufgaben zu Kommissions-Entscheiden
@@ -45,6 +47,8 @@ Eine Aufgabe, die mit einem [Kommissions-Entscheid](./kreise.md#kommissions-ents
 ## Meine Gespräche
 
 **Meine Gespräche** in der Navigation zeigt die Ratsmitglieder, deren [Pat\*in](./ratsmitglieder.md) du bist, über alle Geschäfte des Arbeitsbereichs. Für jede Person siehst du
+
+![Die Seite «Meine Gespräche»](./bilder/meine-gespraeche.png)
 
 - ihre **Haltung** im Hauptszenario jedes offenen Entscheids, mit Datum,
 - den **letzten Kontakt**, also das Datum des neusten Kontaktprotokolls,

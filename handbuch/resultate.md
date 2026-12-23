@@ -80,7 +80,7 @@ Mit dem Resultat sind der Entscheid und alle seine Szenarien **eingefroren**, un
 
 Hast du das falsche Resultat gewählt? Mit «Anderes Resultat» wählst du ein neues. «Verknüpfung entfernen» hebt den Vergleich auf, und alles lässt sich wieder bearbeiten. Das Resultat bleibt im Geschäft, und deine Einschätzungen bleiben in beiden Fällen erhalten.
 
-**Löschen** kannst du ein Resultat auf seiner Seite, sobald kein Entscheid mehr damit verglichen wird.
+**Löschen** kannst du ein Resultat auf seiner Seite, sobald kein Entscheid mehr damit verglichen wird. Es liegt danach 30 Tage im [Papierkorb](./papierkorb.md).
 
 ## Den Vergleich lesen
 

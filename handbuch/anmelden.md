@@ -39,7 +39,7 @@ Nach der Anmeldung landest du direkt im Arbeitsbereich, den du zuletzt benutzt h
 
 ### Nutzungsbedingungen
 
-Bei der ersten Anmeldung liest du die **Nutzungsbedingungen** und klickst auf «Ich akzeptiere die Nutzungsbedingungen». Gibt es eine neue Fassung, bestätigst du sie bei der nächsten Anmeldung erneut. Bis dahin sind nur deine Einstellungen erreichbar. Nachlesen kannst du die Bedingungen jederzeit unter `/nutzungsbedingungen`. Der Text ist noch ein Entwurf; die rechtliche Prüfung steht aus.
+Bei der ersten Anmeldung liest du die **Nutzungsbedingungen** und klickst auf «Ich akzeptiere die Nutzungsbedingungen». Gibt es eine neue Fassung, bestätigst du sie bei der nächsten Anmeldung erneut. Bis dahin sind nur deine Einstellungen erreichbar. Nachlesen kannst du die Bedingungen jederzeit unter `/nutzungsbedingungen`.
 
 ### Passwort vergessen
 

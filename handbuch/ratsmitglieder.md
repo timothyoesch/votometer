@@ -39,6 +39,8 @@ Ein Klick auf einen Namen in der Liste – oder «Personenseite öffnen» im Det
 
 Der Bereich **Interessenbindungen** auf der Personenseite zeigt zwei Quellen getrennt voneinander. Beide werden jede Nacht nachgeführt.
 
+![Interessenbindungen aus dem Register und von Lobbywatch](./bilder/interessenbindungen.png)
+
 **Register der Interessenbindungen.** Was das Ratsmitglied selbst offengelegt hat, aus dem Register der Bundesversammlung: Organisation, Rechtsform, Gremium und Funktion, dazu ob das Mandat bezahlt oder ehrenamtlich ist. Das Register kennt nur die heutigen Bindungen. Der Link «Quelle» führt zur Biografie auf parlament.ch.
 
 **Lobbywatch.** [Lobbywatch.ch](https://lobbywatch.ch) recherchiert Interessenbindungen unabhängig und ordnet sie ein:

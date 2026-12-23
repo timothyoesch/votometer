@@ -16,10 +16,14 @@ Links in der Navigation findest du:
 
 - **Übersicht** – die Startseite des Arbeitsbereichs.
 - **Geschäfte** – alle Geschäfte, die deine Allianz verfolgt.
+- **Resultate** – alle [offiziellen Resultate](./resultate.md#alle-resultate) deiner Geschäfte.
+- **Aufgaben** und **Meine Gespräche** – siehe [Aufgaben und Meine Gespräche](./aufgaben.md).
 - **Labels** – deine eigenen Stichworte für Geschäfte.
 - **Ratsmitglieder** – alle heutigen Mitglieder von National- und Ständerat.
 - **Mitglieder** – die Personen in deinem Arbeitsbereich.
+- **Papierkorb** – was gelöscht wurde, für Inhaber\*innen und Bearbeiter\*innen, siehe [Papierkorb](./papierkorb.md).
 - **Kreise** – nur wenn die [Kommissionsarbeit](./kreise.md) eingeschaltet ist.
+- **Einstellungen** – Name des Arbeitsbereichs, Kommissionsarbeit, Export und Löschen; nur für Inhaber\*innen.
 
 ### Mehrere Arbeitsbereiche
 
@@ -31,15 +35,17 @@ Einen **neuen Arbeitsbereich** kann jede angemeldete Person erstellen (über «A
 
 Jedes Mitglied hat in einem Arbeitsbereich eine Rolle:
 
-| Was darf ich?                                       | Leser\*in |             Bearbeiter\*in             |   Inhaber\*in   |
-| --------------------------------------------------- | :-------: | :------------------------------------: | :-------------: |
-| Alles lesen                                         |     ✓     |                   ✓                    |        ✓        |
-| Kommentare und Kontaktprotokolle schreiben          |     ✓     |                   ✓                    |        ✓        |
-| Geschäfte, Entscheide und Einschätzungen bearbeiten |           |                   ✓                    |        ✓        |
-| Personen einladen                                   |           | ✓ (Bearbeiter\*innen und Leser\*innen) | ✓ (alle Rollen) |
-| Gäste per Link zu einem Geschäft einladen           |           |                   ✓                    |        ✓        |
-| Rollen ändern, Mitglieder entfernen, Einstellungen  |           |                                        |        ✓        |
-| Gesperrte Szenarien anderer entsperren              |           |                                        |        ✓        |
+| Was darf ich?                                          | Leser\*in |             Bearbeiter\*in             |   Inhaber\*in   |
+| ------------------------------------------------------ | :-------: | :------------------------------------: | :-------------: |
+| Alles lesen                                            |     ✓     |                   ✓                    |        ✓        |
+| Kommentare und Kontaktprotokolle schreiben             |     ✓     |                   ✓                    |        ✓        |
+| Geschäfte, Entscheide und Einschätzungen bearbeiten    |           |                   ✓                    |        ✓        |
+| Personen einladen                                      |           | ✓ (Bearbeiter\*innen und Leser\*innen) | ✓ (alle Rollen) |
+| Gäste per Link zu einem Geschäft einladen              |           |                   ✓                    |        ✓        |
+| Rollen ändern, Mitglieder entfernen, Einstellungen     |           |                                        |        ✓        |
+| Gesperrte Szenarien anderer entsperren                 |           |                                        |        ✓        |
+| Aus dem Papierkorb wiederherstellen                    |           |                   ✓                    |        ✓        |
+| Endgültig löschen, exportieren, Arbeitsbereich löschen |           |                                        |        ✓        |
 
 Inhaber\*innen müssen sich mit zwei Faktoren anmelden (siehe [Anmelden und Konto](./anmelden.md#dein-konto-absichern)).
 
@@ -83,6 +89,8 @@ Du kannst einen Arbeitsbereich auch selbst verlassen. Ein Arbeitsbereich braucht
 ## Daten exportieren
 
 Als Inhaber\*in kannst du alle Daten deines Arbeitsbereichs herunterladen, zum Beispiel zum Archivieren oder bevor du ihn löschst.
+
+![Die Seite «Daten» mit Export und «Arbeitsbereich löschen»](./bilder/daten.png)
 
 1. Öffne **Einstellungen** des Arbeitsbereichs und klick auf «Daten exportieren oder Arbeitsbereich löschen».
 2. Klick unter «Exportieren» auf «Export starten».

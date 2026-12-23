@@ -45,6 +45,8 @@ Zugang zu den Kommissionsinhalten eines Kreises erhält nur, wer
 - die aktuelle **Kommissions-Vereinbarung** bestätigt hat und
 - die **Zwei-Faktor-Anmeldung** eingerichtet hat.
 
+![Ein Kreis mit drei Mitgliedern in verschiedenen Status](./bilder/kreise.png)
+
 Neben jeder Person steht, wie weit sie ist:
 
 | Status                      | Bedeutung                                                                  |
@@ -67,13 +69,11 @@ Die Vereinbarung gilt für dein Konto, nicht für einen einzelnen Arbeitsbereich
 
 Ändert sich die Vereinbarung, bestätigst du die neue Fassung erneut. Bis dahin steht bei dir wieder «Vereinbarung ausstehend».
 
-::: info Entwurf
-Der Text der Kommissions-Vereinbarung ist ein Entwurf. Die rechtliche Prüfung steht noch aus.
-:::
-
 ## Kommissions-Entscheide
 
 Ein Kommissions-Entscheid ist ein [Entscheid](./abstimmungen.md), den eine Kommission oder Subkommission trifft statt des Rats.
+
+![Ein Kommissions-Entscheid](./bilder/kommissions-entscheid.png)
 
 ### Erfassen
 

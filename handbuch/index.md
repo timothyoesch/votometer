@@ -28,6 +28,7 @@ Alle Bilder in diesem Handbuch zeigen einen Beispiel-Arbeitsbereich. Die Namen d
 | **Unsere Position**  | Welchen Knopf die Ratsmitglieder drücken sollen, damit es für deine Allianz gut ausgeht: Ja oder Nein.                            |
 | **Haltung**          | Wie ein Ratsmitglied voraussichtlich stimmt: Ja, eher Ja, Enthaltung, eher Nein, Nein, Abwesend oder Offen.                       |
 | **Szenario**         | Eine Variante der Zählung. Jeder Entscheid hat ein Hauptszenario; daneben kannst du z. B. ein «pessimistisches» Szenario anlegen. |
+| **Kreis**            | Eine Gruppe in deinem Arbeitsbereich, die die Entscheide bestimmter Kommissionen sieht. Siehe [Kreise](./kreise.md).              |
 | **Pat\*in**          | Wer aus deiner Allianz sich in einem Geschäft um ein bestimmtes Ratsmitglied kümmert.                                             |
 | **Kontaktprotokoll** | Eine Notiz zu einem Gespräch mit einem Ratsmitglied, auf Wunsch mit der Haltung, die daraus folgt.                                |
 

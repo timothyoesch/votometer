@@ -4,6 +4,7 @@ namespace Database\Seeders;
 
 use App\Actions\Affairs\ImportAffair;
 use App\Actions\Workspaces\CreateWorkspace;
+use App\Agreements\Agreement;
 use App\Comments\CommentService;
 use App\Documents\TextDocuments;
 use App\Enums\AssessmentSource;
@@ -21,29 +22,37 @@ use App\Guests\GuestService;
 use App\Jobs\Parliament\SyncParliamentMembersJob;
 use App\Jobs\Parliament\SyncTopicsJob;
 use App\Models\Affair;
+use App\Models\AgreementAcceptance;
+use App\Models\Circle;
 use App\Models\Comment;
 use App\Models\InviteLink;
 use App\Models\Label;
+use App\Models\Parliament\Committee;
 use App\Models\Parliament\CouncilMembership;
 use App\Models\Parliament\OfficialAffair;
 use App\Models\Parliament\OfficialVote;
 use App\Models\Parliament\Person;
 use App\Models\Result;
 use App\Models\Scenario;
+use App\Models\Task;
 use App\Models\User;
 use App\Models\Vote;
 use App\Models\Workspace;
+use App\Models\WorkspaceExport;
 use App\Parliament\Roster;
 use App\Support\CurrentWorkspace;
 use App\Tally\AssessmentChange;
 use App\Tally\AssessmentService;
 use App\Tally\ScenarioRoster;
 use App\Tally\ScenarioService;
+use App\Tally\VoteRosters;
 use Carbon\CarbonImmutable;
 use Faker\Factory as Faker;
 use Faker\Generator;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Str;
+use Laravel\Fortify\Fortify;
 use RuntimeException;
 use Tests\Support\FakeParliament;
 
@@ -62,6 +71,12 @@ class HandbuchDemoSeeder extends Seeder
     public const string DATABASE = 'handbuch';
 
     public const string PASSWORD = 'handbuch';
+
+    /** Two-factor secrets the screenshot script computes its codes from (base32). */
+    public const array TOTP = [
+        'lea.brunner@example.ch' => 'JBSWY3DPEHPK3PXPJBSWY3DPEHPK3PXP',
+        'marco.keller@example.ch' => 'KRSXG5CTMVRXEZLUKRSXG5CTMVRXEZLU',
+    ];
 
     private Generator $faker;
 
@@ -115,6 +130,8 @@ class HandbuchDemoSeeder extends Seeder
         $this->manualAffairs($workspace, $lea, $labels);
         // Last: it uses random numbers, and the names and stances above should stay the same.
         $this->voteWithResult($workspace, $affair, $lea);
+        // v1.0 features, after everything above so it stays as it was.
+        $this->v1Features($workspace, $affair, $nr, $owner, $lea, $sara, $jonas);
 
         app(CurrentWorkspace::class)->forget();
     }
@@ -124,16 +141,25 @@ class HandbuchDemoSeeder extends Seeder
      */
     private function users(): array
     {
-        $make = fn (string $name, string $email, bool $twoFactor = false) => User::factory()
-            ->when($twoFactor, fn ($factory) => $factory->withTwoFactor())
-            ->create(['name' => $name, 'email' => $email, 'password' => self::PASSWORD]);
+        $make = fn (string $name, string $email) => User::factory()
+            ->create(['name' => $name, 'email' => $email, 'password' => self::PASSWORD])
+            ->forceFill(isset(self::TOTP[$email]) ? [
+                'two_factor_secret' => Fortify::currentEncrypter()->encrypt(self::TOTP[$email]),
+                'two_factor_recovery_codes' => Fortify::currentEncrypter()->encrypt('[]'),
+                'two_factor_confirmed_at' => now(),
+            ] : []);
 
-        return [
-            $make('Marco Keller', 'marco.keller@example.ch', true),
+        $users = [
+            $make('Marco Keller', 'marco.keller@example.ch'),
             $make('Lea Brunner', 'lea.brunner@example.ch'),
             $make('Sara Meier', 'sara.meier@example.ch'),
             $make('Jonas Frei', 'jonas.frei@example.ch'),
         ];
+        foreach ($users as $user) {
+            $user->save();
+        }
+
+        return $users;
     }
 
     private function inventNames(): void
@@ -467,6 +493,143 @@ class HandbuchDemoSeeder extends Seeder
             $affair->created_by = $by->id;
             $affair->save();
             $affair->labels()->sync(array_map(fn (string $name) => $labels[$name], $names));
+        }
+    }
+
+    /**
+     * What came with v1.0: Kreis and Kommissions-Entscheid, a text document,
+     * tasks, a mention, the trash, an export, invented Interessenbindungen.
+     */
+    private function v1Features(Workspace $workspace, Affair $affair, Vote $nr, User $marco, User $lea, User $sara, User $jonas): void
+    {
+        // Kommissionsarbeit: Lea has access, Sara lacks the Vereinbarung, Jonas two factors.
+        $workspace->update(['committee_work' => true]);
+        foreach ([$lea, $jonas] as $user) {
+            AgreementAcceptance::query()->create(['user_id' => $user->id, 'agreement' => Agreement::Committee, 'version' => Agreement::Committee->version(), 'accepted_at' => now()]);
+        }
+        $committees = Committee::query()->whereIn('abbreviation', ['WBK-N', 'WBK-S'])->orderBy('abbreviation')->get();
+        $circle = new Circle(['name' => 'Bildung und Forschung', 'created_by' => $marco->id]);
+        $circle->workspace_id = $workspace->id;
+        $circle->save();
+        $circle->committees()->sync($committees->pluck('id')->all());
+        $circle->members()->attach([$lea->id, $sara->id, $jonas->id]);
+
+        $wbk = $committees->firstWhere('abbreviation', 'WBK-N');
+        if ($wbk !== null) {
+            $committeeVote = $this->vote($workspace, $affair, $lea, Council::NR, 'Vorberatung in der WBK-N', '2027-01-26', 4, VoteKind::Eintreten);
+            $committeeVote->forceFill(['committee_id' => $wbk->id])->save();
+            $members = app(VoteRosters::class)->for($committeeVote)->members;
+            $lines = ['S' => ['yes' => 100], 'G' => ['yes' => 100], 'GL' => ['lean_yes' => 100], 'M-E' => ['lean_yes' => 50, 'unknown' => 50], 'RL' => ['lean_no' => 50, 'unknown' => 50], 'V' => ['no' => 100]];
+            $changes = [];
+            foreach ($members as $membership) {
+                $stance = $this->pick($lines[$membership->person->parlGroupMemberships->first()?->parlGroup?->abbreviation] ?? ['unknown' => 100]);
+                if ($stance !== Stance::Unknown) {
+                    $changes[] = new AssessmentChange($membership->person_id, $stance, source: AssessmentSource::Guess);
+                }
+            }
+            app(AssessmentService::class)->apply(app(ScenarioRoster::class)->mainScenario($committeeVote, $lea), $changes, $lea);
+        }
+
+        // A text document with headings and a table.
+        app(TextDocuments::class)->create($affair, 'Argumentarium', ['type' => 'doc', 'content' => [
+            ['type' => 'heading', 'attrs' => ['level' => 1], 'content' => [['type' => 'text', 'text' => 'Warum 3R-Forschung?']]],
+            ['type' => 'paragraph', 'content' => [['type' => 'text', 'text' => 'Neue Methoden ersetzen, verringern und verbessern Tierversuche. Die Schweiz hat hier einen Vorsprung, den sie halten kann.']]],
+            ['type' => 'heading', 'attrs' => ['level' => 2], 'content' => [['type' => 'text', 'text' => 'Die drei wichtigsten Punkte']]],
+            ['type' => 'bulletList', 'content' => array_map(fn (string $text) => ['type' => 'listItem', 'content' => [['type' => 'paragraph', 'content' => [['type' => 'text', 'text' => $text]]]]], [
+                'Ein nationales Kompetenzzentrum bündelt das Wissen.',
+                'Hochschulen erhalten Anreize für Ersatzmethoden.',
+                'Die Kosten bleiben im Rahmen des bestehenden Budgets.',
+            ])],
+            ['type' => 'heading', 'attrs' => ['level' => 3], 'content' => [['type' => 'text', 'text' => 'Zahlen']]],
+            ['type' => 'table', 'content' => [
+                ['type' => 'tableRow', 'content' => array_map(fn (string $text) => ['type' => 'tableHeader', 'content' => [['type' => 'paragraph', 'content' => [['type' => 'text', 'text' => $text]]]]], ['Jahr', 'Versuchstiere', 'Veränderung'])],
+                ['type' => 'tableRow', 'content' => array_map(fn (string $text) => ['type' => 'tableCell', 'content' => [['type' => 'paragraph', 'content' => [['type' => 'text', 'text' => $text]]]]], ['2024', '585 000', '–2 %'])],
+                ['type' => 'tableRow', 'content' => array_map(fn (string $text) => ['type' => 'tableCell', 'content' => [['type' => 'paragraph', 'content' => [['type' => 'text', 'text' => $text]]]]], ['2025', '561 000', '–4 %'])],
+            ]],
+        ]], $sara);
+
+        // Tasks: one overdue, one due soon, one done, one for Sara.
+        $owned = DB::table('affair_member_owners')->where('affair_id', $affair->id)->where('user_id', $lea->id)->value('person_id');
+        foreach ([
+            ['Faktenblatt an die Mitte-Fraktion schicken', $lea, -2, $nr->id, null, false],
+            ['Termin in der Wandelhalle vereinbaren', $lea, 3, $nr->id, $owned, false],
+            ['Argumentarium gegenlesen', $sara, 5, null, null, false],
+            ['Stimmempfehlung an die Partnerorganisationen', $lea, null, null, null, false],
+            ['Kommissionsbericht lesen', $lea, -6, null, null, true],
+        ] as [$title, $assignee, $days, $voteId, $personId, $done]) {
+            $task = new Task(['title' => $title, 'assignee_id' => $assignee->id, 'due_on' => $days === null ? null : CarbonImmutable::today()->addDays($days), 'affair_id' => $affair->id, 'vote_id' => $voteId, 'person_id' => $personId]);
+            $task->workspace_id = $workspace->id;
+            $task->created_by = $marco->id;
+            if ($done) {
+                $task->done_at = now()->subDay();
+                $task->done_by = $lea->id;
+            }
+            $task->save();
+        }
+
+        // Lea follows the affair; Marco mentions her.
+        DB::table('affair_followers')->insert(['affair_id' => $affair->id, 'user_id' => $lea->id, 'workspace_id' => $workspace->id, 'created_at' => now()]);
+        app(CommentService::class)->create($workspace, $affair, 'affair', $affair->id, ['type' => 'doc', 'content' => [['type' => 'paragraph', 'content' => [
+            ['type' => 'mention', 'attrs' => ['id' => (string) $lea->id, 'label' => $lea->name]],
+            ['type' => 'text', 'text' => ' kannst du bis Freitag das Faktenblatt fertig machen?'],
+        ]]]], CommentKind::Note, $marco);
+
+        // The trash: a Geschäft and a scenario.
+        $old = new Affair(['title' => 'Motion: Statistik der Tierversuche ausbauen']);
+        $old->workspace_id = $workspace->id;
+        $old->created_by = $lea->id;
+        $old->save();
+        $old->moveToTrash($sara);
+        $draft = app(ScenarioService::class)->create($nr, 'Optimistisch', $lea, branchFrom: app(ScenarioRoster::class)->mainScenario($nr));
+        $draft->moveToTrash($lea);
+
+        // A finished export.
+        $export = new WorkspaceExport;
+        $export->workspace_id = $workspace->id;
+        $export->requested_by = $marco->id;
+        $export->status = 'ready';
+        $export->path = "exports/{$workspace->id}/beispiel.zip";
+        $export->size = 2_480_000;
+        $export->finished_at = now()->subHour();
+        $export->expires_at = now()->addHours(23);
+        $export->save();
+
+        $this->interests();
+    }
+
+    /**
+     * Invented Interessenbindungen for the example member: the real ones
+     * would point to a real person.
+     */
+    private function interests(): void
+    {
+        // The synced ones are real, now next to invented names.
+        DB::table('person_interests')->delete();
+        DB::table('lobbywatch_interests')->delete();
+        DB::table('lobbywatch_guests')->delete();
+        Person::query()->update(['lobbywatch_id' => null]);
+
+        $person = Person::query()->where('last_name', 'Weber')->where('first_name', 'Alex')->first();
+        if ($person === null) {
+            return;
+        }
+        // Invented too: the section shows the Lobbywatch entries only with an ID.
+        $person->forceFill(['lobbywatch_id' => 999_999])->save();
+        $now = now();
+        foreach ([
+            ['Stiftung Forschung ohne Tierversuche', 'Stiftung', 'Stiftungsrat', 'Präsidium', false],
+            ['Hochschulverband Nordwestschweiz', 'Verein', 'Vorstand', 'Mitglied', false],
+            ['Biotech Muster AG', 'Aktiengesellschaft', 'Verwaltungsrat', 'Mitglied', true],
+        ] as $i => [$organisation, $legalForm, $body, $function, $paid]) {
+            DB::table('person_interests')->insert(['parl_id' => (string) Str::uuid(), 'person_id' => $person->id, 'organisation' => $organisation, 'legal_form' => $legalForm, 'body' => $body, 'function' => $function, 'paid' => $paid, 'sort_order' => $i, 'created_at' => $now, 'updated_at' => $now]);
+        }
+        foreach ([
+            ['Stiftung Forschung ohne Tierversuche', 'Stiftung', 'vorstand', 'praesident', 'Bildung', 'Forschung', 'hoch', 0],
+            ['Biotech Muster AG', 'Aktiengesellschaft', 'beirat', 'mitglied', 'Gesundheit', 'Pharma', 'mittel', 12000],
+            ['Hochschulverband Nordwestschweiz', 'Verein', 'vorstand', 'mitglied', 'Bildung', 'Hochschulen', 'tief', 0],
+            ['Parlamentarische Gruppe Forschung', 'Einfache Gesellschaft', 'mitglied', null, 'Bildung', 'Forschung', 'tief', 0],
+        ] as $i => [$organisation, $legalForm, $kind, $function, $branch, $group, $effectiveness, $compensation]) {
+            DB::table('lobbywatch_interests')->insert(['lobbywatch_id' => 900_000 + $i, 'person_id' => $person->id, 'organisation' => $organisation, 'legal_form' => $legalForm, 'kind' => $kind, 'function' => $function, 'branch' => $branch, 'lobby_group' => $group, 'effectiveness' => $effectiveness, 'compensation' => $compensation, 'created_at' => $now, 'updated_at' => $now]);
         }
     }
 

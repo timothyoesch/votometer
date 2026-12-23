@@ -72,6 +72,8 @@ Dokumente sehen die Mitglieder deines Arbeitsbereichs und die [Gäste](./gaeste.
 
 Ein Textdokument schreibst du direkt in Votometer, zum Beispiel ein Argumentarium oder Sprechnotizen. Neben Fett, Kursiv, Listen, Zitaten und Links gibt es **Überschriften** (drei Stufen) und **Tabellen**. Steht der Cursor in einer Tabelle, erscheinen Knöpfe für neue Zeilen und Spalten und zum Löschen.
 
+![Ein Textdokument mit Überschriften, Liste und Tabelle](./bilder/textdokument.png)
+
 - **Speichern** mit dem Knopf oder <span class="key">Ctrl/⌘</span> + <span class="key">S</span>. Jede Speicherung ist eine neue **Version**: Unter «Versionen» siehst du, wer wann gespeichert hat. Ein Klick zeigt eine ältere Fassung, und «Diese Version wiederherstellen» macht sie wieder zur aktuellen. Die bisherige bleibt dabei erhalten.
 - **Gleichzeitig bearbeiten:** Votometer zeigt Änderungen anderer nicht live. Hat jemand gespeichert, während du schreibst, speichert Votometer deine Fassung nicht, sondern meldet es. Dein Text bleibt im Editor: Kopiere, was du behalten möchtest, klick auf «Neue Fassung laden» und füg es dort ein.
 - **Markdown herunterladen** speichert den Text als Markdown-Datei, etwa für ein anderes Programm.
@@ -93,6 +95,6 @@ Das Menü «⋯» oben rechts enthält:
 
 - **Bearbeiten** – Labels und (bei Geschäften von Hand) alle Angaben.
 - **Aus Curia Vista aktualisieren** – holt die neusten Angaben sofort statt erst bei der nächsten automatischen Aktualisierung.
-- **Löschen** – entfernt das Geschäft mit seinen Entscheiden und Dokumenten aus dem Arbeitsbereich.
+- **Löschen** – verschiebt das Geschäft mit seinen Entscheiden und Dokumenten in den [Papierkorb](./papierkorb.md). Dort lässt es sich 30 Tage lang wiederherstellen.
 
 «In Curia Vista öffnen» führt dich zum Geschäft auf parlament.ch.

@@ -13,6 +13,8 @@ Oben rechts zeigt die Glocke, wie viele Benachrichtigungen du noch nicht gelesen
 - **Erwähnungen:** Jemand hat dich mit `@` in einem Kommentar erwähnt.
 - **Antworten:** Jemand hat auf einen deiner Kommentare geantwortet.
 
+![Die geöffnete Glocke mit einer Erwähnung](./bilder/glocke.png)
+
 Ein Klick auf einen Eintrag führt zum Kommentar und markiert ihn als gelesen. Mit «Alle als gelesen markieren» leerst du die Zählung. Neue Einträge erscheinen, ohne dass du die Seite neu lädst.
 
 Die Glocke zeigt den Kommentar so, wie er jetzt ist. Wurde er gelöscht oder siehst du ihn nicht mehr, steht dort «Der Kommentar ist nicht mehr verfügbar».
@@ -20,6 +22,8 @@ Die Glocke zeigt den Kommentar so, wie er jetzt ist. Wurde er gelöscht oder sie
 ## Benachrichtigungen einstellen
 
 Öffne **Einstellungen → Benachrichtigungen**. Für jeden Arbeitsbereich wählst du einzeln, was du erhältst. Jede Änderung wird sofort gespeichert.
+
+![Die Einstellungen für Benachrichtigungen](./bilder/benachrichtigungen.png)
 
 | Einstellung                                               | Standard | Was du erhältst                     |
 | --------------------------------------------------------- | -------- | ----------------------------------- |

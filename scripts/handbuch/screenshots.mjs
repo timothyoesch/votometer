@@ -7,6 +7,7 @@
 // playwright-core's index.mjs, if it isn't installed where Node finds it).
 
 import { execFileSync } from 'node:child_process';
+import { createHmac } from 'node:crypto';
 import { mkdir, rm } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -39,6 +40,32 @@ const context = await browser.newContext({
 const page = await context.newPage();
 // Fail fast: a wrong selector should not wait 30 s.
 page.setDefaultTimeout(5000);
+// Pages may take longer to load than a selector to appear.
+page.setDefaultNavigationTimeout(20000);
+
+// Two-factor secrets of HandbuchDemoSeeder::TOTP (base32).
+const TOTP = {
+    'lea.brunner@example.ch': 'JBSWY3DPEHPK3PXPJBSWY3DPEHPK3PXP',
+    'marco.keller@example.ch': 'KRSXG5CTMVRXEZLUKRSXG5CTMVRXEZLU',
+};
+
+/** The current six-digit code (RFC 6238, SHA-1, 30 s). */
+function totp(secret) {
+    const alphabet = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ234567';
+    let bits = '';
+    for (const char of secret) {
+        bits += alphabet.indexOf(char).toString(2).padStart(5, '0');
+    }
+    const key = Buffer.from(
+        bits.match(/.{8}/g).map((byte) => parseInt(byte, 2)),
+    );
+    const counter = Buffer.alloc(8);
+    counter.writeBigUInt64BE(BigInt(Math.floor(Date.now() / 30000)));
+    const hmac = createHmac('sha1', key).update(counter).digest();
+    const offset = hmac[hmac.length - 1] & 0xf;
+    const code = (hmac.readUInt32BE(offset) & 0x7fffffff) % 1000000;
+    return String(code).padStart(6, '0');
+}
 
 async function login(email) {
     await context.clearCookies();
@@ -46,6 +73,12 @@ async function login(email) {
     await page.fill('#email', email);
     await page.fill('#password', 'handbuch');
     await page.click('[data-test=login-button]');
+    if (TOTP[email]) {
+        await page.waitForURL(/two-factor-challenge/);
+        await page.waitForTimeout(300);
+        await page.keyboard.type(totp(TOTP[email]));
+        await page.locator('button[type=submit]').first().click();
+    }
     await page.waitForURL(/\/w\//);
 }
 
@@ -117,6 +150,15 @@ async function scrollTo(selector) {
         .evaluate((el) =>
             window.scrollBy(0, el.getBoundingClientRect().top - 12),
         );
+}
+
+/** Opens a vote of the affair page by its title (a click is lost on phones). */
+async function openVote(title) {
+    const href = await page
+        .locator('[data-test=open-vote]', { hasText: title })
+        .first()
+        .getAttribute('href');
+    await open(new URL(href, BASE).pathname);
 }
 
 async function firstAffair() {
@@ -322,13 +364,13 @@ const shots = {
         await page
             .getByRole('button', { name: 'Fraktionslinie anwenden' })
             .click();
-        const mitte = await page
-            .locator('#l-group option')
-            .evaluateAll(
-                (options) =>
-                    options.find((o) => /M-E|Mitte/.test(o.textContent))?.value,
-            );
-        await page.selectOption('#l-group', mitte);
+        // The Fraktion is a searchable select (D-091).
+        await page.locator('#l-group').click();
+        await page.keyboard.type('M-E');
+        await page
+            .locator('[data-slot=searchable-select-option]', { hasText: 'M-E' })
+            .first()
+            .click();
         await page.selectOption('#l-stance', 'lean_yes');
         await settle();
         await shot('fraktionslinie');
@@ -401,9 +443,7 @@ const shots = {
 
     async resultat() {
         await open(await firstAffair());
-        await page
-            .locator('[data-test=open-vote]', { hasText: 'Eintreten' })
-            .click();
+        await openVote('Eintreten');
         await page.locator('[data-test=result-panel]').waitFor();
         await settle();
         await shot('resultat');
@@ -429,6 +469,102 @@ const shots = {
         await page.waitForLoadState('networkidle');
         await settle();
         await shot('person');
+    },
+
+    // --- v1.0 ------------------------------------------------------------
+
+    async textdokument() {
+        const affair = await firstAffair();
+        await open(`${affair}?tab=dokumente`);
+        const href = await page
+            .locator('a[href*="/documents/"]', { hasText: 'Argumentarium' })
+            .first()
+            .getAttribute('href');
+        await open(new URL(href, BASE).pathname);
+        await page.locator('[data-test=edit-document]').click();
+        await page.locator('[data-test=document-editor]').waitFor();
+        await settle();
+        await shot('textdokument');
+    },
+
+    async druckansicht() {
+        const vote = await nrVote(await firstAffair());
+        await open(`${vote}/print`);
+        await settle();
+        await shot('druckansicht');
+    },
+
+    async kommissionsEntscheid() {
+        await open(await firstAffair());
+        await openVote('Vorberatung');
+        await page.locator('[data-test=committee-panel]').waitFor();
+        await settle();
+        await shot('kommissions-entscheid');
+    },
+
+    async kreise() {
+        await login('marco.keller@example.ch');
+        await open(`${WS}/circles`);
+        await settle();
+        await shot('kreise');
+        await open(`${WS}/daten`);
+        await settle();
+        await shot('daten', { fullPage: true });
+        await login('lea.brunner@example.ch');
+    },
+
+    async aufgaben() {
+        await open(`${WS}/tasks`);
+        await settle();
+        await shot('aufgaben');
+        await open(`${WS}/gespraeche`);
+        await settle();
+        await shot('meine-gespraeche');
+    },
+
+    async benachrichtigungen() {
+        await open(WS);
+        await page.locator('[data-test=bell]').click();
+        await page.locator('[data-test=bell-item]').first().waitFor();
+        await settle();
+        await shot('glocke', {
+            clip: { x: 760, y: 0, width: 520, height: 360 },
+        });
+        await page.keyboard.press('Escape');
+        await open('/settings/notifications');
+        await settle();
+        await shot('benachrichtigungen');
+    },
+
+    async papierkorb() {
+        await open(`${WS}/papierkorb`);
+        await settle();
+        await shot('papierkorb');
+    },
+
+    async interessen() {
+        await open(`${WS}/people`);
+        await page.getByPlaceholder('Name oder Partei').fill('Weber');
+        await settle();
+        const href = await page
+            .getByRole('link', { name: new RegExp(EXAMPLE_MEMBER) })
+            .first()
+            .getAttribute('href');
+        await open(`${new URL(href, BASE).pathname}?tab=interessen`);
+        await settle();
+        await shot('interessenbindungen');
+    },
+
+    async oeffentlich() {
+        await context.clearCookies();
+        await open('/geschaeft');
+        await settle();
+        await shot('oeffentlich-suche');
+        await open('/geschaeft/21.426');
+        // Loaded on demand the first time; the page refreshes itself.
+        await page.waitForTimeout(3000);
+        await shot('oeffentlich-geschaeft');
+        await login('lea.brunner@example.ch');
     },
 
     async landingpage() {
@@ -466,9 +602,7 @@ const shots = {
             await welcomeShot(`scenarios-${device}`);
 
             await open(affair);
-            await page
-                .locator('[data-test=open-vote]', { hasText: 'Eintreten' })
-                .click();
+            await openVote('Eintreten');
             await page.locator('[data-test=result-panel]').waitFor();
             await scrollTo('[data-test=result-panel]');
             await welcomeShot(`result-${device}`);

@@ -10,12 +10,16 @@ Ein Teil von Votometer ist öffentlich, ohne Anmeldung: die **Geschäfte** des B
 
 Gib auf der Startseite, auf der Suchseite (Adresse `/geschaeft`) oder oben auf jeder öffentlichen Seite die Geschäftsnummer ein, z. B. `21.426`. Jedes Geschäft lässt sich nachschlagen, nicht nur die, die jemand in Votometer verfolgt. Kennt Votometer ein Geschäft noch nicht, lädt es dieses aus Curia Vista; das dauert einen Moment, die Seite aktualisiert sich von selbst.
 
+![Die öffentliche Suche nach einem Geschäft](./bilder/oeffentlich-suche.png)
+
 Die Seite eines Geschäfts zeigt
 
 - Titel, Art, Status und Eckdaten,
 - die **Resultate** beider Räte, die neusten zuerst,
 - den **Verlauf**: die Beschlüsse der Räte und Kommissionen,
 - die Texte aus Curia Vista (eingereichter Text, Begründung, Antwort des Bundesrats usw.).
+
+![Die öffentliche Seite eines Geschäfts](./bilder/oeffentlich-geschaeft.png)
 
 Ein Klick auf ein Resultat öffnet es in den gleichen Ansichten wie im Arbeitsbereich: Liste, Fraktionen, Kantone, Kommissionen und Sitzplan. Ein Klick auf ein Ratsmitglied öffnet seine Seite.
 

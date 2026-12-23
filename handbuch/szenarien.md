@@ -60,7 +60,7 @@ Mit «Vergleichen» in der Szenario-Leiste geht es schneller: Dann ist das Szena
 | **Als Hauptszenario festlegen** | Macht ein anderes Szenario zum Hauptszenario, z. B. wenn sich «Pessimistisch» als realistischer erweist.                                                    |
 | **Verifizieren**                | Bestätigt: «Dieses Szenario entspricht unserem aktuellen Wissensstand», auf Wunsch mit Kommentar. Ändert danach jemand eine Haltung, steht dort «veraltet». |
 | **Sperren**                     | Schützt das Szenario vor Änderungen, z. B. kurz vor der Abstimmung. Entsperren kann nur, wer gesperrt hat, oder ein\*e Inhaber\*in.                         |
-| **Löschen**                     | Entfernt ein Szenario. Das Hauptszenario lässt sich nicht löschen.                                                                                          |
+| **Löschen**                     | Verschiebt ein Szenario in den [Papierkorb](./papierkorb.md). Das Hauptszenario lässt sich nicht löschen.                                                   |
 
 Ist der Entscheid mit einem [offiziellen Resultat](./resultate.md) verknüpft, sind der Entscheid und alle seine Szenarien eingefroren. Vergleichen und kommentieren kannst du sie weiterhin.
 

@@ -34,7 +34,7 @@ Entweder hat jemand das Szenario gesperrt, oder der Entscheid ist mit dem [offiz
 
 ## Kann ich etwas kaputt machen?
 
-Kaum. Jede Änderung einer Haltung ist im Verlauf festgehalten und lässt sich zurücksetzen. Willst du etwas ausprobieren, leg ein [neues Szenario](./szenarien.md#neues-szenario) als Kopie an – das Hauptszenario bleibt dann unberührt. Wichtige Szenarien kannst du zudem sperren.
+Kaum. Jede Änderung einer Haltung ist im Verlauf festgehalten und lässt sich zurücksetzen. Gelöschte Geschäfte, Entscheide, Szenarien und Resultate liegen 30 Tage im [Papierkorb](./papierkorb.md). Willst du etwas ausprobieren, leg ein [neues Szenario](./szenarien.md#neues-szenario) als Kopie an – das Hauptszenario bleibt dann unberührt. Wichtige Szenarien kannst du zudem sperren.
 
 ## Ich habe meine Einladung nicht erhalten.
 

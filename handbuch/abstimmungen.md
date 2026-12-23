@@ -77,6 +77,8 @@ Oben siehst du die Zählung im Überblick:
 
 Der Drucker oben rechts auf der Seite eines Entscheids öffnet die **Druckansicht** in einem neuen Fenster, für A4:
 
+![Die Druckansicht eines Entscheids](./bilder/druckansicht.png)
+
 - oben die Zählung des gewählten Szenarios: erwartet, nur feste Stimmen, bester und schlechtester Fall,
 - darunter die Mitglieder nach Fraktion, mit Haltung, Pat\*in und dem Datum des letzten Kontakts.
 
@@ -88,7 +90,7 @@ Bei einem [Kommissions-Entscheid](./kreise.md#kommissions-entscheide) steht unte
 
 ## Bearbeiten, verschieben, löschen
 
-Auf der Seite des Geschäfts hat jeder Entscheid ein Menü «⋯» zum Bearbeiten, zum Verschieben nach oben oder unten und zum Löschen. Auf der Seite des Entscheids selbst öffnet der Stift neben «Diskussion» das Formular.
+Auf der Seite des Geschäfts hat jeder Entscheid ein Menü «⋯» zum Bearbeiten, zum Verschieben nach oben oder unten und zum Löschen. Ein gelöschter Entscheid liegt mit seinen Szenarien 30 Tage im [Papierkorb](./papierkorb.md). Auf der Seite des Entscheids selbst öffnet der Stift neben «Diskussion» das Formular.
 
 ## Nach Status filtern
 
