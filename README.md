@@ -49,6 +49,15 @@ ddev artisan votometer:user:super-admin person@example.ch [--revoke]
 
 Super admins manage users, organisations and workspaces at `/admin`. Everyone else joins by invitation from a workspace. Owners and super admins must set up two-factor authentication after their first login; for local development only, `VOTOMETER_REQUIRE_2FA=false` turns that off.
 
+### Test bed
+
+For manual testing, `votometer:testbed` sets up a fresh workspace «Testumgebung» with six users of every role (owners, editors, a viewer, a Kreis member with the Kommissions-Vereinbarung, a super admin), all with the password `votometer`. It prints the 2FA keys and recovery codes; add the keys to an authenticator app once, they stay the same. Each run starts over: it deletes the test users' workspaces and resets their accounts. It refuses to run in production.
+
+```sh
+ddev artisan votometer:testbed           # (re)create the safe state
+ddev artisan votometer:testbed --codes   # also print the current 2FA codes
+```
+
 ## Parliament data
 
 Members of both councils (with dated memberships, seats and presidents), topics and portraits come from the parliament's OData service ([docs/parliament-api.md](docs/parliament-api.md)).
