@@ -13,6 +13,7 @@ import {
     Users,
     ListTodo,
     MessagesSquare,
+    Trash2,
 } from '@lucide/vue';
 import { computed } from 'vue';
 import AppLogo from '@/components/AppLogo.vue';
@@ -40,6 +41,7 @@ import { index as people } from '@/routes/workspaces/people';
 import { index as results } from '@/routes/workspaces/results';
 import { index as tasks } from '@/routes/workspaces/tasks';
 import { index as conversations } from '@/routes/workspaces/conversations';
+import { index as trash } from '@/routes/workspaces/trash';
 import type { NavItem } from '@/types';
 
 const page = usePage();
@@ -77,6 +79,15 @@ const mainNavItems = computed<NavItem[]>(() => {
         },
         { title: t('nav.members'), href: members(workspace.slug), icon: Users },
     ];
+
+    // The trash (D-111): for those who may restore.
+    if (workspace.role === 'owner' || workspace.role === 'editor') {
+        items.push({
+            title: t('nav.trash'),
+            href: trash(workspace.slug),
+            icon: Trash2,
+        });
+    }
 
     // Kommissionsarbeit (D-102): only when the workspace has it on.
     if (workspace.committeeWork) {

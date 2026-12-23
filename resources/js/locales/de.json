@@ -69,7 +69,8 @@
         "help": "Handbuch",
         "circles": "Kreise",
         "tasks": "Aufgaben",
-        "conversations": "Meine Gespräche"
+        "conversations": "Meine Gespräche",
+        "trash": "Papierkorb"
     },
     "welcome": {
         "pageTitle": "Stimmenzählung für Allianzen",
@@ -1584,6 +1585,49 @@
         "theme": {
             "toDark": "Dunkle Darstellung",
             "toLight": "Helle Darstellung"
+        }
+    },
+    "trash": {
+        "help": "Gelöschte Geschäfte, Entscheide, Szenarien und Resultate. Nach {days} Tagen werden sie endgültig gelöscht. Stellst du ein Geschäft wieder her, kommt alles zurück, was mit ihm gelöscht wurde.",
+        "empty": "Der Papierkorb ist leer.",
+        "types": {
+            "affair": "Geschäft",
+            "vote": "Entscheid",
+            "scenario": "Szenario",
+            "result": "Resultat"
+        },
+        "deleted": "Gelöscht am {date} von {name}",
+        "someone": "einem Gast",
+        "purgeOn": "endgültig weg am {date}",
+        "restore": "Wiederherstellen",
+        "purge": "Endgültig löschen",
+        "purgeTitle": "Endgültig löschen?",
+        "purgeDescription": "«{title}» wird mit allem, was dazugehört, endgültig gelöscht. Das lässt sich nicht rückgängig machen."
+    },
+    "data": {
+        "title": "Daten",
+        "description": "Den Arbeitsbereich exportieren oder löschen.",
+        "link": "Daten exportieren oder Arbeitsbereich löschen",
+        "export": {
+            "title": "Exportieren",
+            "help": "Ein ZIP mit allen Daten als JSON und CSV, den hochgeladenen Dateien und den Textdokumenten als Markdown. Wenn es bereit ist, schicken wir dir einen Link per E-Mail; er gilt 24 Stunden.",
+            "committee": "Kommissionsinhalte sind nicht im Export: Kommissions-Entscheide mit ihren Szenarien, Einschätzungen, Kommentaren und Aufgaben bleiben in Votometer. Was im Papierkorb liegt, auch nicht.",
+            "start": "Export starten",
+            "status": {
+                "pending": "Wird erstellt …",
+                "ready": "Bereit",
+                "failed": "Fehlgeschlagen",
+                "expired": "Abgelaufen"
+            },
+            "until": "gültig bis {date}",
+            "mailed": "Den Link haben wir per E-Mail geschickt."
+        },
+        "delete": {
+            "title": "Arbeitsbereich löschen",
+            "help": "Der Arbeitsbereich wird sofort für alle gesperrt und nach {days} Tagen endgültig gelöscht – mit allen Geschäften, Einschätzungen, Kommentaren, Dokumenten, Gästen, Einladungen, Kreisen und Aufgaben. Bis dahin kann die Administration die Löschung aufheben. Die anderen Inhaber*innen erhalten eine E-Mail.",
+            "name": "Gib zur Bestätigung den Namen ein: {name}",
+            "code": "Code aus deiner Authenticator-App oder ein Wiederherstellungscode",
+            "submit": "Arbeitsbereich löschen"
         }
     }
 }

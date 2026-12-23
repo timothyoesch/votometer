@@ -28,7 +28,7 @@ class WorkspaceController extends Controller
         /** @var User $user */
         $user = $request->user();
 
-        $workspaces = $user->workspaces()
+        $workspaces = $user->workspaces()->active()
             ->withCount('members')
             ->orderBy('name')
             ->get()

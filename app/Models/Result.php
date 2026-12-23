@@ -4,13 +4,13 @@ namespace App\Models;
 
 use App\Enums\MajorityRule;
 use App\Models\Concerns\BelongsToWorkspace;
+use App\Models\Concerns\Trashable;
 use App\Models\Parliament\OfficialVote;
 use Carbon\CarbonImmutable;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
-use Illuminate\Database\Eloquent\SoftDeletes;
 
 /**
  * An official result that a workspace added to an affair (D-082). Counts and
@@ -28,10 +28,11 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  * @property CarbonImmutable|null $updated_at
  * @property-read Affair $affair
  * @property-read OfficialVote $officialVote
+ * @property int|null $deleted_by Who put it into the trash (D-111).
  */
 class Result extends Model
 {
-    use BelongsToWorkspace, HasUuids, SoftDeletes;
+    use BelongsToWorkspace, HasUuids, Trashable;
 
     protected $fillable = ['title', 'majority_rule'];
 

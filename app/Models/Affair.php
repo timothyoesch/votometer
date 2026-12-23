@@ -4,6 +4,7 @@ namespace App\Models;
 
 use App\Enums\VoteStatus;
 use App\Models\Concerns\BelongsToWorkspace;
+use App\Models\Concerns\Trashable;
 use App\Models\Parliament\BusinessType;
 use App\Models\Parliament\OfficialAffair;
 use App\Models\Parliament\Topic;
@@ -16,7 +17,6 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
-use Illuminate\Database\Eloquent\SoftDeletes;
 
 /**
  * An affair (Geschäft) tracked by a workspace: imported from parliament
@@ -43,11 +43,12 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  * @property CarbonImmutable|null $deleted_at
  * @property-read OfficialAffair|null $officialAffair
  * @property-read BusinessType|null $businessType
+ * @property int|null $deleted_by Who put it into the trash (D-111).
  */
 class Affair extends Model
 {
     /** @use HasFactory<AffairFactory> */
-    use BelongsToWorkspace, HasFactory, HasUuids, SoftDeletes;
+    use BelongsToWorkspace, HasFactory, HasUuids, Trashable;
 
     protected $fillable = ['title', 'business_type_id', 'status', 'status_date', 'submission_date'];
 

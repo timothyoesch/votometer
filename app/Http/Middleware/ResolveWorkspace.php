@@ -24,6 +24,8 @@ class ResolveWorkspace
 
         abort_unless($workspace instanceof Workspace && $user instanceof User, 404);
         abort_unless($user->isMemberOf($workspace), 404);
+        // Locked for deletion (D-111): as if it were gone.
+        abort_if($workspace->isLocked(), 404);
 
         $this->current->set($workspace);
 

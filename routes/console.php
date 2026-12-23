@@ -21,6 +21,8 @@ Schedule::job(new SyncAffairsJob)->cron("0 {$from}-{$to}/2 * * *")->name('parlia
 Schedule::command('horizon:snapshot')->everyFiveMinutes();
 // Public subscriptions (D-109): after the syncs.
 Schedule::command('votometer:notify-subscribers')->hourlyAt(40)->withoutOverlapping();
+// Trash, exports and deleted workspaces (D-111).
+Schedule::command('votometer:purge')->dailyAt('04:30')->withoutOverlapping();
 // The daily digest (D-107).
 Schedule::command('votometer:digest')->dailyAt('07:00')->timezone('Europe/Zurich')->withoutOverlapping();
 

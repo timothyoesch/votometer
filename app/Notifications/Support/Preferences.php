@@ -19,7 +19,7 @@ final class Preferences
      */
     public static function forUser(User $user): array
     {
-        return array_values($user->workspaces()->orderBy('name')->get()
+        return array_values($user->workspaces()->active()->orderBy('name')->get()
             ->map(fn (Workspace $workspace) => [
                 'id' => $workspace->id,
                 'name' => $workspace->name,

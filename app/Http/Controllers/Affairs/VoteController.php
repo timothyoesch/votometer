@@ -124,10 +124,9 @@ class VoteController extends Controller
     {
         Gate::authorize('delete', $vote);
 
-        $vote->delete();
-
         /** @var User $user */
         $user = $request->user();
+        $vote->moveToTrash($user);
         Audit::log('vote.deleted', $vote, ['title' => $vote->title], $user);
         Inertia::flash('toast', ['type' => 'success', 'message' => __('affairs.votes.deleted')]);
 

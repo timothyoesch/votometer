@@ -85,7 +85,7 @@ class HandleInertiaRequests extends Middleware
             return [];
         }
 
-        return $user->workspaces()
+        return $user->workspaces()->active()
             ->orderBy('name')
             ->get(['workspaces.id', 'workspaces.name', 'workspaces.slug'])
             ->map(fn (Workspace $workspace) => [

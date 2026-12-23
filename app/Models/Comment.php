@@ -8,6 +8,7 @@ use App\Enums\Stance;
 use App\Models\Concerns\BelongsToWorkspace;
 use App\Models\Concerns\HasActors;
 use App\Models\Concerns\HasCommitteeVisibility;
+use App\Models\Concerns\HidesTrashedParents;
 use Carbon\CarbonImmutable;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Model;
@@ -49,7 +50,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  */
 class Comment extends Model
 {
-    use BelongsToWorkspace, HasActors, HasCommitteeVisibility, HasUuids, SoftDeletes;
+    use BelongsToWorkspace, HasActors, HasCommitteeVisibility, HasUuids, HidesTrashedParents, SoftDeletes;
 
     public const SUBJECTS = ['affair', 'vote', 'scenario', 'person'];
 

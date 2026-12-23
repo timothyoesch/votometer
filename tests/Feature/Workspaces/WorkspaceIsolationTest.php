@@ -18,6 +18,7 @@ use App\Models\Task;
 use App\Models\User;
 use App\Models\Vote;
 use App\Models\Workspace;
+use App\Models\WorkspaceExport;
 use App\Models\WorkspaceInvitation;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Routing\Route;
@@ -162,6 +163,13 @@ const WORKSPACE_ROUTES = [
     'workspaces.tasks.update',
     'workspaces.tasks.destroy',
     'workspaces.conversations.index',
+    'workspaces.trash.index',
+    'workspaces.trash.restore',
+    'workspaces.trash.destroy',
+    'workspaces.data.show',
+    'workspaces.exports.store',
+    'workspaces.exports.download',
+    'workspaces.data.destroy',
     'workspaces.affairs.hints',
     'workspaces.affairs.interests',
     'workspaces.people.index',
@@ -221,6 +229,12 @@ function childModelsOf(Workspace $workspace): array
         'official_vote_id' => OfficialVote::query()->create(['council' => 'NR', 'source' => 'odata', 'source_id' => (string) Str::uuid()])->id,
     ])->save();
 
+    // Something in the trash, and an export (D-111).
+    $trashed = Vote::factory()->for_($affair)->create();
+    $trashed->delete();
+    $export = new WorkspaceExport;
+    $export->workspace_id = $workspace->id;
+    $export->save();
     $task = new Task(['title' => 'Nachfragen', 'affair_id' => $affair->id]);
     $task->workspace_id = $workspace->id;
     $task->save();
@@ -243,6 +257,8 @@ function childModelsOf(Workspace $workspace): array
         'scenario' => $scenario->id,
         'comment' => $comment->id,
         'task' => $task->id,
+        'item' => "vote:{$trashed->id}",
+        'export' => $export->id,
         // Global parliament data, not owned by a workspace.
         'person' => Person::factory()->create()->id,
     ];

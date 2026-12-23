@@ -18,10 +18,10 @@ class DashboardController extends Controller
         $user = $request->user();
 
         $workspace = $user->current_workspace_id
-            ? $user->workspaces()->whereKey($user->current_workspace_id)->first()
+            ? $user->workspaces()->active()->whereKey($user->current_workspace_id)->first()
             : null;
 
-        $workspace ??= $user->workspaces()->orderBy('name')->first();
+        $workspace ??= $user->workspaces()->active()->orderBy('name')->first();
 
         return $workspace
             ? to_route('workspaces.show', $workspace)

@@ -35,7 +35,7 @@ class SendDigestsCommand extends Command
             ->with(['user', 'workspace'])
             ->each(function (NotificationPreference $preference) use ($builder, $now, &$sent) {
                 // Only members still in the workspace.
-                if (! $preference->user->workspaces()->whereKey($preference->workspace_id)->exists()) {
+                if ($preference->workspace->isLocked() || ! $preference->user->workspaces()->whereKey($preference->workspace_id)->exists()) {
                     return;
                 }
 

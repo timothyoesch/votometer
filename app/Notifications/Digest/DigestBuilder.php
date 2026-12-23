@@ -82,7 +82,7 @@ class DigestBuilder
 
         if ($preference->digest_tasks) {
             // Not new things but a reminder: every open task due by today (D-108).
-            $rows = TaskPresenter::ordered(Task::query()->withoutGlobalScopes()
+            $rows = TaskPresenter::ordered(Task::query()->withoutGlobalScopes()->outsideTrash()
                 ->where('workspace_id', $workspace->id)->where('assignee_id', $user->id)
                 ->whereNull('done_at')->whereNotNull('due_on')->where('due_on', '<=', $until->toDateString()))
                 ->get();
@@ -105,7 +105,7 @@ class DigestBuilder
      */
     private function comments(NotificationPreference $preference, CarbonImmutable $since, CarbonImmutable $until): Builder
     {
-        return Comment::query()->withoutGlobalScopes()->outsideCommittees()
+        return Comment::query()->withoutGlobalScopes()->outsideCommittees()->outsideTrash()
             ->whereNull('deleted_at')
             ->where('workspace_id', $preference->workspace_id)
             ->where('created_at', '>', $since)->where('created_at', '<=', $until)

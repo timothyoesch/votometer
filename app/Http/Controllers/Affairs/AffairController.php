@@ -271,10 +271,9 @@ class AffairController extends Controller
     {
         Gate::authorize('delete', $affair);
 
-        $affair->delete();
-
         /** @var User $user */
         $user = $request->user();
+        $affair->moveToTrash($user);
         Audit::log('affair.deleted', $affair, ['title' => $affair->title, 'short_number' => $affair->short_number], $user);
 
         Inertia::flash('toast', ['type' => 'success', 'message' => __('affairs.deleted')]);

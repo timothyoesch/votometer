@@ -6,6 +6,7 @@ use App\Enums\WorkspaceRole;
 use Carbon\CarbonImmutable;
 use Database\Factories\WorkspaceFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -25,6 +26,8 @@ use Illuminate\Support\Str;
  * @property int|null $created_by
  * @property CarbonImmutable|null $created_at
  * @property CarbonImmutable|null $updated_at
+ * @property CarbonImmutable|null $deletion_requested_at Locked for deletion (D-111).
+ * @property int|null $deletion_requested_by
  * @property-read Collection<int, User> $members
  * @property-read Collection<int, WorkspaceInvitation> $invitations
  * @property-read WorkspaceMembership $membership
@@ -37,7 +40,23 @@ class Workspace extends Model
 
     protected function casts(): array
     {
-        return ['committee_work' => 'boolean'];
+        return ['committee_work' => 'boolean', 'deletion_requested_at' => 'immutable_datetime'];
+    }
+
+    /**
+     * Locked for deletion (D-111): nobody works in it any more.
+     */
+    public function isLocked(): bool
+    {
+        return $this->deletion_requested_at !== null;
+    }
+
+    /**
+     * @param  Builder<static>  $query
+     */
+    public function scopeActive(Builder $query): void
+    {
+        $query->whereNull($query->qualifyColumn('deletion_requested_at'));
     }
 
     protected static function booted(): void
@@ -89,6 +108,14 @@ class Workspace extends Model
     public function affairs(): HasMany
     {
         return $this->hasMany(Affair::class);
+    }
+
+    /**
+     * @return HasMany<WorkspaceExport, $this>
+     */
+    public function exports(): HasMany
+    {
+        return $this->hasMany(WorkspaceExport::class);
     }
 
     /**

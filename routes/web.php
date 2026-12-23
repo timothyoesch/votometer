@@ -37,6 +37,8 @@ use App\Http\Controllers\Tally\VoteTallyController;
 use App\Http\Controllers\Tasks\ConversationController;
 use App\Http\Controllers\Tasks\TaskController;
 use App\Http\Controllers\WelcomeController;
+use App\Http\Controllers\Workspaces\DataController;
+use App\Http\Controllers\Workspaces\TrashController;
 use App\Http\Controllers\Workspaces\WorkspaceController;
 use App\Http\Controllers\Workspaces\WorkspaceInvitationController;
 use App\Http\Controllers\Workspaces\WorkspaceMemberController;
@@ -278,6 +280,15 @@ Route::middleware(['auth'])->group(function () {
                     ->withoutScopedBindings()->middleware('throttle:60,1')->name('people.comments.store');
 
                 Route::put('affairs/{affair}/labels', [AffairLabelController::class, 'update'])->name('affairs.labels.update');
+                // Export and deletion (D-111), owners only.
+                Route::get('daten', [DataController::class, 'show'])->name('data.show');
+                Route::post('daten/export', [DataController::class, 'export'])->middleware('throttle:5,1')->name('exports.store');
+                Route::get('daten/export/{export}', [DataController::class, 'download'])->middleware('signed')->name('exports.download');
+                Route::delete('daten', [DataController::class, 'destroy'])->middleware('throttle:5,1')->name('data.destroy');
+                // Trash (D-111).
+                Route::get('papierkorb', [TrashController::class, 'index'])->name('trash.index');
+                Route::post('papierkorb/{item}/wiederherstellen', [TrashController::class, 'restore'])->name('trash.restore');
+                Route::delete('papierkorb/{item}', [TrashController::class, 'destroy'])->name('trash.destroy');
                 // Tasks and «Meine Gespräche» (D-108).
                 Route::get('tasks', [TaskController::class, 'index'])->name('tasks.index');
                 Route::post('tasks', [TaskController::class, 'store'])->name('tasks.store');

@@ -63,7 +63,7 @@ class ConversationController extends Controller
             ->groupBy('person_id')->map(fn (Collection $rows) => $rows->pluck('stance', 'scenario_id'));
 
         $contacts = LastContacts::for($workspace->id, array_values($personIds));
-        $tasks = Task::query()->outsideCommittees()->whereNull('done_at')->whereIn('person_id', $personIds)
+        $tasks = Task::query()->outsideCommittees()->outsideTrash()->whereNull('done_at')->whereIn('person_id', $personIds)
             ->selectRaw('person_id, count(*) as open')->groupBy('person_id')->pluck('open', 'person_id');
         $affairsOf = $owned->groupBy('person_id')->map(fn (Collection $rows) => $rows->pluck('affair_id')->all());
 

@@ -59,7 +59,7 @@ class PersonController extends Controller
             ->flip();
 
         // Never Kommission content on the people pages (rule 2, D-103).
-        $commentCounts = Comment::query()->outsideCommittees()
+        $commentCounts = Comment::query()->outsideCommittees()->outsideTrash()
             ->where('workspace_id', $workspace->id)
             ->where('commentable_type', 'person')
             ->selectRaw('commentable_id, count(*) as total')
@@ -169,7 +169,7 @@ class PersonController extends Controller
             'mentionable' => self::mentionable($workspace),
             'canComment' => Gate::allows('create', Comment::class),
             // Tasks about this member, never Kommission content (rule 2, D-108).
-            'tasks' => TaskPresenter::list(Task::query()->outsideCommittees()->where('person_id', $person->id), $user),
+            'tasks' => TaskPresenter::list(Task::query()->outsideCommittees()->outsideTrash()->where('person_id', $person->id), $user),
             'canCreateTasks' => Gate::allows('create', Task::class),
         ]);
     }

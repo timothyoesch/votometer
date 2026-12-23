@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { Form, Head, setLayoutProps } from '@inertiajs/vue3';
+import { Form, Head, Link, setLayoutProps, usePage } from '@inertiajs/vue3';
+import { computed } from 'vue';
 import Heading from '@/components/Heading.vue';
 import InputError from '@/components/InputError.vue';
 import { Button } from '@/components/ui/button';
@@ -7,6 +8,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { t } from '@/i18n';
 import { edit, show, update } from '@/routes/workspaces';
+import { show as dataPage } from '@/routes/workspaces/data';
 
 const props = defineProps<{
     workspace: { name: string; slug: string; committeeWork: boolean };
@@ -18,6 +20,8 @@ setLayoutProps({
         { title: t('nav.workspaceSettings'), href: edit(props.workspace.slug) },
     ],
 });
+const page = usePage();
+const isOwner = computed(() => page.props.currentWorkspace?.role === 'owner');
 </script>
 
 <template>
@@ -92,5 +96,15 @@ setLayoutProps({
                 {{ $t('common.save') }}
             </Button>
         </Form>
+
+        <!-- Export and deletion (D-111), owners only. -->
+        <p v-if="isOwner" class="border-t pt-4 text-sm">
+            <Link
+                :href="dataPage(workspace.slug)"
+                class="underline"
+                data-test="data-link"
+                >{{ $t('data.link') }}</Link
+            >
+        </p>
     </div>
 </template>

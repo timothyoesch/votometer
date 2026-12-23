@@ -17,6 +17,8 @@ use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
+use Illuminate\Auth\Access\Response;
+use Illuminate\Database\Eloquent\Model;
 
 /**
  * Super admins manage workspaces and their members here. They don't see any
@@ -31,6 +33,21 @@ class WorkspaceResource extends Resource
     protected static ?string $recordTitleAttribute = 'name';
 
     protected static ?int $navigationSort = 30;
+
+    /**
+     * The panel is for super admins only; they aren't members, so the
+     * workspace policy would shut them out (D-111: they cancel or carry out
+     * a deletion here).
+     */
+    public static function getEditAuthorizationResponse(Model $record): Response
+    {
+        return Response::allow();
+    }
+
+    public static function getDeleteAuthorizationResponse(Model $record): Response
+    {
+        return Response::allow();
+    }
 
     public static function getModelLabel(): string
     {
@@ -84,6 +101,14 @@ class WorkspaceResource extends Resource
                 TextColumn::make('created_at')
                     ->label(__('admin.workspaces.fields.created_at'))
                     ->date('d.m.Y')
+                    ->sortable(),
+                // Locked for deletion (D-111).
+                TextColumn::make('deletion_requested_at')
+                    ->label(__('admin.workspaces.fields.deletion_requested_at'))
+                    ->dateTime('d.m.Y H:i')
+                    ->badge()
+                    ->color('danger')
+                    ->placeholder('–')
                     ->sortable(),
             ])
             ->recordActions([

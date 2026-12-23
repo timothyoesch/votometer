@@ -39,4 +39,16 @@ return [
         ],
     ],
 
+    // D-111
+    'deletion' => [
+        'requested' => 'Der Arbeitsbereich ist gesperrt und wird in :days Tagen endgültig gelöscht.',
+        'wrong_name' => 'Gib den Namen des Arbeitsbereichs genau so ein, wie er oben steht.',
+        'wrong_code' => 'Der Code stimmt nicht. Nimm den aktuellen Code aus deiner Authenticator-App oder einen Wiederherstellungscode.',
+        'two_factor_needed' => 'Richte zuerst die Zwei-Faktor-Anmeldung ein.',
+        'mail' => [
+            'subject' => 'Votometer: Ein Arbeitsbereich wird gelöscht',
+            'intro' => ':name hat den Arbeitsbereich «:workspace» gelöscht. Er ist ab sofort gesperrt und wird in :days Tagen endgültig gelöscht.',
+            'undo' => 'War das nicht abgesprochen? Melde dich bei der Administration von Votometer; bis dahin lässt sich die Löschung rückgängig machen.',
+        ],
+    ],
 ];

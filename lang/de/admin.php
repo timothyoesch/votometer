@@ -53,7 +53,10 @@ return [
     'workspaces' => [
         'singular' => 'Arbeitsbereich',
         'plural' => 'Arbeitsbereiche',
-        'delete_description' => 'Der Arbeitsbereich wird mit allen Mitgliedschaften und Einladungen endgültig gelöscht.',
+        'delete_description' => 'Der Arbeitsbereich wird sofort und endgültig gelöscht, mit allen Inhalten, Dateien, Mitgliedschaften und Einladungen. Das Protokoll behält einen Eintrag ohne Inhalte.',
+        'cancel_deletion' => 'Löschung aufheben',
+        'cancel_deletion_description' => 'Eine Inhaberin oder ein Inhaber hat den Arbeitsbereich gelöscht. Er ist gesperrt und wird nach sieben Tagen endgültig gelöscht. Hebst du die Löschung auf, ist er sofort wieder zugänglich.',
+        'deletion_cancelled' => 'Die Löschung ist aufgehoben.',
         'fields' => [
             'name' => 'Name',
             'slug' => 'Adresse',
@@ -62,6 +65,7 @@ return [
             'first_owner_help' => 'Diese Person wird Inhaber*in und kann weitere Mitglieder einladen.',
             'members_count' => 'Mitglieder',
             'created_at' => 'Erstellt am',
+            'deletion_requested_at' => 'Gelöscht am',
         ],
         'members' => [
             'title' => 'Mitglieder',

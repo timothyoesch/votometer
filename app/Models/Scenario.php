@@ -5,13 +5,13 @@ namespace App\Models;
 use App\Models\Concerns\BelongsToWorkspace;
 use App\Models\Concerns\HasActors;
 use App\Models\Concerns\HasCommitteeVisibility;
+use App\Models\Concerns\Trashable;
 use Carbon\CarbonImmutable;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\MorphTo;
-use Illuminate\Database\Eloquent\SoftDeletes;
 
 /**
  * One full set of assessments for a vote (PLAN.md §3.3). Every vote has one
@@ -32,10 +32,11 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  * @property CarbonImmutable|null $created_at
  * @property CarbonImmutable|null $updated_at
  * @property-read Vote $vote
+ * @property int|null $deleted_by Who put it into the trash (D-111).
  */
 class Scenario extends Model
 {
-    use BelongsToWorkspace, HasActors, HasCommitteeVisibility, HasUuids, SoftDeletes;
+    use BelongsToWorkspace, HasActors, HasCommitteeVisibility, HasUuids, Trashable;
 
     protected $fillable = ['name', 'description', 'is_main'];
 

@@ -37,7 +37,7 @@ class TaskController extends Controller
         $scope = $filter['scope'] ?? 'mine';
         $state = $filter['state'] ?? 'open';
 
-        $query = Task::query()->when($scope === 'mine', fn ($q) => $q->where('assignee_id', $user->id));
+        $query = Task::query()->outsideTrash()->when($scope === 'mine', fn ($q) => $q->where('assignee_id', $user->id));
         $tasks = $state === 'open'
             ? TaskPresenter::ordered($query->whereNull('done_at'))->with(TaskPresenter::RELATIONS)->limit(500)->get()
             : $query->whereNotNull('done_at')->latest('done_at')->with(TaskPresenter::RELATIONS)->limit(200)->get();

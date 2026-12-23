@@ -26,6 +26,8 @@ class ResolveGuest
     {
         $affair = $request->route('affair');
         abort_unless($affair instanceof Affair, 404);
+        // Locked for deletion (D-111).
+        abort_if($affair->workspace->isLocked(), 404);
 
         $guest = GuestSession::find($request, $affair->id);
 

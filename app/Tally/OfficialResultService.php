@@ -124,7 +124,7 @@ class OfficialResultService
      */
     public function delete(Result $result, User $by): void
     {
-        DB::transaction(function () use ($result) {
+        DB::transaction(function () use ($result, $by) {
             // link() locks the result too, so no vote gets it in the meantime.
             Result::query()->whereKey($result->id)->lockForUpdate()->firstOrFail();
 
@@ -132,7 +132,7 @@ class OfficialResultService
                 throw ValidationException::withMessages(['result' => __('results.in_use')]);
             }
 
-            $result->delete();
+            $result->moveToTrash($by);
         });
 
         Audit::log('result.deleted', $result, ['title' => $result->title], $by);

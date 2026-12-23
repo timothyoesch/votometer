@@ -56,7 +56,7 @@ class CommentFeed
      */
     public static function forPerson(Person $person, string $workspaceId): Builder
     {
-        return self::base()->outsideCommittees()
+        return self::base()->outsideCommittees()->outsideTrash()
             ->where('workspace_id', $workspaceId)
             ->where('commentable_type', 'person')
             ->where('commentable_id', (string) $person->id);

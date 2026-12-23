@@ -10,6 +10,7 @@ use App\Enums\VoteStatus;
 use App\Enums\VoteType;
 use App\Models\Concerns\BelongsToWorkspace;
 use App\Models\Concerns\HasCommitteeVisibility;
+use App\Models\Concerns\Trashable;
 use App\Models\Parliament\Committee;
 use App\Models\Parliament\OfficialBill;
 use App\Models\Parliament\Person;
@@ -22,7 +23,6 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
-use Illuminate\Database\Eloquent\SoftDeletes;
 use LogicException;
 
 /**
@@ -64,11 +64,12 @@ use LogicException;
  * @property-read Committee|null $committee
  * @property-read Result|null $result
  * @property-read Collection<int, VoteSubstitution> $substitutions
+ * @property int|null $deleted_by Who put it into the trash (D-111).
  */
 class Vote extends Model
 {
     /** @use HasFactory<VoteFactory> */
-    use BelongsToWorkspace, HasCommitteeVisibility, HasFactory, HasUuids, SoftDeletes;
+    use BelongsToWorkspace, HasCommitteeVisibility, HasFactory, HasUuids, Trashable;
 
     protected $fillable = [
         'council', 'type', 'status', 'author_person_id', 'submitted_on', 'title', 'description',

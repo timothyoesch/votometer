@@ -159,7 +159,7 @@ class ScenarioService
             throw ValidationException::withMessages(['scenario' => __('scenarios.cannot_delete_main')]);
         }
 
-        $scenario->delete();
+        $scenario->moveToTrash($by);
         Audit::log('scenario.deleted', $scenario, ['name' => $scenario->name], $this->model($by));
     }
 

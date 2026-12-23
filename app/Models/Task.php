@@ -4,6 +4,7 @@ namespace App\Models;
 
 use App\Models\Concerns\BelongsToWorkspace;
 use App\Models\Concerns\HasCommitteeVisibility;
+use App\Models\Concerns\HidesTrashedParents;
 use App\Models\Parliament\Person;
 use Carbon\CarbonImmutable;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
@@ -34,7 +35,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  */
 class Task extends Model
 {
-    use BelongsToWorkspace, HasCommitteeVisibility, HasUuids;
+    use BelongsToWorkspace, HasCommitteeVisibility, HasUuids, HidesTrashedParents;
 
     protected $fillable = ['title', 'body', 'assignee_id', 'due_on', 'affair_id', 'vote_id', 'person_id'];
 
