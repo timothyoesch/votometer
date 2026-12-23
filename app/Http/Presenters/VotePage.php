@@ -10,6 +10,7 @@ use App\Enums\ContactChannel;
 use App\Enums\Council;
 use App\Enums\Stance;
 use App\Http\Controllers\Comments\PersonController;
+use App\Http\Presenters\Public\ResultViews;
 use App\Models\Affair;
 use App\Models\Assessment;
 use App\Models\Comment;
@@ -260,21 +261,12 @@ class VotePage
     }
 
     /**
-     * The static seat skeleton (D-017), filled in the browser.
+     * The static seat skeleton (D-017).
      *
      * @return array<string, mixed>|null
      */
     public static function seatMap(Council $council): ?array
     {
-        $path = resource_path('seat-maps/'.strtolower($council->value).'.json');
-
-        if (! is_file($path)) {
-            return null;
-        }
-
-        /** @var array<string, mixed> $map */
-        $map = json_decode((string) file_get_contents($path), true, flags: JSON_THROW_ON_ERROR);
-
-        return ['viewBox' => $map['viewBox'], 'seats' => $map['seats']];
+        return ResultViews::seatMap($council);
     }
 }

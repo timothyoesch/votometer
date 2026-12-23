@@ -119,6 +119,10 @@ class AppServiceProvider extends ServiceProvider
      */
     protected function configureRateLimiting(): void
     {
+        // Public pages (D-109): per address; loading from the sources has its own limits.
+        RateLimiter::for('public', fn (Request $request) => Limit::perMinute(120)->by('public:'.sha1((string) $request->ip())));
+        // Portraits: a members list loads them all; browsers cache them for a week.
+        RateLimiter::for('public-portraits', fn (Request $request) => Limit::perMinute(1000)->by('public-portraits:'.sha1((string) $request->ip())));
         RateLimiter::for('assessments', fn (Request $request) => Limit::perMinute(180)->by(match (true) {
             $request->user() !== null => 'user:'.$request->user()->getAuthIdentifier(),
             // Runs before ResolveGuest; several guests may share one address.

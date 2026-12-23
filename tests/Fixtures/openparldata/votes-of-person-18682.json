@@ -1,0 +1,61 @@
+{
+ "data": [
+  {
+   "id": 82893555,
+   "body_id": 42,
+   "body_key": "CHE",
+   "external_id": "Council_2_8751_10805",
+   "voting_id": 119688,
+   "voting_external_id": "Council_2_8751",
+   "person_id": 18682,
+   "vote": "yes",
+   "person_fullname": "Pascal Broulis",
+   "vote_display": {
+    "de": "Ja",
+    "fr": "Oui",
+    "it": "Si"
+   },
+   "person_party": {
+    "de": "FDP-Liberale",
+    "fr": "PLR",
+    "it": "PLR"
+   },
+   "person_parliamentary_group_name": {
+    "de": "Fraktion RL",
+    "fr": "Groupe RL",
+    "it": "Gruppo RL"
+   }
+  },
+  {
+   "id": 82893647,
+   "body_id": 42,
+   "body_key": "CHE",
+   "external_id": "Council_2_8755_10805",
+   "voting_id": 119690,
+   "voting_external_id": "Council_2_8755",
+   "person_id": 18682,
+   "vote": "yes",
+   "person_fullname": "Pascal Broulis",
+   "vote_display": {
+    "de": "Ja",
+    "fr": "Oui",
+    "it": "Si"
+   },
+   "person_party": {
+    "de": "FDP-Liberale",
+    "fr": "PLR",
+    "it": "PLR"
+   },
+   "person_parliamentary_group_name": {
+    "de": "Fraktion RL",
+    "fr": "Groupe RL",
+    "it": "Gruppo RL"
+   }
+  }
+ ],
+ "meta": {
+  "total_records": 2,
+  "has_more": false,
+  "next_page": null
+ }
+}

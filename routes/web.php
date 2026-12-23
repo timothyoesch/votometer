@@ -22,6 +22,11 @@ use App\Http\Controllers\InvitationController;
 use App\Http\Controllers\Notifications\ManageController as ManageNotificationsController;
 use App\Http\Controllers\Notifications\NotificationController;
 use App\Http\Controllers\PortraitController;
+use App\Http\Controllers\Public\AffairController as PublicAffairController;
+use App\Http\Controllers\Public\PersonController as PublicPersonController;
+use App\Http\Controllers\Public\PortraitController as PublicPortraitController;
+use App\Http\Controllers\Public\ResultController as PublicResultController;
+use App\Http\Controllers\Public\SubscriptionController;
 use App\Http\Controllers\Results\WorkspaceResultController;
 use App\Http\Controllers\Tally\AssessmentController;
 use App\Http\Controllers\Tally\CommitteeController;
@@ -35,9 +40,33 @@ use App\Http\Controllers\WelcomeController;
 use App\Http\Controllers\Workspaces\WorkspaceController;
 use App\Http\Controllers\Workspaces\WorkspaceInvitationController;
 use App\Http\Controllers\Workspaces\WorkspaceMemberController;
+use App\Parliament\Public\PublicAffairs;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', WelcomeController::class)->name('home');
+
+// Portraits for the public pages (D-109): a list shows ~250 at once, so they
+// have a limit of their own and don't use up the one for pages.
+Route::get('portraets/{personNumber}', PublicPortraitController::class)->whereNumber('personNumber')
+    ->middleware('throttle:public-portraits')->name('public.portraits.show');
+
+// Public pages (D-109): official data only, for everyone, also logged out.
+Route::middleware('throttle:public')->name('public.')->group(function () {
+    Route::get('geschaeft', [PublicAffairController::class, 'lookup'])->name('lookup');
+    Route::get('geschaeft/{shortNumber}', [PublicAffairController::class, 'show'])->where('shortNumber', PublicAffairs::SHORT_NUMBER)->name('affairs.show');
+    Route::get('geschaeft/{shortNumber}/resultat/{key}', [PublicResultController::class, 'show'])
+        ->where(['shortNumber' => PublicAffairs::SHORT_NUMBER, 'key' => '(nr|sr)-\d+'])->name('results.show');
+    Route::get('resultat/{key}', [PublicResultController::class, 'resolve'])->where('key', '(nr|sr)-\d+')->name('results.resolve');
+    Route::get('ratsmitglieder', [PublicPersonController::class, 'index'])->name('people.index');
+    Route::get('ratsmitglied/{personNumber}', [PublicPersonController::class, 'show'])->whereNumber('personNumber')->name('people.show');
+
+    Route::post('geschaeft/{shortNumber}/abonnieren', [SubscriptionController::class, 'store'])
+        ->where('shortNumber', PublicAffairs::SHORT_NUMBER)->middleware('throttle:5,1')->name('subscriptions.store');
+    Route::get('abonnement/{token}/bestaetigen', [SubscriptionController::class, 'confirmShow'])->name('subscriptions.confirm');
+    Route::post('abonnement/{token}/bestaetigen', [SubscriptionController::class, 'confirm'])->name('subscriptions.confirm.store');
+    Route::get('abonnement/{subscription}/abmelden', [SubscriptionController::class, 'unsubscribeShow'])->whereNumber('subscription')->middleware('signed')->name('subscriptions.unsubscribe');
+    Route::post('abonnement/{subscription}/abmelden', [SubscriptionController::class, 'unsubscribe'])->whereNumber('subscription')->middleware('signed')->name('subscriptions.unsubscribe.store');
+});
 
 // Public to read; accepting needs an account (D-102).
 Route::get('nutzungsbedingungen', [TermsController::class, 'show'])->name('terms.show');
