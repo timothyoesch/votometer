@@ -79,3 +79,29 @@ Einladungen nennen nur die Person, die einlädt – nicht den Arbeitsbereich und
 Inhaber\*innen können auf der Seite **Mitglieder** die Rolle einer Person ändern oder sie entfernen. Wer entfernt wird, verliert sofort den Zugriff; die bisherigen Einträge bleiben erhalten.
 
 Du kannst einen Arbeitsbereich auch selbst verlassen. Ein Arbeitsbereich braucht aber immer mindestens eine\*n Inhaber\*in: Die letzte Person mit dieser Rolle kann nicht gehen, bevor sie die Rolle jemand anderem gegeben hat.
+
+## Daten exportieren
+
+Als Inhaber\*in kannst du alle Daten deines Arbeitsbereichs herunterladen, zum Beispiel zum Archivieren oder bevor du ihn löschst.
+
+1. Öffne **Einstellungen** des Arbeitsbereichs und klick auf «Daten exportieren oder Arbeitsbereich löschen».
+2. Klick unter «Exportieren» auf «Export starten».
+
+Votometer stellt den Export im Hintergrund zusammen. Sobald er bereit ist, bekommst du eine E-Mail mit einem Link zum Herunterladen. Der Link gilt 24 Stunden und funktioniert nur, wenn du angemeldet bist. Die E-Mail selbst enthält keine Inhalte.
+
+Der Export ist eine ZIP-Datei. Darin liegt jede Tabelle (Geschäfte, Entscheide, Szenarien, Einschätzungen, Kommentare, Aufgaben, Mitglieder und so weiter) als JSON und als CSV, das du mit Excel öffnen kannst. Hochgeladene Dateien liegen im Ordner «dokumente», Textdokumente als Markdown und als JSON. Die Datei «LIESMICH.txt» erklärt den Aufbau.
+
+::: warning Ohne Kommissionsinhalte
+Kommissions-Entscheide mit ihren Szenarien, Einschätzungen, Kommentaren und Aufgaben sind **nicht** im Export, auch wenn du sie sehen darfst. Was im Papierkorb liegt, ebenfalls nicht.
+:::
+
+## Arbeitsbereich löschen
+
+Als Inhaber\*in kannst du den ganzen Arbeitsbereich löschen.
+
+1. Öffne **Einstellungen** und klick auf «Daten exportieren oder Arbeitsbereich löschen».
+2. Gib unter «Arbeitsbereich löschen» den Namen des Arbeitsbereichs genau so ein, wie er dasteht.
+3. Gib einen Code aus deiner Authenticator-App ein (oder einen Wiederherstellungscode).
+4. Klick auf «Arbeitsbereich löschen».
+
+Der Arbeitsbereich ist danach sofort für alle gesperrt, auch für Gäste. Die anderen Inhaber\*innen erhalten eine E-Mail. Sieben Tage lang kann die Administration von Votometer die Löschung noch aufheben – melde dich, wenn es ein Versehen war. Danach löscht Votometer den Arbeitsbereich endgültig, mit allen Geschäften, Dateien, Gästen, Einladungen, Kreisen und Aufgaben. Vom Protokoll bleibt nur der Eintrag, dass der Arbeitsbereich gelöscht wurde.

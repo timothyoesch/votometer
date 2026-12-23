@@ -119,6 +119,12 @@ Every night at 01:30 the scheduler runs `php artisan votometer:backup`:
 
 Backups older than `BACKUP_KEEP_DAYS` (14) are deleted, but the newest one is always kept. A failed backup is logged as an error in `docker compose logs scheduler`.
 
+The Datenschutz page of the Handbuch tells users that deleted data stays in backups until they rotate; change it there too if you change `BACKUP_KEEP_DAYS`. Workspace exports (`storage/app/private/exports`, at most 24 hours old) are part of the backup like any other file.
+
+## Purge
+
+Every night at 04:30 the scheduler runs `php artisan votometer:purge` (D-111): it deletes trash entries older than 30 days, expired workspace exports, and workspaces whose deletion was requested more than 7 days ago. Super admins can cancel a requested deletion, or delete at once, on the workspace in Filament.
+
 Run one by hand, for example before an update:
 
 ```sh

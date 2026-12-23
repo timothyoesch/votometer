@@ -34,6 +34,12 @@ Wer den Link hat, kann beitreten. Behandle ihn darum wie einen Schlüssel: Gib i
 - **Richte die Zwei-Faktor-Anmeldung ein**, auch wenn sie für deine Rolle nicht Pflicht ist.
 - **Teile keine Bildschirmfotos** der Zählung ausserhalb der Allianz.
 
+## Löschen und Sicherungskopien
+
+Gelöschte Geschäfte, Entscheide, Szenarien und Resultate liegen 30 Tage im [Papierkorb](./papierkorb.md), bevor Votometer sie endgültig löscht. Ein gelöschter [Arbeitsbereich](./arbeitsbereiche.md#arbeitsbereich-loschen) ist sieben Tage gesperrt und wird dann endgültig gelöscht.
+
+Votometer legt jede Nacht eine verschlüsselte Sicherungskopie an und bewahrt sie 14 Tage auf. Was du löschst, bleibt darum in den Sicherungskopien, bis diese ersetzt werden – längstens 14 Tage nach der endgültigen Löschung. Die Sicherungskopien dienen nur der Wiederherstellung nach einem Ausfall.
+
 ## Öffentliche Abonnements
 
 Auf den [öffentlichen Seiten](./oeffentlich.md) kann jede Person ein Geschäft per E-Mail abonnieren, ohne Konto.
