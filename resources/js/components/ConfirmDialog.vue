@@ -19,6 +19,14 @@ defineProps<{
 
 const open = defineModel<boolean>('open', { default: false });
 const emit = defineEmits<{ confirm: [] }>();
+
+// Confirming always closes the dialog. The handler runs first, so it still
+// sees what it was asked about; callers that reset that state on close get
+// it reset here too.
+const confirm = () => {
+    emit('confirm');
+    open.value = false;
+};
 </script>
 
 <template>
@@ -40,7 +48,7 @@ const emit = defineEmits<{ confirm: [] }>();
                     variant="destructive"
                     :disabled="processing"
                     data-test="confirm"
-                    @click="emit('confirm')"
+                    @click="confirm"
                 >
                     {{ confirmLabel }}
                 </Button>

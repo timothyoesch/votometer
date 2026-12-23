@@ -184,13 +184,12 @@ const confirmRemove = () => {
         return;
     }
 
+    // Close at once, like every confirmation.
+    memberToRemove.value = null;
     router.delete(
         removeMember({ workspace: props.workspace.slug, member: member.id })
             .url,
-        {
-            preserveScroll: true,
-            onFinish: () => (memberToRemove.value = null),
-        },
+        { preserveScroll: true },
     );
 };
 
