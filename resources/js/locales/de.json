@@ -1629,5 +1629,30 @@
             "code": "Code aus deiner Authenticator-App oder ein Wiederherstellungscode",
             "submit": "Arbeitsbereich löschen"
         }
+    },
+    "errors": {
+        "code": "Fehler {code}",
+        "home": "Zur Startseite",
+        "back": "Zurück",
+        "403": {
+            "title": "Kein Zugriff",
+            "description": "Dafür fehlen dir die Rechte. Frag eine*n Inhaber*in des Arbeitsbereichs, wenn du sie brauchst."
+        },
+        "404": {
+            "title": "Seite nicht gefunden",
+            "description": "Diese Seite gibt es nicht, nicht mehr oder nicht für dich. Prüf die Adresse oder geh zurück."
+        },
+        "429": {
+            "title": "Zu viele Anfragen",
+            "description": "Du warst gerade sehr schnell. Warte einen Moment und versuch es dann noch einmal."
+        },
+        "500": {
+            "title": "Da ist etwas schiefgegangen",
+            "description": "Ein Fehler auf unserer Seite. Versuch es in einem Moment noch einmal; bleibt der Fehler, melde ihn der Administration."
+        },
+        "503": {
+            "title": "Gleich wieder da",
+            "description": "Votometer wird gerade gewartet. Versuch es in ein paar Minuten noch einmal."
+        }
     }
 }

@@ -35,6 +35,7 @@ void createInertiaApp({
             case name === 'agreements/Terms':
             case name === 'notifications/Manage':
                 return null;
+            case name === 'Error':
             case name.startsWith('auth/'):
             case name.startsWith('invitations/'):
             case name.startsWith('guests/'):
