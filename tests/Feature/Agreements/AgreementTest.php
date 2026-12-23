@@ -47,11 +47,11 @@ function agreementPayload(array $overrides = []): array
 }
 
 describe('the texts in the repository', function () {
-    it('are drafts with a version', function (Agreement $agreement) {
+    it('have a version and are no longer drafts (legal review done)', function (Agreement $agreement) {
         $document = $agreement->document();
 
         expect($document->version)->toBeGreaterThanOrEqual(1)
-            ->and($document->draft)->toBe('Entwurf – rechtliche Prüfung ausstehend')
+            ->and($document->draft)->toBeNull()
             ->and($document->html)->toContain('<p>');
     })->with(Agreement::cases());
 

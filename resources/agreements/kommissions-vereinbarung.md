@@ -1,7 +1,6 @@
 ---
 version: 1
 title: Kommissions-Vereinbarung
-draft: Entwurf – rechtliche Prüfung ausstehend
 ---
 
 Die Beratungen der Kommissionen sind vertraulich. Insbesondere wird nicht bekannt gegeben, wie einzelne Mitglieder Stellung genommen oder abgestimmt haben (Art. 47 Parlamentsgesetz).

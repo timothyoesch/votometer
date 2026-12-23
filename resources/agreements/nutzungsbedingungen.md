@@ -1,7 +1,6 @@
 ---
 version: 1
 title: Nutzungsbedingungen
-draft: Entwurf – rechtliche Prüfung ausstehend
 ---
 
 ## 1. Zweck
