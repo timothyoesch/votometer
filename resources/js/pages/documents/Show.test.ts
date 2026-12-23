@@ -131,6 +131,18 @@ describe('documents/Show (D-098)', () => {
         expect(wrapper.find('[data-test=document-editor]').exists()).toBe(true);
     });
 
+    it('styles headings in the editor like the saved text', async () => {
+        const wrapper = page();
+        await wrapper.find('[data-test=edit-document]').trigger('click');
+        await flushPromises();
+
+        // Tiptap writes level 1 as h1; .document-editor styles it like the
+        // h2 of the saved HTML.
+        expect(wrapper.find('[data-test=document-editor]').classes()).toEqual(
+            expect.arrayContaining(['prose-document', 'document-editor']),
+        );
+    });
+
     it('offers an old version to restore', async () => {
         const wrapper = page({
             viewing: { version: 2, title: 'Alt', html: '<p>Alt</p>' },

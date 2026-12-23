@@ -35,6 +35,10 @@
         .group { break-inside: auto; }
         .prose { font-size: 10.5pt; line-height: 1.5; }
         .prose table td, .prose table th { border: 1px solid #ccc; }
+        .prose h2 { font-size: 14pt; margin: 6mm 0 2mm; }
+        .prose h3 { font-size: 12pt; margin: 5mm 0 1.5mm; }
+        .prose h4 { font-size: 10.5pt; margin: 4mm 0 1mm; break-after: avoid; }
+        .prose > :first-child { margin-top: 0; }
         .prose blockquote { border-left: 2px solid #ccc; margin-left: 0; padding-left: 3mm; color: #444; }
         .footer { position: fixed; bottom: 0; left: 0; right: 0; font-size: 7.5pt; color: #444; border-top: 1px solid #ccc; padding-top: 1.5mm; background: #fff; }
         .footer.confidential { color: #9f1239; font-weight: 600; }

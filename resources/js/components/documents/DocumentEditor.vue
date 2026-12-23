@@ -61,7 +61,7 @@ const editor = useEditor({
     ],
     editorProps: {
         attributes: {
-            class: 'prose-document min-h-80 px-4 py-3 outline-none',
+            class: 'prose-document document-editor min-h-80 px-4 py-3 outline-none',
             'aria-multiline': 'true',
             role: 'textbox',
             'data-test': 'document-editor',
