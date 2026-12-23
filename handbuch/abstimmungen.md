@@ -73,6 +73,19 @@ Oben sehen Sie die Zählung im Überblick:
 - **Bester Fall / Schlechtester Fall:** alle Unsicheren und Offenen auf Ihrer Seite – oder alle gegen Sie. Dazwischen liegt das, was realistisch ist.
 - **Präsidium:** Wer den Rat präsidiert, stimmt beim einfachen Mehr nicht mit und entscheidet nur bei Gleichstand (Stichentscheid). Bei der Ausgabenbremse zählt die Stimme des Präsidiums wie jede andere.
 
+## Drucken
+
+Der Drucker oben rechts auf der Seite eines Entscheids öffnet die **Druckansicht** in einem neuen Fenster, für A4:
+
+- oben die Zählung des gewählten Szenarios: erwartet, nur feste Stimmen, bester und schlechtester Fall,
+- darunter die Mitglieder nach Fraktion, mit Haltung, Pat\*in und dem Datum des letzten Kontakts.
+
+Offene Mitglieder und solche mit einer Tendenz sind gelb hervorgehoben, denn mit ihnen lohnt sich ein Gespräch. Kommentare und Notizen stehen nie in der Druckansicht.
+
+Oben wählen Sie ein anderes Szenario und klicken auf «Anzeigen». «Drucken» öffnet den Druckdialog des Browsers. **Als PDF herunterladen** erstellt das PDF auf dem Server, damit es auf jedem Gerät gleich aussieht. Klappt das einmal nicht, meldet Votometer es; drucken Sie dann über den Browser.
+
+Bei einem [Kommissions-Entscheid](./kreise.md#kommissions-entscheide) steht unten auf jeder Seite ein Hinweis auf die Vertraulichkeit.
+
 ## Bearbeiten, verschieben, löschen
 
 Auf der Seite des Geschäfts hat jeder Entscheid ein Menü «⋯» zum Bearbeiten, zum Verschieben nach oben oder unten und zum Löschen. Auf der Seite des Entscheids selbst öffnet der Stift neben «Diskussion» das Formular.

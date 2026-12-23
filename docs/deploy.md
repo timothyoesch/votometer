@@ -6,7 +6,8 @@ Votometer runs as one Docker image in several roles, next to Postgres and Redis,
 Browser ──https──> Caddy (host) ──> 127.0.0.1:8000  web        FrankenPHP: app, Handbuch, /up
                                 └─> 127.0.0.1:8001  reverb     WebSockets (/app/*)
                                                     horizon    queue workers
-                                                    scheduler  syncs, nightly backup
+                                                    scheduler  syncs, digest, nightly backup
+                                                    gotenberg  PDFs (internal network only)
                                                     postgres, redis
 ```
 
@@ -98,6 +99,8 @@ docker compose up -d
 
 **From 0.1.0 to 0.1.1:** replace `docker-compose.yml` with the new `deploy/docker-compose.yml` before `docker compose up -d`. The image starts its roles differently, so the old file does not work with it. `.env` and the volumes stay as they are.
 
+**To 1.0.0:** replace `docker-compose.yml` with the new `deploy/docker-compose.yml`. It adds `gotenberg` (PDFs, D-099, D-108) on an internal network of its own. `docker compose pull` also fetches the Gotenberg image; its tag `8` follows minor and patch releases, so every update brings them. Without Gotenberg the app still runs: PDF downloads fail with a message and browser printing remains.
+
 **From 0.1.2:** the update moves official results into a table of their own. Linked results, frozen scenarios and their accuracy stay as they are. If the migration finds a vote that would lose its result, it stops and changes nothing.
 
 One-off commands run in the existing containers, with `docker compose exec`. A new container from `docker compose run web …` would migrate first.
@@ -162,6 +165,7 @@ If the server itself is gone, use a copied backup file. It can be decrypted on a
 - **Headers.** Every app response carries a strict Content Security Policy with a per-request nonce, and also `X-Frame-Options`, `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy` and (over HTTPS) HSTS (D-068). The Handbuch gets its own, slightly looser policy from the Caddy inside the image.
 - **WebSockets.** Reverb accepts connections only from `REVERB_ALLOWED_ORIGINS`. Every channel is authorised by workspace membership.
 - **Admin areas.** `/admin` and `/horizon` are open to super admins only, and they must use two factors.
+- **PDFs.** Gotenberg has no published port and sits on an internal network without a way out. It receives the finished HTML, never a URL, and its Chromium may load nothing but that file.
 - **Containers.** The containers run as an unprivileged user (`www-data`, uid 1000) with `no-new-privileges`.
 
 ## Troubleshooting
@@ -176,6 +180,7 @@ If the server itself is gone, use a copied backup file. It can be decrypted on a
 | Parliament data missing                        | `/horizon` (failed jobs), `docker compose logs scheduler`                                                                                       |
 | `collation version mismatch` in the logs       | The Postgres image moved to a newer Debian: see below                                                                                           |
 | Changed `.env` has no effect                   | `docker compose up -d` (recreates the containers; `restart` does not reread `.env`)                                                             |
+| «Das PDF lässt sich gerade nicht erstellen»    | `docker compose logs gotenberg`; `docker stats` for its memory (limit 1 GB). The app logs the failed request.                                   |
 
 ### «collation version mismatch»
 

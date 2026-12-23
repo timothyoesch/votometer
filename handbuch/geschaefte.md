@@ -75,6 +75,7 @@ Ein Textdokument schreiben Sie direkt in Votometer, zum Beispiel ein Argumentari
 - **Speichern** mit dem Knopf oder <span class="key">Ctrl/⌘</span> + <span class="key">S</span>. Jede Speicherung ist eine neue **Version**: Unter «Versionen» sehen Sie, wer wann gespeichert hat. Ein Klick zeigt eine ältere Fassung, und «Diese Version wiederherstellen» macht sie wieder zur aktuellen. Die bisherige bleibt dabei erhalten.
 - **Gleichzeitig bearbeiten:** Votometer zeigt Änderungen anderer nicht live. Hat jemand gespeichert, während Sie schreiben, speichert Votometer Ihre Fassung nicht, sondern meldet es. Ihr Text bleibt im Editor: Kopieren Sie, was Sie behalten möchten, klicken Sie auf «Neue Fassung laden» und fügen Sie es dort ein.
 - **Markdown herunterladen** speichert den Text als Markdown-Datei, etwa für ein anderes Programm.
+- **PDF** lädt den Text als PDF herunter, für A4 gesetzt.
 
 Schreiben dürfen Inhaber\*innen und Bearbeiter\*innen. Leser\*innen und Gäste lesen und laden herunter; die älteren Versionen sehen Gäste nicht.
 

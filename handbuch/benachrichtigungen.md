@@ -28,6 +28,7 @@ Die Glocke zeigt den Kommentar so, wie er jetzt ist. Wurde er gelöscht oder seh
 | Neuer Status und neue Resultate der Geschäfte             | aus      | Eintrag in der Tageszusammenfassung |
 | Neue Kommentare zu Ratsmitgliedern, deren Pat\*in ich bin | aus      | Eintrag in der Tageszusammenfassung |
 | Neue Kommentare in Geschäften, denen ich folge            | aus      | Eintrag in der Tageszusammenfassung |
+| Meine fälligen und überfälligen Aufgaben                  | aus      | Eintrag in der Tageszusammenfassung |
 
 Die Glocke zeigt Erwähnungen und Antworten immer, auch wenn Sie die E-Mails ausschalten.
 
@@ -46,7 +47,9 @@ Wer einen Kommissions-Entscheid nicht sehen darf, erhält zu ihm auch keine Bena
 
 ## Die Tageszusammenfassung
 
-Haben Sie mindestens eine der drei Zeilen für die Tageszusammenfassung eingeschaltet, erhalten Sie um 7 Uhr eine E-Mail mit allem, was seit der letzten Zusammenfassung neu ist:
+Haben Sie mindestens eine der Zeilen für die Tageszusammenfassung eingeschaltet, erhalten Sie um 7 Uhr eine E-Mail mit allem, was seit der letzten Zusammenfassung neu ist:
+
+- **Fällige Aufgaben:** Ihre [Aufgaben](./aufgaben.md), die heute fällig oder überfällig sind. Sie stehen jeden Tag darin, bis Sie sie erledigen.
 
 - **Neues aus dem Parlament:** ein neuer Status oder ein neues Resultat eines Geschäfts in Ihrem Arbeitsbereich.
 - **Kommentare zu Ihren Ratsmitgliedern:** alle neuen Kommentare zu Personen, deren [Pat\*in](./ratsmitglieder.md) Sie sind, im ganzen Arbeitsbereich. Bei einem Kontaktprotokoll steht nur, wer es erfasst hat.
