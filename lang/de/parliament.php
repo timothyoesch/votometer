@@ -155,6 +155,13 @@ return [
             'queued' => 'Die Synchronisierung wurde gestartet. Das Ergebnis erscheint in dieser Liste.',
             'already_running' => 'Diese Synchronisierung läuft bereits.',
         ],
+        'slow' => [
+            'subject' => 'Synchronisierung dauert lange: :type',
+            'running' => 'Die Synchronisierung «:type» läuft seit :minutes Minuten (gestartet am :started).',
+            'finished' => 'Die Synchronisierung «:type» hat :minutes Minuten gedauert (gestartet am :started).',
+            'hint' => 'Meist antwortet die Datenquelle langsam. Nach :timeout Minuten wird die Synchronisierung abgebrochen; steht sie danach noch auf «Läuft», ist der Worker ausgefallen. Prüfe Horizon und das Protokoll.',
+            'action' => 'Synchronisierung ansehen',
+        ],
         'command' => [
             'unknown' => 'Unbekannte Auswahl «:what». Erlaubt sind members, topics, portraits, affairs oder all.',
             'queued' => 'Die Synchronisierung wurde in die Warteschlange gestellt.',

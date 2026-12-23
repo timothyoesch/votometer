@@ -83,6 +83,10 @@ return [
         'session_sync_hours' => [8, 20],
         // Pause between portrait downloads, in milliseconds (be polite).
         'portrait_delay_ms' => (int) env('PARLIAMENT_PORTRAIT_DELAY_MS', 250),
+        // Super admins get a mail when a sync runs longer (D-113); jobs are
+        // stopped after job_timeout seconds (SyncJob).
+        'slow_sync_minutes' => (int) env('PARLIAMENT_SLOW_SYNC_MINUTES', 15),
+        'job_timeout' => 1800,
         // Queue for the sync jobs; tests run them synchronously.
         'queue_connection' => env('PARLIAMENT_QUEUE_CONNECTION', 'redis-long'),
         'queue' => 'sync',

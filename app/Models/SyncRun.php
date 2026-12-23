@@ -17,6 +17,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  * @property SyncStatus $status
  * @property CarbonImmutable $started_at
  * @property CarbonImmutable|null $finished_at
+ * @property CarbonImmutable|null $slow_notified_at
  * @property array<string, mixed>|null $stats
  * @property string|null $error
  * @property int|null $triggered_by
@@ -35,6 +36,7 @@ class SyncRun extends Model
             'status' => SyncStatus::class,
             'started_at' => 'immutable_datetime',
             'finished_at' => 'immutable_datetime',
+            'slow_notified_at' => 'immutable_datetime',
             'stats' => 'array',
         ];
     }

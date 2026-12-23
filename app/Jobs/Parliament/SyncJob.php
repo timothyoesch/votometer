@@ -24,6 +24,7 @@ abstract class SyncJob implements ShouldBeUnique, ShouldQueue
 
     public function __construct(public ?int $triggeredBy = null)
     {
+        $this->timeout = (int) config('votometer.parliament.job_timeout', 1800);
         $this->onConnection((string) config('votometer.parliament.queue_connection'));
         $this->onQueue((string) config('votometer.parliament.queue'));
     }

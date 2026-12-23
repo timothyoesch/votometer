@@ -19,6 +19,8 @@ Schedule::job(new SyncAffairsJob)->cron("0 {$from}-{$to}/2 * * *")->name('parlia
     ->when(fn () => app(SessionCalendar::class)->isSessionDay());
 
 Schedule::command('horizon:snapshot')->everyFiveMinutes();
+// Mail the super admins when a sync takes too long (D-113).
+Schedule::command('votometer:watch-syncs')->everyFiveMinutes()->withoutOverlapping();
 // Public subscriptions (D-109): after the syncs.
 Schedule::command('votometer:notify-subscribers')->hourlyAt(40)->withoutOverlapping();
 // Trash, exports and deleted workspaces (D-111).

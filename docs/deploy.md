@@ -67,7 +67,7 @@ curl -fsS http://127.0.0.1:8000/up
 
 **5. Caddy.** Add the block from `deploy/Caddyfile.example` to the server's Caddyfile with your domain, then `caddy reload` (or `systemctl reload caddy`). Open `https://<domain>/`: the landing page should appear, and `/handbuch/` should show the Handbuch.
 
-**6. Load the parliament data.** The first sync takes a few minutes, and the portraits take longer. After that, the scheduler syncs every night.
+**6. Load the parliament data.** The first sync takes a few minutes, and the portraits take longer. After that, the scheduler syncs every night. When a sync runs longer than 15 minutes (`PARLIAMENT_SLOW_SYNC_MINUTES`), every super admin gets one e-mail about it (D-113).
 
 ```sh
 docker compose exec web php artisan votometer:parliament:sync members
@@ -182,8 +182,9 @@ If the server itself is gone, use a copied backup file. It can be decrypted on a
 | 502 from Caddy                                 | `docker compose ps`, `docker compose logs web`                                                                                                  |
 | Changes by others only show after reloading    | The browser console (WebSocket to `wss://<domain>/app/…`), the Caddy block for `/app/*`, `REVERB_ALLOWED_ORIGINS`, `docker compose logs reverb` |
 | No e-mails                                     | `docker compose logs horizon web`, Mailgun → Logs                                                                                               |
-| Login loops or «419 Page expired»              | `APP_URL` must be `https://<domain>`, and `SESSION_SECURE_COOKIE=true` only works over HTTPS                                                    |
+| Login loops or «Die Seite war zu lange offen»  | `APP_URL` must be `https://<domain>`, and `SESSION_SECURE_COOKIE=true` only works over HTTPS                                                    |
 | Parliament data missing                        | `/horizon` (failed jobs), `docker compose logs scheduler`                                                                                       |
+| Mail «Synchronisierung dauert lange»           | `/admin` → Synchronisierungen (stats per run), `/horizon`; still «Läuft» after 30 minutes means the worker died: `docker compose logs horizon`  |
 | `collation version mismatch` in the logs       | The Postgres image moved to a newer Debian: see below                                                                                           |
 | Changed `.env` has no effect                   | `docker compose up -d` (recreates the containers; `restart` does not reread `.env`)                                                             |
 | «Das PDF lässt sich gerade nicht erstellen»    | `docker compose logs gotenberg`; `docker stats` for its memory (limit 1 GB). The app logs the failed request.                                   |
