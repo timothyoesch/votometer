@@ -193,13 +193,14 @@ describe('mentions', function () {
         return ['type' => 'mention', 'attrs' => ['id' => $user->id, 'label' => $user->name]];
     }
 
-    it('notifies mentioned members once, without the comment text', function () {
+    it('notifies mentioned members once, with the comment text (D-107)', function () {
         postComment(['body' => body('Bitte übernehmen: ', [mention($this->owner), mention($this->editor)])]);
 
         Notification::assertSentTo($this->owner, MentionedInComment::class, function (MentionedInComment $n) {
             $mail = $n->toMail($this->owner);
 
-            return ! str_contains($mail->subject.implode(' ', $mail->introLines), 'übernehmen')
+            return $mail->subject === 'Votometer: Neue Erwähnung'
+                && str_contains(implode(' ', $mail->introLines), 'übernehmen')
                 && str_contains($mail->actionUrl, '#comment-');
         });
         // Not the author.

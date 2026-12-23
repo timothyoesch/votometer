@@ -19,6 +19,8 @@ Schedule::job(new SyncAffairsJob)->cron("0 {$from}-{$to}/2 * * *")->name('parlia
     ->when(fn () => app(SessionCalendar::class)->isSessionDay());
 
 Schedule::command('horizon:snapshot')->everyFiveMinutes();
+// The daily digest (D-107).
+Schedule::command('votometer:digest')->dailyAt('07:00')->timezone('Europe/Zurich')->withoutOverlapping();
 
 // Encrypted backup before the nightly syncs (docs/deploy.md).
 Schedule::command('votometer:backup')->dailyAt('01:30')->environments('production');

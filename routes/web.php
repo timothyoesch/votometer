@@ -4,6 +4,7 @@ use App\Http\Controllers\ActivationController;
 use App\Http\Controllers\Affairs\AffairController;
 use App\Http\Controllers\Affairs\AffairDocumentController;
 use App\Http\Controllers\Affairs\AffairLabelController;
+use App\Http\Controllers\Affairs\FollowController;
 use App\Http\Controllers\Affairs\LabelController;
 use App\Http\Controllers\Affairs\ResultController;
 use App\Http\Controllers\Affairs\VoteController;
@@ -18,6 +19,8 @@ use App\Http\Controllers\Guests\GuestController;
 use App\Http\Controllers\Guests\InviteLinkController;
 use App\Http\Controllers\Guests\JoinController;
 use App\Http\Controllers\InvitationController;
+use App\Http\Controllers\Notifications\ManageController as ManageNotificationsController;
+use App\Http\Controllers\Notifications\NotificationController;
 use App\Http\Controllers\PortraitController;
 use App\Http\Controllers\Results\WorkspaceResultController;
 use App\Http\Controllers\Tally\AssessmentController;
@@ -48,6 +51,12 @@ Route::middleware('throttle:30,1')->group(function () {
 Route::middleware(['guest', 'throttle:30,1'])->group(function () {
     Route::get('activate/{token}', [ActivationController::class, 'show'])->name('activation.show');
     Route::post('activate', [ActivationController::class, 'store'])->middleware('throttle:6,1')->name('activation.store');
+});
+
+// The preferences behind the link in every e-mail: signed, no login (D-107).
+Route::middleware(['signed', 'throttle:30,1'])->group(function () {
+    Route::get('benachrichtigungen/{user}', [ManageNotificationsController::class, 'show'])->name('notifications.manage');
+    Route::post('benachrichtigungen/{user}', [ManageNotificationsController::class, 'update'])->name('notifications.manage.update');
 });
 
 // Invite links for guests without an account (PLAN.md §7.4).
@@ -98,6 +107,11 @@ Route::middleware(['auth'])->group(function () {
 
     Route::middleware(['terms.accepted', 'two-factor.required'])->group(function () {
         Route::get('dashboard', DashboardController::class)->name('dashboard');
+
+        // The bell (D-107).
+        Route::get('notifications', [NotificationController::class, 'index'])->name('notifications.index');
+        Route::post('notifications/read-all', [NotificationController::class, 'readAll'])->name('notifications.read-all');
+        Route::post('notifications/{notification}/read', [NotificationController::class, 'read'])->whereUuid('notification')->name('notifications.read');
 
         // Per person, not per workspace: one Vereinbarung for all Kreise (D-102).
         Route::get('kommissions-vereinbarung', [CommitteeAgreementController::class, 'show'])->name('committee-agreement.show');
@@ -227,6 +241,9 @@ Route::middleware(['auth'])->group(function () {
                     ->withoutScopedBindings()->middleware('throttle:60,1')->name('people.comments.store');
 
                 Route::put('affairs/{affair}/labels', [AffairLabelController::class, 'update'])->name('affairs.labels.update');
+                // Follow: new comments go into the digest (D-107).
+                Route::post('affairs/{affair}/follow', [FollowController::class, 'store'])->name('affairs.follow.store');
+                Route::delete('affairs/{affair}/follow', [FollowController::class, 'destroy'])->name('affairs.follow.destroy');
                 Route::get('labels', [LabelController::class, 'index'])->name('labels.index');
                 Route::post('labels', [LabelController::class, 'store'])->name('labels.store');
                 Route::patch('labels/{label}', [LabelController::class, 'update'])->name('labels.update');

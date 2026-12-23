@@ -151,6 +151,8 @@ const WORKSPACE_ROUTES = [
     'workspaces.comments.destroy',
     'workspaces.affairs.owners.update',
     'workspaces.affairs.labels.update',
+    'workspaces.affairs.follow.store',
+    'workspaces.affairs.follow.destroy',
     'workspaces.affairs.hints',
     'workspaces.affairs.interests',
     'workspaces.people.index',

@@ -126,7 +126,7 @@ describe('roll-up with general notes (D-058)', function () {
 it('links mentions in general notes to the person page', function () {
     generalNote(['body' => noteBody('Bitte melden: ', [['type' => 'mention', 'attrs' => ['id' => $this->viewer->id, 'label' => 'x']]])]);
 
-    Notification::assertSentTo($this->viewer, MentionedInComment::class, fn (MentionedInComment $n) => str_contains($n->url, "/people/{$this->person->id}#comment-"));
+    Notification::assertSentTo($this->viewer, MentionedInComment::class, fn (MentionedInComment $n) => str_contains($n->toArray($this->viewer)['url'], "/people/{$this->person->id}#comment-"));
 });
 
 it('lists today\'s members with what the workspace knows', function () {

@@ -51,6 +51,8 @@ class HandleInertiaRequests extends Middleware
             'currentWorkspace' => fn () => $this->currentWorkspace($request),
             // Set by ResolveGuest on the pages of an invite-link guest.
             'guest' => fn () => $this->guest($request),
+            // The bell (D-107).
+            'notifications' => fn () => $request->user() instanceof User ? ['unread' => $request->user()->unreadNotifications()->count()] : null,
             'sidebarOpen' => ! $request->hasCookie('sidebar_state') || $request->cookie('sidebar_state') === 'true',
         ];
     }

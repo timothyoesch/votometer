@@ -46,6 +46,11 @@ Broadcast::channel('scenario-presence.{scenario}', function (Actor $actor, strin
     return false;
 }, ['guards' => ['web', 'guest']]);
 
+// The bell of one user (D-107): only that something arrived.
+Broadcast::channel('App.Models.User.{id}', function (Actor $actor, string $id) {
+    return $actor instanceof User && (string) $actor->id === $id;
+}, ['guards' => ['web']]);
+
 // One guest: assessment changes in their affair, and the end of their access.
 Broadcast::channel('guest.{guest}', function (Actor $actor, string $guest) {
     $model = Str::isUuid($guest) ? Guest::query()->find($guest) : null;

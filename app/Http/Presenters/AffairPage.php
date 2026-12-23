@@ -24,6 +24,7 @@ use App\Models\Vote;
 use App\Models\Workspace;
 use App\Parliament\Roster;
 use Carbon\CarbonImmutable;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Gate;
 
 /**
@@ -95,6 +96,10 @@ class AffairPage
                 'manageGuests' => $canManageGuests,
                 'comment' => $gate->allows('create', [Comment::class, $affair]),
             ],
+            // Follow for the digest (D-107); guests get no notifications.
+            'following' => $actor instanceof User
+                ? DB::table('affair_followers')->where('affair_id', $affair->id)->where('user_id', $actor->id)->exists()
+                : null,
         ];
     }
 
