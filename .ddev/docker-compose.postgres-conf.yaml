@@ -1,0 +1,6 @@
+# Votometer: extra Postgres settings from .ddev/postgres/conf.d/ (D-109).
+# DDEV's own postgresql.conf includes /etc/postgresql/conf.d.
+services:
+  db:
+    volumes:
+      - ./postgres/conf.d/votometer.conf:/etc/postgresql/conf.d/votometer.conf:ro
