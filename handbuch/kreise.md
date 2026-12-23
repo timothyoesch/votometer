@@ -96,7 +96,7 @@ Was zum Kommissions-Entscheid gehört, bleibt bei ihm: Szenarien, Einschätzunge
 - nicht auf den Personenseiten (Kommentare, Haltungen, Verlauf),
 - nicht in den Hinweisen aus anderen Geschäften und nicht als Vorlage für neue Szenarien,
 - nicht unter «Nächste Entscheide» in der Übersicht und nicht als «Nächster Entscheid» in der Liste der Geschäfte,
-- nicht in E-Mails, die ohnehin nur einen Link enthalten.
+- nicht in der Tageszusammenfassung; E-Mails zu Erwähnungen und Antworten enthalten nur einen Link.
 
 Darum lassen sich allgemeine Notizen im Fenster eines Mitglieds auf einem Kommissions-Entscheid nur lesen. Ergänzen Sie sie auf der Personenseite.
 

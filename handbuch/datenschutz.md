@@ -12,7 +12,7 @@ Einschätzungen darüber, wie Ratsmitglieder abstimmen, und Notizen zu vertrauli
 - **Zugang nur per Einladung.** Es gibt keine öffentliche Registrierung.
 - **Zwei-Faktor-Anmeldung** ist für Inhaber\*innen Pflicht, für den Zugang zu Kommissionsinhalten in einem [Kreis](./kreise.md) ebenfalls, und für alle anderen möglich.
 - **Kommissionsinhalte** sehen nur Mitglieder eines [Kreises](./kreise.md#wer-ihn-sieht) mit aktivem Zugang, und auch sie nur beim Kommissions-Entscheid selbst. Das Protokoll hält dazu nur Kennungen fest, keine Titel oder Namen.
-- **Keine Inhalte in E-Mails.** Einladungen und Erwähnungen enthalten nur einen Link, keinen Text und keine Haltung.
+- **Sparsame E-Mails.** Einladungen enthalten nur einen Link. [Benachrichtigungen](./benachrichtigungen.md) zu Erwähnungen und Antworten enthalten den Kommentar, bei Kontaktprotokollen und Kommissionsinhalten aber nur einen Link; die Betreffzeilen verraten nichts. Die Tageszusammenfassung ist freiwillig und enthält nie Kommissionsinhalte. Jede E-Mail führt zu den Einstellungen, wo Sie sie abbestellen können.
 - **Kein Tracking.** Keine Werbung, keine Analyse-Dienste, keine Schriften oder Skripte von fremden Servern. Auch dieses Handbuch lädt nichts von aussen.
 - **Dokumente** liegen nicht öffentlich auf dem Server, sondern werden nur Mitgliedern des Arbeitsbereichs und den Gästen des jeweiligen Geschäfts ausgeliefert.
 - **Nachvollziehbar.** Jede Änderung einer Haltung wird mit Person und Zeitpunkt festgehalten. Wichtige Vorgänge wie Einladungen, Rollenwechsel, Sperren und Löschungen werden protokolliert.

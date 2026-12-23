@@ -64,6 +64,7 @@ export default defineConfig({
                     { text: 'Ratsmitglieder', link: '/ratsmitglieder' },
                     { text: 'Gäste einladen', link: '/gaeste' },
                     { text: 'Kreise und Kommissionsarbeit', link: '/kreise' },
+                    { text: 'Benachrichtigungen', link: '/benachrichtigungen' },
                 ],
             },
             {

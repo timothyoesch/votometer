@@ -62,10 +62,10 @@ Bei einem Entscheid wählen Sie zusätzlich, worauf sich der Kommentar bezieht: 
 
 ### Jemanden erwähnen
 
-Tippen Sie `@` und den Namen einer Person aus Ihrem Arbeitsbereich. Sie erhält eine E-Mail mit einem Link zum Kommentar.
+Tippen Sie `@` und den Namen einer Person aus Ihrem Arbeitsbereich. Die Person sieht die Erwähnung in der Glocke und erhält, wenn sie es nicht ausgeschaltet hat, eine E-Mail. Antworten Sie auf einen Kommentar, erfährt das die Person, die ihn geschrieben hat.
 
-::: info Keine Inhalte in E-Mails
-Die E-Mail enthält bewusst **keinen** Text, kein Geschäft und keine Haltung – nur den Link. So landet nichts Vertrauliches in einem Postfach.
+::: info Was in der E-Mail steht
+Die E-Mail enthält den Text des Kommentars und das Geschäft. Bei **Kontaktprotokollen** und bei allem, was zu einem **Kommissions-Entscheid** gehört, enthält sie nur einen Link. Mehr dazu unter [Benachrichtigungen](./benachrichtigungen.md).
 :::
 
 ## Kontaktprotokoll
