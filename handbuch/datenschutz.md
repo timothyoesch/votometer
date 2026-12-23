@@ -34,6 +34,16 @@ Wer den Link hat, kann beitreten. Behandeln Sie ihn darum wie einen Schlüssel: 
 - **Richten Sie die Zwei-Faktor-Anmeldung ein**, auch wenn sie für Ihre Rolle nicht Pflicht ist.
 - **Teilen Sie keine Bildschirmfotos** der Zählung ausserhalb der Allianz.
 
+## Öffentliche Abonnements
+
+Auf den [öffentlichen Seiten](./oeffentlich.md) kann jede Person ein Geschäft per E-Mail abonnieren, ohne Konto.
+
+- **Was wir speichern:** nur die E-Mail-Adresse und das Geschäft, dazu technische Angaben für die Bestätigung (wann bestätigt, welche Änderung zuletzt gemeldet wurde). Kein Name, keine Tracking-Daten.
+- **Bestätigung (Double-Opt-in):** Erst ein Klick auf den Knopf hinter dem Link in der ersten E-Mail aktiviert das Abonnement. Unbestätigte Adressen löschen wir nach sieben Tagen.
+- **Abmelden:** Jede E-Mail enthält einen Link «Abonnement beenden». Danach ist die Adresse für dieses Geschäft gelöscht.
+- **Schutz vor Missbrauch:** Pro Adresse und Geschäft verschickt Votometer höchstens alle zehn Minuten eine Bestätigung; die Antwort auf dem Formular ist immer dieselbe, damit niemand erfährt, wer ein Geschäft abonniert hat. Statt eines Captchas schützen ein unsichtbares Feld und Begrenzungen pro Adresse.
+- **Getrennt von den Arbeitsbereichen:** Abonnements haben mit keinem Arbeitsbereich zu tun und sind dort nicht sichtbar.
+
 ## Herkunft der Daten
 
 Die Angaben zu Ratsmitgliedern, Geschäften und Sitzordnung stammen von den Parlamentsdiensten (Curia Vista). Die Sprache der Ratsmitglieder ergänzt Votometer aus OpenParlData.ch. Die Interessenbindungen stammen aus dem Register der Bundesversammlung und von Lobbywatch.ch (Lizenz CC BY-SA 4.0). Porträts stammen ebenfalls von den Parlamentsdiensten: © ParlCH.

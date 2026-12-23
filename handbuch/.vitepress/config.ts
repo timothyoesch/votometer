@@ -71,6 +71,7 @@ export default defineConfig({
             {
                 text: 'Weiteres',
                 items: [
+                    { text: 'Öffentliche Seiten', link: '/oeffentlich' },
                     { text: 'Datenschutz', link: '/datenschutz' },
                     { text: 'Häufige Fragen', link: '/fragen' },
                 ],
