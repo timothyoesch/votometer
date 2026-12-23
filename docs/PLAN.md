@@ -1,6 +1,8 @@
-# PLAN.md – Votometer (working title)
+# PLAN.md – Votometer
 
-> Implementation plan for Claude Code. Work through it **phase by phase**. Finish each phase's acceptance criteria (including tests) before starting the next. When the plan and the reality of an API or package disagree, stop, write the finding into `docs/decisions.md`, and ask before changing direction.
+> **Status: `v1.0.0` is built.** This file was the original plan; it now describes Votometer as of `v1.0.0`. Phases 0–9 came from this file, the way from `v0.1.5` to `v1.0.0` from [`docs/V1_IMPLEMENTATION_PLAN.md`](V1_IMPLEMENTATION_PLAN.md) (§10). The reasons behind each change are in [`docs/decisions.md`](decisions.md).
+>
+> Original note: implementation plan for Claude Code. Work through it **phase by phase**. Finish each phase's acceptance criteria (including tests) before starting the next. When the plan and the reality of an API or package disagree, stop, write the finding into `docs/decisions.md`, and ask before changing direction.
 
 ---
 
@@ -16,17 +18,17 @@
 
 ### Non-goals (v1)
 
-- Not a public site. Nothing is publicly visible; everything sits behind login or an invite link.
+- Not a public site for workspace data. Everything a workspace records sits behind login or an invite link. Only official parliament data has public pages: any Geschäft with its results, and the Ratsmitglieder with their votes (D-109).
 - Not a general parliament monitoring tool (no keyword alerts on all Geschäfte, no news feed).
 - No ML vote prediction in v1. Historical data may be _shown_ as a hint, never used to auto-set stances.
-- No real-time collaborative text editing (Google-Docs-style) in v1.
+- No real-time collaborative text editing (Google-Docs-style) in v1; text documents save versions instead (D-087).
 - No cantonal parliaments.
 
 ### UI language & tone
 
 - UI is **German only** in v1 (French later, see backlog), but every string goes through `__()` / vue-i18n from day 1 (`lang/de/*.php`, `resources/js/locales/de.json`).
 - **Swiss Standard German orthography: never use «ß», always «ss»** (Strasse, gross, schliessen). Add a CI check that fails if `ß` appears in any locale file or Vue template.
-- **Formal address («Sie»)** everywhere: «Bitte geben Sie Ihren Namen ein», «Ihre Einschätzung wurde gespeichert».
+- **Informal address («du»)** everywhere: «Gib deinen Namen ein», «Deine Einschätzung wurde gespeichert» (D-110; the original plan said «Sie»).
 - Swiss conventions: guillemets «…» for quotes, dates `11.12.2026`, times `14:30`, thousands separator `’` (e.g. `1’234`), locale `de-CH` for `Intl` formatting, Carbon locale `de_CH`.
 - Use the official parliamentary terms (Geschäft, Entwurf, Fahne, Minderheit, Gesamtabstimmung, Schlussabstimmung, Fraktion, Ratsmitglied, Berichterstattung).
 
@@ -289,12 +291,11 @@ After importing the official result, show per member: expected stance (main scen
 - Special kind **contact log**: date, channel (Gespräch, Telefon, Mail, Wandelhalle …), summary, optional "resulting stance" which can update the main scenario in one click.
 - Person timeline: all comments, contact logs and stance changes for that person across the workspace's affairs.
 
-### 7.3 Wiki (one page per affair)
+### 7.3 Text documents and briefing (replaced the wiki)
 
-- Tiptap editor, headings, lists, links, tables, file links.
-- Save creates a `wiki_revision`. Optimistic locking: if someone saved in between, show a conflict with both versions (no silent overwrite).
-- Revision list with author/date/summary, view any revision, diff two revisions (HTML diff), restore.
-- Later (backlog): real-time co-editing via Yjs + Hocuspocus.
+- Text documents per Geschäft (Tiptap: headings, lists, links, tables), with versions, conflict detection instead of silent overwrites, and PDF download (D-087).
+- One document can be pinned as the **Briefing** of the Geschäft; the old free-text summary became a Briefing and the column is gone (D-112).
+- Comments about a Ratsmitglied outside any Geschäft.
 
 ### 7.4 Guests & invite links
 
@@ -307,9 +308,20 @@ After importing the official result, show per member: expected stance (main scen
 
 ### 7.5 Notifications
 
-- Subscriptions per workspace / affair / vote / person; events: stance changed, scenario verified/locked, new comment, mention, official result imported, sync of an affair changed status.
-- Channels: e-mail (with daily digest option), in-app (database notifications + bell), browser push (Web Push via service worker – phase 10).
-- Never put assessment details into e-mail subject lines; keep e-mail content minimal with a link (data sensitivity).
+- In-app bell for mentions and replies, live via Reverb.
+- E-mail per workspace, set by each person: mentions and replies at once; a daily digest at 7:00 with due tasks, new status and results of Geschäfte, comments on Ratsmitglieder one is Pat\*in of, and comments in followed Geschäfte.
+- E-mails hold no assessments and no Kommission content; mostly a link (data sensitivity). No browser push.
+
+### 7.7 Added in v1.0.0
+
+- **Shared parliament data** with a change log; Resultate without a Geschäft; seat history; Resultate in all views.
+- **Interessenbindungen** from the official register and from Lobbywatch on the person page.
+- **Entscheide:** a vote becomes an Entscheid of type Abstimmung or Antrag (with author and text), with a status (geplant, eingereicht, entschieden, zurückgezogen).
+- **Kreise and Kommissions-Entscheide:** committee work with a Kommissions-Vereinbarung and 2FA, visible only to the members of a Kreis; Nutzungsbedingungen accepted by everyone.
+- **Tasks**, **Meine Gespräche** and a print view / PDF of an Entscheid.
+- **Public pages:** any Geschäft and Ratsmitglied, with e-mail subscriptions to changes (D-109).
+- **Trash** (30 days), **workspace export** (ZIP) and **deletion** with a 7-day lock (D-111).
+- Searchable selects, copyable invitation and activation links.
 
 ### 7.6 Admin (Filament)
 
@@ -331,7 +343,7 @@ Expected stances of MPs and notes on private conversations are **politically sen
 - Documents stored on private disk, served through authorized controller.
 - Backups: nightly encrypted `pg_dump` + media, retention policy, documented restore procedure.
 - Hosting in Switzerland (own infrastructure).
-- Data export and deletion per workspace (owner only).
+- Data export and deletion per workspace (owner only, D-111). Off-site copies of the backups are left to the operator.
 
 ---
 
@@ -400,12 +412,12 @@ Expected stances of MPs and notes on private conversations are **politically sen
 - Branch, compare, set main, lock/unlock, verify (+ outdated detection), history per member.
 - ✅ Policy tests for lock/unlock; verification becomes «veraltet» after a change.
 
-### Phase 8 – Comments, contact log, owners, person timeline
+### Phase 8 – Comments, contact log, owners, person timeline ✔
 
 - Includes guests as comment authors; topic/label-based hints on the person page (§7.1).
 - ✅ Roll-up rule (§4.2) tested; person timeline never shows other workspaces' data.
 
-### Phase 9 – MVP release `v0.1.0`
+### Phase 9 – MVP release `v0.1.0` ✔
 
 - Dockerfile, compose, release workflow, backups, CSP, `docs/deploy.md` (§9), basic e-mail sending (password reset, user invites).
 - ✅ Tagging `v0.1.0` produces an image on GHCR; fresh server install following `docs/deploy.md` works; a guest can join via link on a phone and edit a count, scenarios can be branched, compared, set as main, locked/unlocked, verified. Comments, contact logs, owners and person timelines work as described.
@@ -414,32 +426,31 @@ Expected stances of MPs and notes on private conversations are **politically sen
 
 - Dropped for `v1.0.0`: text documents with versions and a pinned briefing replace the wiki (D-087).
 
-### Phase 11 – Notifications
+### Phase 11 – Notifications ✔
 
-- Superseded by Phase 11 of the `v1.0.0` plan (below).
+- Built as Phase 11 of the `v1.0.0` plan (below).
 
-### Release `v1.0.0`
+### Release `v1.0.0` ✔
 
-The way from `v0.1.5` to `v1.0.0` is planned in [`docs/V1_IMPLEMENTATION_PLAN.md`](V1_IMPLEMENTATION_PLAN.md). Where that plan and this file disagree, that plan applies (D-085 to D-089).
+The way from `v0.1.5` to `v1.0.0` was planned in [`docs/V1_IMPLEMENTATION_PLAN.md`](V1_IMPLEMENTATION_PLAN.md) (D-085 to D-089) and built in 16 phases, all done:
+
+0. Preparation ✔ · 1. Searchable selects ✔ · 2. Copyable invitation and activation links ✔ · 3. Shared parliament data, change log, Resultat without Geschäft ✔ · 4. Seat history, Resultate in all views ✔ · 5. Comments about a Ratsmitglied, text documents, briefing ✔ · 6. Interessenbindungen ✔ · 7. Entscheid types and status ✔ · 8. Kreise, agreements, terms of use ✔ · 9. Kommissions-Entscheide: visibility ✔ · 10. Kommissions-Entscheide: roster, count, result ✔ · 11. Notifications ✔ · 12. Tasks, «Meine Gespräche», print view ✔ · 13. Public pages and subscriptions ✔ · 14. Trash, export and deletion ✔ · 15. Release: legal texts final, `affairs.summary` dropped, Handbuch and screenshots updated, test bed (`votometer:testbed`) ✔ (D-112). Off-site backups were left out.
 
 ---
 
 ## 11. Backlog (not now)
 
-- Lobbying at committee stage (committee rosters exist from Phase 2; votes there are not public per member – only manual assessments).
 - Hints from history: show each member's past votes on linked/similar affairs, and minority-proposal signatories, next to the assessment.
-- Interest ties via Lobbywatch.
 - Session programme import (when is the vote scheduled?) and calendar view.
-- Export: PDF briefing per vote (count + owner list + open members), CSV.
+- Off-site backup copies (dropped from `v1.0.0`).
 - French UI (i18n prepared from day 1: all strings via `__()` / vue-i18n).
-- Real-time wiki co-editing (Yjs/Hocuspocus).
-- Public "scorecard" export after a vote (opt-in, separate from internal data).
+- Real-time co-editing of text documents (Yjs/Hocuspocus).
 
 ---
 
 ## 12. Working agreements for Claude Code
 
-- German UI strings (formal «Sie», Swiss orthography without «ß», see §1), English code/comments. Use the glossary names.
+- German UI strings (informal «du», D-110; Swiss orthography without «ß», see §1), English code/comments. Use the glossary names.
 - Small, reviewable commits per feature; conventional commit messages.
 - Every feature ships with Pest feature tests; calculators/parsers with unit tests.
 - Never call the live parliament API in tests.
