@@ -13,7 +13,10 @@ import { Button } from '@/components/ui/button';
 import FeatureCarousel from '@/components/welcome/FeatureCarousel.vue';
 import SampleHemicycle from '@/components/welcome/SampleHemicycle.vue';
 import { vReveal } from '@/lib/reveal';
+import AffairLookup from '@/components/public/AffairLookup.vue';
+import ThemeToggle from '@/components/public/ThemeToggle.vue';
 import { login } from '@/routes';
+import { index as people } from '@/routes/public/people';
 
 // Public landing page (Phase 8b, D-013). Shows no data from the database;
 // signed-in users are sent to their workspace by the server.
@@ -55,6 +58,7 @@ const legend = [
                 {{ $page.props.name }}
             </span>
             <nav class="flex items-center gap-2">
+                <ThemeToggle />
                 <Button variant="ghost" as-child>
                     <a :href="handbook">{{ $t('welcome.handbook') }}</a>
                 </Button>
@@ -129,6 +133,29 @@ const legend = [
                         </li>
                     </ul>
                 </figure>
+            </section>
+
+            <!-- Public pages (D-109): any Geschäft and every member, without logging in. -->
+            <section
+                class="mx-auto max-w-5xl px-6 pb-12"
+                data-test="welcome-lookup"
+            >
+                <div class="space-y-3 rounded-xl border bg-card p-5">
+                    <h2 class="text-lg font-semibold">
+                        {{ $t('welcome.lookup.title') }}
+                    </h2>
+                    <p class="text-sm text-muted-foreground">
+                        {{ $t('welcome.lookup.lead') }}
+                    </p>
+                    <div class="flex flex-wrap items-start gap-4">
+                        <AffairLookup />
+                        <Button variant="link" as-child>
+                            <Link :href="people()">{{
+                                $t('welcome.lookup.people')
+                            }}</Link>
+                        </Button>
+                    </div>
+                </div>
             </section>
 
             <section class="border-y bg-muted/40" data-test="features">

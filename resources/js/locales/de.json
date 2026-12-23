@@ -189,6 +189,11 @@
         "access": {
             "title": "Zugang per Einladung",
             "text": "Eine öffentliche Registrierung gibt es nicht. Sie erhalten eine Einladung per E-Mail von jemandem aus Ihrem Arbeitsbereich und legen dabei Ihr Konto an. Wer nur bei einem einzelnen Geschäft mithilft, braucht kein Konto: Ein Einladungslink genügt."
+        },
+        "lookup": {
+            "title": "Ein Geschäft nachschlagen",
+            "lead": "Texte, Verlauf und alle Resultate jedes Geschäfts, mit dem Stimmverhalten der Ratsmitglieder – ohne Anmeldung.",
+            "people": "Alle Ratsmitglieder"
         }
     },
     "auth": {
@@ -1474,5 +1479,111 @@
     "print": {
         "button": "Drucken",
         "pdf": "PDF"
+    },
+    "public": {
+        "nav": {
+            "people": "Ratsmitglieder",
+            "search": "Geschäft suchen"
+        },
+        "footer": {
+            "sources": "Daten: Parlamentsdienste (ws.parlament.ch), OpenParlData.ch, Lobbywatch.ch (CC BY-SA 4.0). Porträts: © ParlCH.",
+            "privacy": "Datenschutz"
+        },
+        "lookup": {
+            "label": "Geschäftsnummer",
+            "placeholder": "z. B. 21.426",
+            "submit": "Geschäft suchen",
+            "title": "Ein Geschäft nachschlagen",
+            "help": "Jedes Geschäft des Bundesparlaments: Texte, Verlauf und alle Resultate, mit dem Stimmverhalten jedes Ratsmitglieds."
+        },
+        "cta": {
+            "text": "Votometer hilft Teams, Entscheide im Parlament vorzubereiten: Haltungen einschätzen, Szenarien vergleichen, Gespräche planen.",
+            "link": "Mehr über Votometer"
+        },
+        "states": {
+            "loading": "Wird aus Curia Vista geladen …",
+            "throttled": "Gerade sind viele Anfragen unterwegs. Versuchen Sie es in einer Minute wieder.",
+            "failed": "Die Daten liessen sich gerade nicht laden. Versuchen Sie es später wieder.",
+            "missing": "Dieses Geschäft gibt es in Curia Vista nicht."
+        },
+        "affair": {
+            "submittedBy": "Eingereicht von",
+            "submitted": "Eingereicht am",
+            "firstCouncil": "Erstrat",
+            "department": "Zuständig",
+            "results": "Resultate",
+            "noResults": "Noch keine Abstimmungen in den Räten.",
+            "verlauf": "Verlauf",
+            "bill": "Vorlage {number}",
+            "rapporteurs": "Berichterstattung",
+            "source": "Quelle:"
+        },
+        "result": {
+            "title": "Abstimmung",
+            "number": "Abstimmung Nr. {number}",
+            "rest": "{abstain} Enthaltungen, {absent} abwesend oder entschuldigt",
+            "openHelp": "Ein Klick auf ein Ratsmitglied öffnet seine Seite."
+        },
+        "people": {
+            "title": "Ratsmitglieder",
+            "help": "Die heutigen Mitglieder von Nationalrat und Ständerat.",
+            "search": "Name oder Partei suchen",
+            "council": "Rat",
+            "group": "Fraktion",
+            "canton": "Kanton",
+            "allCouncils": "Beide Räte",
+            "allGroups": "Alle Fraktionen",
+            "allCantons": "Alle Kantone",
+            "count": "{count} Ratsmitglied | {count} Ratsmitglieder"
+        },
+        "person": {
+            "committees": "Kommissionen",
+            "biography": "Biografie auf parlament.ch",
+            "votes": "Abstimmungsverhalten",
+            "votesHelp": "Alle Abstimmungen dieser Legislatur, die neusten zuerst. Ein Klick öffnet das Resultat.",
+            "noCouncil": "Diese Person gehört heute keinem Rat an.",
+            "filter": "Nach Stimme filtern",
+            "all": "Alle ({count})",
+            "pages": "Seiten",
+            "newer": "Neuere",
+            "older": "Ältere",
+            "page": "Seite {page} von {pages}",
+            "interests": "Interessenbindungen"
+        },
+        "subscribe": {
+            "title": "Über Änderungen informiert werden",
+            "help": "Wir schreiben Ihnen, wenn sich der Status ändert, ein Rat entscheidet oder ein neues Resultat vorliegt.",
+            "email": "Ihre E-Mail-Adresse",
+            "honeypot": "Bitte leer lassen",
+            "submit": "Abonnieren",
+            "privacy": "Wir speichern nur Ihre Adresse und das Geschäft. Jede E-Mail enthält einen Link zum Abmelden."
+        },
+        "subscription": {
+            "confirm": {
+                "title": "Abonnement bestätigen",
+                "ask": "Bestätigen Sie, dass Sie E-Mails zu diesem Geschäft erhalten möchten.",
+                "done": "Ihr Abonnement ist bestätigt. Wir schreiben Ihnen, sobald sich etwas ändert.",
+                "button": "Bestätigen"
+            },
+            "unsubscribe": {
+                "title": "Abonnement beenden",
+                "ask": "Möchten Sie keine E-Mails mehr zu diesem Geschäft erhalten?",
+                "done": "Sie erhalten keine E-Mails mehr zu diesem Geschäft. Ihre Adresse ist gelöscht.",
+                "button": "Abonnement beenden"
+            }
+        },
+        "search": {
+            "title": "Geschäft suchen",
+            "eyebrow": "Bundesparlament",
+            "heading": "Welches Geschäft interessiert Sie?",
+            "lead": "Geben Sie die Geschäftsnummer ein und sehen Sie Texte, Verlauf und jedes Resultat – mit dem Stimmverhalten aller Ratsmitglieder.",
+            "try": "Zum Beispiel:",
+            "people": "Alle Ratsmitglieder",
+            "ctaTitle": "Mehr als nachschlagen?"
+        },
+        "theme": {
+            "toDark": "Dunkle Darstellung",
+            "toLight": "Helle Darstellung"
+        }
     }
 }
