@@ -21,7 +21,12 @@ const state = reactive(
 );
 
 const IMMEDIATE = ['mentions', 'replies'] as const;
-const DIGEST = ['digest_changes', 'digest_people', 'digest_followed'] as const;
+const DIGEST = [
+    'digest_tasks',
+    'digest_changes',
+    'digest_people',
+    'digest_followed',
+] as const;
 
 const save = (workspaceId: string) =>
     router[props.method](

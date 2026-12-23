@@ -67,7 +67,9 @@
         "labels": "Labels",
         "people": "Ratsmitglieder",
         "help": "Handbuch",
-        "circles": "Kreise"
+        "circles": "Kreise",
+        "tasks": "Aufgaben",
+        "conversations": "Meine Gespräche"
     },
     "welcome": {
         "pageTitle": "Stimmenzählung für Allianzen",
@@ -1245,7 +1247,8 @@
             "deleteRow": "Zeile löschen",
             "deleteColumn": "Spalte löschen",
             "deleteTable": "Tabelle löschen"
-        }
+        },
+        "pdf": "PDF"
     },
     "interests": {
         "title": "Interessenbindungen",
@@ -1402,7 +1405,8 @@
             "replies": "Wenn jemand auf meinen Kommentar antwortet",
             "digest_changes": "Neuer Status und neue Resultate der Geschäfte",
             "digest_people": "Neue Kommentare zu Ratsmitgliedern, deren Pat*in ich bin",
-            "digest_followed": "Neue Kommentare in Geschäften, denen ich folge"
+            "digest_followed": "Neue Kommentare in Geschäften, denen ich folge",
+            "digest_tasks": "Meine fälligen und überfälligen Aufgaben"
         },
         "bell": "Benachrichtigungen | Benachrichtigungen, {count} ungelesen | Benachrichtigungen, {count} ungelesen",
         "bellTitle": "Benachrichtigungen",
@@ -1416,5 +1420,59 @@
         "follow": "Folgen",
         "unfollow": "Nicht mehr folgen",
         "followHelp": "Neue Kommentare in diesem Geschäft kommen in Ihre Tageszusammenfassung, wenn Sie sie eingeschaltet haben."
+    },
+    "tasks": {
+        "new": "Aufgabe erfassen",
+        "edit": "Aufgabe bearbeiten",
+        "save": "Speichern",
+        "title": "Was ist zu tun?",
+        "titlePlaceholder": "z. B. Mit Frau Muster über den Minderheitsantrag sprechen",
+        "body": "Details (freiwillig)",
+        "assignee": "Zuständig",
+        "nobody": "Niemand",
+        "dueOn": "Fällig am",
+        "links": "Verknüpft mit",
+        "link": {
+            "affair": "Geschäft",
+            "vote": "Entscheid",
+            "person": "Ratsmitglied"
+        },
+        "removeLink": "Verknüpfung entfernen",
+        "noAffair": "Kein Geschäft",
+        "complete": "Erledigt",
+        "reopen": "Wieder öffnen",
+        "delete": "Löschen",
+        "deleteTitle": "Aufgabe löschen?",
+        "dueBy": "fällig am {date}",
+        "overdueSince": "überfällig seit {date}",
+        "doneCount": "{count} erledigte Aufgabe | {count} erledigte Aufgaben",
+        "empty": "Keine Aufgaben.",
+        "pageHelp": "Überfällige zuerst, dann nach Fälligkeit.",
+        "filters": {
+            "mine": "Meine",
+            "all": "Alle",
+            "open": "Offen",
+            "done": "Erledigt"
+        },
+        "emptyFor": {
+            "mine_open": "Sie haben keine offenen Aufgaben.",
+            "mine_done": "Sie haben noch keine Aufgabe erledigt.",
+            "all_open": "Keine offenen Aufgaben.",
+            "all_done": "Noch keine erledigten Aufgaben."
+        },
+        "tab": "Aufgaben"
+    },
+    "conversations": {
+        "help": "Die Ratsmitglieder, deren Pat*in Sie sind. Zuoberst: bald ein Entscheid und noch keine feste Haltung.",
+        "empty": "Sie sind noch bei keinem Ratsmitglied Pat*in. Das legen Sie auf der Seite eines Geschäfts fest.",
+        "lastContact": "Letzter Kontakt",
+        "never": "noch keiner",
+        "nextDate": "Nächster Entscheid",
+        "openTasks": "Offene Aufgaben",
+        "noOpen": "Keine offenen Entscheide."
+    },
+    "print": {
+        "button": "Drucken",
+        "pdf": "PDF"
     }
 }

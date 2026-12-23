@@ -24,6 +24,7 @@ const workspaces = [
             digest_changes: false,
             digest_people: false,
             digest_followed: false,
+            digest_tasks: false,
         },
     },
 ];
@@ -50,6 +51,7 @@ describe('notification preferences (D-107)', () => {
                 digest_changes: false,
                 digest_people: true,
                 digest_followed: false,
+                digest_tasks: false,
             },
             expect.anything(),
         );

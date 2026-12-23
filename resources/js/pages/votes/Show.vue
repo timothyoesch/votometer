@@ -1,6 +1,13 @@
 <script setup lang="ts">
 import { Head, Link, router, setLayoutProps, usePage } from '@inertiajs/vue3';
-import { MessageSquare, Pencil, Undo2, Users } from '@lucide/vue';
+import {
+    ListTodo,
+    MessageSquare,
+    Pencil,
+    Printer,
+    Undo2,
+    Users,
+} from '@lucide/vue';
 import { computed, nextTick, onMounted, reactive, ref, watch } from 'vue';
 import NativeSelect from '@/components/NativeSelect.vue';
 import SearchableSelect from '@/components/SearchableSelect.vue';
@@ -40,6 +47,8 @@ import { provideCommentContext } from '@/composables/useCommentContext';
 import { useMemberFilter } from '@/composables/useMemberFilter';
 import VoteBadges from '@/components/tally/VoteBadges.vue';
 import CommitteePanel from '@/components/tally/CommitteePanel.vue';
+import TaskList from '@/components/tasks/TaskList.vue';
+import { print as printRoute } from '@/routes/workspaces/affairs/votes';
 import { provideChairVotes } from '@/composables/useTallyMode';
 import { useScenario } from '@/composables/useScenario';
 import { STANCE_KEYS, nextStance } from '@/composables/useStanceStyle';
@@ -61,6 +70,7 @@ import type {
     OfficialResult,
     CommitteeResult,
     CommitteeRoster,
+    TaskItem,
     ResultItem,
     ScenarioDetail,
     ScenarioPermissions,
@@ -97,6 +107,8 @@ const props = defineProps<{
     workspaceMembers: Mentionable[];
     /** null: a guest */
     me: number | null;
+    /** Tasks of this Entscheid and of the Geschäft without one (D-108). */
+    tasks: TaskItem[];
 }>();
 
 const page = usePage();
@@ -324,6 +336,18 @@ const commentSection = ref<InstanceType<typeof CommentSection> | null>(null);
 // Side panel (D-062): the tally stays visible and usable next to it. Its
 // state lives in the URL hash, so #diskussion opens it.
 const discussionOpen = ref(false);
+const tasksOpen = ref(false);
+// The Entscheid as a link for new tasks (D-108).
+const taskContext = computed(() => ({
+    affair: {
+        id: props.affair.id,
+        label: `${props.affair.shortNumber ?? ''} ${props.affair.title}`.trim(),
+    },
+    vote: {
+        id: props.vote.id,
+        label: `${props.vote.council} – ${props.vote.title}`,
+    },
+}));
 onMounted(() => {
     if (window.location.hash === '#diskussion') discussionOpen.value = true;
 });
@@ -511,6 +535,40 @@ const cantonColumns = computed<Group[]>(() =>
                     @click="scenario.undo()"
                 >
                     <Undo2 class="size-4" />{{ $t('tally.undo') }}
+                </Button>
+                <Button
+                    v-if="!routes.isGuest"
+                    variant="outline"
+                    size="sm"
+                    :aria-pressed="tasksOpen"
+                    data-test="open-tasks"
+                    @click="tasksOpen = !tasksOpen"
+                >
+                    <ListTodo class="size-4" />
+                    {{ $t('tasks.tab') }}
+                    <span class="text-xs text-muted-foreground tabular-nums">{{
+                        tasks.filter((t) => !t.done).length
+                    }}</span>
+                </Button>
+                <Button
+                    v-if="!routes.isGuest"
+                    variant="ghost"
+                    size="icon"
+                    as-child
+                    :aria-label="$t('print.button')"
+                    :title="$t('print.button')"
+                >
+                    <a
+                        :href="
+                            printRoute(params, {
+                                query: { scenario: props.scenario.id },
+                            }).url
+                        "
+                        target="_blank"
+                        rel="noopener"
+                        data-test="print"
+                        ><Printer class="size-4"
+                    /></a>
                 </Button>
                 <Button
                     variant="outline"
@@ -887,6 +945,30 @@ const cantonColumns = computed<Group[]>(() =>
         </p>
     </div>
 
+    <!-- Tasks of this Entscheid (D-108). -->
+    <Sheet v-model:open="tasksOpen">
+        <SheetContent
+            side="right"
+            class="w-full gap-0 overflow-y-auto sm:max-w-lg"
+            data-test="tasks-panel"
+        >
+            <SheetHeader class="border-b">
+                <SheetTitle>{{ $t('tasks.tab') }}</SheetTitle>
+            </SheetHeader>
+            <div class="p-4">
+                <TaskList
+                    :workspace="slug"
+                    :tasks="tasks"
+                    :assignees="mentionable"
+                    :can-create="can.createTasks ?? false"
+                    :context="taskContext"
+                    :hide="['affair']"
+                    :reload-only="['tasks']"
+                />
+            </div>
+        </SheetContent>
+    </Sheet>
+
     <!-- Discussion: comments on the vote, its scenarios and on members of this
          affair (PLAN.md §4.2), in a non-modal side panel (D-062). -->
     <Sheet v-model:open="discussionOpen" :modal="false">
@@ -1026,6 +1108,12 @@ const cantonColumns = computed<Group[]>(() =>
                 openId !== null && !routes.isGuest
                     ? personRoute({ workspace: slug, person: openId }).url
                     : null,
+            tasks:
+                openId !== null
+                    ? tasks.filter((t) => t.person?.id === openId)
+                    : [],
+            canCreateTasks: can.createTasks ?? false,
+            taskContext,
         }"
         :history-url="
             routes.history({ ...params, scenario: props.scenario.id })

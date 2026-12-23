@@ -256,6 +256,20 @@ const pin = (pinned: boolean) =>
                             }}</a
                         >
                     </Button>
+                    <Button size="sm" variant="outline" as-child>
+                        <a
+                            :href="
+                                routes.documentPdf({
+                                    ...affairParams,
+                                    document: document.id,
+                                })
+                            "
+                            data-test="download-pdf"
+                            ><Download class="size-4" />{{
+                                $t('documents.pdf')
+                            }}</a
+                        >
+                    </Button>
                     <Button
                         v-if="versions.length"
                         size="sm"

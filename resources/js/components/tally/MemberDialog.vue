@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import TaskList from '@/components/tasks/TaskList.vue';
 import { useCommentContext } from '@/composables/useCommentContext';
 import { router } from '@inertiajs/vue3';
 import { computed, ref, watch } from 'vue';
@@ -30,6 +31,8 @@ import type {
     Member,
     Mentionable,
     TallyOptions,
+    TaskContext,
+    TaskItem,
 } from '@/types';
 
 // On a Kommissions-Entscheid, general notes are only read (D-103): they
@@ -62,6 +65,10 @@ const props = defineProps<{
         /** Interessenbindungen, also for guests (D-100). */
         interestsUrl: string | null;
         personUrl: string | null;
+        /** Tasks about this member here (D-108); none for guests. */
+        tasks?: TaskItem[];
+        canCreateTasks?: boolean;
+        taskContext?: TaskContext;
     };
 }>();
 const emit = defineEmits<{ save: [patch: AssessmentPatch]; close: [] }>();
@@ -498,6 +505,27 @@ const save = () => {
                     :stances="options.stances"
                     :reload-only="['comments', 'assessments']"
                 />
+
+                <section
+                    v-if="context.canCreateTasks || context.tasks?.length"
+                    class="space-y-2"
+                    data-test="member-tasks"
+                >
+                    <h3 class="text-sm font-medium">{{ $t('tasks.tab') }}</h3>
+                    <TaskList
+                        :key="`tasks-${member.id}`"
+                        :workspace="context.workspace"
+                        :tasks="context.tasks ?? []"
+                        :assignees="context.workspaceMembers"
+                        :can-create="context.canCreateTasks ?? false"
+                        :context="{
+                            ...context.taskContext,
+                            person: { id: member.id, label: member.name },
+                        }"
+                        :hide="['affair', 'vote', 'person']"
+                        :reload-only="['tasks']"
+                    />
+                </section>
             </div>
         </DialogContent>
     </Dialog>

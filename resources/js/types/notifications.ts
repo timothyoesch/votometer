@@ -5,6 +5,7 @@ export type NotificationPreferences = {
     digest_changes: boolean;
     digest_people: boolean;
     digest_followed: boolean;
+    digest_tasks: boolean;
 };
 
 export type WorkspacePreferences = {

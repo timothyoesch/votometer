@@ -13,6 +13,7 @@ import {
 import { store as storeComment } from '@/routes/workspaces/affairs/comments';
 import {
     markdown as documentMarkdown,
+    pdf as documentPdf,
     show as showDocument,
 } from '@/routes/workspaces/affairs/documents';
 import { show as showResult } from '@/routes/workspaces/affairs/results';
@@ -66,6 +67,14 @@ export function useAffairRoutes() {
                       document: p.document,
                   }).url
                 : documentMarkdown(p).url,
+        /** A text document as PDF (D-108). */
+        documentPdf: (p: AffairParams & { document: string }) =>
+            guest
+                ? guestDocuments.pdf({
+                      affair: p.affair,
+                      document: p.document,
+                  }).url
+                : documentPdf(p).url,
         /** Interessenbindungen for the member dialog (D-100). */
         interests: (p: AffairParams) =>
             guest

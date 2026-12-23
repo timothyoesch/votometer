@@ -3,6 +3,7 @@ import { Head, Link, setLayoutProps, usePage } from '@inertiajs/vue3';
 import { computed, ref } from 'vue';
 import CommentSection from '@/components/comments/CommentSection.vue';
 import InterestsPanel from '@/components/people/InterestsPanel.vue';
+import TaskList from '@/components/tasks/TaskList.vue';
 import SearchableSelect from '@/components/SearchableSelect.vue';
 import type { SearchableOption } from '@/lib/search';
 import { Badge } from '@/components/ui/badge';
@@ -26,6 +27,7 @@ import type {
     PersonInterests,
     ResultMatch,
     Stance,
+    TaskItem,
 } from '@/types';
 
 type Hint = {
@@ -74,6 +76,9 @@ const props = defineProps<{
         } | null;
     }[];
     assessments: Hint[];
+    /** Tasks about this member, never Kommission content (D-108). */
+    tasks: TaskItem[];
+    canCreateTasks: boolean;
     /** Official results without an Entscheid; never rated (D-105). */
     unlinkedResults: {
         id: string;
@@ -108,6 +113,7 @@ setLayoutProps({
 const tab = useTabQuery([
     'kommentare',
     'haltungen',
+    'aufgaben',
     'interessen',
     'verlauf',
 ] as const);
@@ -214,6 +220,12 @@ const channels = computed(() => ({
                         assessments.length + unlinkedResults.length
                     }}</span>
                 </TabsTrigger>
+                <TabsTrigger value="aufgaben" data-test="tab-tasks">
+                    {{ $t('tasks.tab') }}
+                    <span class="text-xs text-muted-foreground tabular-nums">{{
+                        tasks.filter((t) => !t.done).length
+                    }}</span>
+                </TabsTrigger>
                 <TabsTrigger value="interessen">
                     {{ $t('people.tabs.interests') }}
                     <span class="text-xs text-muted-foreground tabular-nums">{{
@@ -269,6 +281,18 @@ const channels = computed(() => ({
                         </div>
                     </template>
                 </CommentSection>
+            </TabsContent>
+
+            <TabsContent value="aufgaben">
+                <TaskList
+                    :workspace="slug"
+                    :tasks="tasks"
+                    :assignees="mentionable"
+                    :can-create="canCreateTasks"
+                    :context="{ person: { id: person.id, label: person.name } }"
+                    :hide="['person']"
+                    :reload-only="['tasks']"
+                />
             </TabsContent>
 
             <TabsContent value="interessen">

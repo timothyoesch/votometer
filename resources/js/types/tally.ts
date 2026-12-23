@@ -112,6 +112,8 @@ export type ScenarioPermissions = ScenarioActions & {
     linkResult: boolean;
     /** A Kommissions-Entscheid: its official totals (D-106). */
     enterCommitteeResult?: boolean;
+    /** Tasks (D-108). */
+    createTasks?: boolean;
 };
 
 export type HistoryEvent = {

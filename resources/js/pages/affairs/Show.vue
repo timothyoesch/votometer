@@ -1,5 +1,7 @@
 <script setup lang="ts">
 import followRoutes from '@/routes/workspaces/affairs/follow';
+import TaskList from '@/components/tasks/TaskList.vue';
+import type { TaskItem } from '@/types';
 import {
     Head,
     Link,
@@ -109,6 +111,9 @@ const props = defineProps<{
         stances: Record<string, string>;
         channels: Record<string, string>;
     };
+    /** Tasks of the Geschäft, outside every Kommission (D-108). */
+    tasks: TaskItem[];
+    canCreateTasks: boolean;
     /** Follows it for the digest (D-107); null for guests. */
     following: boolean | null;
     can: {
@@ -181,6 +186,7 @@ const tab = useTabQuery(
         'uebersicht',
         'texte',
         'diskussion',
+        'aufgaben',
         'dokumente',
         'details',
         'gaeste',
@@ -517,6 +523,16 @@ const toggleFollow = () => {
                     {{ $t('affairs.tabs.discussion') }}
                     <span class="text-xs text-muted-foreground tabular-nums">{{
                         comments.length
+                    }}</span>
+                </TabsTrigger>
+                <TabsTrigger
+                    v-if="following !== null"
+                    value="aufgaben"
+                    data-test="tab-tasks"
+                >
+                    {{ $t('tasks.tab') }}
+                    <span class="text-xs text-muted-foreground tabular-nums">{{
+                        tasks.filter((t) => !t.done).length
                     }}</span>
                 </TabsTrigger>
                 <TabsTrigger value="dokumente">
@@ -931,6 +947,23 @@ const toggleFollow = () => {
             </TabsContent>
 
             <!-- Documents -->
+            <TabsContent value="aufgaben">
+                <TaskList
+                    :workspace="page.props.currentWorkspace?.slug ?? ''"
+                    :tasks="tasks"
+                    :assignees="mentionable"
+                    :can-create="canCreateTasks"
+                    :context="{
+                        affair: {
+                            id: affair.id,
+                            label: `${affair.shortNumber ?? ''} ${affair.title}`.trim(),
+                        },
+                    }"
+                    :hide="['affair']"
+                    :reload-only="['tasks']"
+                />
+            </TabsContent>
+
             <TabsContent value="dokumente" class="space-y-3">
                 <div class="flex items-center justify-between gap-4">
                     <h2 class="font-medium">

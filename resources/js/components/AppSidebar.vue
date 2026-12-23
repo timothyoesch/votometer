@@ -11,6 +11,8 @@ import {
     Tags,
     UserRound,
     Users,
+    ListTodo,
+    MessagesSquare,
 } from '@lucide/vue';
 import { computed } from 'vue';
 import AppLogo from '@/components/AppLogo.vue';
@@ -36,6 +38,8 @@ import { index as labels } from '@/routes/workspaces/labels';
 import { index as members } from '@/routes/workspaces/members';
 import { index as people } from '@/routes/workspaces/people';
 import { index as results } from '@/routes/workspaces/results';
+import { index as tasks } from '@/routes/workspaces/tasks';
+import { index as conversations } from '@/routes/workspaces/conversations';
 import type { NavItem } from '@/types';
 
 const page = usePage();
@@ -58,6 +62,12 @@ const mainNavItems = computed<NavItem[]>(() => {
             title: t('nav.results'),
             href: results(workspace.slug),
             icon: ChartColumn,
+        },
+        { title: t('nav.tasks'), href: tasks(workspace.slug), icon: ListTodo },
+        {
+            title: t('nav.conversations'),
+            href: conversations(workspace.slug),
+            icon: MessagesSquare,
         },
         { title: t('nav.labels'), href: labels(workspace.slug), icon: Tags },
         {
