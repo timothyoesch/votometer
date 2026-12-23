@@ -7,6 +7,7 @@ use App\Models\Assessment;
 use App\Models\AssessmentEvent;
 use App\Models\Comment;
 use App\Models\Scenario;
+use App\Models\Task;
 use App\Models\Vote;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
@@ -41,6 +42,9 @@ class CommitteeScope implements Scope
             $model instanceof Comment => $builder->where(fn (Builder $q) => $q
                 ->whereNull($model->qualifyColumn('context_vote_id'))
                 ->orWhereNotIn($model->qualifyColumn('context_vote_id'), $hidden)),
+            $model instanceof Task => $builder->where(fn (Builder $q) => $q
+                ->whereNull($model->qualifyColumn('vote_id'))
+                ->orWhereNotIn($model->qualifyColumn('vote_id'), $hidden)),
             default => throw new LogicException('CommitteeScope does not know '.$model::class),
         };
     }

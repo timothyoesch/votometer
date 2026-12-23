@@ -36,12 +36,12 @@ class DailyDigest extends Notification implements ShouldQueue
             ->subject(__('notifications.digest.subject'))
             ->line(__('notifications.digest.intro', ['workspace' => CommentText::plain($this->workspace->name)]));
 
-        foreach (['changes', 'people', 'followed'] as $key) {
+        foreach (['tasks', 'changes', 'people', 'followed'] as $key) {
             if ($this->sections[$key] === []) {
                 continue;
             }
 
-            $mail->line('**'.__("notifications.digest.sections.{$key}").'**');
+            $mail->line('**'.($key === 'tasks' ? __('tasks.digest.section') : __("notifications.digest.sections.{$key}")).'**');
             foreach ($this->sections[$key] as $item) {
                 $mail->line($this->line($key, $item));
             }
@@ -62,6 +62,10 @@ class DailyDigest extends Notification implements ShouldQueue
     {
         $where = $item['where'] === null ? '' : CommentText::plain($item['where']).': ';
         $link = ' ['.__('notifications.digest.link').']('.$item['url'].')';
+
+        if ($key === 'tasks') {
+            return '- '.CommentText::plain((string) $item['text']).' ('.$item['when'].')'.$link;
+        }
 
         if ($key === 'changes') {
             return '- '.$where.CommentText::plain((string) $item['text']).$link;

@@ -2,14 +2,17 @@
 
 namespace App\Notifications\Digest;
 
+use App\Committees\CommitteeVisibility;
 use App\Contracts\Actor;
 use App\Enums\CommentKind;
 use App\Enums\OfficialChangeKind;
+use App\Http\Presenters\TaskPresenter;
 use App\Models\Affair;
 use App\Models\Comment;
 use App\Models\NotificationPreference;
 use App\Models\Parliament\OfficialChange;
 use App\Models\Parliament\Person;
+use App\Models\Task;
 use App\Notifications\Support\CommentText;
 use Carbon\CarbonImmutable;
 use Illuminate\Database\Eloquent\Builder;
@@ -28,13 +31,13 @@ class DigestBuilder
     public const array CHANGE_KINDS = [OfficialChangeKind::Status, OfficialChangeKind::Result];
 
     /**
-     * @return array{changes: list<array<string, string|null>>, people: list<array<string, string|null>>, followed: list<array<string, string|null>>, more: array<string, int>}
+     * @return array{changes: list<array<string, string|null>>, people: list<array<string, string|null>>, followed: list<array<string, string|null>>, tasks: list<array<string, string|null>>, more: array<string, int>}
      */
     public function build(NotificationPreference $preference, CarbonImmutable $since, CarbonImmutable $until): array
     {
         $workspace = $preference->workspace;
         $user = $preference->user;
-        $changes = $people = $followed = [];
+        $changes = $people = $followed = $tasks = [];
         /** @var array<string, int> $more */
         $more = [];
 
@@ -77,7 +80,16 @@ class DigestBuilder
             $followed = $this->take($comments, 'followed', $more, fn (Comment $c) => $this->item($c, $c->affair === null ? null : self::affairName($c->affair)));
         }
 
-        return ['changes' => $changes, 'people' => $people, 'followed' => $followed, 'more' => $more];
+        if ($preference->digest_tasks) {
+            // Not new things but a reminder: every open task due by today (D-108).
+            $rows = TaskPresenter::ordered(Task::query()->withoutGlobalScopes()
+                ->where('workspace_id', $workspace->id)->where('assignee_id', $user->id)
+                ->whereNull('done_at')->whereNotNull('due_on')->where('due_on', '<=', $until->toDateString()))
+                ->get();
+            $tasks = $this->take($rows, 'tasks', $more, fn (Task $task) => $this->task($task, $workspace->slug, $until));
+        }
+
+        return ['changes' => $changes, 'people' => $people, 'followed' => $followed, 'tasks' => $tasks, 'more' => $more];
     }
 
     /**
@@ -85,7 +97,7 @@ class DigestBuilder
      */
     public static function isEmpty(array $sections): bool
     {
-        return $sections['changes'] === [] && $sections['people'] === [] && $sections['followed'] === [];
+        return $sections['changes'] === [] && $sections['people'] === [] && $sections['followed'] === [] && $sections['tasks'] === [];
     }
 
     /**
@@ -100,6 +112,25 @@ class DigestBuilder
             ->where(fn ($q) => $q->where('author_type', '!=', 'user')->orWhere('author_id', '!=', (string) $preference->user_id))
             ->with('author')
             ->orderBy('created_at');
+    }
+
+    /**
+     * A task about a Kommissions-Entscheid: a link only (rule 2).
+     *
+     * @return array<string, string|null>
+     */
+    private function task(Task $task, string $slug, CarbonImmutable $today): array
+    {
+        $committee = CommitteeVisibility::isCommitteeContent($task);
+
+        return [
+            'where' => null,
+            'text' => $committee ? __('tasks.digest.committee') : $task->title,
+            'when' => $task->due_on !== null && $task->due_on->lt($today->startOfDay())
+                ? __('tasks.digest.overdue', ['date' => $task->due_on->format('d.m.Y')])
+                : __('tasks.digest.due_today'),
+            'url' => route('workspaces.tasks.index', $slug),
+        ];
     }
 
     /**

@@ -30,7 +30,7 @@ class SendDigestsCommand extends Command
         $sent = 0;
 
         NotificationPreference::query()
-            ->where(fn ($q) => $q->where('digest_changes', true)->orWhere('digest_people', true)->orWhere('digest_followed', true))
+            ->where(fn ($q) => $q->where('digest_changes', true)->orWhere('digest_people', true)->orWhere('digest_followed', true)->orWhere('digest_tasks', true))
             ->whereHas('user', fn ($q) => $q->whereNull('deactivated_at'))
             ->with(['user', 'workspace'])
             ->each(function (NotificationPreference $preference) use ($builder, $now, &$sent) {

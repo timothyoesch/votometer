@@ -227,9 +227,9 @@ describe('preferences', function () {
         $this->actingAs($this->reader)->get(route('notifications.edit'))->assertOk()
             ->assertInertia(fn ($page) => $page->component('settings/Notifications')
                 ->where('workspaces.0.name', 'Team Anna')
-                ->where('workspaces.0.preferences', ['mentions' => true, 'replies' => true, 'digest_changes' => false, 'digest_people' => false, 'digest_followed' => false]));
+                ->where('workspaces.0.preferences', ['mentions' => true, 'replies' => true, 'digest_changes' => false, 'digest_people' => false, 'digest_followed' => false, 'digest_tasks' => false]));
 
-        $this->put(route('notifications.update'), ['workspace_id' => $this->workspace->id, 'mentions' => false, 'replies' => true, 'digest_changes' => true, 'digest_people' => false, 'digest_followed' => true])
+        $this->put(route('notifications.update'), ['workspace_id' => $this->workspace->id, 'mentions' => false, 'replies' => true, 'digest_changes' => true, 'digest_people' => false, 'digest_followed' => true, 'digest_tasks' => false])
             ->assertSessionHasNoErrors();
         expect(NotificationPreference::for($this->reader, $this->workspace->id))
             ->mentions->toBeFalse()->digest_changes->toBeTrue()->digest_followed->toBeTrue();
@@ -246,7 +246,7 @@ describe('preferences', function () {
         $this->get($url)->assertOk()->assertInertia(fn ($page) => $page->component('notifications/Manage')->where('name', 'Rita Leserin'));
 
         $update = URL::signedRoute('notifications.manage.update', ['user' => $this->reader->id]);
-        $this->post($update, ['workspace_id' => $this->workspace->id, 'mentions' => false, 'replies' => false, 'digest_changes' => false, 'digest_people' => false, 'digest_followed' => false])
+        $this->post($update, ['workspace_id' => $this->workspace->id, 'mentions' => false, 'replies' => false, 'digest_changes' => false, 'digest_people' => false, 'digest_followed' => false, 'digest_tasks' => false])
             ->assertSessionHasNoErrors();
         expect(NotificationPreference::for($this->reader, $this->workspace->id)->replies)->toBeFalse();
 

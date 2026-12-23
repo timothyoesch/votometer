@@ -18,13 +18,14 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  * @property bool $digest_changes
  * @property bool $digest_people
  * @property bool $digest_followed
+ * @property bool $digest_tasks Due and overdue tasks (D-108).
  * @property CarbonImmutable|null $digest_sent_at
  * @property-read Workspace $workspace
  * @property-read User $user
  */
 class NotificationPreference extends Model
 {
-    public const array FIELDS = ['mentions', 'replies', 'digest_changes', 'digest_people', 'digest_followed'];
+    public const array FIELDS = ['mentions', 'replies', 'digest_changes', 'digest_people', 'digest_followed', 'digest_tasks'];
 
     protected $fillable = self::FIELDS;
 
@@ -34,6 +35,7 @@ class NotificationPreference extends Model
         'digest_changes' => false,
         'digest_people' => false,
         'digest_followed' => false,
+        'digest_tasks' => false,
     ];
 
     protected function casts(): array
@@ -44,6 +46,7 @@ class NotificationPreference extends Model
             'digest_changes' => 'boolean',
             'digest_people' => 'boolean',
             'digest_followed' => 'boolean',
+            'digest_tasks' => 'boolean',
             'digest_sent_at' => 'immutable_datetime',
         ];
     }
@@ -66,7 +69,7 @@ class NotificationPreference extends Model
 
     public function wantsDigest(): bool
     {
-        return $this->digest_changes || $this->digest_people || $this->digest_followed;
+        return $this->digest_changes || $this->digest_people || $this->digest_followed || $this->digest_tasks;
     }
 
     /**

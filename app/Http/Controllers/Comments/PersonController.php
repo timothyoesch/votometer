@@ -9,12 +9,14 @@ use App\Http\Controllers\Affairs\AffairController;
 use App\Http\Controllers\Controller;
 use App\Http\Presenters\AffairPresenter;
 use App\Http\Presenters\CommentPresenter;
+use App\Http\Presenters\TaskPresenter;
 use App\Models\Affair;
 use App\Models\AssessmentEvent;
 use App\Models\Comment;
 use App\Models\Parliament\CommitteeMembership;
 use App\Models\Parliament\Person;
 use App\Models\Scenario;
+use App\Models\Task;
 use App\Models\User;
 use App\Models\Workspace;
 use App\Parliament\InterestPresenter;
@@ -166,6 +168,9 @@ class PersonController extends Controller
                 ->get(['id', 'title', 'short_number'])->map(AffairPresenter::option(...)),
             'mentionable' => self::mentionable($workspace),
             'canComment' => Gate::allows('create', Comment::class),
+            // Tasks about this member, never Kommission content (rule 2, D-108).
+            'tasks' => TaskPresenter::list(Task::query()->outsideCommittees()->where('person_id', $person->id), $user),
+            'canCreateTasks' => Gate::allows('create', Task::class),
         ]);
     }
 

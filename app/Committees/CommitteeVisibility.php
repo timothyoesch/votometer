@@ -6,6 +6,7 @@ use App\Contracts\Actor;
 use App\Models\Circle;
 use App\Models\Comment;
 use App\Models\Scenario;
+use App\Models\Task;
 use App\Models\User;
 use App\Models\Vote;
 use App\Models\Workspace;
@@ -164,6 +165,8 @@ final class CommitteeVisibility
         return match (true) {
             $model instanceof Vote => $model->committee_id !== null,
             $model instanceof Scenario => Vote::withTrashed()->withoutGlobalScopes()->whereKey($model->vote_id)->whereNotNull('committee_id')->exists(),
+            $model instanceof Task => $model->vote_id !== null
+                && Vote::withTrashed()->withoutGlobalScopes()->whereKey($model->vote_id)->whereNotNull('committee_id')->exists(),
             $model instanceof Comment => $model->context_vote_id !== null
                 && Vote::withTrashed()->withoutGlobalScopes()->whereKey($model->context_vote_id)->whereNotNull('committee_id')->exists(),
             default => false,

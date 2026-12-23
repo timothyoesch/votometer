@@ -19,6 +19,7 @@ use App\Models\Parliament\CouncilMembership;
 use App\Models\Parliament\Person;
 use App\Models\Result;
 use App\Models\Scenario;
+use App\Models\Task;
 use App\Models\User;
 use App\Models\Vote;
 use App\Models\VoteSubstitution;
@@ -136,6 +137,9 @@ class VotePage
             // Guests get the names of the Pat*innen in this affair, not all members.
             'workspaceMembers' => $guest ? $this->ownerNames($affair) : PersonController::mentionable($workspace),
             'me' => $actor instanceof User ? $actor->id : null,
+            // Tasks of this Entscheid, and those of the Geschäft without one (D-108).
+            'tasks' => $guest ? [] : TaskPresenter::list(Task::query()->where('affair_id', $affair->id)
+                ->where(fn ($q) => $q->where('vote_id', $vote->id)->orWhereNull('vote_id')), $actor),
             'committees' => CommitteeMembership::query()
                 ->whereIn('person_id', $members->pluck('person_id'))
                 ->with('committee:id,abbreviation,name_de')
@@ -159,6 +163,7 @@ class VotePage
                 'linkResult' => $gate->allows('linkResult', $vote),
                 'enterCommitteeResult' => $gate->allows('enterCommitteeResult', $vote),
                 'assignOwners' => $gate->allows('update', $affair),
+                'createTasks' => ! $guest && $gate->allows('create', Task::class),
             ],
         ];
     }

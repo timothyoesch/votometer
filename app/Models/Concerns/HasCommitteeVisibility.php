@@ -7,6 +7,7 @@ use App\Models\AssessmentEvent;
 use App\Models\Comment;
 use App\Models\Scenario;
 use App\Models\Scopes\CommitteeScope;
+use App\Models\Task;
 use App\Models\Vote;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
@@ -46,6 +47,9 @@ trait HasCommitteeVisibility
             $this instanceof Comment => $query->where(fn (Builder $q) => $q
                 ->whereNull($this->qualifyColumn('context_vote_id'))
                 ->orWhereNotIn($this->qualifyColumn('context_vote_id'), $committeeVotes)),
+            $this instanceof Task => $query->where(fn (Builder $q) => $q
+                ->whereNull($this->qualifyColumn('vote_id'))
+                ->orWhereNotIn($this->qualifyColumn('vote_id'), $committeeVotes)),
             default => null,
         };
     }

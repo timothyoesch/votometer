@@ -19,6 +19,7 @@ use App\Models\InviteLink;
 use App\Models\Label;
 use App\Models\Parliament\OfficialChange;
 use App\Models\Result;
+use App\Models\Task;
 use App\Models\User;
 use App\Models\Vote;
 use App\Models\Workspace;
@@ -96,6 +97,9 @@ class AffairPage
                 'manageGuests' => $canManageGuests,
                 'comment' => $gate->allows('create', [Comment::class, $affair]),
             ],
+            // Tasks of the Geschäft, outside every Kommission like the Diskussion (D-108).
+            'tasks' => $guest ? [] : TaskPresenter::list(Task::query()->outsideCommittees()->where('affair_id', $affair->id), $actor),
+            'canCreateTasks' => $gate->allows('create', Task::class),
             // Follow for the digest (D-107); guests get no notifications.
             'following' => $actor instanceof User
                 ? DB::table('affair_followers')->where('affair_id', $affair->id)->where('user_id', $actor->id)->exists()

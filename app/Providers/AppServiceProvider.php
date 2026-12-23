@@ -22,6 +22,7 @@ use App\Models\Result;
 use App\Models\Scenario;
 use App\Models\ScenarioVerification;
 use App\Models\SyncRun;
+use App\Models\Task;
 use App\Models\User;
 use App\Models\Vote;
 use App\Models\VoteSubstitution;
@@ -149,6 +150,7 @@ class AppServiceProvider extends ServiceProvider
             'assessment' => Assessment::class,
             'scenario_verification' => ScenarioVerification::class,
             'comment' => Comment::class,
+            'task' => Task::class,
             'invite_link' => InviteLink::class,
             'guest' => Guest::class,
             'circle' => Circle::class,

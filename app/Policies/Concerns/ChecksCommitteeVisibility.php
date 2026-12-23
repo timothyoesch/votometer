@@ -7,6 +7,7 @@ use App\Contracts\Actor;
 use App\Models\Comment;
 use App\Models\Scenario;
 use App\Models\Scopes\CommitteeScope;
+use App\Models\Task;
 use App\Models\Vote;
 
 /**
@@ -24,6 +25,7 @@ trait ChecksCommitteeVisibility
                     ? $argument->vote
                     : self::unscopedVote($argument->vote_id),
                 $argument instanceof Comment => $argument->context_vote_id === null ? null : self::unscopedVote($argument->context_vote_id),
+                $argument instanceof Task => $argument->vote_id === null ? null : self::unscopedVote($argument->vote_id),
                 default => null,
             };
 
