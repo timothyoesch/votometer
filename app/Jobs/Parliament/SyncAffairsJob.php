@@ -6,6 +6,7 @@ use App\Actions\Affairs\RefreshOfficialAffair;
 use App\Enums\SyncType;
 use App\Models\Affair;
 use App\Models\Parliament\OfficialAffair;
+use App\Models\Public\Subscription;
 use App\Models\Scopes\WorkspaceScope;
 use App\Parliament\Import\AffairNotFoundException;
 use App\Parliament\Import\NewOfficialVotes;
@@ -31,7 +32,11 @@ class SyncAffairsJob extends SyncJob
             $tracked = Affair::query()->withoutGlobalScope(WorkspaceScope::class)
                 ->whereNotNull('official_affair_id')
                 ->distinct()
-                ->pluck('official_affair_id');
+                ->pluck('official_affair_id')
+                // Also what public subscribers follow (D-109).
+                ->merge(Subscription::query()->whereNotNull('confirmed_at')->distinct()->pluck('official_affair_id'))
+                ->unique()
+                ->values();
 
             $stats = ['affairs' => $tracked->count(), 'refreshed' => 0, 'workspace_affairs' => 0, 'new_results' => 0, 'not_found' => [], 'failed' => [], 'results_failed' => []];
 
