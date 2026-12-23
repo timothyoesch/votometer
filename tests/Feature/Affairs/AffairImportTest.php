@@ -12,6 +12,7 @@ use App\Models\Parliament\OfficialAffair;
 use App\Models\Scopes\WorkspaceScope;
 use App\Models\SyncRun;
 use App\Models\Workspace;
+use App\Parliament\Import\OfficialAffairImporter;
 use Carbon\CarbonImmutable;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Http;
@@ -136,6 +137,41 @@ it('does not let viewers import', function () {
 
     importAffair($this->workspace)->assertForbidden();
 });
+
+it('asks the source by Business.ID, which is fast, not by short number (D-113)', function () {
+    $this->actingAs($this->editor);
+    importAffair($this->workspace)->assertRedirect();
+    SyncAffairsJob::dispatchSync();
+
+    $businessFilters = collect(Http::recorded())
+        ->map(fn (array $pair) => urldecode($pair[0]->url()))
+        ->filter(fn (string $url) => str_contains($url, '/Business?'));
+    expect($businessFilters)->toHaveCount(4)
+        ->and($businessFilters->every(fn (string $url) => str_contains($url, 'ID eq 20210426')))->toBeTrue();
+});
+
+it('falls back to the short number when the source has no Business with the derived ID', function () {
+    FakeParliament::make()->withoutBusinessById()->fake();
+    $this->actingAs($this->editor);
+
+    importAffair($this->workspace)->assertRedirect();
+
+    $urls = collect(Http::recorded())->map(fn (array $pair) => urldecode($pair[0]->url()));
+    expect($urls->contains(fn (string $url) => str_contains($url, "BusinessShortNumber eq '21.426'")))->toBeTrue()
+        ->and(Affair::query()->sole()->officialAffair->parl_business_id)->toBe(20210426);
+});
+
+it('derives the Business.ID from a short number', function (string $number, ?int $id) {
+    expect(OfficialAffairImporter::businessId($number))->toBe($id);
+})->with([
+    ['21.426', 20210426],
+    ['24.2014', 20242014],
+    ['26.3502', 20263502],
+    ['99.123', 19990123],
+    ['05.1', 20050001],
+    ['21.426.1', null],
+    ['abc', null],
+]);
 
 it('refreshes all workspaces tracking an affair on re-sync', function () {
     $other = Workspace::factory()->create();

@@ -76,6 +76,8 @@ class FakeParliament
     /** @var list<string> */
     public array $requested = [];
 
+    private bool $businessById = true;
+
     public static function make(): self
     {
         return new self;
@@ -87,6 +89,13 @@ class FakeParliament
      *
      * @param  Closure(array<string, mixed>): array<string, mixed>  $transform
      */
+    public function withoutBusinessById(): self
+    {
+        $this->businessById = false;
+
+        return $this;
+    }
+
     public function transform(string $entity, Closure $transform): self
     {
         $this->transforms[$entity] = $transform;
@@ -343,7 +352,8 @@ class FakeParliament
     }
 
     /**
-     * Fixture of an affair entity, found by short number or Business.ID in the
+     * Fixture of an affair entity, found by short number, Business.ID or
+     * BusinessNumber in the
      * filter; an empty result for affairs without fixtures (like the real API).
      *
      * @return array<string, mixed>
@@ -354,7 +364,8 @@ class FakeParliament
 
         if (preg_match("/BusinessShortNumber eq '([^']+)'/", $filter, $match) === 1) {
             $shortNumber = $match[1];
-        } elseif (preg_match('/BusinessNumber eq (\d+)/', $filter, $match) === 1) {
+        } elseif (preg_match('/BusinessNumber eq (\d+)/', $filter, $match) === 1
+            || ($this->businessById && preg_match('/(?<![A-Za-z])ID eq (\d+)/', $filter, $match) === 1)) {
             $shortNumber = self::AFFAIRS[(int) $match[1]] ?? null;
         }
 

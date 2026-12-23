@@ -4,6 +4,7 @@ namespace App\Parliament\Import;
 
 use App\Enums\Council;
 use App\Enums\OfficialChangeKind;
+use App\Events\OfficialAffairImported;
 use App\Models\Parliament\BusinessType;
 use App\Models\Parliament\Committee;
 use App\Models\Parliament\OfficialAffair;
@@ -35,6 +36,22 @@ class OfficialAffairImporter
     public function __construct(private readonly O $odata) {}
 
     /**
+     * The parliament's Business.ID for a short number: «21.426» → 20210426,
+     * «24.2014» → 20242014. Two-digit years after next year are 19xx.
+     */
+    public static function businessId(string $shortNumber): ?int
+    {
+        if (preg_match('/^(\d{2})\.(\d{1,4})$/', $shortNumber, $match) !== 1) {
+            return null;
+        }
+
+        $year = (int) $match[1];
+        $year += $year > (int) now()->format('y') + 1 ? 1900 : 2000;
+
+        return $year * 10000 + (int) $match[2];
+    }
+
+    /**
      * @param  bool  $force  fetch even if the stored data is recent
      *
      * @throws AffairNotFoundException
@@ -49,9 +66,17 @@ class OfficialAffairImporter
             return $stored;
         }
 
-        $filter = "BusinessShortNumber eq '{$shortNumber}'";
+        // By ID when we know or can derive it: the source answers that in
+        // well under a second, a filter on the short number takes ~15 s
+        // (measured 23.12.2026, D-113). The short number is the fallback.
+        $id = $stored->parl_business_id ?? self::businessId($shortNumber);
+        $filter = "ID eq {$id}";
+        $de = $id === null ? null : $this->odata->rowsIn('Business', 'DE', $filter)->first();
 
-        $de = $this->odata->rowsIn('Business', 'DE', $filter)->first();
+        if ($de === null || O::text($de['BusinessShortNumber'] ?? null) !== $shortNumber) {
+            $filter = "BusinessShortNumber eq '{$shortNumber}'";
+            $de = $this->odata->rowsIn('Business', 'DE', $filter)->first();
+        }
 
         if ($de === null) {
             throw new AffairNotFoundException($shortNumber);
@@ -65,7 +90,7 @@ class OfficialAffairImporter
         $rapporteurs = $this->odata->rowsIn('Rapporteur', 'DE', "BusinessNumber eq {$id}")->values()->all();
         $resolutions = $this->resolutions($billsDe);
 
-        return DB::transaction(function () use ($id, $de, $fr, $billsDe, $billsFr, $related, $rapporteurs, $resolutions) {
+        $affair = DB::transaction(function () use ($id, $de, $fr, $billsDe, $billsFr, $related, $rapporteurs, $resolutions) {
             $before = OfficialAffair::query()->where('parl_business_id', $id)->with('bills')->lockForUpdate()->first();
             $snapshot = $before === null ? null : [
                 'affair' => $before,
@@ -87,6 +112,10 @@ class OfficialAffairImporter
 
             return $affair->refresh();
         });
+
+        OfficialAffairImported::dispatch($affair);
+
+        return $affair;
     }
 
     /**
